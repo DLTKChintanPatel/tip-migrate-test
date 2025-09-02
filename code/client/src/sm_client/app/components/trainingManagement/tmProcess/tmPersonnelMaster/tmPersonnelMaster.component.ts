@@ -38,7 +38,7 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
         FormsModule,
         PersonnelToSkillRelPromptComponent,
         GridComponent
-    ],    
+    ]    
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -142,11 +142,11 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.convertDate(recordToDelete);
 
         let params: TmPersonnelMasterSaveUpdateDTO = {
-            "isNew":          false,
+            "isNew": false,
             "tmPersonnelDTO": recordToDelete,
-            "businessUnit":   this.userData.businessUnit,
-            "isNewBuRecord":  false,
-            "bypassValidation":  true
+            "businessUnit": this.userData.businessUnit,
+            "isNewBuRecord": false,
+            "bypassValidation": true
         };
         params.tmPersonnelDTO.RStatus = "I";
 
@@ -187,11 +187,11 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                     let recordToReactivate = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.convertDate(recordToReactivate);
                     let params: TmPersonnelMasterSaveUpdateDTO = {
-                        "isNew":          false,
+                        "isNew": false,
                         "tmPersonnelDTO": recordToReactivate,
-                        "businessUnit":   this.userData.businessUnit,
-                        "isNewBuRecord":  false,
-                        "bypassValidation":  true
+                        "businessUnit": this.userData.businessUnit,
+                        "isNewBuRecord": false,
+                        "bypassValidation": true
                     };
                     params.tmPersonnelDTO.RStatus = "A";
 
@@ -271,8 +271,8 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
             let params: TmPersonnelMasterAuditRequestDTO = {
-                "pisn":                this.domain.currentSelectedRecord.pisn,
-                "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+                "pisn": this.domain.currentSelectedRecord.pisn,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "isFromTmPmBumScreen": fromScreen == "TM_PM_BUM" ? true : false
             };
 
@@ -351,7 +351,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         // TODO: Fix hlog usage - $log.info('departmentList');
         if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
             let  params: CodeMaintenanceDepartmentListRequestDTO = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit,
                 "includeChild": false
             };
@@ -390,7 +390,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     getSetupParams() {
         let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.tmPersonnelMasterService.getTmParameters(params).subscribe(data =>{

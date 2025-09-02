@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ViewConsumableTransactionsDomain extends EventQueueService<ViewConsumableTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ViewConsumableTransactionsDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
     currentSelectedRecord: GtInventoryTrans,
     originalGridData: (GtInventoryTrans) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -162,7 +162,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 }

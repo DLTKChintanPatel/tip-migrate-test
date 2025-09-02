@@ -97,12 +97,12 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
        let record: AmCriteria = lodash.cloneDeep(this.domain.currentSelectedRecord);
        record.critDate = dateToFrmtDateDetailedWithoutAmPm( record.critDate);
         let params = {
-            "amCriteria":     record,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
+            "amCriteria": record,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting":     !isReactivating,
-            "histReactivate": isReactivating ? "Y" : "N",
+            "isDeleting": !isReactivating,
+            "histReactivate": isReactivating ? "Y" : "N"
         };
         this.amSpecificCriteriaService.updateAmSpecificCriteria(params)
             .subscribe(data => {
@@ -124,11 +124,11 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     validateSupplierAndGetSiteCodes() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.record.supplier
+            "supplier": this.domain.record.supplier
         };
         this.amSpecificCriteriaService.getSupplierName(params)
             .subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.domain.siteCodeList && this.domain.currentSelectedRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentSelectedRecord.siteCode) < 0) {
                     this.domain.record.siteCode = "";
                 }

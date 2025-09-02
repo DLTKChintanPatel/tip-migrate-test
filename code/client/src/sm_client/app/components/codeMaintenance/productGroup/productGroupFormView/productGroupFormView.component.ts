@@ -105,10 +105,10 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
     saveData(record) {
         let params = {
-            "isNew":              this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "productGroupRecord": record,
-            "businessUnit":       this.userData.businessUnit,
-            "isReactivating":     false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.productGroupFormViewService.saveUpdateProductGroup( params ).subscribe( data => {
@@ -145,7 +145,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -154,8 +154,8 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

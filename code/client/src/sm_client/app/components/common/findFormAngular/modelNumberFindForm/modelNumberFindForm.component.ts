@@ -28,7 +28,7 @@ import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModel
 export class ModelNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ModelNumberFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: ModelNumberFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<GModelNumber> = {};
@@ -49,14 +49,14 @@ export class ModelNumberFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "modelNumberListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getModelNumberListGridColumns(), 
                 this.multiSelect, 
                 this.modelNumberGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class ModelNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'modelNumber',
-                "caption":   this.lang.MODEL_NUMBER,
+                "caption": this.lang.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -88,9 +88,9 @@ export class ModelNumberFindFormComponent implements OnInit {
         }
         this.gridInfo.gridData = [];
         let params = {
-            "modelNumber":         this.findFormData.modelNumber,
-            "modelDesc":           this.findFormData.modelDesc,
-            "businessUnit":        this.userData.businessUnit,
+            "modelNumber": this.findFormData.modelNumber,
+            "modelDesc": this.findFormData.modelDesc,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 

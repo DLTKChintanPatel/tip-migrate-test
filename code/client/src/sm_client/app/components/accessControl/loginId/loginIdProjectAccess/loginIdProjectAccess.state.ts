@@ -9,7 +9,7 @@ import { LoginIdProjectAccessComponent } from "./loginIdProjectAccess.component"
 
   name: "app.accesscontrol.loginid.loginidprojectaccess",
   url: "/loginidprojectaccess",
-  component: LoginIdProjectAccessComponent,
+  component: LoginIdProjectAccessComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

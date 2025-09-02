@@ -9,7 +9,7 @@ import { ExportImportLogsResponseDTO } from "src/sm_client/app/common/dataservic
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ExportImportLogService {
     constructor (private angularDataService: AngularDataService) {
@@ -19,23 +19,23 @@ export class ExportImportLogService {
     getLogGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "id":             'iebulogDate',
-                "alignment":      'left',
-                "dataField":      'logDate',
-                "caption":        lang['LOG_DATE'],
-                "dataType":       'datetime',
-                "format":         "MM/dd/yyyy hh:mm:ss a",
-                "width":          100,
-                "allowSorting":   false,
-                "allowFiltering": false,
+                "id": 'iebulogDate',
+                "alignment": 'left',
+                "dataField": 'logDate',
+                "caption": lang['LOG_DATE'],
+                "dataType": 'datetime',
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "width": 100,
+                "allowSorting": false,
+                "allowFiltering": false
             },
             {
-                "id":             'iebulogTrace',
-                "alignment":      'left',
-                "dataField":      'logTrace',
-                "caption":        lang['LOG_TRACE'],
-                "allowSorting":   false,
-                "allowFiltering": false,
+                "id": 'iebulogTrace',
+                "alignment": 'left',
+                "dataField": 'logTrace',
+                "caption": lang['LOG_TRACE'],
+                "allowSorting": false,
+                "allowFiltering": false
             }];
         return columns;
     }

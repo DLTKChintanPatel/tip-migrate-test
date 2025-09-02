@@ -21,7 +21,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 	selector: 'tm-personnel-to-skill-relation-list',
 	templateUrl: './tmPersonnelToSkillRelationList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent],
+    imports: [QueryBuilderComponent, GridComponent]
     
 })
 
@@ -64,17 +64,17 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
             this.domain.addCol.activeNullOption = {
                 "display": true,
-                "label":   'ACTIVE',
-                "val":     true
+                "label": 'ACTIVE',
+                "val": true
             };
         }
 
         this.queryArg = {
-            "queryType":    'TM_PTS',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     true,
-            "addCol":       this.domain.addCol
+            "queryType": 'TM_PTS',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": true,
+            "addCol": this.domain.addCol
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -112,7 +112,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.domain.tmPersonnelToSkillRelGridData.slice(),
+            "store": this.domain.tmPersonnelToSkillRelGridData.slice(),
             "paginate": false
         });
         this.domain.currentGridResults = (this.mapSource.store() as any)._array.slice();
@@ -130,7 +130,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.scrolling = {

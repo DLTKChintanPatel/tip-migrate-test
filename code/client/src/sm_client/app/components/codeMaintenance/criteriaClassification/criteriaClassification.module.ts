@@ -23,7 +23,7 @@ import { CriteriaClassificationQueryModule } from './criteriaClassificationQuery
         CriteriaClassificationFormViewModule, CriteriaClassificationListModule,
         CriteriaClassificationQueryModule,
         CriteriaClassification
-    ],
+    ]
 })
 
 class CriteriaClassificationModule { }

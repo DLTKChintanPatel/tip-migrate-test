@@ -34,7 +34,7 @@ type SelectionConfig = {
     mode?: DxoSelectionComponent["mode"],
     allowSelectAll?: DxoSelectionComponent["allowSelectAll"],
     selectAllMode?: DxoSelectionComponent["selectAllMode"],
-    showCheckBoxesMode?: DxoSelectionComponent["showCheckBoxesMode"],
+    showCheckBoxesMode?: DxoSelectionComponent["showCheckBoxesMode"]
 }
 type PagingConfig = {
     enabled?: DxoPagingComponent["enabled"]
@@ -93,5 +93,5 @@ export type TipTreeListConfig<TRowData> = {
     paging?: PagingConfig,
     scrolling?: ScrollingConfig,
     stateStoring?: StateStoringConfig,
-    toolbar?: ToolbarConfig,
+    toolbar?: ToolbarConfig
 }

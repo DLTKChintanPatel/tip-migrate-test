@@ -23,7 +23,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {
@@ -153,7 +153,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.caTypeList.length ; i++) {
+        for (var i = 0; i < this.caTypeList.length ; i++) {
             if (row.type == this.caTypeList[i].type) {
                 row.typeDesc = this.caTypeList[i].typeDesc;
                 row.businessUnit = this.userData.businessUnit;
@@ -201,7 +201,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         let params = {
             "caTypeRelation": this.gridData,
             "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -228,7 +228,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         let params = {
             "caTypeRelation": this.gridData,
             "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {

@@ -16,7 +16,7 @@ import { BusinessUnitLetterDistributionCommonController } from "./businessUnitLe
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, OnDestroy {
     constructor(public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService, public domain: 

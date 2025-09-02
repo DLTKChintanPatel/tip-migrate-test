@@ -5,7 +5,7 @@ import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDa
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GlobalProductParametersCommentService {
     angularDataService: AngularDataService;

@@ -8,7 +8,7 @@ import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IpTypeParamsService {
     constructor(private angularDataService: AngularDataService) {

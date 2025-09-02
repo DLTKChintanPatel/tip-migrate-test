@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { ProcessCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProcessCodeFormViewService {

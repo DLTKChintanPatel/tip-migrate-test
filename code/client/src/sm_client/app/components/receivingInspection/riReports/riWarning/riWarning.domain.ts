@@ -9,7 +9,7 @@ import { DomainInterface } from "../../../../interfaces/domain.interface";
 export type RiWarningDomainEventTypes = "";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes, any> implements DomainInterface {
@@ -45,14 +45,14 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
     getTabSettings() {
         return [
             {
-                title:'SCHEDULE',
-                url:'schedule',
-                name:'schedule',
+                title: 'SCHEDULE',
+                url: 'schedule',
+                name: 'schedule'
             },
             {
-                title:'RECIPIENT',
-                url:'recipient',
-                name:'recipient',
+                title: 'RECIPIENT',
+                url: 'recipient',
+                name: 'recipient'
             }]
     }
 

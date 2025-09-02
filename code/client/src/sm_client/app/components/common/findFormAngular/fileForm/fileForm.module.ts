@@ -11,7 +11,7 @@ import { NgxDropzoneModule } from 'ngx-dropzone';
     ],
     exports: [
         FileFormComponent
-    ],
+    ]
 })
 class FileFormModule { }
 

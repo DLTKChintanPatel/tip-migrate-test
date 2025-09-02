@@ -32,18 +32,18 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     ]
 })
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
-    entryStateParams: any; // data from state params
+    entryStateParams: any; // data from state params;
     sourceNcGridContainer: string,
     ncTypeListGridContainer: string,
     processMode: string,
-    failedCriteria: any; // data from state params
+    failedCriteria: any; // data from state params;
     selectedfailedCritData: any,
     selectedCriteria: any[],
     hasSelected: boolean,
     sourceNcgridCanEdit: boolean,
     sourceNCGenericName: string,
     isSerialized: any,
-    siRecordData: any; // data from state params
+    siRecordData: any; // data from state params;
     gridConfiguration: TipGridConfig<any>,
     isNcCreating: boolean,
     ncRecord: Nonconform,
@@ -96,7 +96,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter(row =>{
-            return row.consumed === false,
+            return row.consumed === false
         });
         this.failedCriteria = unUsed;
         this.activate();
@@ -139,12 +139,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         };
         gridConfig['selection'] = { "mode": 'multiple' },
         gridConfig['bindingOptions'] =  {
-            "dataSource":                    'vm.results',
-            'editing.allowUpdating':         false,
-            'editing.allowDeleting':         false,
-            'editing.allowAdding':           false,
-            'editing.allowColumnResizing':   true,
-            'editing.allowColumnReordering': true,
+            "dataSource": 'vm.results',
+            'editing.allowUpdating'!: false;
+            'editing.allowDeleting'!: false;
+            'editing.allowAdding'!: false;
+            'editing.allowColumnResizing'!: true;
+            'editing.allowColumnReordering'!: true;
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -179,8 +179,8 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.failedCriteria.forEach(row =>{
             let key = {
                 "serialNumber": row.serialNumber,
-                "critCode":     row.critCode,
-                "marked":       false
+                "critCode": row.critCode,
+                "marked": false
             },
             keyList.push(key);
         });
@@ -259,7 +259,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             });
             //Has the user selected all the criteria?
             this.entryStateParams.allCriteriaUsed = this.failedCriteria.every(row => {
-                return row.consumed === true,
+                return row.consumed === true
             });
             // TODO: Fix hlog usage - $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
             this.generateNC();
@@ -275,7 +275,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.selectedCriteria.forEach(row => {
             var crit = {
                 "critCode": row.critCode,
-                "critSN":   row.critSN,
+                "critSN": row.critSN,
                 "critType": row.critType
             },
             var diff = !lodash.isEqual(crit, prevCrit);
@@ -306,15 +306,15 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             uniqueCriteriaList.forEach(row =>{
                 if (row.instructionsMTSN != null && row.instructionsMTSN > 0) {
                     let instructionParams = {
-                        "critType":        row.critType,
-                        "critSN":          row.critSN,
-                        "critCode":        row.critCode,
-                        "critRev":         row.critRev,
-                        "businessUnit":    row.originatingBusinessUnit,
+                        "critType": row.critType,
+                        "critSN": row.critSN,
+                        "critCode": row.critCode,
+                        "critRev": row.critRev,
+                        "businessUnit": row.originatingBusinessUnit,
                         "reqCritApproval": this.siRecordData.siSetup.reqCritApproval,
                         "memoRequestDTO":  {
-                            "rStatus":    'A',
-                            "mtsn":       row.instructionsMTSN,
+                            "rStatus": 'A',
+                            "mtsn": row.instructionsMTSN,
                             "moduleType": 'RI'
                         }
                     };
@@ -359,16 +359,16 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         serials.forEach(sn => {
             const transactSN = lodash.find(this.siRecordData.serialList, { 'serialNum': sn });
             traceableElements.push({
-                "businessUnit":      this.siRecordData.businessUnit,
-                "transactSn":        0,
-                "serialNumber":      sn,
-                "dateCode":          null,
-                "heatCode":          null,
-                "lotCode":           null,
-                "traceCode":         null,
-                "quantity":          1,
+                "businessUnit": this.siRecordData.businessUnit,
+                "transactSn": 0,
+                "serialNumber": sn,
+                "dateCode": null,
+                "heatCode": null,
+                "lotCode": null,
+                "traceCode": null,
+                "quantity": 1,
                 "modLinkTransactSn": transactSN.ipTransactSn,
-                "modLinkFrom":       "RI"
+                "modLinkFrom": "RI"
             });
         });
 
@@ -377,7 +377,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         uniqueCriteriaList.forEach(row =>{
             if (instructionsList) {  //null because this.siRecordData.ipTypeObj.critInstToNc is "F"alse.
                 const arow = instructionsList.instructions.filter(textRow =>{
-                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev,
+                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev
                 });
                 row.instructions = "";
                 if (lodash.isArray(arow) && arow.length > 0) {
@@ -409,7 +409,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target);
                     .concat(" | Max: ").concat(row.specMax).concat("\n");
                 let measurements = this.measurementRows.filter( c => {
-                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType,
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType
                 });
                 measurements.forEach(m =>{
                     if (m.serialNumber) {
@@ -420,38 +420,38 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                 });
             }
             defects.push({
-                "critCode":        row.critCode,
-                "critSN":          row.critSN,
-                "critType":        row.critType,
-                "defectCode":      row.defectCode,
-                "failQty":         row.failQty,
-                "instructions":    row.instructions,
-                "defectLocation":  "",
-                "remarks":         resultText,
+                "critCode": row.critCode,
+                "critSN": row.critSN,
+                "critType": row.critType,
+                "defectCode": row.defectCode,
+                "failQty": row.failQty,
+                "instructions": row.instructions,
+                "defectLocation": "",
+                "remarks": resultText,
                 "measurementText": critHeader,
-                "loginId":         this.siRecordData.loginId,
-                "modLinkFrom":     "RI",
-                "modLinkSn":       this.siRecordData.ipsn,
-                "serials":         serials
+                "loginId": this.siRecordData.loginId,
+                "modLinkFrom": "RI",
+                "modLinkSn": this.siRecordData.ipsn,
+                "serials": serials
             });
         });
         const nonconformanceListDto = {
-            "modLinkSn":           this.siRecordData.ipsn,
-            "modLinkFrom":         "RI",
-            "isSerialized":        this.isSerialized,
-            "lotQty":              this.siRecordData.lotQty,
-            "ncType":              "PD",
-            "traceableElements":   traceableElements,
-            "defects":             defects,
-            "factoryCode":         this.siRecordData.factoryCode,
-            "location":            this.siRecordData.location,
-            "programCode":         this.siRecordData.programCode,
-            "workCenter":          this.siRecordData.workCenter,
-            "contract":            this.siRecordData.contract,
-            "commRefNum":          this.siRecordData.commRefNum,
-            "project":             this.siRecordData.project,
+            "modLinkSn": this.siRecordData.ipsn,
+            "modLinkFrom": "RI",
+            "isSerialized": this.isSerialized,
+            "lotQty": this.siRecordData.lotQty,
+            "ncType": "PD",
+            "traceableElements": traceableElements,
+            "defects": defects,
+            "factoryCode": this.siRecordData.factoryCode,
+            "location": this.siRecordData.location,
+            "programCode": this.siRecordData.programCode,
+            "workCenter": this.siRecordData.workCenter,
+            "contract": this.siRecordData.contract,
+            "commRefNum": this.siRecordData.commRefNum,
+            "project": this.siRecordData.project,
             "partCriticalityCode": this.siRecordData.partCriticalityCode,
-            "drawingRev":          this.siRecordData.drawingRev
+            "drawingRev": this.siRecordData.drawingRev
         };
         
         if (this.processMode == "update") {
@@ -598,7 +598,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
         this.ncRecordParams.ncLineList = [];
         this.ncLineCritQtyCalc();
-        for (var i = 0, i < this.sortcriera.length; i++) {
+        for (var i = 0; i < this.sortcriera.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
@@ -637,11 +637,11 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let reqParams = {
-                        "ncnumber":       data.nonconformance.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           data.nonconformance.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
+                        "ncnumber": data.nonconformance.ncnumber,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "ncsn": data.nonconformance.ncsn,
+                        "siteCode": this.ncRecord.siteCode,
                         "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
@@ -666,7 +666,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     selectedCritUnqSerials(): any[]  {
         let serials = [];
-        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
             let serial = this.selectedfailedCritData[i].serialNumber;
             serials.push(serial);
         }
@@ -677,7 +677,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     selectedUnqCriterias() {
         let criterias = [];
-        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
             let criteria = this.selectedfailedCritData[i].critCode;
             criterias.push(criteria);
         }
@@ -688,7 +688,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     ncLineCritQtyCalc() {
         let criterias = [], j;
-        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
             let criteria = this.selectedfailedCritData[i].critCode;
             criterias.push(criteria);
         }
@@ -715,42 +715,42 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         let currentNumber = i;
         this.ncLineItem =
                 {
-                    "ncsn":                       this.ncRecord.ncsn,
-                    "ncLetter":                   this.getLetterFromNumber(currentNumber),
-                    "lineQty":                    this.sortcrieraQty[i],
-                    "causeCode":                  '',
-                    "critCode":                   this.selectedfailedCritData[i].critCode,
-                    "disposition":                '',
-                    "defectCode":                 this.selectedfailedCritData[i].defectCode,
-                    "nclineMtsn":                 this.selectedfailedCritData[i].resultMtsn,
-                    "ncDesc":                     this.selectedfailedCritData[i].result,
-                    "loginid":                    null,
-                    "ndate":                      null,
-                    "canumber":                   '',
-                    "ncLetterOrd":                0,
-                    "popupComplete":              'F',
-                    "defectQty":                  this.sortcrieraQty[i],
-                    "attachmentGrp":              this.selectedfailedCritData[i].ncDiscrepancyAttachmentGrp,
-                    "businessUnit":               this.userData.businessUnit,
-                    "defectLocation":             '',
-                    "complainCode":               '', 
-                    "revision":                   1,
-                    "isTextRevised":              'F',
-                    "dispPn":                     '',
-                    "dispPnSn":                   '',
-                    "childDocNcsn":               0,
-                    "processCode":                '',
-                    "isPopupRevised":             'F',
-                    "isAttachmentRevised":        'F',
-                    "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
-                    "isLetterDeleted":            'F',
-                    "referenceDesignator":        null,
-                    "investigationMtsn":          0,
+                    "ncsn": this.ncRecord.ncsn,
+                    "ncLetter": this.getLetterFromNumber(currentNumber),
+                    "lineQty": this.sortcrieraQty[i],
+                    "causeCode": '',
+                    "critCode": this.selectedfailedCritData[i].critCode,
+                    "disposition": '',
+                    "defectCode": this.selectedfailedCritData[i].defectCode,
+                    "nclineMtsn": this.selectedfailedCritData[i].resultMtsn,
+                    "ncDesc": this.selectedfailedCritData[i].result,
+                    "loginid": null,
+                    "ndate": null,
+                    "canumber": '',
+                    "ncLetterOrd": 0,
+                    "popupComplete": 'F',
+                    "defectQty": this.sortcrieraQty[i],
+                    "attachmentGrp": this.selectedfailedCritData[i].ncDiscrepancyAttachmentGrp,
+                    "businessUnit": this.userData.businessUnit,
+                    "defectLocation": '',
+                    "complainCode": '',
+                    "revision": 1,
+                    "isTextRevised": 'F',
+                    "dispPn": '',
+                    "dispPnSn": '',
+                    "childDocNcsn": 0,
+                    "processCode": '',
+                    "isPopupRevised": 'F',
+                    "isAttachmentRevised": 'F',
+                    "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis !: 'F';
+                    "isLetterDeleted": 'F',
+                    "referenceDesignator": null,
+                    "investigationMtsn": 0,
                     "attachmentGrpInvestigation": 0,
-                    "isInvestTextRevised":        'F',
-                    "isInvestAttachmentRevised":  'F',
-                    "modLinkFrom":                'RI',
-                    "modLinkSn":                  this.entryStateParams.siRecordData.risn
+                    "isInvestTextRevised": 'F',
+                    "isInvestAttachmentRevised": 'F',
+                    "modLinkFrom": 'RI',
+                    "modLinkSn": this.entryStateParams.siRecordData.risn
                 };
        
         this.ncRecordParams.ncLineList.push(this.ncLineItem);
@@ -776,9 +776,9 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         let param = {
             "businessUnit": this.userData.businessUnit,
             "serialNumber": serial,
-            "quantity":     1,
-            "modLinkFrom":  'RI',
-            "receiverNum":  "SRC" + this.entryStateParams.siRecordData.risn
+            "quantity": 1,
+            "modLinkFrom": 'RI',
+            "receiverNum": "SRC" + this.entryStateParams.siRecordData.risn
         };
         this.ncRecordParams.serialMaster.push(param);
     }
@@ -786,14 +786,14 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     serialCreateList(i: number) {
         let serial = this.selectedfailedCritData[i].serialNumber;
         let critCode = this.selectedfailedCritData[i].critCode;
-        for (var j = 0, j < this.ncRecordParams.ncLineList.length; j++) {
+        for (var j = 0; j < this.ncRecordParams.ncLineList.length; j++) {
             if (critCode == (this.ncRecordParams.ncLineList[j] as any).critCode) {
                 var letter = this.ncRecordParams.ncLineList[j].ncLetter;
                 let param = {
-                    "ncsn":         this.ncRecord.ncsn,
+                    "ncsn": this.ncRecord.ncsn,
                     "businessUnit": this.userData.businessUnit,
                     "serialNumber": serial,
-                    "ncLetter":     letter,
+                    "ncLetter": letter
                 };
                 this.ncRecordParams.serialCreate.push(param);
                 break;
@@ -808,12 +808,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.ncdefects =
                 {
                     // "ncsn":        this.ncRecord.ncsn,
-                    "critCode":    this.selectedfailedCritData[i].critCode,
-                    "critSN":      this.selectedfailedCritData[i].critSn,
-                    "critType":    this.selectedfailedCritData[i].critType,
-                    "defectCode":  this.selectedfailedCritData[i].defectCode,
+                    "critCode": this.selectedfailedCritData[i].critCode,
+                    "critSN": this.selectedfailedCritData[i].critSn,
+                    "critType": this.selectedfailedCritData[i].critType,
+                    "defectCode": this.selectedfailedCritData[i].defectCode,
                     "modLinkFrom": 'RI',
-                    "modLinkSn":   this.entryStateParams.siRecordData.risn
+                    "modLinkSn": this.entryStateParams.siRecordData.risn
                 };
 
         this.ncRecordParams.defects.push(this.ncdefects);
@@ -823,6 +823,6 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 }
 
 interface NcLineMod extends Ncline {
-    critCode?: string
-    complainCode?: string
+    critCode?!: string;
+    complainCode?!: string;
 }

@@ -8,7 +8,7 @@ import { TraceableResult } from "src/sm_client/app/components/receivingInspectio
 
   name: "app.riparameters.uiconfiguration.traceableresult",
   url: "/traceableresult",
-  component: TraceableResult,
+  component: TraceableResult
 };*/
 
 // Angular Router equivalent configured in routing modules

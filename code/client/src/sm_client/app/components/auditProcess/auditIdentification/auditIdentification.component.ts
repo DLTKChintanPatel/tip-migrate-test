@@ -160,11 +160,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     reassignmentSiteCode: string,
     reassignmentSupplier: string,
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: any,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: any;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
 
@@ -240,7 +240,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 
     constructor(private auditIdentificationService: AuditIdentificationService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public angularDataService: AngularDataService, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
@@ -430,10 +430,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.domain.setAuditIdentificationParams(this.auditParams);
         } else if (this.auditamsn) {
             let params = {
-                "amSn":            this.auditamsn,
-                "loginId":         this.userData.loginId,
-                "businessUnit":    this.userData.businessUnit,
-                "isAuditReadOnly": true,
+                "amSn": this.auditamsn,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "isAuditReadOnly": true
             };
             this.loadAuditIdentificationDataFromAmsn(params);
         } else {
@@ -449,10 +449,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "messageHandler":
+            case "messageHandler":;
                 super.cleanup();
                 return false;
-            case "stateChange":
+            case "stateChange":;
                 if (this.domain.recordChanged) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -464,7 +464,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return true;
-            case "tip:download":
+            case "tip!: download":;
                 if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
                     return false;
@@ -474,7 +474,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockAudit(true);
                 this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
@@ -485,15 +485,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     initAttachmentBars() {
         this.standardAuditObjectiveAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AM",
+            "isViewOnly": true,
+            "moduleType": "AM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.standardAuditObjectiveAttachSettings.isViewOnly = false;
         this.setupAttachBars(this.standardAuditObjectiveAttachSettings);
@@ -544,10 +544,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let amTypeBusinessUnit = this.domain.getAmType() ? this.domain.getAmType().businessUnit : null;
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     auditType,
-                "typeRev":      revision,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": auditType,
+                "typeRev": revision,
                 "businessUnit": amTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -665,7 +665,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     populateSiteCodes() {
         this.auditIdentificationData.amRecord.supplierList = [];
         if (this.userData.suppliers) {
-            for (var i = 0, i < this.userData.suppliers.length; i++) {
+            for (var i = 0; i < this.userData.suppliers.length; i++) {
                 this.auditIdentificationData.amRecord.supplierList.push(this.userData.suppliers[i]);
             }
         }
@@ -714,10 +714,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (shouldVerifySupplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     supplier
+                "supplier": supplier
             };
             this.auditIdentificationService.validateSupplier(params).subscribe(data=>{
-                let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                let currentSiteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
                     this.auditIdentificationData.amRecord.vname = data.supplierName;
@@ -753,10 +753,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         //Convert layout object to a string.
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     auditType,
-            "typeRev":      auditTypeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": auditType,
+            "typeRev": auditTypeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -782,662 +782,662 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     defaultUiFields() {
         this.adminDrawerView = [
             {
-                "id":                      "approvedBy",
-                "elementType":             "input",
-                "displayLabelID":          "APPROVED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "whoApproved",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownApprovedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "approvedBy",
+                "elementType": "input",
+                "displayLabelID": "APPROVED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "whoApproved",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownApprovedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "APPROVED_BY"
+                "maxlength": 8,
+                "helpdoc_key": "APPROVED_BY"
             },
             {
-                "id":                      "assignedToName",
-                "elementType":             "input",
-                "displayLabelID":          "ASSIGNED_TO_NAME",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "assignedToName",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "assignedToName",
+                "elementType": "input",
+                "displayLabelID": "ASSIGNED_TO_NAME",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "assignedToName",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ASSIGNED_TO"
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":                      "auditApproved",
-                "elementType":             "checkbox",
-                "displayLabelID":          "AUDIT_APPROVED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditApproved",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditApproved",
+                "elementType": "checkbox",
+                "displayLabelID": "AUDIT_APPROVED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditApproved",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               1,
-                "helpdoc_key":             "AUDIT_APPROVED"
+                "maxlength": 1,
+                "helpdoc_key": "AUDIT_APPROVED"
             },
             {
-                "id":                      "auditPerformedBy",
-                "elementType":             "input",
-                "displayLabelID":          "AUDIT_PERFORMED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditPerformedBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownAuditPerformedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditPerformedBy",
+                "elementType": "input",
+                "displayLabelID": "AUDIT_PERFORMED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditPerformedBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownAuditPerformedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "PERFORMED_BY"
+                "maxlength": 8,
+                "helpdoc_key": "PERFORMED_BY"
             },
             {
-                "id":                      "auditPerformedByName",
-                "elementType":             "input",
-                "displayLabelID":          "AUDIT_PERFORMED_BY_NAME",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditPerformedByName",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditPerformedByName",
+                "elementType": "input",
+                "displayLabelID": "AUDIT_PERFORMED_BY_NAME",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditPerformedByName",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NAME"
+                "helpdoc_key": "NAME"
             },
             {
-                "id":                      "completedByName",
-                "elementType":             "input",
-                "displayLabelID":          "COMPLETED_BY_NAME",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "completedByName",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "completedByName",
+                "elementType": "input",
+                "displayLabelID": "COMPLETED_BY_NAME",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "completedByName",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NAME"
+                "helpdoc_key": "NAME"
             },
             {
-                "id":                      "completedBy",
-                "elementType":             "input",
-                "displayLabelID":          "COMPLETED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "inspBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownCompletedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "completedBy",
+                "elementType": "input",
+                "displayLabelID": "COMPLETED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "inspBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownCompletedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "COMPLETED_BY"
+                "maxlength": 8,
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
-                "id":                      "customerName",
-                "elementType":             "mixedcasesearchableinputnouserentry",
-                "displayLabelID":          "CUSTOMER_NAME",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "customerName",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "customerName",
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "customerName",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               80,
-                "helpdoc_key":             "CUSTOMER_NAME"
+                "maxlength": 80,
+                "helpdoc_key": "CUSTOMER_NAME"
             },
             {
-                "id":                      "dateApproved",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_APPROVED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateApproved",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateApproved",
+                "elementType": "input",
+                "displayLabelID": "DATE_APPROVED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateApproved",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_APPROVED"
+                "helpdoc_key": "DATE_APPROVED"
             },
             {
-                "id":                      "passFail",
-                "elementType":             "input",
-                "displayLabelID":          "PASS_OR_FAIL",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "passFail",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "passFail",
+                "elementType": "input",
+                "displayLabelID": "PASS_OR_FAIL",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "passFail",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               1,
-                "helpdoc_key":             "PASS_OR_FAIL_CODE"
+                "maxlength": 1,
+                "helpdoc_key": "PASS_OR_FAIL_CODE"
             },
             {
-                "id":                      "scheduleComments",
-                "elementType":             "textarea",
-                "displayLabelID":          "SCHEDULE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "scheduleComments",
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "scheduleComments",
+                "elementType": "textarea",
+                "displayLabelID": "SCHEDULE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "scheduleComments",
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
-                "id":                      "auditTypeRev",
-                "elementType":             "input",
-                "displayLabelID":          "TYPE_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditTypeRev",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditTypeRev",
+                "elementType": "input",
+                "displayLabelID": "TYPE_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditTypeRev",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISION"
+                "helpdoc_key": "REVISION"
             },
             {
-                "id":                      "projectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "projectDesc",
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "projectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "projectDesc",
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key": "PROJECT_DESC"
             }
         ];
         this.criticalView = [
             {
-                "id":                      "summary",
-                "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "AUDIT_SUMMARY",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "summary",
-                "isRequired":              false,
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "summary",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "AUDIT_SUMMARY",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "summary",
+                "isRequired": false,
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true,
-                "helpdoc_key":             "SUMMARY",
-                "maxlength":               255
+                "isSummaryElement": true,
+                "helpdoc_key": "SUMMARY",
+                "maxlength": 255
             },
             {
-                "id":                      "objCommentText",
-                "elementType":             "attachmentbarWithTextareaAndButton",
-                "displayLabelID":          "STANDARD_AUDIT_OBJECTIVE", //"Standard Audit Objective",
-                "displayButtonID":         "INSERT",
-                "ngClickEvent":            this.insertMemoText.bind(this),
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData,
-                "bindValue":               "objCommentText",
-                "ngChangeEvent":           this.updatedObjComment.bind(this),
-                "attachmentSettings":      this.standardAuditObjectiveAttachSettings,
-                "attachmentSaveEvent":     this.saveObjectiveAttachments.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "objCommentText",
+                "elementType": "attachmentbarWithTextareaAndButton",
+                "displayLabelID":          "STANDARD_AUDIT_OBJECTIVE", //"Standard Audit Objective";
+                "displayButtonID": "INSERT",
+                "ngClickEvent": this.insertMemoText.bind(this),
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData,
+                "bindValue": "objCommentText",
+                "ngChangeEvent": this.updatedObjComment.bind(this),
+                "attachmentSettings": this.standardAuditObjectiveAttachSettings,
+                "attachmentSaveEvent": this.saveObjectiveAttachments.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "Standard_Audit_Objective"
+                "helpdoc_key": "Standard_Audit_Objective"
             },
             {
-                "id":                      "vname",
-                "elementType":             "input",
-                "displayLabelID":          "SUPPLIER_NAME", //Supplier Name",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "vname",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "vname",
+                "elementType": "input",
+                "displayLabelID":          "SUPPLIER_NAME", //Supplier Name";
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "vname",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NAME"
+                "helpdoc_key": "NAME"
             },
             {
-                "id":                      "supplier",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID":          "SUPPLIER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "supplier",
-                "dropdownselection":       "supplierList",
-                "ngChangeEvent":           this.onSupplierChange.bind(this),
-                "ngClickEvent":            this.openAmSupplierFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "supplier",
+                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "supplier",
+                "dropdownselection": "supplierList",
+                "ngChangeEvent": this.onSupplierChange.bind(this),
+                "ngClickEvent": this.openAmSupplierFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
-                "maxlength":               30,
-                "helpdoc_key":             "SUPPLIER"
+                "isDrilldown": true,
+                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
+                "maxlength": 30,
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":                      "siteCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SITE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "siteCode",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "dropdownselection":       "siteCodeList",
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "siteCode",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "dropdownselection": "siteCodeList",
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": true,
-                "maxlength":               15,
-                "helpdoc_key":             "SITE_CODE"
+                "maxlength": 15,
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                      "scheduledDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_AUDIT_DUE",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus() || !this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T',
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "scheduledDate",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "scheduledDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_AUDIT_DUE",
+                "isVisible": true,
+                "isReadOnly":              this.setFieldReadOnlyStatus() || !this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T';
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "scheduledDate",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_AUDIT_DUE",
-                "max":                     "9999-12-31"
+                "helpdoc_key": "DATE_AUDIT_DUE",
+                "max": "9999-12-31"
             },
             {
-                "id":                      "toBeAudited",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "TO_BE_AUDITED",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "toBeAudited",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openToBeAuditedFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "toBeAudited",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "TO_BE_AUDITED",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "toBeAudited",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openToBeAuditedFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "TO_BE_AUDITED"
+                "maxlength": 8,
+                "helpdoc_key": "TO_BE_AUDITED"
             },
             {
-                "id":                      "dateCompleted",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateCompleted",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateCompleted",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateCompleted",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_COMPLETED"
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
-                "id":                      "assignedTo",
-                "elementType":             "mixedcasesearchableinputnouserentry",
-                "displayLabelID":          "ASSIGNED_TO",
-                "isVisible":               true,
-                "isLookupReadOnly":        this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "assignedTo",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openAssignedToFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "assignedTo",
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "ASSIGNED_TO",
+                "isVisible": true,
+                "isLookupReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "assignedTo",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openAssignedToFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "ASSIGNED_TO"
+                "maxlength": 8,
+                "helpdoc_key": "ASSIGNED_TO"
             }
         ];
         this.standardView = [
             {
-                "id":                      "location",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "LOCATION_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "location",
-                "ngClickEvent":            this.openLocationFindForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "location",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "location",
+                "ngClickEvent": this.openLocationFindForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               60,
-                "helpdoc_key":             "LOCATION_CODE"
+                "maxlength": 60,
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
-                "id":                      "factoryCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "FACTORY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "factoryCode",
-                "ngClickEvent":            this.openFactoryFindForm.bind(this),
-                "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "factoryCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "factoryCode",
+                "ngClickEvent": this.openFactoryFindForm.bind(this),
+                "ngBlurEvent": this.locationCodeOrFactoryCodeChanged.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               10,
-                "helpdoc_key":             "FACTORY_CODE"
+                "maxlength": 10,
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
-                "id":                      "programCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "programCode",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProgramFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "programCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "programCode",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProgramFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               20,
-                "helpdoc_key":             "PROGRAM_CODE"
+                "maxlength": 20,
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
-                "id":                      "dateStarted",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_STARTED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateStarted",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateStarted",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_STARTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateStarted",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_STARTED"
+                "helpdoc_key": "DATE_STARTED"
             },
             {
-                "id":                      "startedBy",
-                "elementType":             "input",
-                "displayLabelID":          "STARTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "startedBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownStartedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "startedBy",
+                "elementType": "input",
+                "displayLabelID": "STARTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "startedBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownStartedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "STARTED_BY"
+                "maxlength": 8,
+                "helpdoc_key": "STARTED_BY"
             },
             {
-                "id":                      "project",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "bindValue":               "project",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "ngClickEvent":            this.openProjectFindForm.bind(this),
-                "ngBlurEvent":             this.lookUpProject.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "project",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "bindValue": "project",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "ngClickEvent": this.openProjectFindForm.bind(this),
+                "ngBlurEvent": this.lookUpProject.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               50,
-                "helpdoc_key":             "PROJECT_NUMBER"
+                "maxlength": 50,
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
-                "id":                      "fracasIdentifier",
-                "elementType":             "dropdown",
-                "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "dropdownselection":       "fracasIdentifierList",
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "fracasIdentifier",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "fracasIdentifier",
+                "elementType": "dropdown",
+                "displayLabelID": "FRACAS_IDENTIFIER",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus(),
+                "dataSource": this.auditIdentificationData.amRecord,
+                "dropdownselection": "fracasIdentifierList",
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "fracasIdentifier",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               15,
-                "helpdoc_key":             "FRACAS_IDENTIFIER"
+                "maxlength": 15,
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             },
             {
-                "id":                      "revision",
-                "elementType":             "input",
-                "displayLabelID":          "REVISION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "revision",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "revision",
+                "elementType": "input",
+                "displayLabelID": "REVISION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "revision",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               9,
-                "helpdoc_key":             "REVISION"
+                "maxlength": 9,
+                "helpdoc_key": "REVISION"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "whoModified",
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "whoModified",
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               8,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "maxlength": 8,
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "customerNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "customerNumber",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.auditIdentificationData.amRecord, this.angularDataService),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "isReadOnly": this.setFieldReadOnlyStatus() || !!this.userData.restrictCustomer,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "customerNumber",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.auditIdentificationData.amRecord, this.angularDataService);
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               30,
-                "helpdoc_key":             "CUSTOMER"
+                "maxlength": 30,
+                "helpdoc_key": "CUSTOMER"
             },
             {
-                "id":                      "auditStatus",
-                "elementType":             "input",
-                "displayLabelID":          "AUDIT_STATUS",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditStatus",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditStatus",
+                "elementType": "input",
+                "displayLabelID": "AUDIT_STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditStatus",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               1,
-                "helpdoc_key":             "AUDIT_STATUS"
+                "maxlength": 1,
+                "helpdoc_key": "AUDIT_STATUS"
             },
             {
-                "id":                      "auditType",
-                "elementType":             "input",
-                "displayLabelID":          "AUDIT_TYPE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "auditType",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "auditType",
+                "elementType": "input",
+                "displayLabelID": "AUDIT_TYPE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "auditType",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               10,
-                "helpdoc_key":             "AUDIT_TYPE"
+                "maxlength": 10,
+                "helpdoc_key": "AUDIT_TYPE"
             },
             {
-                "id":                      "businessUnit",
-                "elementType":             "input",
-                "displayLabelID":          "BUSINESS_UNIT",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "businessUnit",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "businessUnit",
+                "elementType": "input",
+                "displayLabelID": "BUSINESS_UNIT",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "businessUnit",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               3,
-                "helpdoc_key":             "BUSINESS_UNIT"
+                "maxlength": 3,
+                "helpdoc_key": "BUSINESS_UNIT"
             },
             {
-                "id":                      "amsn",
-                "elementType":             "input",
-                "displayLabelID":          "SEQUENCE_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.auditIdentificationData.amRecord,
-                "ngChangeEvent":           this.dataUpdated.bind(this),
-                "bindValue":               "amsn",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "amsn",
+                "elementType": "input",
+                "displayLabelID": "SEQUENCE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.auditIdentificationData.amRecord,
+                "ngChangeEvent": this.dataUpdated.bind(this),
+                "bindValue": "amsn",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SEQUENCE_NUMBER"
+                "helpdoc_key": "SEQUENCE_NUMBER"
             }
     ];
         if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
@@ -1463,12 +1463,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     loadAuditIdentificationData(auditParams) {
         this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly);
         let request: AuditIdentificationRequestDTO = {
-            "amSn":          auditParams?.amsn,
-            "auditTypeRev":  auditParams?.auditTypeRev,
-            "loginId":       this.userData.loginId,
-            "businessUnit":  auditParams?.businessUnit,
+            "amSn": auditParams?.amsn,
+            "auditTypeRev": auditParams?.auditTypeRev,
+            "loginId": this.userData.loginId,
+            "businessUnit": auditParams?.businessUnit,
             "auditTypeCode": auditParams?.auditType,
-            "lockRecord":    !this.domain.isAuditReadOnly
+            "lockRecord": !this.domain.isAuditReadOnly
         };
         if (request.amSn && request.loginId && request.businessUnit) {
             this.auditIdentificationService.getAuditIdentificationData(request)
@@ -1491,19 +1491,19 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let auditType = this.domain.getAmType();
             let data: AuditIdentificationResponseDTO = {
                 "amAuditToCommCodeTabDTO": [],
-                "amAuditToPartNumTabDTO":  [],
-                "amAuditToPgrpTabDTO":     [],
-                "amAuditToProcTabDTO":     [],
+                "amAuditToPartNumTabDTO": [],
+                "amAuditToPgrpTabDTO": [],
+                "amAuditToProcTabDTO": [],
                 "amRecord":                {
-                    "auditType":      auditType.auditTypeCode,
-                    "auditTypeRev":   auditType.typeRev,
-                    "auditStatus":    "W",
-                    "businessUnit":   this.userData.businessUnit,
-                    "supplier":       this.userData.restrictSupplier,
-                    "siteCode":       this.userData.restrictSupplierSite,
+                    "auditType": auditType.auditTypeCode,
+                    "auditTypeRev": auditType.typeRev,
+                    "auditStatus": "W",
+                    "businessUnit": this.userData.businessUnit,
+                    "supplier": this.userData.restrictSupplier,
+                    "siteCode": this.userData.restrictSupplierSite,
                     "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
-                    "assignedTo":     this.userData.loginId,
-                    "customerName":   "",
+                    "assignedTo": this.userData.loginId,
+                    "customerName": ""
                 },
                 "objCommentText": "",
                 "fracasIdentifierList": this.domain.fracasIdentifierList
@@ -1595,7 +1595,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
+    /** bindDataToScreen binds the audit information to the UI!: Fields, grids and the Audit Objective attachment bar. */;
     bindDataToScreen(data: AuditIdentificationResponseDTO, dontClearDataChanged: boolean = false): void {
         this.assignDataToElements(data, dontClearDataChanged);
         this.loadUILayoutIdentification(data.amRecord.auditType, data.amRecord.auditTypeRev);
@@ -1827,10 +1827,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getFieldsForDrawingAsterisks() {
         return [
-            {requiredField: "programCode", validationField: "programValidate"},
-            {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
-            {requiredField: "customerNumber", validationField: "customerValidate"},
-            {requiredField: "summary", validationField: "forceSummary"},
+            {requiredField: "programCode", validationField!: "programValidate"};
+            {requiredField: "fracasIdentifier", validationField!: "fracasValidate"};
+            {requiredField: "customerNumber", validationField!: "customerValidate"};
+            {requiredField: "summary", validationField!: "forceSummary"};
             {requiredField: "customerName", validationField: "customerNameValidate"}
         ];
     }
@@ -1897,13 +1897,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
             let params: CreateOrUpdateAuditRequestDTO = {
-                "amRecord":                this.auditIdentificationData.amRecord,
-                "isAuditUpdating":         !isAuditCreating,
-                "isAuditCreating":         isAuditCreating,
-                "amAuditToCommList":       amAuditToCommList,
-                "amAuditToPnList":         amAuditToPnList,
-                "amAuditToPartGrp":        amAuditToPartGrp,
-                "amAuditToProcessCode":    amAuditToProcessCode,
+                "amRecord": this.auditIdentificationData.amRecord,
+                "isAuditUpdating": !isAuditCreating,
+                "isAuditCreating": isAuditCreating,
+                "amAuditToCommList": amAuditToCommList,
+                "amAuditToPnList": amAuditToPnList,
+                "amAuditToPartGrp": amAuditToPartGrp,
+                "amAuditToProcessCode": amAuditToProcessCode,
                 "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
@@ -1953,11 +1953,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getValidationFieldWithCorrespondingAmRecordField() {
         return [
-            {requiredField: "programCode", amRecordBindField: "programCode"},
-            {requiredField: "fracasIdentifier", amRecordBindField: "fracasIdentifier"},
-            {requiredField: "customerNumber", amRecordBindField: "customerNumber"},
-            {requiredField: "summary", amRecordBindField: "summary"},
-            {requiredField: "scheduledDate", amRecordBindField:"scheduledDate"},
+            {requiredField: "programCode", amRecordBindField!: "programCode"};
+            {requiredField: "fracasIdentifier", amRecordBindField!: "fracasIdentifier"};
+            {requiredField: "customerNumber", amRecordBindField!: "customerNumber"};
+            {requiredField: "summary", amRecordBindField!: "summary"};
+            {requiredField: "scheduledDate", amRecordBindField!: "scheduledDate"};
             {requiredField: "customerName", amRecordBindField: "customerName"}
         ];
     }
@@ -1993,8 +1993,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isCommodityExist = false;
             let duplicateCode = "";
-            parentLoop: for (let j = 0, j < selectedRows.length; j++) {
-                for (let i = 0, i < this.commodityCodeListData.length; i++) {
+            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
+                for (let i = 0; i < this.commodityCodeListData.length; i++) {
                     if (selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum) {
                         isCommodityExist = true;
                         duplicateCode = selectedRows[j].commRefNum;
@@ -2008,14 +2008,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // save grid data
-                for (let i = 0, i < selectedRows.length; i++) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let element = {
-                        "commRefNum":       selectedRows[i].commRefNum,
-                        "description":      selectedRows[i].commDesc,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
-                        "amsn":             this.auditIdentificationData.amRecord.amsn,
-                        "businessUnit":     this.userData.businessUnit,
+                        "commRefNum": selectedRows[i].commRefNum,
+                        "description": selectedRows[i].commDesc,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
+                        "amsn": this.auditIdentificationData.amRecord.amsn,
+                        "businessUnit": this.userData.businessUnit,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
                     this.commodityCodeListData.push(element);
@@ -2024,7 +2024,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToCommSaveOrDeleteRequestDTO = {
                         "amAuditToCommList": this.commodityCodeListData,
-                        "amsn":              this.auditIdentificationData.amRecord.amsn
+                        "amsn": this.auditIdentificationData.amRecord.amsn
                     };
 
                     this.auditIdentificationService.saveAmAuditToCommodity(params).subscribe(data => {
@@ -2054,7 +2054,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             } else {
                 let params: AmAuditToCommSaveOrDeleteRequestDTO = {
                     "amAuditToCommList": selectedRows,
-                    "amsn":              this.auditIdentificationData.amRecord.amsn
+                    "amsn": this.auditIdentificationData.amRecord.amsn
                 };
                 this.auditIdentificationService.deleteAmAuditToCommodity(params).subscribe(data =>{
                     if (data.message) {
@@ -2092,8 +2092,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isPartNumberExist = false;
             let duplicatePn = "";
-            parentLoop: for (let j = 0,j < selectedRows.length ;j++) {
-                for (let i = 0,i < this.partNumberListData.length; i++) {
+            parentLoop: for (let j = 0; j < selectedRows.length ; j++) {
+                for (let i = 0; i < this.partNumberListData.length; i++) {
                     if (selectedRows[j].partNumber == this.partNumberListData[i].partNumber) {
                         isPartNumberExist = true;
                         duplicatePn = selectedRows[j].partNumber;
@@ -2107,15 +2107,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // save grid data
-                for (let i = 0,i < selectedRows.length;i++) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let element = {
-                        "partNumber":       selectedRows[i].partNumber,
-                        "description":      selectedRows[i].partDesc,
-                        "partRevision":     selectedRows[i].partRevision,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
-                        "amsn":             this.auditIdentificationData.amRecord.amsn,
-                        "businessUnit":     this.userData.businessUnit,
+                        "partNumber": selectedRows[i].partNumber,
+                        "description": selectedRows[i].partDesc,
+                        "partRevision": selectedRows[i].partRevision,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
+                        "amsn": this.auditIdentificationData.amRecord.amsn,
+                        "businessUnit": this.userData.businessUnit,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
                     this.partNumberListData.push(element);
@@ -2123,7 +2123,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToPartNumberSaveOrDeleteRequestDTO = {
                         "amAuditToPnList": this.partNumberListData,
-                        "amsn":            this.auditIdentificationData.amRecord.amsn
+                        "amsn": this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.saveAmAuditToPartNumber(params).subscribe(data =>{
                         if (data.message) {
@@ -2153,7 +2153,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             } else {
                 let params: AmAuditToPartNumberSaveOrDeleteRequestDTO = {
                     "amAuditToPnList": selectedRows,
-                    "amsn":            this.auditIdentificationData.amRecord.amsn
+                    "amsn": this.auditIdentificationData.amRecord.amsn
                 };
                 this.auditIdentificationService.deleteAmAuditToPartNumber(params).subscribe(data =>{
                     if (data.message) {
@@ -2170,8 +2170,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if ( !this.domain.lockedByOther ) {
             let params: AuditIdentificationRequestDTO | SaveAuditRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "amSn":        this.amsn
+                "loginId": this.userData.loginId,
+                "amSn": this.amsn
             };
             // TODO: Fix hlog usage - $log.info('params: ' + params);
             this.auditProcessService.unlockAudit(params, cleanup).subscribe();
@@ -2189,8 +2189,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isPartGroupExist = false;
             let duplicateGroup = "";
-            parentLoop: for (let j = 0,j < selectedRows.length;j++) {
-                for (let i = 0,i < this.partGroupListData.length; i++) {
+            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
+                for (let i = 0; i < this.partGroupListData.length; i++) {
                     if (selectedRows[j].partGroup == this.partGroupListData[i].partGroup) {
                         isPartGroupExist = true;
                         duplicateGroup = selectedRows[j].partGroup;
@@ -2204,14 +2204,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 //save grid data
-                for (let i = 0,i < selectedRows.length;i++) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let element = {
-                        "amsn":             this.auditIdentificationData.amRecord.amsn,
-                        "partGroup":        selectedRows[i].partGroup,
-                        "description":      selectedRows[i].partGroupDesc,
-                        "businessUnit":     this.userData.businessUnit,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
+                        "amsn": this.auditIdentificationData.amRecord.amsn,
+                        "partGroup": selectedRows[i].partGroup,
+                        "description": selectedRows[i].partGroupDesc,
+                        "businessUnit": this.userData.businessUnit,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
                     this.partGroupListData.push(element);
@@ -2219,7 +2219,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToPartGroupSaveOrDeleteRequestDTO = {
                         "amAuditToPartGrp": this.partGroupListData,
-                        "amsn":             this.auditIdentificationData.amRecord.amsn
+                        "amsn": this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.savePartGroupList(params).subscribe(data =>{
                         if (data.message) {
@@ -2248,7 +2248,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             } else {
                 let params: AmAuditToPartGroupSaveOrDeleteRequestDTO = {
                     "amAuditToPartGrp": selectedRows,
-                    "amsn":             this.auditIdentificationData.amRecord.amsn
+                    "amsn": this.auditIdentificationData.amRecord.amsn
                 };
                 this.auditIdentificationService.deletePartGroupList(params).subscribe(data =>{
                     if (data.message) {
@@ -2273,8 +2273,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isProcessCodeExist = false;
             let duplicateGroup = "";
-            parentLoop: for (let j = 0,j < selectedRows.length;j++) {
-                for (let i = 0,i < this.processCodeListData.length; i++) {
+            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
+                for (let i = 0; i < this.processCodeListData.length; i++) {
                     if (selectedRows[j].processCode == this.processCodeListData[i].processCode) {
                         isProcessCodeExist = true;
                         duplicateGroup = selectedRows[j].processCode;
@@ -2288,14 +2288,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 //save grid data
-                for (let i = 0,i < selectedRows.length;i++) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let element = {
-                        "amsn":             this.auditIdentificationData.amRecord.amsn,
-                        "processCode":      selectedRows[i].processCode,
-                        "description":      selectedRows[i].processDesc,
-                        "businessUnit":     this.userData.businessUnit,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
+                        "amsn": this.auditIdentificationData.amRecord.amsn,
+                        "processCode": selectedRows[i].processCode,
+                        "description": selectedRows[i].processDesc,
+                        "businessUnit": this.userData.businessUnit,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
                     this.processCodeListData.push(element);
@@ -2303,7 +2303,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToProcessCodeSaveOrDeleteRequestDTO = {
                         "amAuditToProcessCode": this.processCodeListData,
-                        "amsn":                 this.auditIdentificationData.amRecord.amsn
+                        "amsn": this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.saveProcessCodeList(params).subscribe(data =>{
                         if (data.message) {
@@ -2332,7 +2332,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             } else {
                 let params: AmAuditToProcessCodeSaveOrDeleteRequestDTO = {
                     "amAuditToProcessCode": selectedRows,
-                    "amsn":                 this.auditIdentificationData.amRecord.amsn
+                    "amsn": this.auditIdentificationData.amRecord.amsn
                 };
                 this.auditIdentificationService.deleteProcessCodeList(params).subscribe(data =>{
                     if (data.message) {
@@ -2397,7 +2397,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.fromAssignedTo) {
             if (this.amRecord.supplier) {
                 let params = {
-                    "loginId":  newValue,
+                    "loginId": newValue,
                     "supplier": this.amRecord.supplier,
                     "siteCode": this.amRecord.siteCode
                 };
@@ -2469,8 +2469,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     getDefaultContacts() {
         if (this.amRecord && this.amRecord.supplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.amRecord.supplier,
-                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
+                "supplier": this.amRecord.supplier,
+                "siteCode": this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
                 "businessUnit": this.amRecord.businessUnit
             };
             this.auditIdentificationService.getSupplierDefaultContacts(params).subscribe(data =>{
@@ -2527,7 +2527,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
             if (!this.isNullOrEmpty(this.amRecord.supplier)) {
                 let params = {
-                    "loginId":  toWho,
+                    "loginId": toWho,
                     "supplier": this.amRecord.supplier,
                     "siteCode": this.amRecord.siteCode
                 };
@@ -2549,10 +2549,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     validateDocumentReassignment(toWho) {
         let validationParams = {
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    toWho,
-            "supplier":                   this.amRecord.supplier,
-            "siteCode":                   this.amRecord.siteCode,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": toWho,
+            "supplier": this.amRecord.supplier,
+            "siteCode": this.amRecord.siteCode,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
         };
         this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
@@ -2566,7 +2566,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.unlockAudit();
             } else {
                 let params = {
-                    "amsn":     this.amRecord.amsn,
+                    "amsn": this.amRecord.amsn,
                     "assignTo": toWho
                 };
                 this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
@@ -2609,11 +2609,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     // Audit set Parameters
     openAuditSetParameters(isPreview: boolean = false) {
         this.setParams = {
-            "supplier":     this.auditIdentificationData.amRecord.supplier,
-            "siteCode":     this.auditIdentificationData.amRecord.siteCode,
-            "project":      this.auditIdentificationData.amRecord.project,
+            "supplier": this.auditIdentificationData.amRecord.supplier,
+            "siteCode": this.auditIdentificationData.amRecord.siteCode,
+            "project": this.auditIdentificationData.amRecord.project,
             "locationCode": this.auditIdentificationData.amRecord.location,
-            "factoryCode":  this.auditIdentificationData.amRecord.factoryCode
+            "factoryCode": this.auditIdentificationData.amRecord.factoryCode
         };
 
         this.previewSiteCodeList = this.auditIdentificationData.amRecord.siteCodeList;
@@ -2677,16 +2677,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params: AuditInitiateRequestDTO = {
-            "amsn":                    this.auditIdentificationData.amRecord.amsn,
-            "supplier":                this.setParams.supplier,
-            "siteCode":                this.setParams.siteCode,
-            "project":                 this.setParams.project,
-            "locationCode":            this.setParams.locationCode,
-            "factoryCode":             this.setParams.factoryCode,
-            "auditType":               this.auditIdentificationData.amRecord.auditType,
-            "typeRev":                 this.auditIdentificationData.amRecord.auditTypeRev,
-            "businessUnit":            this.userData.businessUnit,
-            "isPreview":               this.isFromPreview,
+            "amsn": this.auditIdentificationData.amRecord.amsn,
+            "supplier": this.setParams.supplier,
+            "siteCode": this.setParams.siteCode,
+            "project": this.setParams.project,
+            "locationCode": this.setParams.locationCode,
+            "factoryCode": this.setParams.factoryCode,
+            "auditType": this.auditIdentificationData.amRecord.auditType,
+            "typeRev": this.auditIdentificationData.amRecord.auditTypeRev,
+            "businessUnit": this.userData.businessUnit,
+            "isPreview": this.isFromPreview,
             "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.auditIdentificationService.auditInitiate(params).subscribe(data =>{
@@ -2758,7 +2758,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let project = lodash.get(this, "auditIdentificationData.amRecord.project", null);
         if (!this.isNullOrEmpty(project)) {
             let params: FindFormProjectListRequestDTO = {
-                "project":      project,
+                "project": project,
                 "businessUnit": this.userData.businessUnit
             };
             this.auditIdentificationService.getProjectList(params).subscribe(data =>{
@@ -2829,8 +2829,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             return;
         }
         const params: LocationCodeListRequestDTO = {
-            locateCode:      locationCode,
-            businessUnit:    this.userData.businessUnit,
+            locateCode: locationCode,
+            businessUnit: this.userData.businessUnit
         }
         this.auditIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
             if (data.message) {
@@ -2927,7 +2927,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0, i < this.adminDrawerView.length; i++) {
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -3108,7 +3108,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let str = "";
             let errorMsg = "";
 
-            for (let i = 0, i < errors.length; i++) {
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
 

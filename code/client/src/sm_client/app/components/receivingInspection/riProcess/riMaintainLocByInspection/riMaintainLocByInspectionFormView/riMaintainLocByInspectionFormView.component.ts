@@ -71,10 +71,10 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
     saveData() {
         this.updateMRUs();
         let params : RiRecordLocationUpdateRequestDTO = {
-            "risn":         this.domain.currentSelectedRecord.risn,
+            "risn": this.domain.currentSelectedRecord.risn,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "location":     this.record.location,
-            "warehouse":    this.record.warehouse
+            "location": this.record.location,
+            "warehouse": this.record.warehouse
         };
         this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params ).subscribe( data => {
                 if (data.message) {
@@ -110,7 +110,7 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -119,8 +119,8 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

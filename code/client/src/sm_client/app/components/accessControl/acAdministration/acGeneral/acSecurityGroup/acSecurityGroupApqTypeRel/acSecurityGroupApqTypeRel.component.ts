@@ -26,7 +26,7 @@ import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.se
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService,
@@ -102,8 +102,8 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
 
     loadSecGrpToApqTypeRelationGridData() {
         let params: SecGrpRelListRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.acSecurityGroupApqTypeRelService.getSecGrpToApqTypeRelList(params).subscribe(data => {
             if (data.message) {
@@ -121,14 +121,14 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToApqTypePk": 0
         };
         this.secGrpToApqTypeRelationGridData.push(params);
@@ -150,9 +150,9 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     deleteRelation() {
         let params: SecGrpToApqTypeRelSaveRequestDTO = {
             "secGrpToApqTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToApqTypeRelList.push(this.selectedRelation);
         this.acSecurityGroupApqTypeRelService.updateSecGrpToApqTypeRel(params).subscribe(data => {
@@ -200,8 +200,8 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -318,7 +318,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -342,11 +342,11 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
         this.newRec = this.selectedRelationIndex;
         let params: SecGrpToApqTypeRelSaveRequestDTO = {
             "secGrpToApqTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         let exists = false;
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (data[i].apqType) {
                 exists = this.gridDataCopyBeforeInserting.some(x => x.apqType && x.apqType == data[i].apqType && this.relationNewRecord);
                 if (!exists) {
@@ -393,7 +393,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     getApqTypeList() {
         let params: GetActiveTypeListRequestDTO = {
             "typeIdentifier": "ApqType",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.acSecurityGroupApqTypeRelService.getActiveTypeList(params)).then(data => {
             if (data.message) {

@@ -29,6 +29,6 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
         DmList
-    ],
+    ]
 })
   export class DmListModule {}

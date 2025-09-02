@@ -29,7 +29,7 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
         GridComponent,
         FormsModule,
         DispositionCodeFindFormComponent
-    ],    
+    ]    
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {
@@ -193,7 +193,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
 
     dispositionCodeFindFormMultipleGridClickOK(selectedRowData: DispositionCodeFindFormEvent) {
         if (selectedRowData && selectedRowData.length > 0) {
-            for (let i = 0,i < selectedRowData.length;i++) {
+            for (let i = 0; i < selectedRowData.length; i++) {
                 let row = {
                     "ncTypDisCdRelPk":  0,
                     "ncType":           this.domain.ncType.typeCode,
@@ -255,7 +255,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         if (!this.isSaveInvalid()) {
             let params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO = {
                 "ncTypeToDispCodeRelationList": this.gridData,
-                "businessUnit":                 this.domain.ncType.businessUnit,
+                "businessUnit":                 this.domain.ncType.businessUnit
             };
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -271,7 +271,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
 
     isSaveInvalid() {
         let error = false;
-        for (let i = 0,i < this.gridData.length;i++) {
+        for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].disCode) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_DEFECT_CODE");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -280,7 +280,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
             }
         }
         if (!error) {
-            for (let i = 0,i < this.gridData.length && !error;i++) {
+            for (let i = 0; i < this.gridData.length && !error; i++) {
                 for (let j = 0, i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].disCode == this.gridData[i].disCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");

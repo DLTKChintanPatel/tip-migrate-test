@@ -11,7 +11,7 @@ import { SrQICRanksSaveResponseDTO } from 'src/sm_client/app/common/dataservice/
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmQualitativeAnalysisService {
     constructor(public angularDataService: AngularDataService) {}
@@ -31,57 +31,57 @@ export class SmQualitativeAnalysisService {
     getListGridColumns(lang: Map<string, string>, viewOnly: boolean): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'qicCode',
-                "caption":      lang['QIC_CODE'],
+                "alignment": 'center',
+                "dataField": 'qicCode',
+                "caption": lang['QIC_CODE'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'qicWeight',
-                "caption":      lang['QIC_WEIGHT'],
+                "alignment": 'center',
+                "dataField": 'qicWeight',
+                "caption": lang['QIC_WEIGHT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'rank',
-                "caption":      lang['QIC_RANK'],
-                "dataType":     'number',
-                "format":       "#,##0.##",
+                "alignment": 'center',
+                "dataField": 'rank',
+                "caption": lang['QIC_RANK'],
+                "dataType": 'number',
+                "format":       "#,##0.##";
                 "allowEditing": !viewOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'score',
-                "caption":      lang['SCORE'],
-                "dataType":     'number',
-                "format":       "#,##0.##",
+                "alignment": 'center',
+                "dataField": 'score',
+                "caption": lang['SCORE'],
+                "dataType": 'number',
+                "format":       "#,##0.##";
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "dataType":     'datetime',
-                "caption":      lang['DATE_REVISED'],
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType": 'datetime',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang['REVISION'],
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption": lang['REVISION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiMaintainLocByInspectionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintainLocByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes> {
     currentRecordIndex: number,
@@ -25,7 +25,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         receiverNum: string,
         partNumber: string,
         dateRecFrom: Date,
-        dateRecTo : Date,
+        dateRecTo !: Date;
         supplier: string,
         siteCode: string,
         poNumber: string,
@@ -37,7 +37,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         receiverNum: string,
         partNumber: string,
         dateRecFrom: Date,
-        dateRecTo : Date,
+        dateRecTo !: Date;
         supplier: string,
         siteCode: string,
         poNumber: string,
@@ -75,7 +75,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",
@@ -87,7 +87,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",
@@ -202,7 +202,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
-            dateRecTo : null,
+            dateRecTo !: null;
             supplier: "",
             siteCode: "",
             poNumber: "",

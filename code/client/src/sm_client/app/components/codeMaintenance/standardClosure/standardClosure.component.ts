@@ -66,10 +66,10 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":          false,
-            "closureRecord":  this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "isReactivating": isReactivating,
+            "isNew": false,
+            "closureRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.closureRecord.RStatus = isReactivating ? "A" : "I";
         this.standardClosureService.saveUpdateStandardClosure(params).subscribe(data => {

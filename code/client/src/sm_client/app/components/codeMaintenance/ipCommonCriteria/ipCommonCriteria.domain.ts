@@ -34,9 +34,9 @@ export interface CustomElementDTOExt extends CustomElementDTO {
 export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDomainEventType, any> implements DomainInterface {
 
     newQueryExecuted: boolean,
-    createNewDisable : boolean,
-    deleteDisable : boolean,
-    saveDataDisable : boolean,
+    createNewDisable !: boolean;
+    deleteDisable !: boolean;
+    saveDataDisable !: boolean;
     recordCreationInProcess: boolean,
     doCreateNew: boolean,
     mapSource: any[],
@@ -60,7 +60,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
     userAcceptedWarnings: string[],
     requiredToolsList: IpCritRequiredTools[],
     savedDataWarningMsgs: any,
-    focusId:string,
+    focusId: string,
     businessUnit: string,
     buIndependent: boolean,
     accessType: string,
@@ -108,15 +108,15 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.ipSetup = {};
 
         this.query = {
-            "critCode":          null,
-            "skillLevel":        null,
-            "defectLocation":    null,
+            "critCode": null,
+            "skillLevel": null,
+            "defectLocation": null,
             "referenceLocation": null,
-            "critDate":          null,
-            "whoModified":       null,
-            "critStatus":        null,
-            "revisionRequired":  undefined,
-            "active":            false
+            "critDate": null,
+            "whoModified": null,
+            "critStatus": null,
+            "revisionRequired": undefined,
+            "active": false
         };
 
         this.locus = 'IP';

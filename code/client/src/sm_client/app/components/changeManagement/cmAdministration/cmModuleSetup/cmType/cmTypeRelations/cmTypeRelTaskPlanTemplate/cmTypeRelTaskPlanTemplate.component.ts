@@ -32,7 +32,7 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
         CommonModule,
         GridComponent,        FormsModule,
         TaskPlanTemplateFindFormComponent
-    ],    
+    ]    
 })
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {

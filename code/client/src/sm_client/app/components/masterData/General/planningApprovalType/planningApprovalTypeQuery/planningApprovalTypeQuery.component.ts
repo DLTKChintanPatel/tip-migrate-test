@@ -47,7 +47,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
             "approvalType": this.domain.queryModel.approvalType,
             "description": this.domain.queryModel.approvalDesc,
             "approvalGroup": this.domain.queryModel.approvalGroup,
-            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
+            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" !: "F") : null;
             "active": this.domain.queryModel.active,
             "businessUnit": this.userData.businessUnit,
             "queryLbu": this.domain.queryModel.usingChildren

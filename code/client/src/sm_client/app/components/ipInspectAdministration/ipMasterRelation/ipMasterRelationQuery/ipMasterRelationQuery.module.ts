@@ -37,7 +37,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         IpMasterRelationQuery
-    ],
+    ]
 })
 class IpMasterRelationQueryModule { }
 

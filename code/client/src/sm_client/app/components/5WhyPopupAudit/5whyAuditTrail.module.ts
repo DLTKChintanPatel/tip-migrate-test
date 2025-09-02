@@ -21,7 +21,7 @@ import { WhyPopUpAuditComponent  } from './5whyAuditTrail.component';
     ],
     exports: [
         WhyPopUpAuditComponent
-    ],
+    ]
 })
 
 class  WhyPopUpAuditModule {  }

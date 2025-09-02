@@ -79,7 +79,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params = {
-                        "businessUnit":    this.userData.businessUnit,
+                        "businessUnit": this.userData.businessUnit,
                         "plannApprTypePk": this.domain.currentSelectedRecord.gPlanningApprovalTypePk
                     };
 

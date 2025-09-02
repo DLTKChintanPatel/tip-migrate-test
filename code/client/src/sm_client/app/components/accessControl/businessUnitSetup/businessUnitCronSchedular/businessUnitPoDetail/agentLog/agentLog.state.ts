@@ -8,7 +8,7 @@ import { AgentLogComponent } from "./agentLog.component";
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail.agentlog',
     url: '/agentlog',
-    component: AgentLogComponent,
+    component: AgentLogComponent
 }
 
 */

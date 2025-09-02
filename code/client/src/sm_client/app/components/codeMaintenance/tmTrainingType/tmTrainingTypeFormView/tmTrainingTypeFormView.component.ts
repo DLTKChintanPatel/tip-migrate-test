@@ -74,9 +74,9 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
         }
   
         let params = {
-            "isNew":              this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "trainingTypeRecord": this.record,
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.tmTrainingTypeFormViewService.saveUpdateTmTrainingType( params ).subscribe( data => {
@@ -105,7 +105,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -114,8 +114,8 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

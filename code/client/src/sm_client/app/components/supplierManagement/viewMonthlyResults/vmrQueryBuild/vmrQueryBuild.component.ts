@@ -37,8 +37,8 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     supplierCategoryList: SrCategoryDTO[],
     supplierTypeList: SrVendorType[],
     isParentSupplier: boolean,
-    supplierMRUValues: any
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    supplierMRUValues: any,
+    viewMonthlyResultsService: ViewMonthlyResultsService,
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -113,9 +113,9 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":      userData.loginId,
+            "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber
+            "partNumber": this.partNumber
         };
     }
 

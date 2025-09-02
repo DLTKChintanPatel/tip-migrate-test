@@ -73,7 +73,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {
             riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
         this.riPriorityByPoLineNumberService.deleteRiPriority(params).subscribe(data => {

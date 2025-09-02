@@ -15,7 +15,7 @@ import { CommonModule } from '@angular/common';
         GridModule,
         TipAttributeDirectivesModule,
         ReceivingQuality
-    ],
+    ]
 })
 class ReceivingQualityModule {
 }

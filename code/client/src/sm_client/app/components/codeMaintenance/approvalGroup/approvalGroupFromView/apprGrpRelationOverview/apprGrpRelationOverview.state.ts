@@ -8,7 +8,7 @@ import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.comp
 
   name: "app.approvalgroup.approvalgroupformview.apprgrprelationoverview",
   url: "/apprgrprelationoverview",
-  component: ApprGrpRelationOverviewComponent,
+  component: ApprGrpRelationOverviewComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

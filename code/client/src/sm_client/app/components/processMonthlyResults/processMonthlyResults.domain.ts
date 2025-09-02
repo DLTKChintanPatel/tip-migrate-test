@@ -20,7 +20,7 @@ import {SpBlendMonthSummary} from "src/sm_client/app/common/dataservice/domain/s
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProcessMonthlyResultsDomain implements DomainInterface {
     monthlyResultsData = {};

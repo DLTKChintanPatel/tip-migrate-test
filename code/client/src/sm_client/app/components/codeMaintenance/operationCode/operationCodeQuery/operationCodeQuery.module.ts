@@ -40,7 +40,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
   }
 ]),
         OperationCodeQueryComponent
-    ],
+    ]
 })
 
 class OperationCodeQueryModule { }

@@ -51,11 +51,11 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.active = true;
@@ -63,7 +63,7 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

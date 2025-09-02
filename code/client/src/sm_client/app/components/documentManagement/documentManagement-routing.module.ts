@@ -38,7 +38,7 @@ export const routes: Routes = [
         path: 'notification-template',
         loadComponent: () => import('./dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplateComponent)
       }
-    ],
+    ]
   }
 ];
 

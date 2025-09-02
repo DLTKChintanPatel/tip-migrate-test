@@ -17,12 +17,12 @@ import { BusinessUnitCronSchedularService } from "./businessUnitCronSchedular.se
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitCronSchedularComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 
     constructor(businessUnitCronSchedularService: BusinessUnitCronSchedularService,public domain:
-        BusinessUnitSetupDomain, tipSharedService:TipSharedService, 
+        BusinessUnitSetupDomain, tipSharedService: TipSharedService,
         businessUnitSetupService: BusinessUnitSetupService) {
         super("businessUnitCronSchedular", domain, tipSharedService, businessUnitSetupService);
     }

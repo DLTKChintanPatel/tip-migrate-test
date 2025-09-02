@@ -61,7 +61,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         DataSegmentFindFormModule,
         SpcPastResultsDetailsModule,
-        NonTraceableResult],
+        NonTraceableResult]
 })
 class NonTraceableResultModule { }
 

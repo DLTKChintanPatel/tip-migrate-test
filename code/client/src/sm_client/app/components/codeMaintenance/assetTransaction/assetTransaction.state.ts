@@ -14,7 +14,7 @@ import { AssetTransactionComponent } from "./assetTransaction.component";
   params: {
     "accessType": null
   }
-};
+},
 
 */
 

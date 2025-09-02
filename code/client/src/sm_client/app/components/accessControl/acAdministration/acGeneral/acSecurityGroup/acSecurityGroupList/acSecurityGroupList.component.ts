@@ -26,7 +26,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -58,7 +58,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.activate();
         this.mapSource = new DataSource({
-            "store":    this.domain.securityGroupList,
+            "store": this.domain.securityGroupList,
             "paginate": false
         });
        

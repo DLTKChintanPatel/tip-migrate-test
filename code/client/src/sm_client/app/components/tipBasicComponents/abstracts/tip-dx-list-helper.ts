@@ -200,9 +200,9 @@ export class TipDxListHelper {
     
     flashSelectedGridConfig() {
         let newConfig = {
-            "configName":   "",
-            "configPk":     0,
-            "canEdit":      true,
+            "configName": "",
+            "configPk": 0,
+            "canEdit": true,
             "hasSecGroups": true
         };
         //Update the map with changed configuration
@@ -285,7 +285,7 @@ export class TipDxListHelper {
         listInstance.clearFilter();
 
         let columnSize = columns.length;
-        for (let columnIndex = 0, columnIndex < columnSize; columnIndex++) {
+        for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
             listInstance.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
             listInstance.columnOption(columns[columnIndex].dataField, "visible", true);
         }
@@ -313,7 +313,7 @@ export class TipDxListHelper {
             if (data) {
                 this.userData = this.angularDataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
-                for (let i = 0, i < data.length; i++) {
+                for (let i = 0; i < data.length; i++) {
                     let listItem = this.configList.filter(config => config.value === data[i].gUserSettingsPk);
                     if (listItem.length == 0) {
                         this.configList.push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
@@ -324,12 +324,12 @@ export class TipDxListHelper {
                 }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 let tempLayoutArray = data;
-                for (let j = 0, j < tempLayoutArray.length; j++) {
+                for (let j = 0; j < tempLayoutArray.length; j++) {
                     tempLayoutArray[j].ldata = JSON.parse(tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
                     for (let securityGroup in tempLayoutArray[j].securityGroups) {
-                        for (let k = 0, k < this.userData.secGrpToGridConfig.length; k++) {
+                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
                             if (tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
                                 secGroupCount++;
                             }
@@ -351,7 +351,7 @@ export class TipDxListHelper {
         this.securityGroups = {};
         this.selectedLayoutConfig = {};
         if (this.userData) {
-            for (let i = 0, i < this.userData.secGrpToGridConfig.length; i++) {
+            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
                 if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                     let index = this.selectedLayoutConfig.securityGroups ? this.selectedLayoutConfig.securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                     let isEnabled = (index < 0) ? false : true;
@@ -375,7 +375,7 @@ export class TipDxListHelper {
             this.selectedLayoutConfig.canEdit = this.configListMap.get(selectedValue).canEdit;
             //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
             this.securityGroups = {};
-            for (let i = 0, i < this.userData.securityGroups.length; i++) {
+            for (let i = 0; i < this.userData.securityGroups.length; i++) {
                 if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                     let index = this.selectedLayoutConfig.securityGroups ? this.selectedLayoutConfig.securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                     let isEnabled = (index < 0) ? false : true;
@@ -437,12 +437,12 @@ export class TipDxListHelper {
         this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups).subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {
-                    "configName":      this.selectedLayoutConfig.configName,
+                    "configName": this.selectedLayoutConfig.configName,
                     "gUserSettingsPk": result.gUserSettingsPk,
-                    "isPublic":        this.selectedLayoutConfig.isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         this.selectedLayoutConfig.canEdit,
-                    "securityGroups":  securityGroups
+                    "isPublic": this.selectedLayoutConfig.isPublic,
+                    "ldata": gridSetting,
+                    "canEdit": this.selectedLayoutConfig.canEdit,
+                    "securityGroups": securityGroups
                 };
                 //Update the map with changed configuration
                 this.configListMap.delete(result.gUserSettingsPk);
@@ -459,7 +459,7 @@ export class TipDxListHelper {
                 if (!found) {
                     this.configList.push({
                         "value": this.selectedLayoutConfig.configPk,
-                        "text":  this.selectedLayoutConfig.configName
+                        "text": this.selectedLayoutConfig.configName
                     });
                 }
                 if (!found || confirm) {
@@ -473,7 +473,7 @@ export class TipDxListHelper {
     }
 
     static getColumnIndex ( columns, dataIndex ) {
-        for ( let i = 0, i < columns.length; i++ ) {
+        for (let i = 0; i < columns.length; i++) {
             if ( columns[i].index == dataIndex ) {
                 return i;
             }
@@ -481,7 +481,7 @@ export class TipDxListHelper {
     }
     
     /**
-     * MEMORY LEAK FIX: Dispose method to clean up resources
+     * MEMORY LEAK FIX: Dispose method to clean up resources,
      * Components should call this in their ngOnDestroy to prevent memory leaks
      */
     dispose() {

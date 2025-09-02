@@ -72,10 +72,10 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         Globalize.addCultureInfo("en", {
             "messages": {
-                "dxList-selectAll":              "Select all",
-                "dxDataGrid-headerFilterOK":     "Ok",
+                "dxList-selectAll": "Select all",
+                "dxDataGrid-headerFilterOK": "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText":         "No data"
+                "dxDataGrid-noDataText": "No data"
             }
         });
 
@@ -246,15 +246,15 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.chartTypes = [
             {
                 "displayLabel": 'Bar',
-                "value":        'bar'
+                "value": 'bar'
             },
             {
                 "displayLabel": 'Line',
-                "value":        'line'
+                "value": 'line'
             },
             {
                 "displayLabel": this.getVariMessage('CIRCLE_GAUGE'),
-                "value":        'circleGauge'
+                "value": 'circleGauge'
             }
         ];
     }
@@ -270,14 +270,14 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
     saveUpdateChart(): void {
         var dataToBeSaved: DashboardQueryDTO = {
-            "chartName":         this.addChart.chartName,
-            "chartType":         this.addChart.chartType,
-            "queryId":           this.addChart.queryId,
-            "yAxisColumn":       this.yAxisColumn,
+            "chartName": this.addChart.chartName,
+            "chartType": this.addChart.chartType,
+            "queryId": this.addChart.queryId,
+            "yAxisColumn": this.yAxisColumn,
             "chartPointsToPlot": this.addChart.chartPointsToPlot,
-            "xAxisLabel":        this.addChart.xAxis,
-            "yAxisLabel":        this.addChart.yAxis
-            // yAxisColumn: this.addChart.yAxis,
+            "xAxisLabel": this.addChart.xAxis,
+            "yAxisLabel": this.addChart.yAxis,
+            // yAxisColumn: this.addChart.yAxis
         };
 
         var methodToBeCalled = 'saveChart';

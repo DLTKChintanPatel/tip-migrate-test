@@ -6,7 +6,7 @@ import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class StandardTextFormViewService {

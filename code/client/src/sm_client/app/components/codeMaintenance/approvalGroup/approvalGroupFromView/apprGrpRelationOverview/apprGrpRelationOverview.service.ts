@@ -20,52 +20,52 @@ export class ApprGrpRelationOverviewService {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
-                "id":           'loginid',
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID
+                "id": 'loginid',
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang.LOGIN_ID
             },
             {
-                "id":           'firstname',
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang.FIRST_NAME
+                "id": 'firstname',
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang.FIRST_NAME
             },
             {
-                "id":           'lastname',
-                "alignment":    'center',
-                "dataField":    'lastname',
-                "caption":      lang.LAST_NAME
+                "id": 'lastname',
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption": lang.LAST_NAME
             },
             {
-                "id":           'personnelTitle',
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang.TITLE_OCCUPATION
+                "id": 'personnelTitle',
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption": lang.TITLE_OCCUPATION
             },
             {
-                "id":           'phone',
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang.PHONE
+                "id": 'phone',
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption": lang.PHONE
             },
             {
-                "id":           'phoneExtension',
-                "alignment":    'center',
-                "dataField":    'phoneExtension',
-                "caption":      lang.PHONE_EXTENSION
+                "id": 'phoneExtension',
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption": lang.PHONE_EXTENSION
             },
             {
-                "id":           'email',
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang.EMAIL
+                "id": 'email',
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption": lang.EMAIL
             },
             {
-                "id":           'securityGroupRelation',
-                "alignment":    'center',
-                "dataField":    'securityGroupRelation',
-                "caption":      lang.SECURITY_GROUP_RELATION,
+                "id": 'securityGroupRelation',
+                "alignment": 'center',
+                "dataField": 'securityGroupRelation',
+                "caption": lang.SECURITY_GROUP_RELATION,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.securityGroupRelation == 'T' || data.securityGroupRelation == true) ? true : false;
@@ -77,16 +77,16 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
-                "id":           'securityGroup',
-                "alignment":    'center',
-                "dataField":    'securityGroup',
-                "caption":      lang.SECURITY_GROUP
+                "id": 'securityGroup',
+                "alignment": 'center',
+                "dataField": 'securityGroup',
+                "caption": lang.SECURITY_GROUP
             },
             {
-                "id":           'approvalGroupRelation',
-                "alignment":    'center',
-                "dataField":    'approvalGroupRelation',
-                "caption":      lang.APPROVAL_GROUP_RELATION,
+                "id": 'approvalGroupRelation',
+                "alignment": 'center',
+                "dataField": 'approvalGroupRelation',
+                "caption": lang.APPROVAL_GROUP_RELATION,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.approvalGroupRelation == 'T' || data.approvalGroupRelation == true) ? true : false;
@@ -98,10 +98,10 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
-                "id":           'appliesToCa',
-                "alignment":    'center',
-                "dataField":    'appliesToCa',
-                "caption":      lang.APPLIES_TO_CA,
+                "id": 'appliesToCa',
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption": lang.APPLIES_TO_CA,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
@@ -113,10 +113,10 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
-                "id":           'appliesToNc',
-                "alignment":    'center',
-                "dataField":    'appliesToNc',
-                "caption":      lang.APPLIES_TO_NC,
+                "id": 'appliesToNc',
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption": lang.APPLIES_TO_NC,
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
@@ -128,12 +128,12 @@ export class ApprGrpRelationOverviewService {
                 }
             },
             {
-                "id":           'businessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'businessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

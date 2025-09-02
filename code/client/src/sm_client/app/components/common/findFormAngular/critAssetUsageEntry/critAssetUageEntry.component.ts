@@ -42,7 +42,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService,
     tipSharedService: TipSharedService,
-    critAssetUsageEntryService: CritAssetUsageEntryService
+    critAssetUsageEntryService: CritAssetUsageEntryService,
     name: string,
     userData: any,
     vari: any,
@@ -140,7 +140,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         ($(this.assetUsageEntry.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
         $(this.assetUsageEntry.nativeElement).on('show.bs.modal', function () {
               $(this).find('.modal-body').css({
-                  'max-height': '100%'
+                  'max-height'!: '100%';
               });
           });
         $(this.assetUsageEntry.nativeElement).on('shown.bs.modal', function () {
@@ -159,8 +159,8 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     getAllRequiredAssets() { 
         let params: RiCriteriaMultiReqToolListRequestDTO = {
-            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
-            "businessUnit": this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']!: crit.critRev }));
+            "businessUnit": this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : ''
         };
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
             if (data.message) {
@@ -215,7 +215,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     reqToolSatisfied() {
         this.requiredAssetListingData.forEach(item => {
-            item.req_satisfied = false,
+            item.req_satisfied = false
         });
         if (this.assetRecordedGridData.length > 0 && this.requiredAssetListingData.length > 0) {
             this.compareToolNumAndAssetNum();
@@ -322,7 +322,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         });
         if(!duplicateFound) {
             return this.doToolValidation(toolNum).pipe(map(result => {
-                return result,
+                return result
             });
         }
         return of(validation);
@@ -332,10 +332,10 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         //call server to validate tool and skill.
         return this.critAssetUsageEntryService.validateToolNumber(toolNum, this.gageValidate).pipe(map(result => {
             return {
-                "validated":     result.validated,
-                "message":       result.message,
+                "validated": result.validated,
+                "message": result.message,
                 "askToContinue": result.askToContinue,
-                "toolNumDesc":   result.toolNumDesc
+                "toolNumDesc": result.toolNumDesc
             }
         });
     }
@@ -359,17 +359,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             currentDbTime = dateToFrmtDateDetailed(dbTime.currentDate);
             criteriaRecords.forEach(crit => {
                 let resultToolUsageDTO = {
-                    "usageSn":        0,
-                    "toolNum":        this.toolNumEntry.toolNum,
-                    "toolNumDesc":    this.toolNumEntry.toolNumDesc,
-                    "critCode":       crit.critCode,
-                    "critType":       crit.critType,
-                    "critSn":         crit.critSn,
-                    "loginid":        this.userData.loginId,
-                    "businessUnit":   this.inspectionBusinessUnit,
+                    "usageSn": 0,
+                    "toolNum": this.toolNumEntry.toolNum,
+                    "toolNumDesc": this.toolNumEntry.toolNumDesc,
+                    "critCode": crit.critCode,
+                    "critType": crit.critType,
+                    "critSn": crit.critSn,
+                    "loginid": this.userData.loginId,
+                    "businessUnit": this.inspectionBusinessUnit,
                     "reasonModified": 'I',
-                    "revision":       1,
-                    "dateUsed":       currentDbTime
+                    "revision": 1,
+                    "dateUsed": currentDbTime
                 },
                 resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
                 this.newAssetRecordedData.push(resultToolUsageDTO);
@@ -492,7 +492,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         gridConfig.selection = {
-            "mode": 'multiple',
+            "mode": 'multiple'
         };
         gridConfig.editing = {
         "allowUpdating": false
@@ -569,7 +569,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     openAuditTrailModal () {
         showModal("#recordAssetAuditTrailWarningModal");
         let params = {
-            "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit,
+            "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit
         };
         params[this.inspectionSnKey] = this.inspectionSnValue;
         this.auditTrialForModulesInDB( params ).subscribe( (data: any) =>{
@@ -643,7 +643,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 keys = dataGrid.getSelectedRowKeys();
             }
             if (keys.length) {
-                for (let i = 0, i < this.assetRecordedGridData.length; i++) {
+                for (let i = 0; i < this.assetRecordedGridData.length; i++) {
                     if (this.assetRecordedGridData[i].toolNum === keys[0].toolNum) {
                         this.selectedAssetRecordedIndex = i;
                         break;

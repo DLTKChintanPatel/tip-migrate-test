@@ -79,9 +79,9 @@ export class TmTrainingMethod extends BaseComponentController implements OnInit,
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.clone(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":                false,
+            "isNew": false,
             "trainingMethodRecord": record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.trainingMethodRecord.RStatus = isReactivating == true ? "A" : "I";
 

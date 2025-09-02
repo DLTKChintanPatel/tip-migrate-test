@@ -23,7 +23,7 @@ import { CmTypeCommentsService } from "./cmTypeComments.svc";
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class CmTypeCommentsComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeAttachmentSettings: TipAttachmentSettings;
@@ -60,15 +60,15 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
 
     initializeAttachmentBar(): void {
         this.cmTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "CM",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "CM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.cmTypeAttachmentSettings);
         this.domain.allAttachmentBars = [ this.cmTypeCommentsAttachmentsComponent ];
@@ -82,9 +82,9 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
     loadCmTypeComments(): void {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params: MemoRequestDTO = {
-                "moduleType":   "CM",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "CM",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {

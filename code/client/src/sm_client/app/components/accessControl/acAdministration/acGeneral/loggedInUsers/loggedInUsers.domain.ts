@@ -14,7 +14,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";
 
 @Injectable({
-    providedIn : 'root',
+    providedIn : 'root'
 })
 
 export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
@@ -36,7 +36,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     viewOnly: boolean,
     showAllBu: boolean,
     customTabInfoListSettings: CustomTabInfoListSettings,
-    loggedInUsersListGridData : LoggedInUsersList[],
+    loggedInUsersListGridData !: LoggedInUsersList[];
     accessType: string ;
     
     constructor(){
@@ -55,12 +55,12 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
             {
                 name: CODE_MAINTENANCE_TABS.LIST,
                 url: 'list',
-                title: 'LICENSE_DETAILS',
+                title: 'LICENSE_DETAILS'
             },
             {
                 name: CODE_MAINTENANCE_TABS.CHART,
                 url: 'chart',
-                title: 'CHART',
+                title: 'CHART'
             }]
     }
 

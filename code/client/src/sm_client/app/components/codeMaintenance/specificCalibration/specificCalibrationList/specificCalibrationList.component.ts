@@ -139,10 +139,10 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
                 this.firstLoad = false;
                 this.dataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 this.dataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 e.component.endUpdate();
                 this.dataSource.storeState(e.component, this.domain.setGridState.bind(this.domain));

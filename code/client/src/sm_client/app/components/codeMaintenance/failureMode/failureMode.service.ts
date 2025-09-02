@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { FailureModeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/failureModeUpdateRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FailureModeService {

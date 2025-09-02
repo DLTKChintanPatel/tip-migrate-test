@@ -37,7 +37,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
         AssetNumberFindFormComponent,
         OperationFindFormComponent,
         StepOrderFindFormComponent
-    ],    
+    ]    
 })
 
 export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{
@@ -133,8 +133,8 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            'mode':          'cell',
-            'allowUpdating': true,
+            'mode'!: 'cell';
+            'allowUpdating'!: true;
         };
 
         gridConfig.onContentReady = (e) => {
@@ -233,7 +233,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
         this.isCreatingNewRecordTool = true;
         this.domain.recordToolEdited = true;
         let newRecordTool = {
-            "toolNumber":  null,
+            "toolNumber": null,
             "description": null
         };
         this.gridData.push(newRecordTool);
@@ -267,12 +267,12 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
                     this.angularDataService.addMRUEntry('workOrderMRU', this.domain.workOrder);
                 }
                 let params: SaveUpdateRecordToolUsagesRequestDTO = {
-                    "workOrder":     this.domain.workOrder,
+                    "workOrder": this.domain.workOrder,
                     "operationCode": this.domain.operationCode,
-                    "stepOrder":     this.domain.stepOrder,
-                    "stepOrderSub":  this.domain.subStepOrder,
-                    "toolNum":       this.selectedRecordTool.toolNumber,
-                    "businessUnit":  this.userData.businessUnit
+                    "stepOrder": this.domain.stepOrder,
+                    "stepOrderSub": this.domain.subStepOrder,
+                    "toolNum": this.selectedRecordTool.toolNumber,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.saveRecordTool(params);
             } else {
@@ -375,7 +375,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     validateWorkOrder() {
         if (this.domain.workOrder && this.domain.workOrder != this.domain.oldWorkOrder) {
             let params: WorkOrderRequestDTO = {
-                "workOrder":    this.domain.workOrder,
+                "workOrder": this.domain.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.recordToolUsageService.getWorkOrder(params).subscribe(data => {

@@ -122,15 +122,15 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFieldReadOnly(),
-            "moduleType":          "G",
+            "isViewOnly": this.isFieldReadOnly(),
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc":          false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -183,8 +183,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
 
     getCommentsMemoText() {
         let memoTextRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
+            "moduleType": "G",
+            "rStatus": "A",
             "mtsn":         lodash.get(this.record, 'modelNumberMtsn', 0),
             "businessUnit": lodash.get(this.record, 'businessUnit', '');
         };
@@ -225,12 +225,12 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
         let params = {
             "endUsePartModel": {
                 ...this.record,
-                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew":          this.domain.newRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "commentEdited":  this.commentEdited,
-            "commentText":    this.commentEdited ? this.commentsText : '',
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "commentEdited": this.commentEdited,
+            "commentText": this.commentEdited ? this.commentsText : '',
             "isReactivating": false
         };
 
@@ -276,7 +276,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -285,8 +285,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -296,9 +296,9 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     getNewEndUsePartModelRecord() {
         return {
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      'A',
-            "revisedBy":    '',
-            "dateRevised":  ''
+            "rstatus": 'A',
+            "revisedBy": '',
+            "dateRevised": ''
         };
     }
 

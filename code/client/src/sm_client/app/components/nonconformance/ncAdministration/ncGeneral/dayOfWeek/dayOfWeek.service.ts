@@ -8,7 +8,7 @@ import { DeleteDayOfWeekRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SaveDayOfWeekRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDayOfWeekRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DayOfWeekService {

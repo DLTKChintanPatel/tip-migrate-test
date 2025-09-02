@@ -29,7 +29,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         CriteriaClassificationQuery
-    ],
+    ]
 })
 
 class CriteriaClassificationQueryModule { }

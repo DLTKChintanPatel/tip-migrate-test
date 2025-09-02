@@ -69,7 +69,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

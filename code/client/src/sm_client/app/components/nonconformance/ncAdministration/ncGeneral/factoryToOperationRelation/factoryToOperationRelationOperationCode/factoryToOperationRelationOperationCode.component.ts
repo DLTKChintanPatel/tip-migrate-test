@@ -32,7 +32,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     OperationFindFormComponent
-  ],
+  ]
     
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -115,9 +115,9 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit:       this.userData.businessUnit,
-            businessUnit:           this.userData.businessUnit,
-            gfactoryOperationRelPk: 0,
+            origBusinessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit,
+            gfactoryOperationRelPk: 0
         };
         this.factoryToOperationRelationGridData.push(params);
         this.selectedRelationIndex = this.factoryToOperationRelationGridData.length - 1;
@@ -139,9 +139,9 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     deleteRelation() {
         let params : FactoryOperationRelDeleteRequest = {
             gfactoryOperationRelPk: this.selectedRelation.gfactoryOperationRelPk,
-            factoryCode:            this.domain.currentSelectedRecord.factoryCode,
-            businessUnit:           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            queryLbu:               this.domain.userData.usingChildren,
+            factoryCode: this.domain.currentSelectedRecord.factoryCode,
+            businessUnit:           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            queryLbu: this.domain.userData.usingChildren
         };
         this.factoryToOperationRelationOperationCodeService.deleteFactoryToOperationCode(params).subscribe(data => {
             if (data.message) {
@@ -183,8 +183,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         let data = [];
         let param = {
             "gfactoryOperationRelPk": this.selectedRelation.gfactoryOperationRelPk,
-            "operationCode":          this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
-            "businessUnit":           this.selectedRelation.businessUnit
+            "operationCode": this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectOperationFindForm) {
@@ -197,15 +197,15 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
         let params : FactoryOperationRelSaveRequestDTO = {
             gFactoryOperationRel: [],
-            factoryCode:          null
+            factoryCode: null
         };
 
         let exists = false;
 
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].operationCode) {
                 exists = false;
-                for (var j = 0, j < this.factoryToOperationRelationGridData.length; j++) {
+                for (var j = 0; j < this.factoryToOperationRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectOperationFindForm && this.gridDataCopyBeforeInserting[j].operationCode && (this.gridDataCopyBeforeInserting[j].operationCode == data[i].operationCode)) {
@@ -219,12 +219,12 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 if (!exists) {
                     var FactoryOperationRel = {
                         gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0,
-                        factoryCode:            this.domain.currentSelectedRecord.factoryCode,
-                        operationCode:          data[i].operationCode,
-                        whoModified:            this.userData.loginId,
-                        dateModified:           this.getCurrentDate(),
-                        businessUnit:           this.userData.businessUnit,
-                        origBusinessUnit:       data[i].businessUnit,
+                        factoryCode: this.domain.currentSelectedRecord.factoryCode,
+                        operationCode: data[i].operationCode,
+                        whoModified: this.userData.loginId,
+                        dateModified: this.getCurrentDate(),
+                        businessUnit: this.userData.businessUnit,
+                        origBusinessUnit: data[i].businessUnit
                     };
                     params.gFactoryOperationRel.push(FactoryOperationRel);
                     // params.oldRecordKey = this.oldRecord.gfactoryOperationRelPk ? this.oldRecord.gfactoryOperationRelPk : 0;
@@ -242,7 +242,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             }
         }
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.factoryToOperationRelationOperationCodeService.saveFactoryToOperationCode(params).subscribe(result => {
                 if (result.message) {
@@ -329,9 +329,9 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     loadFactoryToOperationData() {
         let params : FactoryListRequestDTO = {
-            businessUnit: this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            factoryCode:  this.domain.currentSelectedRecord.factoryCode,
-            queryLbu:     this.domain.userData.usingChildren,
+            businessUnit: this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            factoryCode: this.domain.currentSelectedRecord.factoryCode,
+            queryLbu: this.domain.userData.usingChildren
         };
         this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('factoryOperationData: ', data);
@@ -356,8 +356,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -491,7 +491,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -500,8 +500,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

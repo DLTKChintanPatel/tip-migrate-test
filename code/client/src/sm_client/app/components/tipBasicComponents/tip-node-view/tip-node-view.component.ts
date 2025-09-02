@@ -124,7 +124,7 @@ export class TipNodeViewComponent{
 		}
 		this.nodeList.push(chartNode);
 		if(node.children && node.children.length > 0) {
-			for (let i = 0, i < node.children.length; i++) {
+			for (let i = 0; i < node.children.length; i++) {
 				this.addNode(node.children[i], id+"-"+i.toString(), id);
 			}
 		}

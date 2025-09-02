@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { SaveOrUpdateChLetterTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ChLetterTypeService {

@@ -16,7 +16,7 @@ import { RskTypeRelationsService } from "./rskTypeRelations.svc";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeRelationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     constructor(public rskTypeRelationsService: RskTypeRelationsService, RskTypeDomain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {

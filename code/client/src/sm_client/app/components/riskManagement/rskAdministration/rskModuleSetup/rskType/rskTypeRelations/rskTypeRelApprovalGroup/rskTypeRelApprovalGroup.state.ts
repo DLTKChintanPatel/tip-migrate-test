@@ -8,7 +8,7 @@ import { RskTypeRelApprovalGroup } from './rskTypeRelApprovalGroup.component';
 
   name: "app.rsktype.rsktyperelations.rsktyperelapprovalgroup",
   url: "/rsktyperelapprovalgroup",
-  component: RskTypeRelApprovalGroup,
+  component: RskTypeRelApprovalGroup
 };*/
 
 // Angular Router equivalent configured in routing modules

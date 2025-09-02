@@ -11,7 +11,7 @@ import { SmSurveyResultsComponent } from "../../../supplierMaster/smSurveyResult
 
     name: "app.suppliercategory.suppliercategoryuiconfig.surveyresults",
     url: "/surveyresults",
-    component: SmSurveyResultsComponent,
+    component: SmSurveyResultsComponent
   };
 */
 

@@ -13,12 +13,12 @@ export type TmJobTypeDomainEventTypes = 'CREATE_DATA' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean,
-    queryData:  Query,
+    queryData: Query,
     userData: Query,
     originalGridData: (TmJobCode) [],
     currentGridResults: (TmJobCode) [],
@@ -117,5 +117,5 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
 }
 interface Query {
     jobCode?: string, 
-    jobCodeDesc?: string, 
+    jobCodeDesc?: string 
 }

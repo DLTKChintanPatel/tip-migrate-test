@@ -19,7 +19,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiCriteria, RiSpecificCriteriaDomainEventTypes> {
     currentRecordIndex: number,
@@ -80,29 +80,29 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title:  'QUERY',
-                url:    'query',
-                name:   CODE_MAINTENANCE_TABS.QUERY,
+                title: 'QUERY',
+                url: 'query',
+                name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title:  'LIST',
-                url:    'list',
-                name:   CODE_MAINTENANCE_TABS.LIST,
+                title: 'LIST',
+                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title:  'SPECIFIC_CRITERIA',
-                url:    'formview',
-                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
+                title: 'SPECIFIC_CRITERIA',
+                url: 'formview',
+                name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title:  'REVIEW_APPROVAL',
-                url:    'review',
-                name:   'review',
+                title: 'REVIEW_APPROVAL',
+                url: 'review',
+                name: 'review'
             },
             {
-                title:  'CRITERIA_USAGE',
-                url:    'usage',
-                name:   'usage',
+                title: 'CRITERIA_USAGE',
+                url: 'usage',
+                name: 'usage'
             }]
     }
 
@@ -191,40 +191,40 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         this.newHeaderObj = {};
         this.requiredToolsList = [];
         return {
-            measurementType:            'A',
-            planCode:                   this.riSetup.sampMthdDflt ?? "",
-            aql:                        this.riSetup.aqlDflt ?? 0,
-            inspectionLevel:            this.riSetup.inspLevelDflt ?? "",
-            units2:                     this.riSetup.defUnits ?? "",
-            classification:             "",
-            firstarticle:               this.riSetup.inspTypeDflt == "F" ? "T" : "F",
-            lotByLot:                   this.riSetup.inspTypeDflt == "L" ? "T" : "F",
-            periodicInsp:               this.riSetup.inspTypeDflt == "P" ? "T" : "F",
-            sourceInsp:                 "F",
-            appliesToCertify:           "F",
-            engineering:                this.riSetup.inspTypeDflt == "E" ? "T" : "F",
-            partNumber:                 null,
-            customerNumber:             userData.restrictCustomer ?? null,
-            preloadQtyType:             "1",
-            attachmentGrpViewable:      0,
-            attachmentGrp:              0,
-            attachmentGrpTemplate:      0,
-            toolNumbersRequired:        "F",
+            measurementType: 'A',
+            planCode: this.riSetup.sampMthdDflt ?? "",
+            aql: this.riSetup.aqlDflt ?? 0,
+            inspectionLevel: this.riSetup.inspLevelDflt ?? "",
+            units2: this.riSetup.defUnits ?? "",
+            classification: "",
+            firstarticle:               this.riSetup.inspTypeDflt == "F" ? "T" !: "F";
+            lotByLot:                   this.riSetup.inspTypeDflt == "L" ? "T" !: "F";
+            periodicInsp:               this.riSetup.inspTypeDflt == "P" ? "T" !: "F";
+            sourceInsp: "F",
+            appliesToCertify: "F",
+            engineering:                this.riSetup.inspTypeDflt == "E" ? "T" !: "F";
+            partNumber: null,
+            customerNumber: userData.restrictCustomer ?? null,
+            preloadQtyType: "1",
+            attachmentGrpViewable: 0,
+            attachmentGrp: 0,
+            attachmentGrpTemplate: 0,
+            toolNumbersRequired: "F",
             minimumNumberToolsRequired: 0,
-            allowAttributeSpecs:        "F",
-            riCriteriaPk:               0,
-            critSn:                     0,
-            measurementReq:             "F",
-            periodType:                 "N",
-            accountability:             "C",
-            critStatus:                 this.riSetup.reqCritApproval == "F" ? "A" : "W",
-            toleranceType:              "T",
-            dateExpires:                null,
-            spcCritSn:                  null,
-            businessUnit:               userData.businessUnit,
-            machineCapable:             "F",
+            allowAttributeSpecs: "F",
+            riCriteriaPk: 0,
+            critSn: 0,
+            measurementReq: "F",
+            periodType: "N",
+            accountability: "C",
+            critStatus:                 this.riSetup.reqCritApproval == "F" ? "A" !: "W";
+            toleranceType: "T",
+            dateExpires: null,
+            spcCritSn: null,
+            businessUnit: userData.businessUnit,
+            machineCapable: "F",
             machineDataRetrievalMethod: "S",
-            critDate:                   null
+            critDate: null
         };
     }
 
@@ -263,11 +263,11 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.copyWizQuery = {};
     }

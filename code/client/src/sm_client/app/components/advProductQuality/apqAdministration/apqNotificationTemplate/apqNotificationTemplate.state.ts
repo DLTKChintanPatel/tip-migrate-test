@@ -9,7 +9,7 @@ import { ApqNotificationTemplate } from "./apqNotificationTemplate.component";
 
   name: "app.apqnotificationtemplate",
   url: "/apqnotificationtemplate",
-  component: ApqNotificationTemplate,
+  component: ApqNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

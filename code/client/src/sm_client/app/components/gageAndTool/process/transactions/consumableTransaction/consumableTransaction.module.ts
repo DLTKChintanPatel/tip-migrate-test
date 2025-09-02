@@ -23,7 +23,7 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
         LoginIdFindFormModule,
         ConsumableInventoryFindFormModule,
         TipAttributeDirectivesModule,
-        ConsumableTransaction],
+        ConsumableTransaction]
 })
 
 export class ConsumableTransactionModule {};

@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelDefectLocationService implements RelationTabServiceInterface {
@@ -31,36 +31,36 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelDefectLocationGrid1',
+				"id": 'caTypeRelDefectLocationGrid1',
                 alignment: 'center',
                 dataField: 'defectLocation',
-                caption:   lang.DEFECT_LOCATION,
+                caption: lang.DEFECT_LOCATION,
                 cellTemplate: "defectLocationViewTemplate",
-                editCellTemplate: "defectLocationEditTemplate",
+                editCellTemplate: "defectLocationEditTemplate"
             },
             {
-				"id":	'caTypeRelDefectLocationGrid2',
-                alignment:    'center',
-                dataField:    'defectLocDesc',
-                caption:      lang.DESCRIPTION,
+				"id": 'caTypeRelDefectLocationGrid2',
+                alignment: 'center',
+                dataField: 'defectLocDesc',
+                caption: lang.DESCRIPTION,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'caTypeRelDefectLocationGrid3',
-                alignment:    'center',
-                dataField:    'origBusinessUnit',
-                caption:      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'caTypeRelDefectLocationGrid3',
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'caTypeRelDefectLocationGrid4',
-                alignment:    'center',
-                dataField:    'businessUnit',
-                caption:      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelDefectLocationGrid4',
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

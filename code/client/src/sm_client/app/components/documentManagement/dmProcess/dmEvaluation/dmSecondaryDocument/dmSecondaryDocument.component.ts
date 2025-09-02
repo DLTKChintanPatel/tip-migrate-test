@@ -146,7 +146,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         "dmsn":         this.domain.dmData.dmRecord.dmsn,
                         "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                         "loginId":      this.userData.loginId,
-                        "isDeleting":   true,
+                        "isDeleting":   true
                     };
                     this.dmSecondaryDocumentService.updateSecondaryDmDocument(params).subscribe(data => {
                         if (data.message) {

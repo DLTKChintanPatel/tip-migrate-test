@@ -15,7 +15,7 @@ import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsAutoSampling extends IpGlobalParamsController implements OnInit, OnDestroy {
 

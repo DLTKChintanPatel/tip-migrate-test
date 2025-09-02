@@ -36,9 +36,9 @@ export class TipQaUiComponent implements AfterViewInit {
     name: string,
     uniqueGroups: string[],
     groupedSelectionOptions: GroupedSelectionOptions[],
-    dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [],
+    dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean,
-    vari: Array<Map<string, string>>
+    vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;

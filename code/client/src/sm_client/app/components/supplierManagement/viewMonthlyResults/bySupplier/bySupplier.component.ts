@@ -28,7 +28,7 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     domain: ViewMonthlyResultsDomain,
     navigationService: NavigationService,
     vari: any[],
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    viewMonthlyResultsService: ViewMonthlyResultsService,
     gridContainer: string,
     viewMonthBySupGenericName: string,
     gridConfig: TipGridConfig<SupplierRating>;

@@ -88,7 +88,7 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     deleteorReactivateSelectedRecord() {
         let params = {
-            "findingCode":  this.domain.currentSelectedRecord.findingCode,
+            "findingCode": this.domain.currentSelectedRecord.findingCode,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
@@ -106,13 +106,13 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     removeFromGrid() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.originalGridDataResults.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit
         });
         if (index != -1) {
             this.domain.originalGridDataResults.splice(index, 1);

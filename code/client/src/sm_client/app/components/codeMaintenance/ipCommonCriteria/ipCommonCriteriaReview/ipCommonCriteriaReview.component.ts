@@ -121,9 +121,9 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
 
     loadReviewCommentMemoText () {
         let memoTextReqDto = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.reviewCommentsMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
 

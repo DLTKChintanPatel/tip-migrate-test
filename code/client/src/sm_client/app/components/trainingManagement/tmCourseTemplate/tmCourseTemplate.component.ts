@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
@@ -116,9 +116,9 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                 const params: TmCourseTemplateSaveUpdateRequestDTO = {
                     tmCourseTemplate,
-                    "businessUnit":   this.userData.businessUnit,
-                    "memoText":       this.domain.memoText,
-                    "memoTextEdited": this.domain.memoTextEdited,
+                    "businessUnit": this.userData.businessUnit,
+                    "memoText": this.domain.memoText,
+                    "memoTextEdited": this.domain.memoTextEdited
                 };
 
                 return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
@@ -160,8 +160,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             .filter(fail => fail.validation == 'V');
         if (failsThatRequiresPrevention.length) {
             let labelForFields = {
-                "surveyFreq":     "FOLLOW_UP_FREQUENCY",
-                "roomSetup":      "ROOM_SETUP",
+                "surveyFreq": "FOLLOW_UP_FREQUENCY",
+                "roomSetup": "ROOM_SETUP",
                 "trainingMethod": "TRAINING_METHOD"
             };
             this.showTmSetupValidationPreventWarning(failsThatRequiresPrevention[0].field, labelForFields[failsThatRequiresPrevention[0].field]);
@@ -180,8 +180,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params: TmCourseTemplateSaveUpdateRequestDTO = {
                         "tmCourseTemplate": { ...this.domain.originalRecord, "RStatus": "I" },
-                        "businessUnit":     this.userData.businessUnit,
-                        "memoTextEdited":   false,
+                        "businessUnit": this.userData.businessUnit,
+                        "memoTextEdited": false
                     };
 
                     return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
@@ -219,8 +219,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     reactivateData() {
         const params: TmCourseTemplateSaveUpdateRequestDTO = {
             "tmCourseTemplate": { ...this.domain.originalRecord, "RStatus": "A" },
-            "memoTextEdited":   false,
-            "businessUnit":     this.userData.businessUnit
+            "memoTextEdited": false,
+            "businessUnit": this.userData.businessUnit
         };
 
         return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
@@ -237,17 +237,17 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     createNew() {
         this.domain.currentSelectedRecord = {
             "tmCourseTemplatesPk": 0,
-            "budgetApproved":      "F",
-            "attachmentGrp":       0,
-            "certificateReq":      "F",
-            "courseId":            "",
-            "followupSurveyReq":   "F",
-            "gradeReq":            "F",
-            "RStatus":             "A",
-            "surveyReq":           "F",
-            "testingReq":          "F",
+            "budgetApproved": "F",
+            "attachmentGrp": 0,
+            "certificateReq": "F",
+            "courseId": "",
+            "followupSurveyReq": "F",
+            "gradeReq": "F",
+            "RStatus": "A",
+            "surveyReq": "F",
+            "testingReq": "F",
             "refresherCourseOnly": "F",
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.domain.newRecord = true;
         this.domain.recordEdited = true;

@@ -11,6 +11,6 @@ import { ApqSubscriptionComponent  } from './apq-subscription.component';
         TipProcessSubscriptionModule,
         ApqSubscriptionComponent
     ],
-    exports: [ApqSubscriptionComponent],
+    exports: [ApqSubscriptionComponent]
 })
 export class ApqSubscriptionModule {}

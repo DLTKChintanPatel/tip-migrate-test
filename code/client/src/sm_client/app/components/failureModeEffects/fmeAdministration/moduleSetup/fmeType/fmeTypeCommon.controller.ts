@@ -39,7 +39,7 @@ export class FmeTypeCommonController extends BaseComponentController {
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message: string) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -129,7 +129,7 @@ export class FmeTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params: GetNotificationTemplateRequestDTO = {
-                "moduleType":   'FME',
+                "moduleType": 'FME',
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeTypeService.getNotificationTemplates(params).subscribe(data => {
@@ -163,7 +163,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange": 
+            case "stateChange":  ,
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);

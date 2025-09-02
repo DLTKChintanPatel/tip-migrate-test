@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         WorkOrderFindFormComponent
-    ],
+    ]
 })
 class WorkOrderFindFormModule { }
 

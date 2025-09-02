@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     ReassigneeFindFormComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{

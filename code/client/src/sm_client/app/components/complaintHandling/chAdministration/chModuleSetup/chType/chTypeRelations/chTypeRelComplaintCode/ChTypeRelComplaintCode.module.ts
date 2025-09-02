@@ -27,6 +27,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule,
         ComplaintCodeFindFormModule,
         ChTypeRelComplaintCodeComponent
-    ],
+    ]
 })
 export class ChTypeRelComplaintCodeModule { }

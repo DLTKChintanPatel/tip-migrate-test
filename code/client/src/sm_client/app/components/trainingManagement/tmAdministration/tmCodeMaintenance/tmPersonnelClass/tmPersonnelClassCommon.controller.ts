@@ -55,9 +55,9 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":                this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "personnelClassRecord": record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params ).subscribe( data => {

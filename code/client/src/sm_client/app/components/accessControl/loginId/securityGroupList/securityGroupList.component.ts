@@ -30,11 +30,11 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    securityGroupListGridContainer:string,
+    securityGroupListGridContainer: string,
     securityGroupListGenericName: string,
     auditTrailGridContainer: string,
     auditTrailGenericName: string,
@@ -130,7 +130,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.loadData();
 
         this.mapSource = new DataSource({
-            "store":    this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
+            "store": this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
             "paginate": false
         });
 
@@ -162,7 +162,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                         this.domain.securityGroupGridData = data.securityGroupList;
                         this.unChangedSecurityGroupList = lodash.cloneDeep(this.domain.securityGroupGridData);
                         this.mapSource = new DataSource({
-                            "store":    this.domain.securityGroupGridData.slice(),
+                            "store": this.domain.securityGroupGridData.slice(),
                             "paginate": false
                         });
                     } else {
@@ -178,9 +178,9 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     saveSecurityGroupList() {
         let params: SaveLoginIdSecurityGroupRequest = {
-            "deletedSecurityGroups":  this.deletedSecurityGroups,
+            "deletedSecurityGroups": this.deletedSecurityGroups,
             "insertedSecurityGroups": [],
-            "updatedSecurityGroups":  []
+            "updatedSecurityGroups": []
         };
         let processedSecurityGroups = lodash.cloneDeep(this.domain.securityGroupGridData);
         let unchangedSecGroupById = {};
@@ -232,7 +232,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         if (this.securityGroupListGridCanEdit) {
             gridConfig.editing = {
                 "mode": 'cell',
-                "allowUpdating": true,
+                "allowUpdating": true
             };
         }
         gridConfig.height = 500;
@@ -406,7 +406,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc,
+                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] !: row.securityDesc;
                         return row;
                     });
                 } else {
@@ -422,7 +422,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         gridConfig.columns = this.securityGroupListService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.columnChooser = {
-            "enabled": false,
+            "enabled": false
         };
         return gridConfig;
     }

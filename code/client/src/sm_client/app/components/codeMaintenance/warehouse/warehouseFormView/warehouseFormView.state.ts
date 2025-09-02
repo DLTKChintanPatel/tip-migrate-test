@@ -8,7 +8,7 @@ import { WarehouseFormView } from "./warehouseFormView.component";
 
     name: 'app.codemaintenance.warehouse.warehouseformview',
     url: '/warehouseformview',
-    component: WarehouseFormView,
+    component: WarehouseFormView
 }*/
 
 // Angular Router equivalent configured in routing modules

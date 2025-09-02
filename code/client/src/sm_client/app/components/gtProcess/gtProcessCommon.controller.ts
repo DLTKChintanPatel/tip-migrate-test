@@ -61,7 +61,7 @@ export class GtProcessCommonController extends BaseComponentController {
     enableInitOk: boolean,
     processReport: any = {};
     gtPreviewCritGridContainer: string,
-    gtPreviewCritGridConfig:  TipGridConfig<any>,
+    gtPreviewCritGridConfig: TipGridConfig<any>,
     gtInspectMessage: string,
     gtProcessYesNoMessage: string,
     ynSelect: string,
@@ -144,7 +144,7 @@ export class GtProcessCommonController extends BaseComponentController {
     getGtType() : Subscription {
         if (this.domain.gtData && this.domain.gtData.gtype) {
             let params : GtTypeGetRequestDTO = {
-                "gtType":       this.domain.gtData.gtype,
+                "gtType": this.domain.gtData.gtype,
                 "businessUnit": this.userData.businessUnit
             };
             return this.gtProcessService.getGtType(params).subscribe(data => {
@@ -228,13 +228,13 @@ export class GtProcessCommonController extends BaseComponentController {
 
     initOkClick() : void {
         let params : SaveUpdateGtProcessRequestDTO = {
-            "isInit":       this.isInit,
+            "isInit": this.isInit,
             "businessUnit": this.userData.businessUnit,
-            "assetNumber":  this.assetNumber,
+            "assetNumber": this.assetNumber,
             "processInit":  {
-                "calType":     this.domain.processChoice,
+                "calType": this.domain.processChoice,
                 "temperature": this.temperature,
-                "humidity":    this.humidity,
+                "humidity": this.humidity
             }
         };
         if (this.domain.processChoice == 'C') { //Calibration
@@ -248,7 +248,7 @@ export class GtProcessCommonController extends BaseComponentController {
             hideModal('#initPmModal');
             let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
             params.processInit.prevMaintenanceList = dataGrid ? dataGrid.getSelectedRowsData() : [];
-            for (let i = 0, i < this.pmTypeList.length; i++) {
+            for (let i = 0; i < this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
         }
@@ -339,8 +339,8 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     enableDisablePmType() : void {
-        for (let i = 0, i < this.allPreventMaintenanceData.length; i++) {
-            for (let j = 0, j < this.pmTypeList.length; j++) {
+        for (let i = 0; i < this.allPreventMaintenanceData.length; i++) {
+            for (let j = 0; j < this.pmTypeList.length; j++) {
                 if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
                     this.pmTypeList[j].available = true;
                 } else if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
@@ -348,7 +348,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        for (let i = 0, i < this.pmTypeList.length; i++) {
+        for (let i = 0; i < this.pmTypeList.length; i++) {
             if (this.pmTypeList[i].name == this.defaultPmType.name) {
                 this.pmTypeList[i].selected = true;
             }
@@ -357,7 +357,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     performAllPmDue() : void {
-        for (let i = 0, i < this.pmTypeList.length; i++) {
+        for (let i = 0; i < this.pmTypeList.length; i++) {
             if (this.pmTypeList[i].available) {
                 this.pmTypeList[i].selected = true;
             }
@@ -397,7 +397,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     getMasterPreventiveMaintenance() : Promise<void> {
         let params : GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.domain.gtSelectRow.toolNum,
+            "toolNum": this.domain.gtSelectRow.toolNum,
             "businessUnit": this.domain.gtSelectRow.businessUnit
         };
         return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params)).then(data=>{
@@ -489,7 +489,7 @@ export class GtProcessCommonController extends BaseComponentController {
     getNcPwadmin() {
         if (this.objectIsEmpty(this.domain.ncPwadmin)) {
             let params : pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getNcPwAdmin(params).pipe(
@@ -522,17 +522,17 @@ export class GtProcessCommonController extends BaseComponentController {
 
     runPreviewCrit(iobj?) {
         this.processReport = {
-            'reportOption':                           'currentToolNumber',
-            'measurements':                           'printWithCriteria',
-            'includeDetailedMeasurement':             false,
-            'includeInspectionCriteria':              true,
-            'includeImageOnHeader':                   true,
-            'printRelatedAttachments':                false,
-            'showSqlQueryOnReport':                   false,
-            'printResGrpBoxBeforeInspectionCriteria': false,
-            'calType':                                this.domain.processChoice,
-            'previewCriteria':                        true,
-            'toolsType':                              iobj ? iobj.processInit.toolsType : null
+            'reportOption'!: 'currentToolNumber';
+            'measurements'!: 'printWithCriteria';
+            'includeDetailedMeasurement'!: false;
+            'includeInspectionCriteria'!: true;
+            'includeImageOnHeader'!: true;
+            'printRelatedAttachments'!: false;
+            'showSqlQueryOnReport'!: false;
+            'printResGrpBoxBeforeInspectionCriteria'!: false;
+            'calType'!: this.domain.processChoice;
+            'previewCriteria'!: true;
+            'toolsType'!: iobj ? iobj.processInit.toolsType : null;
         };
         this.downloadReport();
     }
@@ -644,9 +644,9 @@ export class GtProcessCommonController extends BaseComponentController {
         if (gtsn != 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       gtsn,
-                "moduleCode":   "GT"
+                "loginId": this.userData.loginId,
+                "lockSN": gtsn,
+                "moduleCode": "GT"
             };
             this.tipSharedService.angularDataService.unLockRecord( params, cleanup).subscribe();
             this.updateLockStatus(0, false);
@@ -666,9 +666,9 @@ export class GtProcessCommonController extends BaseComponentController {
         if (lockSn) {
             let params : RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "GT"
+                "loginId": this.userData.loginId,
+                "lockSN": lockSn,
+                "moduleCode": "GT"
             };
             return firstValueFrom(this.gtProcessService.lockGtRecord(params)).then( result => {
                 if (result && result && result.lockStatus) {
@@ -700,9 +700,9 @@ export class GtProcessCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = "";
         let params : RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "GT"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "GT"
         };
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
             map(response => response.body)
@@ -751,7 +751,7 @@ export class GtProcessCommonController extends BaseComponentController {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
+                "messageDialogBoxService": this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
@@ -795,7 +795,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     clickWarningYes () {
         switch ( this.ynSelect ) {
-            case "statusSToWWarn":
+            case "statusSToWWarn":;
                 this.statusChange("W");
                 break;
             default: {
@@ -808,9 +808,9 @@ export class GtProcessCommonController extends BaseComponentController {
 
     clickWarningNo () {
         switch ( this.ynSelect ) {
-            case "statusSToWWarn":
+            case "statusSToWWarn":;
                 break;
-            default:
+            default:;
                 //this.doFocus();
                 break;
         }
@@ -821,10 +821,10 @@ export class GtProcessCommonController extends BaseComponentController {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn) {
             let params : GtReverseRequestDTO = {
                 "gtRecordNewStatus": gtStatusChange,
-                "calType":           this.domain.currentProcessChoice,
-                "gtsn":              this.domain.gtSelectRow.gtsn,
-                "toolNum":           this.domain.gtSelectRow.toolNum,
-                "businessUnit":      this.domain.gtSelectRow.businessUnit
+                "calType": this.domain.currentProcessChoice,
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "toolNum": this.domain.gtSelectRow.toolNum,
+                "businessUnit": this.domain.gtSelectRow.businessUnit
             };
             this.gtProcessService.reverseCalibrationRecord(params).subscribe(data =>{
                 if (data.message) {
@@ -849,7 +849,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
         let request : GtProcessRequestDTO = {
             "businessUnit": self.userData.businessUnit,
-            "gtsn":         this.domain.gtSelectRow.gtsn,
+            "gtsn": this.domain.gtSelectRow.gtsn
         };
         this.gtProcessService.getgtProcessData(request).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
@@ -871,15 +871,15 @@ export class GtProcessCommonController extends BaseComponentController {
 
     openReportModal() {
         this.processReport = {
-            'reportOption':                           'currentToolNumber',
-            'measurements':                           'printWithCriteria',
-            'includeDetailedMeasurement':             true,
-            'includeInspectionCriteria':              true,
-            'includeImageOnHeader':                   true,
-            'printRelatedAttachments':                false,
-            'showSqlQueryOnReport':                   false,
-            'printResGrpBoxBeforeInspectionCriteria': false,
-            'calType':                                this.domain.currentProcessChoice
+            'reportOption'!: 'currentToolNumber';
+            'measurements'!: 'printWithCriteria';
+            'includeDetailedMeasurement'!: true;
+            'includeInspectionCriteria'!: true;
+            'includeImageOnHeader'!: true;
+            'printRelatedAttachments'!: false;
+            'showSqlQueryOnReport'!: false;
+            'printResGrpBoxBeforeInspectionCriteria'!: false;
+            'calType'!: this.domain.currentProcessChoice;
         };
         this.includeInspectionCriteriaChanged();
         showModal('#GtProcessReportModal');
@@ -920,7 +920,7 @@ export class GtProcessCommonController extends BaseComponentController {
     prepParamsForReport() {
         let params : GtProcessReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "currentToolNumber") {
             params.toolNumList = [];
@@ -975,7 +975,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
         let request : GtProcessRequestDTO = {
             "businessUnit": self.userData.businessUnit,
-            "gtsn":         this.domain.gtSelectRow.gtsn,
+            "gtsn": this.domain.gtSelectRow.gtsn
         };
 
         this.gtProcessService.getgtProcessData(request).subscribe(data => {

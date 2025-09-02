@@ -27,7 +27,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -82,7 +82,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         this.listGridConfig = this.getChTypeListCurrentGridConfig();
         if (lodash.size(this.domain.chTypeGridOriginalData) < 1) {
             let params: ChTypeListRequestDTO = {
-                "queryLbu":     this.showChildBUCheckBox(),
+                "queryLbu": this.showChildBUCheckBox(),
                 "businessUnit": this.userData.businessUnit
             };
             this.chTypeListService.getChTypeCurrentList(params).subscribe(data => {

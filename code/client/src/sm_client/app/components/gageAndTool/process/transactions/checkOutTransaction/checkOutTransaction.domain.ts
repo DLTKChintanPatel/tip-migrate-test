@@ -51,7 +51,7 @@ export interface GtTransactionOutResponseDTO extends
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransactionDomainEventTypes, any> implements DomainInterface {
     screenName: string,

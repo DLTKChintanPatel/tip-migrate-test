@@ -72,11 +72,11 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
         }
 
         let params = {
-            "isNew":        this.domain.newRecord,
-            "repairCode":   this.record.repairCode,
-            "repairDesc":   this.record.repairDesc,
+            "isNew": this.domain.newRecord,
+            "repairCode": this.record.repairCode,
+            "repairDesc": this.record.repairDesc,
             "businessUnit": this.userData.businessUnit,
-            "status":       "A"
+            "status": "A"
         };
         this.repairFormViewService.saveUpdateRepair(params).subscribe(data => {
             if (data.message) {
@@ -106,7 +106,7 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -115,8 +115,8 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
@@ -50,7 +50,7 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
     deleteSelectedRecord() {
         let params: NcTaskPlanTemplateNameDeleteRequestDTO = {
             "ncTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.ncTaskPlanTemplateUppPk,
-            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn
         };
         this.ncTaskPlanTemplateService.deleteTaskPlanUpperData(params).subscribe(() => {
                 this.headerButtonRowComponent.removeFromGrid();

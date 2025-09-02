@@ -109,8 +109,8 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
             let params = {
                 "serialNumber": this.domain.selectedListRow.serialnum,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "partNumber":   this.domain.selectedListRow.partNumber,
-                "rStatus":      null
+                "partNumber": this.domain.selectedListRow.partNumber,
+                "rStatus": null
             };
             this.serialNumAssignmentsTransactionsService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
                 if (data.message) {

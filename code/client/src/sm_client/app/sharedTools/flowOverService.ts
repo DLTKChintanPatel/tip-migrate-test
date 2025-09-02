@@ -9,7 +9,7 @@ export type FlowOverParams = {
     target: any,
     targetType: ModelTypes,
     sourceUiConfig: any,
-    sourceUiConfigType: ModelTypes,
+    sourceUiConfigType: ModelTypes
 }
 
 @Injectable({

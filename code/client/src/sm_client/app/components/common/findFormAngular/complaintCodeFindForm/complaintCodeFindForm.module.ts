@@ -20,6 +20,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
     exports: [
         ComplaintCodeFindFormComponent
-    ],
+    ]
 })
 export class ComplaintCodeFindFormModule {}

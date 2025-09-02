@@ -45,7 +45,7 @@ import { SpcPastResultsStandaloneModule } from "src/sm_client/app/components/sta
         TipUidFormModule,
         SpcPastResultsStandaloneModule,
         IpInspectResultComponent
-    ],
+    ]
 })
 class IpInspectResultModule { }
 

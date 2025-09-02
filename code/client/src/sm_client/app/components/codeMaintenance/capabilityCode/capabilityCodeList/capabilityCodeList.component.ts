@@ -30,7 +30,7 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(capabilityCodeListService: CapabilityCodeListService, angularDataService: AngularDataService,
-        capabilityCodeDomain: CapabilityCodeDomain, 
+        capabilityCodeDomain: CapabilityCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("capabilityCodeList", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
 

@@ -49,11 +49,11 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
     saveData() {
 
         let params = {
-            "isNew":              this.domain.newRecord,
-            "fedSupplyClass":     this.record.fedSupplyClass,
+            "isNew": this.domain.newRecord,
+            "fedSupplyClass": this.record.fedSupplyClass,
             "fedSupplyClassDesc": this.record.fedSupplyClassDesc,
-            "businessUnit":       this.userData.businessUnit,
-            "rstatus":             'A'
+            "businessUnit": this.userData.businessUnit,
+            "rstatus": 'A'
         };
 
         this.federalSupplyClassificationFormViewService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
@@ -82,7 +82,7 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -91,8 +91,8 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

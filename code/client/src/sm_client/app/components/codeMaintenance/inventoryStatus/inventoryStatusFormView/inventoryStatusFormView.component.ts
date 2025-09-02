@@ -65,21 +65,21 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         super.onInit();
 
         this.newInventoryStatusRecord = {
-            "revisedBy":    this.userData.loginId,
+            "revisedBy": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
         if (this.domain.newRecord) {
             this.disabledState = {
-                "inventoryStatus":     false,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": false,
+                "inventoryStatusDesc": false
             };
             this.changeRecordTo(this.newInventoryStatusRecord);
             this.setFormNewMode();
         } else {
             this.disabledState = {
-                "inventoryStatus":     true,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": true,
+                "inventoryStatusDesc": false
             };
             this.setFormBrowseMode();
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -153,27 +153,27 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         //Update model
         setTimeout(() => {
             this.record = {
-                "title":                     '',
-                "status":                    'INV',
-                "desc":                      '',
-                "businessUnit":              this.userData.businessUnit,
-                "revisedBy":                 this.userData.loginId,
-                "revisedAt":                 '',
-                "defaultForNew":             'F',
-                "preventCheckOut":           'F',
-                "preventCheckIn":            'F',
-                "preReleaseState":           'F',
-                "dfltOpnCntnrTransVal":      'T',
-                "inActive":                  'F',
-                "rStatus":                   "A",
-                "alwTransAllocLabWorkOnly":  "F",
-                'defaultForTraceConfig':     'F',
-                'preventUseExpiredMaterial': 'F'
+                "title": '',
+                "status": 'INV',
+                "desc": '',
+                "businessUnit": this.userData.businessUnit,
+                "revisedBy": this.userData.loginId,
+                "revisedAt": '',
+                "defaultForNew": 'F',
+                "preventCheckOut": 'F',
+                "preventCheckIn": 'F',
+                "preReleaseState": 'F',
+                "dfltOpnCntnrTransVal": 'T',
+                "inActive": 'F',
+                "rStatus": "A",
+                "alwTransAllocLabWorkOnly": "F",
+                'defaultForTraceConfig'!: 'F';
+                'preventUseExpiredMaterial'!: 'F';
             };
 
             this.disabledState = {
-                "inventoryStatus":     false,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": false,
+                "inventoryStatusDesc": false
             };
         }, 0);
     }
@@ -219,7 +219,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         this.changeInventoryCheckboxFromBoolean();
         let params = {
             ...this.record,
-            "active":                this.domain.newRecord ? "A" : this.record.active,
+            "active": this.domain.newRecord ? "A" : this.record.active,
             "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F',
             "businessUnit": this.domain.newRecord ? this.userData.businessUnit : this.record.businessUnit
         };
@@ -336,7 +336,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -345,8 +345,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

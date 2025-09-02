@@ -83,9 +83,9 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
 
     getParamBase() {
         return {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   "SR"
+            "moduleType": "SR"
         };
     }
 

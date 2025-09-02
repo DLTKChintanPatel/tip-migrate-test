@@ -83,7 +83,7 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         // MIGRATION: Import the routing module
         NonconformanceRoutingModule,
         NonconformanceComponent
-    ],
+    ]
 })
 
 export class NonconformanceModule {};

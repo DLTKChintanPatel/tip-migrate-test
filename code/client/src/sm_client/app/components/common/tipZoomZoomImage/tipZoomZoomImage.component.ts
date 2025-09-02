@@ -23,9 +23,9 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     angularDataService: AngularDataService,
     messageDialogBoxService: MessageDialogBoxService,
     userData: any,
-    zoom: number = 1,
-    expanded: boolean = false,
-    isVisible: boolean = true,
+    zoom: number = 1;
+    expanded: boolean = false;
+    isVisible: boolean = true;
     imageSrc: any,
     sanitizer: DomSanitizer;
 

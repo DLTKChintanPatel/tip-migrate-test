@@ -5,7 +5,7 @@ import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class CommodityCodeFormViewService {

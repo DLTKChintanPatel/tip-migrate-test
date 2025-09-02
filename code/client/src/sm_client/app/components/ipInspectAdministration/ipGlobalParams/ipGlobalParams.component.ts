@@ -17,7 +17,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
         RouterModule,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {
 

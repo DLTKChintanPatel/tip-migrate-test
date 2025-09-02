@@ -91,7 +91,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         if (this.domain.currentSelectedRecord && !this.isEmptyObject(this.domain.currentSelectedRecord)) {
             let params: GetInspToLotQtyListRequestDTO = {
                 "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-                "businessUnit":    this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             return this.inspectionLevelLotQtyRelService.getInspToLotQtyList(params).subscribe(data => {
@@ -112,7 +112,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -127,8 +127,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.gridCanUpdate,
+            "mode": 'cell',
+            "allowUpdating": this.gridCanUpdate
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -258,12 +258,12 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     createNew() {
         let newRecord = {
-            "codeLetter":       '',
-            "lotSize":          0,
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit,
-            "tipDefault":       'F',
-            "inspectionLevel":  this.domain.currentSelectedRecord.inspectionLevel,
+            "codeLetter": '',
+            "lotSize": 0,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "tipDefault": 'F',
+            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
             "gSampleLettersPk": 0
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
@@ -295,11 +295,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     saveInspectionLevelToLotQtyRel() {
         let params: InspToLotQtySaveOrUpdateRequestDTO = {
-            "sampleLetter":    this.currentSelectedRecord,
+            "sampleLetter": this.currentSelectedRecord,
             "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-            "isNew":           this.domain.newRecord,
-            "useHistory":      this.useHistory ? this.useHistory : false,
-            "businessUnit":    this.userData.businessUnit
+            "isNew": this.domain.newRecord,
+            "useHistory": this.useHistory ? this.useHistory : false,
+            "businessUnit": this.userData.businessUnit
         };
         if (this.duplicateRecordExist()) {
             this.warningMessage = this.getVariMessage("DUPLICATE_LOT_EXIST");
@@ -359,11 +359,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         let sampleLetter = lodash.cloneDeep(this.currentSelectedRecord);
         sampleLetter.rStatus = 'I';
         let params = {
-            "sampleLetter":    sampleLetter,
+            "sampleLetter": sampleLetter,
             "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-            "isNew":           false,
-            "useHistory":      false,
-            "businessUnit":    this.userData.businessUnit,
+            "isNew": false,
+            "useHistory": false,
+            "businessUnit": this.userData.businessUnit
         };
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
@@ -399,7 +399,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -408,8 +408,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

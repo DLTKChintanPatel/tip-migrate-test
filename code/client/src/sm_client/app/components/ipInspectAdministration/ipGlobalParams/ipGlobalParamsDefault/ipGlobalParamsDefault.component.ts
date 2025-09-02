@@ -14,7 +14,7 @@ import { IpGlobalParamsDefaultService } from "./ipGlobalParamsDefault.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsDefault extends IpGlobalParamsController implements OnInit, OnDestroy {
 

@@ -14,7 +14,7 @@ import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskT
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeRelPotentialAreasOfImpactService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -41,24 +41,24 @@ export class RskTypeRelPotentialAreasOfImpactService implements RelationTabServi
             {
                 "alignment": 'center',
                 "dataField": 'potentialAreasOfImpactName',
-                "caption":   lang["POTENTIAL_AREAS_OF_IMPACT_NAME"],
+                "caption": lang["POTENTIAL_AREAS_OF_IMPACT_NAME"],
                 "lookup":    {
                     "dataSource": rskTypeAreaOfImpactData
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

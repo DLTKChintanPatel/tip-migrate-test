@@ -219,7 +219,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     deleteRecord(reactivate): void {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.getSelectedRowsData().forEach(row => {
-            row.rstatus = reactivate ? 'A' : 'I',
+            row.rstatus = reactivate ? 'A' !: 'I';
         });
         this.dataChanged();
         this.applyRStatusFilter();
@@ -376,7 +376,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -387,8 +387,8 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

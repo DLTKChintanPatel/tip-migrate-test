@@ -43,7 +43,7 @@ import { CaReportsListingModule } from "./caReportsListing/caReportsListing.modu
   }
 ]),
         CaReports
-    ],
+    ]
 })
 class CaReportsModule { }
 

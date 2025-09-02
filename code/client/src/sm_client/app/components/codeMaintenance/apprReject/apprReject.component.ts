@@ -106,9 +106,9 @@ import { map } from 'rxjs/operators';
 
     deleteOrReactivateSegment(rStatus: string) {
         let params = {
-            "isNew":          false,
-            "apprReject":     this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "apprReject": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.apprReject.rStatus = rStatus;

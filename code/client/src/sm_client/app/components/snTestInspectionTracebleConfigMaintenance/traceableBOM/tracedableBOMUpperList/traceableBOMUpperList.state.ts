@@ -9,7 +9,7 @@ import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.componen
 
   name: "app.traceablebom.traceablebomupperlist",
   url: "/traceablebomupperlist",
-  component: TraceableBOMUpperListComponent,
+  component: TraceableBOMUpperListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

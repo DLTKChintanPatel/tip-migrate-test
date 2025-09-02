@@ -9,7 +9,7 @@ import { SupplierGridView } from "./supplierGridView.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults.suppliergridview',
     url: '/suppliergridview',
-    component: SupplierGridView,
+    component: SupplierGridView
 }*/
 
 // Angular Router equivalent configured in routing modules

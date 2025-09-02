@@ -8,7 +8,7 @@ import { ChLetterTypeIntroduction } from "./chLetterTypeIntroduction.component";
 
     name: 'app.chlettertype.chlettertypeintroduction',
     url: '/chlettertypeintroduction',
-    component: ChLetterTypeIntroduction,
+    component: ChLetterTypeIntroduction
 }*/
 
 // Angular Router equivalent configured in routing modules

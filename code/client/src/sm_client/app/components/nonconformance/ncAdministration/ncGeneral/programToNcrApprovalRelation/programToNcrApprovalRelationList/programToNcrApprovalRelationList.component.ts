@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'program-to-ncr-approval-relation-list',
 	templateUrl: './programToNcrApprovalRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class ProgramToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

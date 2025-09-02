@@ -8,7 +8,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProjectToPlanApprovalRelationFormViewService {
@@ -40,47 +40,47 @@ export class ProjectToPlanApprovalRelationFormViewService {
         let columns:TipGridColumn[] = 
         [
             {
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang.LOGIN_ID,
                 "allowEditing": true,
                 "cellTemplate": "loginIdViewTemplate",
                 "editCellTemplate": "loginIdEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastname',
-                "caption":      lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

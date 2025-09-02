@@ -58,10 +58,10 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetWarehouseListRequestDTO = {
-            "warehouse":    this.domain.userData.warehouse,
-            "location":     this.domain.userData.location,
-            "country":      this.domain.userData.country,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "warehouse": this.domain.userData.warehouse,
+            "location": this.domain.userData.location,
+            "country": this.domain.userData.country,
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
             "includeChild": this.domain.includeChild
         };

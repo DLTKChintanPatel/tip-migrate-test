@@ -13,7 +13,7 @@ import { SpecificInstructionQueryComponent } from "./specificInstructionQuery.co
   component: SpecificInstructionQueryComponent,
   params: {
     operationCode : null,   //Used on create of new NC
-  },
+  }
 };
 
 */

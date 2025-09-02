@@ -7,7 +7,7 @@ import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataser
 import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class FactoryToDefectRelationDefectCodeService {
@@ -32,53 +32,53 @@ export class FactoryToDefectRelationDefectCodeService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid1',
-                "alignment":    'center',
-                "dataField":    'defectCode',
-                "caption":      lang['DEFECT_CODE'],
+				"id": 'factoryToDefectRelationDefectCodeGrid1',
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption": lang['DEFECT_CODE'],
                 // "customizeText": (e) => e.value ? (e.value as string).toUpperCase() : null,
                 "cellTemplate": "defectCodeViewTemplate",
                 "editCellTemplate": "defectCodeEditTemplate"
             },
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'defLongDesc', // ? 'defLongDesc' : null, // MIGRATION: Always truthy expression fixed
-                "caption":      lang['DESCRIPTION'],
+				"id": 'factoryToDefectRelationDefectCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'defLongDesc', // ? 'defLongDesc' : null, // MIGRATION: Always truthy expression fixed,
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed
-                "caption":      lang['REVISED_BY'],
+				"id": 'factoryToDefectRelationDefectCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed,
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed
-                "caption":      lang['DATE_REVISED'],
+				"id": 'factoryToDefectRelationDefectCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed,
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid5',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'factoryToDefectRelationDefectCodeGrid5',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToDefectRelationDefectCodeGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'factoryToDefectRelationDefectCodeGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

@@ -28,7 +28,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToOperationRelationOperationCode
-    ],
+    ]
 })
 class FactoryToOperationRelationOperationCodeModule { }
 

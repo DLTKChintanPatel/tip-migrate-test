@@ -30,7 +30,7 @@ import { FormsModule } from '@angular/forms';
         GridModule,
         FormsModule,
         PurchasingDetail
-    ],
+    ]
 })
 
 export class PurchasingDetailModule {};

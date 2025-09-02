@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ProgramToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{

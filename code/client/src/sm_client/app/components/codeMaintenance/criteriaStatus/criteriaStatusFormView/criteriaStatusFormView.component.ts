@@ -127,19 +127,19 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     getNewCriteriaStatusRecord() {
         return {
-            "businessUnit":               this.userData.businessUnit,
-            "appliesToAm":               'T',
-            "appliesToGt":               'T',
-            "appliesToIp":               'T',
-            "appliesToRi":               'T',
-            "amComplete":                'F',
-            "gtComplete":                'F',
-            "ipComplete":                'F',
-            "riComplete":                'F',
-            "excludeCriteriaReportsAm":  'F',
-            "excludeCriteriaReportsGt":  'F',
-            "excludeCriteriaReportsIp":  'F',
-            "excludeCriteriaReportsRi":  'F',
+            "businessUnit": this.userData.businessUnit,
+            "appliesToAm": 'T',
+            "appliesToGt": 'T',
+            "appliesToIp": 'T',
+            "appliesToRi": 'T',
+            "amComplete": 'F',
+            "gtComplete": 'F',
+            "ipComplete": 'F',
+            "riComplete": 'F',
+            "excludeCriteriaReportsAm": 'F',
+            "excludeCriteriaReportsGt": 'F',
+            "excludeCriteriaReportsIp": 'F',
+            "excludeCriteriaReportsRi": 'F',
             "suppressCriteriaMeasureIp": 'F',
             "suppressCriteriaMeasureRi": 'F',
             "suppressCriteriaMeasureAm": 'F',
@@ -177,7 +177,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         let params: CriteriaStatusUpdateRequestDTO = {
             "criteriaStatus": this.record,
             "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
         params.criteriaStatus["rStatus"] = this.domain.newRecord ? 'A' : this.record["rStatus"];
 
@@ -220,7 +220,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             this.criteriaStatusAuditTrailGridData = [];
             this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
             let params = {
-                "statusCode":   this.domain.currentSelectedRecord.statusCode,
+                "statusCode": this.domain.currentSelectedRecord.statusCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
@@ -252,10 +252,10 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -294,8 +294,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrilldown.showInfoDrilldown(caption, params);
         }
@@ -304,7 +304,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -313,8 +313,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

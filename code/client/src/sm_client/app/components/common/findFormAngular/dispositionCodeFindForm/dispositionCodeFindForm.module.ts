@@ -21,7 +21,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     ],
     exports: [
         DispositionCodeFindFormComponent
-    ],
+    ]
 })
 class DispositionCodeFindFormModule { }
 

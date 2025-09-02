@@ -5,7 +5,7 @@ import { ApqVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqV
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class ApqVoidFormService {
     angularDataService: AngularDataService;

@@ -30,7 +30,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amCommonCriteriaListService: AmCommonCriteriaListService, angularDataService: AngularDataService,
-        amCommonCriteriaDomain: AmCommonCriteriaDomain, 
+        amCommonCriteriaDomain: AmCommonCriteriaDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amCommonCriteriaList", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService);
 

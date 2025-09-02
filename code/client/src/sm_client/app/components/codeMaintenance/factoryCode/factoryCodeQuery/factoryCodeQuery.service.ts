@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { FactoryCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FactoryCodeQueryService {

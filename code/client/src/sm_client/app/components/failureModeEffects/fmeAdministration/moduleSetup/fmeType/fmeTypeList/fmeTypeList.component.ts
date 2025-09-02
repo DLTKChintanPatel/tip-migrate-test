@@ -133,7 +133,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;

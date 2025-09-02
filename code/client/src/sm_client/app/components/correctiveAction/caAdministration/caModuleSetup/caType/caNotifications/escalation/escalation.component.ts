@@ -22,7 +22,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         NotificationTemplateFindFormComponent,
         TipAttributeDirectivesModule
-    ],    
+    ]    
   })
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {
     caEscalationService: CaEscalationService,

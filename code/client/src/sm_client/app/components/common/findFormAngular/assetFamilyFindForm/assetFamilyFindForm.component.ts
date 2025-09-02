@@ -28,7 +28,7 @@ import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 export class AssetFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetFamilyFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AssetFamilyFindFormType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class AssetFamilyFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'assetFamilyListGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickAssetFamilyOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,12 +65,12 @@ export class AssetFamilyFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY,
+                "caption": this.lang.ASSET_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamilyDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             }
     ];
 
@@ -81,10 +81,10 @@ export class AssetFamilyFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "assetFamily":     this.findFormData.assetFamily || null,
-            "description":     this.findFormData.description || null,
-            "businessUnit":    this.userData.businessUnit,
-            "RStatus":         'A'
+            "assetFamily": this.findFormData.assetFamily || null,
+            "description": this.findFormData.description || null,
+            "businessUnit": this.userData.businessUnit,
+            "RStatus": 'A'
         };
 
         this.angularDataService.getAssetFamilyList(params).subscribe(data => {

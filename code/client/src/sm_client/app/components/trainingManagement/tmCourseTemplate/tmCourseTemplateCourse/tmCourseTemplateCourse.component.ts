@@ -30,11 +30,11 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
         FormsModule,
         SkillLevelFindFormComponent,
         PersonnelIdFindFormComponent
-    ],     
+    ]     
 })
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
-    memoText: string = null,
+    memoText: string = null;
     trainingMethodList: string[],
     roomSetupList: string[],
     followUpFrequencyList: string[];
@@ -84,15 +84,15 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     initAttachmentBars () {
         this.coursePurposeAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TM",
+            "isViewOnly": false,
+            "moduleType": "TM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.coursePurposeAttachmentSettings );
@@ -106,9 +106,9 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
             this.coursePurposeAttachmentSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             // crit instruction
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "TM",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.ctMtsn,
+                "moduleType": "TM",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.ctMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
@@ -132,7 +132,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     getTmParameters() {
         this.tmCourseTemplateCourseService
-            .getTmParameters({ "businessUnit": this.userData.businessUnit })
+            .getTmParameters({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -144,7 +144,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     getTrainingMethodList() {
         this.tmCourseTemplateCourseService
-            .getTmTrainingMethodList({ "businessUnit": this.userData.businessUnit })
+            .getTmTrainingMethodList({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
                 this.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
                 this.trainingMethodList.sort();
@@ -153,7 +153,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     getRoomSetupList() {
         this.tmCourseTemplateCourseService
-            .getTmRoomSetupList({ "businessUnit": this.userData.businessUnit })
+            .getTmRoomSetupList({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
                 this.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
                 this.roomSetupList.sort();
@@ -162,7 +162,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     getFollowupFrequencyList() {
         this.tmCourseTemplateCourseService
-            .getTmSurveyFollowUpFreqList({ "businessUnit": this.userData.businessUnit })
+            .getTmSurveyFollowUpFreqList({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
                 this.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
                 this.followUpFrequencyList.sort();
@@ -171,13 +171,13 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
     getSkillLevelDesc() {
         let params: FindFormSkillLevelRequestDTO = {
-            "skillLevel":       this.domain.currentSelectedRecord.skillLevel,
-            "skillDesc":        null,
+            "skillLevel": this.domain.currentSelectedRecord.skillLevel,
+            "skillDesc": null,
             "trainingTypeCode": null,
-            "trainingType":     null,
-            "skillClass":       null,
-            "moduleType":       null,
-            "businessUnit":     this.userData.businessUnit
+            "trainingType": null,
+            "skillClass": null,
+            "moduleType": null,
+            "businessUnit": this.userData.businessUnit
         };
         this.tmCourseTemplateCourseService.findSkillLevelList(params).subscribe(data =>{
             if (!data.message && data.skillLevelList && data.skillLevelList.length == 1) {
@@ -268,7 +268,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -277,8 +277,8 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

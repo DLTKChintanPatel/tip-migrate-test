@@ -8,7 +8,7 @@ import {CaReportsToAmRelation} from './caReportsToAmRelation.component';
 
   name: "app.careports.careportstoamrelation",
   url: "/careportstoamrelation",
-  component: CaReportsToAmRelation,
+  component: CaReportsToAmRelation
 };*/
 
 // Angular Router equivalent configured in routing modules

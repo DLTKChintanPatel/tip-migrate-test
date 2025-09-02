@@ -33,11 +33,11 @@ type HeaderDataType = {
     partDesc?: string,
     manufacturingPlanRequired?: string,
     planningApprovalType?: string,
-    planningApprovalTypeList?: string[],
+    planningApprovalTypeList?: string[]
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> implements DomainInterface, CodeMaintenanceDomainInterface<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> {
     currentRecordIndex: number,
@@ -142,7 +142,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     clear() : void {
         this.queryData = {
             activeDeactive: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;

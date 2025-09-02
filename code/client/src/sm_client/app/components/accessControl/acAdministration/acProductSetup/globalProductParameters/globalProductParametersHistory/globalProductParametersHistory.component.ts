@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     globalProductParametersHistoryService: GlobalProductParametersHistoryService,
@@ -112,10 +112,10 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalGridData);

@@ -110,8 +110,8 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -187,8 +187,8 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         this.relationNewRecord = true;
         let params: DefectFactoryRelDTO = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "gfctryDfctRelPk":  0
+            "businessUnit": this.userData.businessUnit,
+            "gfctryDfctRelPk": 0
         };
         this.factoryToDefectRelationGridData.push(params);
         this.selectedRelation = params;
@@ -207,9 +207,9 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     deleteRelation() {
         let params: DefectFactoryRelDeleteRequestDTO = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
-            "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren,
+            "factoryCode": this.domain.currentSelectedRecord.factoryCode,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.factoryToDefectRelationDefectCodeService.deleteFactoryToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -228,8 +228,8 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         let data: DefectFactoryRelDTO[] = [];
         let param: DefectFactoryRelDTO = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk ? this.selectedRelation.gfctryDfctRelPk : 0,
-            "defectCode":      this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "defectCode": this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -260,7 +260,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     isNewDefectCodeAlreadyExists(newDefectCode: string) {
         let exists = false;
-        for (let j = 0, j < this.factoryToDefectRelationGridData.length; j++) {
+        for (let j = 0; j < this.factoryToDefectRelationGridData.length; j++) {
             exists = this.multiSelectDefectCodeFindForm ? this.factoryToDefectRelationGridData[j].defectCode == newDefectCode 
                 : this.originalFactoryToDefectRelGridData[j].defectCode == newDefectCode;
             if (exists) {
@@ -273,19 +273,19 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     prepareSaveRequestParams(recordsToSave: DefectFactoryRelDTO[]) {
         let params: DefectFactoryRelSaveRequestDTO = {
             gFctryDfctRel: [],
-            factoryCode:   null
+            factoryCode: null
         };
         let exists = false;
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].defectCode) {
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     var FactoryDefectRel: GFctryDfctRel = {
-                        gfctryDfctRelPk:  recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0,
-                        factoryCode:      this.domain.currentSelectedRecord.factoryCode,
-                        defectCode:       recordsToSave[i].defectCode,
-                        businessUnit:     this.userData.businessUnit,
-                        origBusinessUnit: recordsToSave[i].businessUnit,
+                        gfctryDfctRelPk: recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0,
+                        factoryCode: this.domain.currentSelectedRecord.factoryCode,
+                        defectCode: recordsToSave[i].defectCode,
+                        businessUnit: this.userData.businessUnit,
+                        origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gFctryDfctRel.push(FactoryDefectRel);
                     params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
@@ -304,7 +304,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         }
         return {
             exists: exists,
-            params: params,
+            params: params
         }
     }
 
@@ -313,7 +313,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         let params: DefectFactoryRelSaveRequestDTO = requestParams.params;
         let exists = requestParams.exists;
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.factoryToDefectRelationDefectCodeService.saveFactoryToDefectCode(params).subscribe(data => {
                 if (data.message) {
@@ -415,7 +415,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -424,8 +424,8 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

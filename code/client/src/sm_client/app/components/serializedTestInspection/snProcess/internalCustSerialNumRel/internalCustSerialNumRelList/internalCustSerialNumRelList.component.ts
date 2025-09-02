@@ -83,7 +83,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 7
         };
         gridConfig.scrolling = {

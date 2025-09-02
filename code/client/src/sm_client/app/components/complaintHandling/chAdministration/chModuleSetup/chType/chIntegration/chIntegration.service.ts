@@ -8,7 +8,7 @@ import { NcTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChIntegrationService {
     constructor(public angularDataService: AngularDataService) {

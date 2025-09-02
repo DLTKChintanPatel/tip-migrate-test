@@ -49,11 +49,11 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
         this.record = {};
         this.newDefectLocationRecord = {
             "businessUnit": this.userData.businessUnit,
-            "appliesToCa":  "F",
-            "appliesToIp":  "F",
-            "appliesToNc":  "F",
-            "appliesToRi":  "F",
-            "appliesToSfe": "F",
+            "appliesToCa": "F",
+            "appliesToIp": "F",
+            "appliesToNc": "F",
+            "appliesToRi": "F",
+            "appliesToSfe": "F"
         }
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -95,7 +95,7 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -104,8 +104,8 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -29,7 +29,7 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
 export class AuditTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AuditTypeFindFormEvent[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AuditTypeFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class AuditTypeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'auditTypeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.auditTypeGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,38 +65,38 @@ export class AuditTypeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'auditTypeCode',
-                caption:   this.lang.AUDIT_TYPE,
+                caption: this.lang.AUDIT_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:   this.lang.REVISION,
+                caption: this.lang.REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   this.lang.REVISED_BY,
+                caption: this.lang.REVISED_BY
             },
             {
                 alignment: 'center',
                 dataField: 'revDate',
-                dataType:  'date',
-                caption:   this.lang.DATE_REVISED,
+                dataType: 'date',
+                caption: this.lang.DATE_REVISED
             },
             {
                 alignment: 'center',
                 dataField: 'typeAdmin',
-                caption:   this.lang.ADMINISTRATOR,
+                caption: this.lang.ADMINISTRATOR
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -108,8 +108,8 @@ export class AuditTypeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params : AmTypeFindFormRequestDTO = {
             auditTypeCode: this.findFormData.auditType,
-            typeDesc:      this.findFormData.description,
-            businessUnit:  this.userData.businessUnit,
+            typeDesc: this.findFormData.description,
+            businessUnit: this.userData.businessUnit
         };
 
         this.angularDataService.findAuditTypeList(params).subscribe(data => {

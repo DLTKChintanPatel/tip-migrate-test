@@ -29,7 +29,7 @@ export class DmEscalationList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(dmEscalationListService: DmEscalationListService, angularDataService: AngularDataService,
-        dmEscalationDomain: DmEscalationDomain, 
+        dmEscalationDomain: DmEscalationDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmEscalationList", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
 

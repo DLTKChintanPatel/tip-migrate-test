@@ -24,7 +24,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         EndUsePartModelLoginIdRelation
-    ],
+    ]
 })
 class EndUsePartModelLoginIdRelationModule { }
 

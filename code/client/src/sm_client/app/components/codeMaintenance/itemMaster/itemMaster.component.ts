@@ -75,7 +75,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     updateTcBomGridContainer: string,
     updateTcBomGridGenericName: string,
     gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>
+    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>,
     updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>,
     isDataModified: boolean,
     disableItemControlFields: boolean,
@@ -310,7 +310,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     "gItemMaster": gItemMaster,
                     "isCreating": isNewRecordCreating,
                     "isUpdating": gItemMaster.gitemMasterPk > 0,
-                    "isActivate": false,
+                    "isActivate": false
                 };
                 this.itemMasterService.createOrUpdateItemMaster(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("createOrUpdateItemMaster result: ", data);
@@ -481,10 +481,10 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             if (this.domain.updateTcBomLowerList && this.domain.updateTcBomLowerList.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedBomRecord.bind(this),
+                    changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedBomRecord.bind(this),
+                    changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -569,7 +569,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
         } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F" && record.autoGenSnWorkOrder != 'T') {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
-            for (let i = 0, i < specialCharArray.length && !error; i++) {
+            for (let i = 0; i < specialCharArray.length && !error; i++) {
                 if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
                     error = true;
                     this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -785,7 +785,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.itemMasterService.getMemoText(memoRequestDto).subscribe(data => {
-                        this.reasonForHoldCurrentRecord = data.memoHtml,
+                        this.reasonForHoldCurrentRecord = data.memoHtml
                     });
             } else {
                 this.reasonForHoldCurrentRecord = "";
@@ -805,7 +805,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             "canShowProprietary": false,
             "businessUnit": "",
             "attachmentGrp": 0,
-            "viewingDoc": false,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.itemHoldControlAttachSettings);

@@ -27,7 +27,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
         CommonModule,
         FormsModule,
         GenericHistory
-    ],    
+    ]    
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -116,7 +116,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     loadData(): void {
         if (this.domain.selectedListRow) {
             let params = {
-                "ncsn":         this.domain.selectedListRow.ncsn,
+                "ncsn": this.domain.selectedListRow.ncsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.ncActionHistoryService.getActionHistoryList(params).subscribe(data =>{
@@ -160,7 +160,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.isNcUpdating) {
                 let params = {
-                    "mtsn":         e.data.agingMtsn,
+                    "mtsn": e.data.agingMtsn,
                     "businessUnit": e.data.businessUnit
                 };
                 this.setSelectedRow(e.data);
@@ -243,7 +243,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0) {
                         super.unlockNc(this.domain.selectedListRow.ncsn, true);
@@ -278,9 +278,9 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     saveActionHistoryRecord(): void {
         let params = {
-            "ncAging":               this.selectedActionHistory,
-            "businessUnit":          this.userData.businessUnit,
-            "actionHistoryComments": this.genericHistoryComponent.getComments(),
+            "ncAging": this.selectedActionHistory,
+            "businessUnit": this.userData.businessUnit,
+            "actionHistoryComments": this.genericHistoryComponent.getComments()
         };
         this.ncActionHistoryService.updateActionHistory(params).subscribe(data => {
             if (data.message) {

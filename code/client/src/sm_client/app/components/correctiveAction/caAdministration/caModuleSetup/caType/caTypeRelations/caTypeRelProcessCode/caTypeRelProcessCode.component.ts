@@ -28,7 +28,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         GridComponent,
         FormsModule,
         ProcessFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelProcessCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeProcessCdRelDTO, CaTypeDomain, CaTypeRelProcessCodeService> {

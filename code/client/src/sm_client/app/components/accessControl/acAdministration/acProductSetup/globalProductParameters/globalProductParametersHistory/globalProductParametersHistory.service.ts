@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GlobalProductParametersHistoryService {
@@ -21,23 +21,23 @@ export class GlobalProductParametersHistoryService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn>{
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'globalProductParametersHistoryGrid1',
+				"id": 'globalProductParametersHistoryGrid1',
                 "alignment": 'center',
                 "dataField": 'gsetupSn',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'globalProductParametersHistoryGrid2',
+				"id": 'globalProductParametersHistoryGrid2',
                 "alignment": 'center',
                 "dataField": 'revisionDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'globalProductParametersHistoryGrid3',
+				"id": 'globalProductParametersHistoryGrid3',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             }
         ];
         return columns;

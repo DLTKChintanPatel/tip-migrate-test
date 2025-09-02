@@ -10,8 +10,8 @@ import { SnParamsHistList } from "./snParamsHistList.component";
     url: "/snparamshistlist",
     component: SnParamsHistList,
     params: {
-        accessType : null,  
-    },
+        accessType : null  
+    }
 };*/
 
 // Angular Router equivalent configured in routing modules

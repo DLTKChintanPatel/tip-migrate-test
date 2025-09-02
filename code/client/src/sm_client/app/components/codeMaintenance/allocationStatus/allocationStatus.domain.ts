@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AllocationStatusDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AllocationStatusDomain extends EventQueueService<AllocationStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TCMAllocationStatus, AllocationStatusDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     originalGridData: (TCMAllocationStatus) [],
     newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -124,8 +124,8 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
 
     getNewRecord(userData: any) {
         return {
-            "revisedBy":       userData.loginId,
-            "businessUnit":    userData.businessUnit,
+            "revisedBy": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "transactionType": 'P'
         };
     }
@@ -165,11 +165,11 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

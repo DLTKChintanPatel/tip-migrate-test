@@ -126,10 +126,10 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
 
     prepParamsForReport() {
         let params: GtReprintReceiptsRequestDTO = {
-            "toolNum":      this.record.toolNum || "",
-            "loginId":      this.record.loginId || "",
-            "gtype":        this.record.gtype,
-            "transaction":  this.record.transaction,
+            "toolNum": this.record.toolNum || "",
+            "loginId": this.record.loginId || "",
+            "gtype": this.record.gtype,
+            "transaction": this.record.transaction,
             "reportOption": this.record.reportOption,
             "showSqlQuery": this.record.showSqlQuery,
             "businessUnit": this.userData.businessUnit,
@@ -140,7 +140,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

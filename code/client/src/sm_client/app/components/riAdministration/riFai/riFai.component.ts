@@ -306,7 +306,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             return;
         }
         const params: ItemMasterRequestDTO = {
-            "partNumber":   this.domain.currentRecord.partNumber,
+            "partNumber": this.domain.currentRecord.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.riFaiService.getItemMaster(params).subscribe(data => {
@@ -339,10 +339,10 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             this.infoDrillDown
                 .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.domain.currentRecord.businessUnit,
-                        "drilldownType":   type
+                        "businessUnit": this.domain.currentRecord.businessUnit,
+                        "drilldownType": type
                     },
                     element.showInfoDrilldown(caption, params);
                 })
@@ -370,15 +370,15 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     runReport () {
         if ( this.domain.currentRecord.risn ) {
             let params: RiFaiReportRequestDTO = {
-                'risn': this.domain.currentRecord.risn,
-                'businessUnit': this.userData.businessUnit,
-                'loginId': this.userData.loginId
+                'risn'!: this.domain.currentRecord.risn;
+                'businessUnit'!: this.userData.businessUnit;
+                'loginId'!: this.userData.loginId;
             };
             
             this.tipDowloadFileComponent.downloadFileFromServer( 
             {
-                method: "PUT", 
-                name: 'ri/getFaiReport', 
+                method: "PUT",
+                name: 'ri/getFaiReport',
                 fields: params
             });
         }

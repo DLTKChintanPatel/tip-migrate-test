@@ -8,7 +8,7 @@ import { CmTypeRelProcessReportComponent } from './cmTypeRelProcessReport.compon
 
   name: "app.cmtype.cmtyperelations.cmtyperelprocessreport",
   url: "/cmtyperelprocessreport",
-  component: CmTypeRelProcessReportComponent,
+  component: CmTypeRelProcessReportComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

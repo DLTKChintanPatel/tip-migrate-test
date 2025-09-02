@@ -71,13 +71,13 @@ export class IntervalType extends BaseComponentController implements OnInit, OnD
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                    false,
-            "businessUnit":             this.userData.businessUnit,
-            "intervalType":             this.domain.currentSelectedRecord.intervalType,
-            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
-            "rstatus":                   isReactivating ? "A" : "I",
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "intervalType": this.domain.currentSelectedRecord.intervalType,
+            "intervalDesc": this.domain.currentSelectedRecord.intervalDesc,
+            "rstatus": isReactivating ? "A" : "I",
             "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
-            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
+            "alwInterQtyPmUpdate": this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         };
 
         this.intervalTypeService.deleteIntervalType(params).subscribe(data => {

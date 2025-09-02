@@ -24,7 +24,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tm-personnel-master-list',
     templateUrl: './tmPersonnelMasterList.html',
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
     
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -55,11 +55,11 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_LIST_GRID_GENERIC_NAME;
         this.loadPivotGrid = true;
         this.queryArg = {
-            "queryType":    'TM_PM',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     true,
-            "addCol":       this.domain.addCol
+            "queryType": 'TM_PM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": true,
+            "addCol": this.domain.addCol
         };
     }
 
@@ -122,7 +122,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             "mode": "virtual"
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -133,7 +133,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (this.gridListDataSource) {
                 this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
+                    forceSelection!: true, changeRecordSelection: this.updateGridRow.bind(this);
                 });
                 this.gridListDataSource.applyFilterAndSortingChanges(e.component, {
                     changeRecordSelection: this.updateGridRow.bind(this);
@@ -168,13 +168,13 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push({
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":    this.getVariMessage('REFRESH'),
-                "icon":    "refresh",
+                "hint": this.getVariMessage('REFRESH'),
+                "icon": "refresh",
                 "onClick": () => {
                     this.refreshList();
-                },
+                }
             }
         });
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));

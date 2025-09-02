@@ -8,7 +8,7 @@ import { OperationCustomDataCaptureComponent } from "src/sm_client/app/component
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture",
   url: "/mdmanufacturingplanoperationcodedatacapture",
-  component: OperationCustomDataCaptureComponent,
+  component: OperationCustomDataCaptureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

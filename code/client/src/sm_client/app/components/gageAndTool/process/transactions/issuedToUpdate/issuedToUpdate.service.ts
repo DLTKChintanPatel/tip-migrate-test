@@ -11,7 +11,7 @@ import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtM
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IssuedToUpdateService {

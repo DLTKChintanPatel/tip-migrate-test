@@ -34,7 +34,7 @@ import { MassUpdateWorkOrderModule } from "../mdRoutingOpStep/massUpdateWorkOrde
   }
 ]),
         MdRoutingRouteComponent
-    ],
+    ]
 })
 
 class MdRoutingRouteModule { }

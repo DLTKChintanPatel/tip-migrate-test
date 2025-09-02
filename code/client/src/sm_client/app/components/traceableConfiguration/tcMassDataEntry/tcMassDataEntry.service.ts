@@ -38,234 +38,234 @@ export class MassEntryDataService {
     getLowerLevelGridColumns ( lang: Map<string, string> , userCanEdit, domain ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcMassDataEntryGrid1',
-                "alignment":    'center',
-                "dataField":    'ulSerialNumber',
+				"id": 'tcMassDataEntryGrid1',
+                "alignment": 'center',
+                "dataField": 'ulSerialNumber',
                 "allowEditing": false,
-                "caption":     lang['UPPER_LEVEL_SERIAL_NUMBER']
+                "caption": lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
-				"id":	'tcMassDataEntryGrid2',
-                "alignment":    'center',
-                "dataField":    'llPartNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "caption":     lang['LOWER_LEVEL_PART_NUMBER']
+				"id": 'tcMassDataEntryGrid2',
+                "alignment": 'center',
+                "dataField": 'llPartNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowLowerConfigInsert == 'T';
+                "caption": lang['LOWER_LEVEL_PART_NUMBER']
             },
             {
-				"id":	'tcMassDataEntryGrid3',
-                "alignment":    'center',
-                "dataField":    'llSerialNumber',
+				"id": 'tcMassDataEntryGrid3',
+                "alignment": 'center',
+                "dataField": 'llSerialNumber',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_SERIAL_NUMBER'],
+                "caption": lang['LOWER_LEVEL_SERIAL_NUMBER'],
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
                 }
             },
             {
-				"id":	'tcMassDataEntryGrid4',
-                "alignment":    'center',
-                "dataField":    'llRefDesignator',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "caption":     lang['REFERENCE_DESIGNATOR']
+				"id": 'tcMassDataEntryGrid4',
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "caption": lang['REFERENCE_DESIGNATOR']
             },
             {
-				"id":	'tcMassDataEntryGrid5',
-                "alignment":    'center',
-                "dataField":    'llQuantity',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "caption":     lang['QUANTITY']
+				"id": 'tcMassDataEntryGrid5',
+                "alignment": 'center',
+                "dataField": 'llQuantity',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "caption": lang['QUANTITY']
             },
             {
-				"id":	'tcMassDataEntryGrid6',
-                "alignment":    'center',
-                "dataField":    'llDesignRevision',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":     lang['LOWER_LEVEL_DESIGN_REVISION']
+				"id": 'tcMassDataEntryGrid6',
+                "alignment": 'center',
+                "dataField": 'llDesignRevision',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowEditDesignRev == 'T';
+                "caption": lang['LOWER_LEVEL_DESIGN_REVISION']
             },
             {
-				"id":	'tcMassDataEntryGrid7',
-                "alignment":    'center',
-                "dataField":    'llPartRevision',
+				"id": 'tcMassDataEntryGrid7',
+                "alignment": 'center',
+                "dataField": 'llPartRevision',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_BUILD_REVISION']
+                "caption": lang['LOWER_LEVEL_BUILD_REVISION']
             },
             {
-				"id":	'tcMassDataEntryGrid8',
-                "alignment":    'center',
-                "dataField":    'allowRevDifference',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowEditRevDiffInConfig == 'T',
-                "caption":     lang['ALLOW_REVISION_DIFFERENCE'],
+				"id": 'tcMassDataEntryGrid8',
+                "alignment": 'center',
+                "dataField": 'allowRevDifference',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowEditRevDiffInConfig == 'T';
+                "caption": lang['ALLOW_REVISION_DIFFERENCE'],
                 "visible":      domain.snSetup.activateRevDeffCheck == 'T'
             },
             {
-				"id":	'tcMassDataEntryGrid9',
-                "alignment":    'center',
-                "dataField":    'lotCode',
+				"id": 'tcMassDataEntryGrid9',
+                "alignment": 'center',
+                "dataField": 'lotCode',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_LOT_CODE'],
+                "caption": lang['LOWER_LEVEL_LOT_CODE'],
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
                 }
             },
             {
-				"id":	'tcMassDataEntryGrid10',
-                "alignment":    'center',
-                "dataField":    'dateCode',
+				"id": 'tcMassDataEntryGrid10',
+                "alignment": 'center',
+                "dataField": 'dateCode',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_DATE_CODE'],
+                "caption": lang['LOWER_LEVEL_DATE_CODE'],
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
                 }
             },
             {
-				"id":	'tcMassDataEntryGrid11',
-                "alignment":    'center',
-                "dataField":    'heatCode',
+				"id": 'tcMassDataEntryGrid11',
+                "alignment": 'center',
+                "dataField": 'heatCode',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_HEAT_CODE'],
+                "caption": lang['LOWER_LEVEL_HEAT_CODE'],
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
                 }
             },
             {
-				"id":	'tcMassDataEntryGrid12',
-                "alignment":    'center',
-                "dataField":    'traceCode',
+				"id": 'tcMassDataEntryGrid12',
+                "alignment": 'center',
+                "dataField": 'traceCode',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_TRACE_CODE']
+                "caption": lang['LOWER_LEVEL_TRACE_CODE']
             },
             {
-				"id":	'tcMassDataEntryGrid13',
-                "alignment":    'center',
-                "dataField":    'receiverNumber',
+				"id": 'tcMassDataEntryGrid13',
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_RECEIVER_NUMBER']
+                "caption": lang['LOWER_LEVEL_RECEIVER_NUMBER']
             },
             {
-				"id":	'tcMassDataEntryGrid14',
-                "alignment":    'center',
-                "dataField":    'workOrder',
+				"id": 'tcMassDataEntryGrid14',
+                "alignment": 'center',
+                "dataField": 'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":     lang['LOWER_LEVEL_WORK_ORDER']
+                "caption": lang['LOWER_LEVEL_WORK_ORDER']
             },
             {
-				"id":	'tcMassDataEntryGrid15',
-                "alignment":    'center',
-                "dataField":    'traceBySerialNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_SERIAL_NUMBER']
+				"id": 'tcMassDataEntryGrid15',
+                "alignment": 'center',
+                "dataField": 'traceBySerialNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_SERIAL_NUMBER']
             },
             {
-				"id":	'tcMassDataEntryGrid16',
-                "alignment":    'center',
-                "dataField":    'traceByLotCode',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_LOT_CODE']
+				"id": 'tcMassDataEntryGrid16',
+                "alignment": 'center',
+                "dataField": 'traceByLotCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_LOT_CODE']
             },
             {
-				"id":	'tcMassDataEntryGrid17',
-                "alignment":    'center',
-                "dataField":    'traceByDateCode',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_DATE_CODE']
+				"id": 'tcMassDataEntryGrid17',
+                "alignment": 'center',
+                "dataField": 'traceByDateCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_DATE_CODE']
             },
             {
-				"id":	'tcMassDataEntryGrid18',
-                "alignment":    'center',
-                "dataField":    'traceByHeatCode',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_HEAT_CODE']
+				"id": 'tcMassDataEntryGrid18',
+                "alignment": 'center',
+                "dataField": 'traceByHeatCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_HEAT_CODE']
             },
             {
-				"id":	'tcMassDataEntryGrid19',
-                "alignment":    'center',
-                "dataField":    'traceByReceiverNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_RECEIVER_NUMBER']
+				"id": 'tcMassDataEntryGrid19',
+                "alignment": 'center',
+                "dataField": 'traceByReceiverNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_RECEIVER_NUMBER']
             },
             {
-				"id":	'tcMassDataEntryGrid20',
-                "alignment":    'center',
-                "dataField":    'traceByWorkOrder',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_WORK_ORDER']
+				"id": 'tcMassDataEntryGrid20',
+                "alignment": 'center',
+                "dataField": 'traceByWorkOrder',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_WORK_ORDER']
             },
             {
-				"id":	'tcMassDataEntryGrid21',
-                "alignment":    'center',
-                "dataField":    'traceByTraceCode',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_TRACE_CODE']
+				"id": 'tcMassDataEntryGrid21',
+                "alignment": 'center',
+                "dataField": 'traceByTraceCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_TRACE_CODE']
             },
             {
-				"id":	'tcMassDataEntryGrid22',
-                "alignment":    'center',
-                "dataField":    'traceByUid',
-                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":     lang['TRACE_BY_UID']
+				"id": 'tcMassDataEntryGrid22',
+                "alignment": 'center',
+                "dataField": 'traceByUid',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_UID']
             },
             {
-				"id":	'tcMassDataEntryGrid23',
-                "alignment":    'center',
-                "dataField":    'llUlsn',
+				"id": 'tcMassDataEntryGrid23',
+                "alignment": 'center',
+                "dataField": 'llUlsn',
                 "allowEditing": false,
-                "caption":     lang['LL_ULSN']
+                "caption": lang['LL_ULSN']
             },
             {
-				"id":	'tcMassDataEntryGrid24',
-                "alignment":    'center',
-                "dataField":    'llsn',
+				"id": 'tcMassDataEntryGrid24',
+                "alignment": 'center',
+                "dataField": 'llsn',
                 "allowEditing": false,
-                "caption":     lang['LLSN']
+                "caption": lang['LLSN']
             },
             {
-				"id":	'tcMassDataEntryGrid25',
-                "alignment":    'center',
-                "dataField":    'softwareRequired',
+				"id": 'tcMassDataEntryGrid25',
+                "alignment": 'center',
+                "dataField": 'softwareRequired',
                 "allowEditing": false,
-                "caption":     lang['SOFTWARE_REQUIRED']
+                "caption": lang['SOFTWARE_REQUIRED']
             },
             {
-				"id":	'tcMassDataEntryGrid26',
-                "alignment":    'center',
-                "dataField":    'softwareType',
+				"id": 'tcMassDataEntryGrid26',
+                "alignment": 'center',
+                "dataField": 'softwareType',
                 "allowEditing": false,
-                "caption":     lang['SOFTWARE_TYPE']
+                "caption": lang['SOFTWARE_TYPE']
             },
             {
-				"id":	'tcMassDataEntryGrid27',
-                "alignment":    'center',
-                "dataField":    'softwareCscName',
+				"id": 'tcMassDataEntryGrid27',
+                "alignment": 'center',
+                "dataField": 'softwareCscName',
                 "allowEditing": userCanEdit,
-                "caption":     lang['SOFTWARE_NAME']
+                "caption": lang['SOFTWARE_NAME']
             },
             {
-				"id":	'tcMassDataEntryGrid28',
-                "alignment":    'center',
-                "dataField":    'softwareVersion',
+				"id": 'tcMassDataEntryGrid28',
+                "alignment": 'center',
+                "dataField": 'softwareVersion',
                 "allowEditing": userCanEdit,
-                "caption":     lang['SOFTWARE_VERSION']
+                "caption": lang['SOFTWARE_VERSION']
             },
             {
-				"id":	'tcMassDataEntryGrid29',
-                "alignment":    'center',
-                "dataField":    'itemType',
+				"id": 'tcMassDataEntryGrid29',
+                "alignment": 'center',
+                "dataField": 'itemType',
                 "allowEditing": false,
-                "caption":     lang['ITEM_TYPE']
+                "caption": lang['ITEM_TYPE']
             },
             {
-				"id":	'tcMassDataEntryGrid30',
-                "alignment":    'center',
-                "dataField":    'ulRev',
+				"id": 'tcMassDataEntryGrid30',
+                "alignment": 'center',
+                "dataField": 'ulRev',
                 "allowEditing": false,
-                "caption":     lang['REVISION']
+                "caption": lang['REVISION']
             }
         ];
-        for(let i = 0, i < columns.length; i++) {
+        for (let i = 0; i < columns.length; i++) {
             columns[i]['visibleIndex'] = i + 1;
         }
         return columns;

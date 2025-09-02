@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         PlanningTypeFormView
-    ],
+    ]
 })
 class PlanningTypeFormViewModule { }
 

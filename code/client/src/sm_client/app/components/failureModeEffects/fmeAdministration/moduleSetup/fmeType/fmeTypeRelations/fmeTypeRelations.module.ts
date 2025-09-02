@@ -19,7 +19,7 @@ import { FmeTypeRelProcessReportModule } from './fmeTypeRelProcessReport/fmeType
         FmeTypeRelCaTypeModule,
         FmeTypeRelProcessReportModule,
         FmeTypeRelationsComponent
-    ],
+    ]
 })
 class FmeTypeRelationsModule { }
 export { FmeTypeRelationsModule };

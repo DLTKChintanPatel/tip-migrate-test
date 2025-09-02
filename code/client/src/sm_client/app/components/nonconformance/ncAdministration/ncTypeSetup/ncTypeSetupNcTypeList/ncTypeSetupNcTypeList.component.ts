@@ -33,7 +33,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService,
@@ -164,10 +164,10 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         gridConfig.toolbar = this.ncTypeGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push({
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":    this.vari[0].REFRESH,
-                "icon":    "refresh",
+                "hint": this.vari[0].REFRESH,
+                "icon": "refresh",
                 "onClick": () => {
                     this.getNcTypeList(true);
                 }
@@ -204,7 +204,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     getDispositionCodes() {
         if (this.domain.ncType && this.domain.ncType.typeCode) {
             let params = {
-                "ncType":       this.domain.ncType.typeCode,
+                "ncType": this.domain.ncType.typeCode,
                 "businessUnit": this.domain.ncType.businessUnit
             };
             return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params)).then(data =>{

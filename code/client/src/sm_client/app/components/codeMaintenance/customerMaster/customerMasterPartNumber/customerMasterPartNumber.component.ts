@@ -145,7 +145,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
                 let params : ItemMasterRequestDTO = {
                     "businessUnit": this.userData.businessUnit,
-                    "partNumber":   this.dispData.partNumber
+                    "partNumber": this.dispData.partNumber
                 };
                 let promise = this.getPart(params);
                 promise.subscribe( data => {
@@ -188,7 +188,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
             let params : ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.dispData.partNumber
+                "partNumber": this.dispData.partNumber
             };
             let promise = this.getPart(params);
             promise.subscribe( data => {
@@ -220,7 +220,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params : ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.dispData.partFamily
+                "partNumber": this.dispData.partFamily
             };
             let promise = this.getPart(params);
             promise.subscribe( data => {
@@ -293,8 +293,8 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     deleteRelation(): void {
         let params : CustomerMasterDeletePartNumberRelRequestDTO = {
             "gcustomerPartsPk": this.selectedPartNumber.gcustomerPartsPk,
-            "customerNumber":   this.selectedPartNumber.customerNumber,
-            "businessUnit":     this.selectedPartNumber.businessUnit
+            "customerNumber": this.selectedPartNumber.customerNumber,
+            "businessUnit": this.selectedPartNumber.businessUnit
         };
         this.customerMasterPartNumberService.deleteCustomerPartRel(params).subscribe(data => {
             if (data.message) {
@@ -360,7 +360,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 } else {
                     let params : ItemMasterRequestDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "partNumber":   this.dispData.partFamily
+                        "partNumber": this.dispData.partFamily
                     };
                     let promise = this.getPart(params);
                     promise.subscribe( data => {
@@ -423,7 +423,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     // start ser
                     let params1 : SerialNumberRangeRequestDTO = {
                         "startingSerial": this.dispData.startingSerialNumber,
-                        "serialPattern":  this.dispData.patternNumber
+                        "serialPattern": this.dispData.patternNumber
                     };
                     let p1 = this.customerMasterPartNumberService.getValidateSerialPattern(params1).subscribe(data =>{
                         if (data.message) {
@@ -442,7 +442,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     if (this.dispData.endingSerialNumber) {
                         let params2 : SerialNumberRangeRequestDTO = {
                             "startingSerial": this.dispData.endingSerialNumber,
-                            "serialPattern":  this.dispData.patternNumber
+                            "serialPattern": this.dispData.patternNumber
                         };
                         let p2 = this.customerMasterPartNumberService.getValidateSerialPattern(params2).subscribe(data =>{
                             if (data.message) {
@@ -462,7 +462,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     if (this.dispData.lastSerialNumberUsed) {
                         let params3 : SerialNumberRangeRequestDTO = {
                             "startingSerial": this.dispData.lastSerialNumberUsed,
-                            "serialPattern":  this.dispData.patternNumber
+                            "serialPattern": this.dispData.patternNumber
                         };
                         let p3 = this.customerMasterPartNumberService.getValidateSerialPattern(params3).subscribe(data =>{
                             if (data.message) {
@@ -497,24 +497,24 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     regexFromCommaList(str) {
         let slist = str.split(",");
         let pat = "";
-        for (let i = 0, i < slist.length; i++) {
+        for (let i = 0; i < slist.length; i++) {
             let t = "";
             slist[i] = slist[i].trim();
             switch (slist[i]) {
-                case '$':
-                case '*':
-                case '.':
-                case '+':
-                case '^':
-                case '?':
-                case '|':
-                case '\':
-                case '(':
-                case ')':
-                case '/':
+                case '$':;
+                case '*':;
+                case '.':;
+                case '+':;
+                case '^':;
+                case '?':;
+                case '|':;
+                case '\':;
+                case '(':;
+                case ')':;
+                case '/':;
                     t = '\' + slist[i];
                     break;
-                default:
+                default:;
                     t = slist[i];
                     break;
             }
@@ -673,7 +673,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.dataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -682,8 +682,8 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

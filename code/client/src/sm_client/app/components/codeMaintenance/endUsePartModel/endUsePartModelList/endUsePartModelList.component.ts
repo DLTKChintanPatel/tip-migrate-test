@@ -41,7 +41,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     endUsePartModelGridConfig: TipGridConfig<any>,
     endUsePartModelGridHelper: GridHelper,
     endUsePartModelGridDataSource: any,
-    massUpdateLoginIdFind : string,
+    massUpdateLoginIdFind !: string;
     modelNumbers: string[],
     massUpLoginIdFrm: string,
     massUpLoginIdTo: string;
@@ -159,11 +159,11 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         var dataGrid = this.domain.dataGrid.getGridInstance();
         this.modelNumbers = dataGrid.getSelectedRowsData().map(row => row.modelNumber);
         let params = {
-            "modelNumbers":       this.modelNumbers,
-            "loginIdFrm":         this.massUpLoginIdFrm,
-            "loginIdTo":          this.massUpLoginIdTo,
-            "businessUnit":       this.userData.businessUnit,
-            "markConfirmed":      markConfirmed,
+            "modelNumbers": this.modelNumbers,
+            "loginIdFrm": this.massUpLoginIdFrm,
+            "loginIdTo": this.massUpLoginIdTo,
+            "businessUnit": this.userData.businessUnit,
+            "markConfirmed": markConfirmed,
             "relationsToBeSaved": recordsToBeSaved
         };
         this.endUsePartModelListService.massUpdateEndUsePartModelLoginIdRel(params).subscribe(data => {

@@ -13,28 +13,28 @@ import {
 const SC = new WeakMap();
 export  type InternalCustSerialNumRelDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCustSerialNumRelDomainEventTypes, any> implements DomainInterface {
 
-    createNewDisable:boolean,
-    deleteDisable:boolean,
-    dataChanged:boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    dataChanged: boolean,
     saveDataDisable: boolean,
     newQueryExecuted: boolean,
     currentRecordIndex: number,
     snPwadmin: SnPwadmin,
     queryObject: any,
-    accessType:string,
+    accessType: string,
     internalCustSerialNumRelGridData: InternalCustSerialNumRelQueryResponseObj[],
-    currentInternalCustSerialNumRelRecordIndex:number,
+    currentInternalCustSerialNumRelRecordIndex: number,
     selectedListRow: InternalCustSerialNumRelQueryResponseObj,
     currentGridResults: InternalCustSerialNumRelQueryResponseObj[],
     originalRecord: InternalCustSerialNumRelQueryResponseObj,
     manufacturerDisabled: boolean,
     partFamilyDisabled: boolean,
     supplierSiteCodeDisabled: boolean,
-    partNumberDisabled: boolean
+    partNumberDisabled: boolean,
     currentSelectedRecord: InternalCustSerialNumRelQueryResponseObj,
     gridSettings: any,
     allAttachmentBarSettings: TipAttachmentSettings[],

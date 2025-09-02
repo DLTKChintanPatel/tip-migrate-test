@@ -8,7 +8,7 @@ import { CaClosureComponent } from "./caClosure.component";
 
   name: "app.correctiveaction.caclosure",
   url: "/caclosure",
-  component: CaClosureComponent,
+  component: CaClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

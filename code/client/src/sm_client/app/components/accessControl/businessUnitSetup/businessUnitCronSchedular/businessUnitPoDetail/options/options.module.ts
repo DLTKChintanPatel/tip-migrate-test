@@ -26,7 +26,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
   }
 ]),
         OptionsComponent
-    ],
+    ]
 })
 
 export class OptionsModule {};

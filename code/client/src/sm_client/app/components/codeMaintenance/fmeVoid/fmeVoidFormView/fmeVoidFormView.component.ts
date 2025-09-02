@@ -80,7 +80,7 @@ export class FmeVoidFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -89,8 +89,8 @@ export class FmeVoidFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -124,143 +124,143 @@ export class FmeVoidFormView extends BaseComponentController {
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "fmeNumber",
-                "elementType":    "input",
+                "id": "fmeNumber",
+                "elementType": "input",
                 "displayLabelID": "FME_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "fmenumber",
-                "helpdoc_key":    "FME_NUMBER"
+                "maxlength": 10,
+                "bindValue": "fmenumber",
+                "helpdoc_key": "FME_NUMBER"
             },
             {
-                "id":             "fmeType",
-                "elementType":    "input",
+                "id": "fmeType",
+                "elementType": "input",
                 "displayLabelID": "FME_TYPE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "fmeType",
+                "maxlength": 10,
+                "bindValue": "fmeType",
                 // "helpdoc_key":    "FME_TYPE"
             },
             {
-                "id":             "fmeStatus",
-                "elementType":    "input",
+                "id": "fmeStatus",
+                "elementType": "input",
                 "displayLabelID": "FME_STATUS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "fmeStatus",
+                "maxlength": 3,
+                "bindValue": "fmeStatus",
                 // "helpdoc_key":    "FME_STATUS"
             },
             {
-                "id":             "fmePn",
-                "elementType":    "input",
+                "id": "fmePn",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      50,
-                "bindValue":      "fmePn",
-                "helpdoc_key":    "PART_NUMBER"
+                "maxlength": 50,
+                "bindValue": "fmePn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "fmePo",
-                "elementType":    "input",
+                "id": "fmePo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "fmePo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "fmePo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "fmeSummary",
-                "elementType":    "input",
+                "id": "fmeSummary",
+                "elementType": "input",
                 "displayLabelID": "SUMMARY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      255,
-                "bindValue":      "fmeSummary",
-                "helpdoc_key":    "SUMMARY"
+                "maxlength": 255,
+                "bindValue": "fmeSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":             "fmeWhoResp",
-                "elementType":    "input",
+                "id": "fmeWhoResp",
+                "elementType": "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "fmeWhoResp",
-                "helpdoc_key":    "ASSIGNED_TO"
+                "maxlength": 10,
+                "bindValue": "fmeWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "whoModified",
-                "elementType":    "input",
+                "id": "whoModified",
+                "elementType": "input",
                 "displayLabelID": "REVISED_BY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "whoModified",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "maxlength": 10,
+                "bindValue": "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "dateModified",
-                "elementType":    "input",
+                "id": "dateModified",
+                "elementType": "input",
                 "displayLabelID": "DATE_REVISED",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "businessUnit",
-                "helpdoc_key":    "BUSINESS_UNIT"
+                "maxlength": 3,
+                "bindValue": "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }
@@ -277,15 +277,15 @@ export class FmeVoidFormView extends BaseComponentController {
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "FME",
+            "isViewOnly": false,
+            "moduleType": "FME",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }

@@ -125,8 +125,8 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -232,7 +232,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
 
     isNewCountryCodeAlreadyExists(newCountryCode: string) {
         let exists = false;
-        for (let j = 0, j < this.countryCodeRelationList.length; j++) {
+        for (let j = 0; j < this.countryCodeRelationList.length; j++) {
             exists = this.countryCodeRelationList[j].countryCode == newCountryCode;
             if (exists) {
                 break;
@@ -243,24 +243,24 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
 
     updateRelationList(recordsToSave: CountryCodeFindFormEvent) {
         let duplicateList = [];
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].countryCode) {
                 let row: AcExportLicenseDetailDTO = {
                     "acExportLicenseDetailPk": 0,
-                    "detailElsn":              0,
-                    "elsn":                    this.domain.currentSelectedRecord.elsn,
-                    "revision":                0,
-                    "recordType":              "C",
-                    "partNumber":              null,
-                    "partType":                null,
-                    "loginid":                 "",
-                    "permission":              "T",
-                    "countryCode":             recordsToSave[i].countryCode,
-                    "countryName":             recordsToSave[i].countryName,
-                    "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified":            null,
-                    "whoModified":             this.userData.loginId,
-                    // "isUpdated":               "T",
+                    "detailElsn": 0,
+                    "elsn": this.domain.currentSelectedRecord.elsn,
+                    "revision": 0,
+                    "recordType": "C",
+                    "partNumber": null,
+                    "partType": null,
+                    "loginid": "",
+                    "permission": "T",
+                    "countryCode": recordsToSave[i].countryCode,
+                    "countryName": recordsToSave[i].countryName,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "dateModified": null,
+                    "whoModified": this.userData.loginId,
+                    // "isUpdated":               "T"
                 };
                 if (!this.isNewCountryCodeAlreadyExists(recordsToSave[i].countryCode)) {
                     this.countryCodeRelationList.push(row);
@@ -290,7 +290,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
-            for (let i = 0,i < this.countryCodeRelationList.length;i++) {
+            for (let i = 0; i < this.countryCodeRelationList.length; i++) {
                 if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode && !alreadyAdded.get(this.countryCodeRelationList[i].countryCode)) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
                     alreadyAdded.set(this.countryCodeRelationList[i].countryCode, true);

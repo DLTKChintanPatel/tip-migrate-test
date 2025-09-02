@@ -71,7 +71,7 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "actionCode":   this.domain.currentSelectedRecord.actionCode
+            "actionCode": this.domain.currentSelectedRecord.actionCode
         };
 
         this.actionService.deleteOrReactivateActionCode(params).subscribe(data => {

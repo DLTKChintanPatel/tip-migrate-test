@@ -12,12 +12,12 @@ export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean,
-    queryData:  Query,
+    queryData: Query,
     userData: Query,
     originalGridData: (GCategory) [],
     currentMDCategoryCodeGridResults: (GCategory) [],

@@ -132,10 +132,10 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
             return;
         }
         let params: PartGroupUpdateRequestDTO = {
-            "isNew":           this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "partGroupRecord": this.record,
-            "businessUnit":    this.userData.businessUnit,
-            "reactivating":    false
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": false
         };
 
         this.partGroupFormViewService.saveUpdatePartGroup( params ).subscribe( data => {
@@ -170,7 +170,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -179,8 +179,8 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

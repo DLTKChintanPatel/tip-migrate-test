@@ -27,7 +27,7 @@ export class RiClauseIdList extends BaseComponentController implements OnInit, O
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riClauseIdListService: RiClauseIdListService,
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, 
+        clauseToCommonCritDomain: ClauseToCommonCritDomain,
         tipSharedService: TipSharedService) {
         super("riClauseIdList", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
 

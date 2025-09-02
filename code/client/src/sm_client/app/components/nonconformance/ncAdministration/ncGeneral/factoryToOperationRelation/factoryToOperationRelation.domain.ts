@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FactoryToOperationRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FactoryToOperationRelationDomain extends EventQueueService<FactoryToOperationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToOperationRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     currentSelectedRecord: NcGeneralFactoryDataDTO,
     originalGridData: (NcGeneralFactoryDataDTO) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -46,19 +46,19 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     setCustomTabSettings() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "list",
+                "title": "LIST"
             },
             {
-                "name":     "operationCode",
-                "url":      "operationcode",
-                "title":    "OPERATION_CODE_REL"
+                "name": "operationCode",
+                "url": "operationcode",
+                "title": "OPERATION_CODE_REL"
             }
         ]
     }
@@ -185,11 +185,11 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

@@ -8,7 +8,7 @@ import { NcCauseCorrectiveActionComponent } from "../../../nonconformance/ncCaus
 
   name: 'app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction',
   url:  '/sfenccausecorrectiveaction',
-  component: NcCauseCorrectiveActionComponent,
+  component: NcCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -25,12 +25,12 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
     ]
 })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
-    domain : TitleOccupationDomain,
-    angularDataService : AngularDataService,
-    titleOccupationService : TitleOccupationService,
-    vari : any[],
-    messageDialogBoxService : MessageDialogBoxService,
-    navigationService : NavigationService,
+    domain !: TitleOccupationDomain;
+    angularDataService !: AngularDataService;
+    titleOccupationService !: TitleOccupationService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
+    navigationService !: NavigationService;
     readOnly: boolean;
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
@@ -117,10 +117,10 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
         let record = this.domain.currentSelectedTitleOccupationRecord;
         let params: SaveOrUpdateTitleOccupationRequestDTO = {
             "acPersonnelTitlePk": record.acPersonnelTitlePk,
-            "personnelTitle":     record.personnelTitle,
+            "personnelTitle": record.personnelTitle,
             "personnelTitleDesc": record.personnelTitleDesc,
-            "rStatus":            rStatus,
-            "reactivate":         false
+            "rStatus": rStatus,
+            "reactivate": false
         };
         this.titleOccupationService.saveOrUpdateTitleOccupationData(params).subscribe(data => {
             if (data.message) {
@@ -175,9 +175,9 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     reactivateRecord(record, rStatus) {
         let params: SaveOrUpdateTitleOccupationRequestDTO = {
             "acPersonnelTitlePk": record.acPersonnelTitlePk,
-            "personnelTitle":     record.personnelTitle,
+            "personnelTitle": record.personnelTitle,
             "personnelTitleDesc": record.personnelTitleDesc,
-            "rStatus":            rStatus,
+            "rStatus": rStatus,
             "reactivate":         rStatus == "A"
         };
         this.titleOccupationService.saveOrUpdateTitleOccupationData(params).subscribe(data => {

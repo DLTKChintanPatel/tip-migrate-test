@@ -73,7 +73,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     defaultUiFields: Function,
     getUILayoutView: Function,
     initUISortingOptions: Function,
-    setRIResultScreenViewOnly: Function; //setScreenViewOnly
+    setRIResultScreenViewOnly: Function; //setScreenViewOnly;
     initializeFaiCompleteGrid: Function;
     @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
@@ -86,10 +86,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
     editAccessBasedOnModuleSetup: boolean,
     fieldReadOnly: boolean,
-    inspectedQuantityView: TipQaUiElement[] = [],
-    quantityView: TipQaUiElement[] = [],
-    RIDrawerView: TipQaUiElement[] = [],
-    criticalView: TipQaUiElement[] = [],
+    inspectedQuantityView: TipQaUiElement[] = [];
+    quantityView: TipQaUiElement[] = [];
+    RIDrawerView: TipQaUiElement[] = [];
+    criticalView: TipQaUiElement[] = [];
     inspectorsRemarksSettings: TipAttachmentSettings,
     faiScopeSettings: TipAttachmentSettings,
     riFirstArticle: RiFirstArticle = {};
@@ -142,20 +142,20 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.previousQuantity = {};
         this.inventoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
-            "id":   'D',
+            "id": 'D',
             "name": this.vari[0].DETAIL
         }, {
-            "id":   'A',
+            "id": 'A',
             "name": this.vari[0].ASSEMBLY
         } ];
         this.faiFaiTypes = [ {
-            "id":   '',
+            "id": '',
             "name": ''
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].PARTIAL
         }, {
-            "id":   'F',
+            "id": 'F',
             "name": this.vari[0].FULL
         } ];
         this.acceptingRiTransactPkList = [];
@@ -277,9 +277,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     loadRiCritRequiredToolsValidationData() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
+                "risn": this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit,
-                "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
+                "inspOrigin": this.domain.currentSelectedRI.inspOrigin
             };
             this.angularDataService.getRiCritRequiredToolsValidationData(params).pipe(map(response => response.body)).subscribe(result => {
                 let data = result,
@@ -349,10 +349,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return new Promise((resolve, reject) => {
                 this.loadCustomElements(this.fieldReadOnly).then(() => {
                     let params = {
-                        "loginId":      this.userData.loginId,
-                        "screenName":   this.name,
-                        "typeCode":     'RI',
-                        "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+                        "loginId": this.userData.loginId,
+                        "screenName": this.name,
+                        "typeCode": 'RI',
+                        "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
                         "businessUnit": this.userData.businessUnit
                     };
                     super.loadUILayout(params).then(result => {
@@ -400,26 +400,26 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     getRIResultAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.fieldReadOnly,
-            "moduleType":          "RI",
+            "isViewOnly": this.fieldReadOnly,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
+            "viewingDoc": false
         };
         this.faiScopeSettings = {
-            "isViewOnly":          this.fieldReadOnly,
-            "moduleType":          "RI",
+            "isViewOnly": this.fieldReadOnly,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
     }
@@ -445,9 +445,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return new Promise((res, rej) => {
             if (this.userData) {
                 let riMemoTextRequestDTO = {
-                    "moduleType":   "RI",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
@@ -497,11 +497,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     defaultFaiRecord () {
         let dfltFaiRecord: RiFirstArticle = {
             "businessUnit": this.userData.businessUnit,
-            "risn":         this.domain.currentSelectedRI.risn,
-            "partNumber":   this.domain.currentSelectedRI.partNumber,
+            "risn": this.domain.currentSelectedRI.risn,
+            "partNumber": this.domain.currentSelectedRI.partNumber,
             "partRevision": this.domain.currentSelectedRI.partRevision,
-            "vnumber":      this.domain.currentSelectedRI.supplier,
-            "siteCode":     this.domain.currentSelectedRI.siteCode,
+            "vnumber": this.domain.currentSelectedRI.supplier,
+            "siteCode": this.domain.currentSelectedRI.siteCode,
             "manufacturer": this.domain.currentSelectedRI.manufacturer
         };
         return dfltFaiRecord;
@@ -509,8 +509,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     openFaiCompletion() {
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
-            "businessUnit": this.userData.businessUnit,
+            "risn": this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit
         };
         this.receivingInspectionService.riGetRiFirstArticle(params).subscribe(data => {
             if (data.message) {
@@ -589,8 +589,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum
         };
         this.getTcmInventoryListForRiTransacts(params).then( data => {
             if (data.message) {
@@ -711,7 +711,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     normalizeAllReqAsset(critRequiredToolsData) {
         if (critRequiredToolsData != null) {
             critRequiredToolsData.forEach(item => {
-                item.req_satisfied = false,
+                item.req_satisfied = false
             });
         }
     }
@@ -800,7 +800,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     initializeSpcSession(result) {
         return new Promise((resolve, reject) => {
             let spcCriteriaParams = {
-                "critSn":       result.spcCritSn,
+                "critSn": result.spcCritSn,
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
             };
             // this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).subscribe(spcCriteriaData => {
@@ -810,15 +810,15 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     "spcSession": {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
                         "operationCode": "FROM RI",
-                        "partNumber":    this.domain.riIdentRec.riRecord.partNumber,
-                        "partRevision":  this.domain.riIdentRec.riRecord.partRevision,
-                        "machine":       'FROMRI',
-                        "businessUnit":  this.domain.riIdentRec.riRecord.businessUnit,
-                        "modLinkSn":     this.domain.riIdentRec.riRecord.risn,
-                        "modLinkFrom":   'RI'
+                        "partNumber": this.domain.riIdentRec.riRecord.partNumber,
+                        "partRevision": this.domain.riIdentRec.riRecord.partRevision,
+                        "machine": 'FROMRI',
+                        "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
+                        "modLinkSn": this.domain.riIdentRec.riRecord.risn,
+                        "modLinkFrom": 'RI'
                     },
                     "businessUnit": this.userData.businessUnit,
-                    "isNew":        true
+                    "isNew": true
                 };
                 this.receivingInspectionService.saveOrUpdateSpcSession(params).subscribe(data => {
                     if (data.message) {
@@ -834,10 +834,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     actuallySubmitSpcData(critSn, sessionSn, measures) {
         return new Promise((resolve, reject) => {
             let params = {
-                "sessionSn":    sessionSn,
-                "critSn":       critSn,
-                "measures":     measures,
-                "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
+                "sessionSn": sessionSn,
+                "critSn": critSn,
+                "measures": measures,
+                "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
             };
             this.receivingInspectionService.registerSpcNumResults(params).subscribe(data => {
                 if (data.message) {
@@ -879,7 +879,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                     let rulesViolatedText = rulesViolated.join(', ');
                                     if (this.spcSetup.sendRiViolationEmail === 'T' && this.spcSetup.riEmailRecipient) {
                                         let params_ = {
-                                            "loginid":      this.spcSetup.riEmailRecipient,
+                                            "loginid": this.spcSetup.riEmailRecipient,
                                             "businessUnit": this.userData.businessUnit
                                         };
                                         this.angularDataService.getLoginIdQueryResult(params_).pipe(map(response => response.body)).subscribe(data_ => {
@@ -974,7 +974,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         if (this.domain.RICriteriaListData) {
             let faiCompleteStatus = true;
-            for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
+            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.RICriteriaListData[i].faiComplete == "F") {
                     faiCompleteStatus = false;
                     break;
@@ -1013,10 +1013,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         if (this.riFirstArticle.vnumber) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.riFirstArticle.vnumber
+                "supplier": this.riFirstArticle.vnumber
             };
             this.receivingInspectionService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.initializeFaiCompletionContinue();
             });
         } else {
@@ -1061,8 +1061,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     getLinkedNCCount (): Promise<void> {
         let params: GetTotalNcQtyForLinkedNCRequestDTO = {
-            "modLinkFrom":  "RI",
-            "modLinkSN":    this.domain.currentSelectedRI.risn,
+            "modLinkFrom": "RI",
+            "modLinkSN": this.domain.currentSelectedRI.risn,
             "businessUnit": this.domain.currentSelectedRI.businessUnit
         };
         return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
@@ -1101,13 +1101,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         self.faiSave = fai ? true : false;
         let params: RiResultSaveRequestDTO = {
-            "risn":                 lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.risn),
-            "businessUnit":         lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.businessUnit),
-            "riRecord":             lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord),
+            "risn": lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.risn),
+            "businessUnit": lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.businessUnit),
+            "riRecord": lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         lodash.cloneDeep(self.convertDateForRiTransactRecord(self.domain.currentRITraceableResultList)),
+            "transactList": lodash.cloneDeep(self.convertDateForRiTransactRecord(self.domain.currentRITraceableResultList)),
             "userAcceptedWarnings": lodash.cloneDeep(self.resultAcceptedWarnings),
-            "approvalToggle":       approvalToggle ? true : false
+            "approvalToggle": approvalToggle ? true : false
         };
         // self.resultAcceptedWarnings = [];
         if ((self.isInspectionComplete || fai) && !approvalToggle) {
@@ -1362,19 +1362,19 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let RICriteriaListData = lodash.cloneDeep(this.domain.actualCriteriaGridData);
 
         let saveInspectionRowRequestDTO: any = {
-            "risn":                 this.domain.riIdentRec.riRecord.risn,
-            "businessUnit":         this.domain.riIdentRec.riRecord.businessUnit,
-            "riCriteriaRecords":    [],
+            "risn": this.domain.riIdentRec.riRecord.risn,
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
+            "riCriteriaRecords": [],
             "userAcceptedWarnings": []
         };
         let saveChecks = {
-            "isNewCriteriaRow":             false,
-            "isNewMeasurement":             false,
-            "isTextRevised":                false,
-            "isBlankInstRevised":           false,
+            "isNewCriteriaRow": false,
+            "isNewMeasurement": false,
+            "isTextRevised": false,
+            "isBlankInstRevised": false,
             "isSuppressedCriteriaClearing": false
         };
-        for (let i = 0, i < rowData.length; i++) {
+        for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 if (!rowData[i].isNewCriteriaRow) {
                     rowData[i].isNewCriteriaRow = false;
@@ -1393,7 +1393,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 }
             }
         }
-        for (let i = 0, i < rowData.length; i++) {
+        for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
                 
@@ -1406,8 +1406,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (!result.message) {
                 if (rowData) {
                     if (lodash.isArray(result.riCriteriaRecords)) {
-                        for (let i = 0, i < result.riCriteriaRecords.length; i++) {
-                            for (let j = 0, j < RICriteriaListData.length; j++) {
+                        for (let i = 0; i < result.riCriteriaRecords.length; i++) {
+                            for (let j = 0; j < RICriteriaListData.length; j++) {
                                 if (result.riCriteriaRecords[i].numResultSn) {
                                     if (RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
                                         RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
@@ -1432,7 +1432,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     loadCriteriaData(): Promise<void>{
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "risn":         this.domain.currentSelectedRI.risn
+            "risn": this.domain.currentSelectedRI.risn
         };
         return firstValueFrom(this.receivingInspectionService.getRiCriteriaList(params)).then(data => {
             // TODO: Fix hlog usage - $log.info("getRiCriteriaList result: ", data);
@@ -1542,27 +1542,27 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang["CRITERIA_CODE"]
+                "caption": lang["CRITERIA_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNum',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'passQty',
-                "caption":   lang["PASS_QUANTITY"]
+                "caption": lang["PASS_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'failQty',
-                "caption":   lang["FAIL_QUANTITY"]
+                "caption": lang["FAIL_QUANTITY"]
             }
         ];
         return columns;
@@ -1667,13 +1667,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.vari[0].MAX_FOR_CRITERIA_COLUMN + colon + criterion.specMax + "</p>\n";
 
             var sameCriteriaRows = this.selectedFailedCriteria.filter( c => {
-                return c.critCode === criterion.critCode && c.critSN === criterion.critSN && c.critType === criterion.critType,
+                return c.critCode === criterion.critCode && c.critSN === criterion.critSN && c.critType === criterion.critType
             });
 
             sameCriteriaRows.forEach(row => {
                 text += "<p>" + this.vari[0].SN_ + colon +
                         (!row.serialNum || row.serialNum.length == 0 ?
-                            "<blank>" : row.serialNum) + separator +
+                            "<blank>" !: row.serialNum) + separator +;
                         this.vari[0].PIECE + colon + row.piece + separator +
                         this.vari[0].VARIABLE_SLASH_ACTUAL + colon + row.measure + "</p>\n";
             });
@@ -1687,35 +1687,35 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
         criteriaList.forEach(criterion => {           
-            let attachListToCombine: AttachmentRequestDTO[] = [],
+            let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
-                    businessUnit:   criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
-                    moduleType:     "RI"
+                    attachmentGrp: criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
+                    businessUnit: criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
+                    moduleType: "RI"
                 };
                 attachListToCombine.push(attachment);
             }
             if(this.domain.riSetup.critRmrkToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
-                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
-                    moduleType:     "RI"
+                    attachmentGrp: criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType: "RI"
                 }
                 attachListToCombine.push(attachment);
             }
             if(!listNullOrEmpty(attachListToCombine)) {
                 let list: CombineAttachmentRequestDTO = {
                     attachListToCombine: attachListToCombine,
-                    destBusinessUnit:    criterion.businessUnit,
-                    destModuleType:      "NC"
+                    destBusinessUnit: criterion.businessUnit,
+                    destModuleType: "NC"
                 }
                 allAttachListToCombine.push(list);
             }
         });
         if(allAttachListToCombine.length > 0) {
             let params: AllCombineAttachmentRequestDTO = {
-                allAttachListToCombine: allAttachListToCombine,
+                allAttachListToCombine: allAttachListToCombine
             }
             const data = await firstValueFrom(this.receivingInspectionService.getCombinedAttachmentGrp(params));
             if(!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -1723,7 +1723,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 let combinedAttachGrpList = data.combinedAttachmentGrpList;
-                for ( let i = 0, i < criteriaList.length; i++) {
+                for (let i = 0; i < criteriaList.length; i++) {
                     listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
                 }
             }
@@ -1742,11 +1742,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return;
         }
 
-        for (let i = 0, i < uniqueCriterias.length; i++) {
+        for (let i = 0; i < uniqueCriterias.length; i++) {
             evaluations.push({
-                "letter":     this.getLetterFromNumber(i),
+                "letter": this.getLetterFromNumber(i),
                 "defectCode": uniqueCriterias[i].defectCode,
-                "ncDesc":     this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i]),
+                "ncDesc": this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i])
             });
         }
 
@@ -1757,37 +1757,37 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         riRecord.qtyMrb = qtyMrb;
         let propertyMap: Map<string, string>; 
         let objMap = {
-            "ncRecNum":             "receiverNum",
-            "ncPn":                 "partNumber",
-            "ncPnRev":              "partRevision",
-            "ncSupplier":           "supplier",
-            "siteCode":             "siteCode",
-            "workOrder":            "workOrder",
-            "ncContract":           "contract",
+            "ncRecNum": "receiverNum",
+            "ncPn": "partNumber",
+            "ncPnRev": "partRevision",
+            "ncSupplier": "supplier",
+            "siteCode": "siteCode",
+            "workOrder": "workOrder",
+            "ncContract": "contract",
             // ncModelNumber: "productModelNum",
-            "ncProject":            "wdsProject",
-            "ncLocation":           "location",
-            "ncFactoryCode":        "factoryCode",
-            "ncProgramCode":        "programCode",
-            "ncPo":                 "poNumber",
-            "ncLn":                 "lineNumber",
-            "ncSupPn":              "supplierPartNumber",
-            "mfgPartNumber":        "mfgPartNumber",
-            "lotNumber":            "lotNumber",
-            "modLinkSn":            "risn",
+            "ncProject": "wdsProject",
+            "ncLocation": "location",
+            "ncFactoryCode": "factoryCode",
+            "ncProgramCode": "programCode",
+            "ncPo": "poNumber",
+            "ncLn": "lineNumber",
+            "ncSupPn": "supplierPartNumber",
+            "mfgPartNumber": "mfgPartNumber",
+            "lotNumber": "lotNumber",
+            "modLinkSn": "risn",
             // productGroup: "productGroup",
             // productSubgroup: "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "salesOrderNumber",
+            "customerNumber": "customerNumber",
+            "salesOrderNumber": "salesOrderNumber",
             "salesOrderLineNumber": "salesOrderLineNumber",
             // workSupervisor: "workSupervisor",
-            "ncLotQty":             "lotQty",
-            "ncQtyNc":              "qtyMrb",
-            "ncQtyInsp":            "qtyInsp",
-            "releaseNum":           "releaseNum",
-            "ncPartCriticality":    "partCriticalityCode",
-            "ncPriority":           "inspPriority",
-            "ncBuyer":              "partBuyer"
+            "ncLotQty": "lotQty",
+            "ncQtyNc": "qtyMrb",
+            "ncQtyInsp": "qtyInsp",
+            "releaseNum": "releaseNum",
+            "ncPartCriticality": "partCriticalityCode",
+            "ncPriority": "inspPriority",
+            "ncBuyer": "partBuyer"
         };
         propertyMap = new Map();
         for (const [key, value] of Object.entries(objMap)) {
@@ -1796,28 +1796,28 @@ export class RIResultController extends ReceivingInspectionCommonController impl
           
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params: LinkedNcCreationParams = {
-            "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
-            "parentLines":       evaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-            "propertyMap":       propertyMap,      //Map which map properties of two module
-            "currentModule":     'RI',           //Module in which you are currently in
-            "letterFieldName":   'letter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
+            "parentRecord": riRecord,     //Object from where you want to copy data to NC identification,
+            "parentLines": evaluations,       //Object(s) from where you want to copy data to NC Discrepancy,
+            "propertyMap": propertyMap,      //Map which map properties of two module,
+            "currentModule": 'RI',           //Module in which you are currently in,
+            "letterFieldName": 'letter',    //Filled name of letter eg: ncLetter, chLetter,
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false,
             "defaultLine":       evaluations[0];     //allowLetterSelect is false than set the current line as default line
             "serialList":        mrbSerials && mrbSerials.length > 0 ? mrbSerials.map(assign => {
                 let assignNew = lodash.cloneDeep(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
-            }) : null,
-            "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                this.isSerialControlled(mrbSerials),
-            "lotControlled":               this.isLotControlled(mrbSerials),
+            }) !: null;
+            "ncDataField": 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList,
+            "isSerialized": this.isSerialControlled(mrbSerials),
+            "lotControlled": this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
-            "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "transactionList":             this.getSelectedMrbSerials(),
-            "moduleFk":                    1,
-            "moduleRev":                   this.domain.riSetup.risetupSn,
-            "moduleName":                  "RI",
-            "moduleSn":                    this.domain.riSetup.risetupSn,
-            "screenNameforCustomData":     "receivingInspectionIdentification",
-            "inspOrigin":                   riRecord.inspOrigin
+            "selectedFailedCriteria": this.selectedFailedCriteria,
+            "transactionList": this.getSelectedMrbSerials(),
+            "moduleFk": 1,
+            "moduleRev": this.domain.riSetup.risetupSn,
+            "moduleName": "RI",
+            "moduleSn": this.domain.riSetup.risetupSn,
+            "screenNameforCustomData": "receivingInspectionIdentification",
+            "inspOrigin": riRecord.inspOrigin
         };
 
         this.linkedNcCreationPrompt.loadComponent().then(element => {
@@ -1855,7 +1855,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             criteriaList.forEach( row => {
                 var crit = {
                     "critCode": row.critCode,
-                    "critSN":   row.critSN,
+                    "critSN": row.critSN,
                     "critType": row.critType
                 },
                 var diff = !lodash.isEqual( crit, prevCrit );
@@ -1922,9 +1922,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     openStandardRemarks() {
         this.memoTextFindForm.loadComponent().then(element => {
             const copyToAttachmentDTO: AttachmentRequestDTO = {
-                "moduleType":    this.inspectorsRemarksSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+                "moduleType": this.inspectorsRemarksSettings.moduleType,
+                "rStatus": "A",
+                "businessUnit": this.inspectorsRemarksSettings.businessUnit,
                 "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
             },
             element.showFindForm(false, true, copyToAttachmentDTO);
@@ -1987,11 +1987,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     openZoomMemo( ) {
         this.inspectorRemarkElement = {
-            "id":            "resultText",
-            "isReadOnly":    this.fieldReadOnly,
-            "dataSource":    this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":     'resultText',
-            "ngChangeEvent": this.inspectorRemarksTextEdit.bind(this),
+            "id": "resultText",
+            "isReadOnly": this.fieldReadOnly,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": 'resultText',
+            "ngChangeEvent": this.inspectorRemarksTextEdit.bind(this)
         };
 
         this.zoomElement = this.inspectorRemarkElement;
@@ -2041,10 +2041,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     'RI',
-            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": 'RI',
+            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -2063,7 +2063,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let specificCriteriaList = this.riCriteriaRecordList;
         let failedcriteriaCodes = [];
 
-        for (var i = 0, i < specificCriteriaList.length; i++) {
+        for (var i = 0; i < specificCriteriaList.length; i++) {
             if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.domain.riIdentRec.riRecord.lotQty) {
                 failedcriteriaCodes = specificCriteriaList[i].critCode;
             }

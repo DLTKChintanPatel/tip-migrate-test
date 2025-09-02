@@ -8,7 +8,7 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RISerialNumberService {
     constructor(public angularDataService: AngularDataService) {}

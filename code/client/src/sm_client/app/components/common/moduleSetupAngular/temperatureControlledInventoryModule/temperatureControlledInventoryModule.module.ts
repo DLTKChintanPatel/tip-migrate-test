@@ -13,7 +13,7 @@ import { TemperatureControlledInventoryModuleComponent  } from './temperatureCon
     ],
     exports: [
         TemperatureControlledInventoryModuleComponent
-    ],
+    ]
 })
 class TemperatureControlledInventoryModuleModule { }
 export {TemperatureControlledInventoryModuleModule }

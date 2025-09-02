@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSkillsToEmp, TmEscalationDomainEventTypes> {
     currentRecordIndex: number,
@@ -163,11 +163,11 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

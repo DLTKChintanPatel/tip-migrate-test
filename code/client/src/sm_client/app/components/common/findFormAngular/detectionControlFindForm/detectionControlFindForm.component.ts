@@ -28,7 +28,7 @@ import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain
 export class DetectionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FmeDetectionControl[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: DetectionControlFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<FmeDetectionControl> = {};
@@ -49,14 +49,14 @@ export class DetectionControlFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "detectionControlFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getDetectionControlListGridColumns(), 
                 this.multiSelect, 
                 this.detectionControlGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,12 +65,12 @@ export class DetectionControlFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'detectionControl',
-                "caption":   this.lang.DETECTION_CONTROL
+                "caption": this.lang.DETECTION_CONTROL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,8 +84,8 @@ export class DetectionControlFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params = {
             "detectionControl": this.findFormData.detectionControl,
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getDetectionControlList(params).subscribe(data =>{

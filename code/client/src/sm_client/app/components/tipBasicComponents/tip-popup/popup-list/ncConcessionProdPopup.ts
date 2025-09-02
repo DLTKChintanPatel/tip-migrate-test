@@ -25,7 +25,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "applicationForConProdPermitlabel",
@@ -126,7 +126,7 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
 
     let elements : TipQaUiElement[] = [];
 
-    for(let i = 0, i < labels1.length; i++ ) {
+    for (let i = 0; i < labels1.length; i++) {
         let obj: TipQaUiElement = {
             "elementType":          "tippopuplabel",
             "label":                " ",

@@ -28,7 +28,7 @@ export class TmReportsCommonController extends BaseComponentController {
     getTmPwadmin() {
         return new Promise<string>((resolve) => {
             let params : any = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             return this.tmReportsService.getTmPwadmin(params).subscribe(data => {

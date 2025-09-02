@@ -8,7 +8,7 @@ import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.
 
   name: "app.cmtype.cmtyperelations.cmtypereltaskplantemplate",
   url: "/cmtypereltaskplantemplate",
-  component: CmTypeRelTaskPlanTemplateComponent,
+  component: CmTypeRelTaskPlanTemplateComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -8,7 +8,7 @@ import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
 
     name: 'app.tcmhostinventory.tcmhostinventorylist',
     url: '/tcmhostinventorylist',
-    component: TcmHostInventoryList,
+    component: TcmHostInventoryList
 }
 */
 

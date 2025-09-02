@@ -28,7 +28,7 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetCategoryListService: AssetCategoryListService, angularDataService: AngularDataService,
-        assetCategoryDomain: AssetCategoryDomain, 
+        assetCategoryDomain: AssetCategoryDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetCategoryList", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
 

@@ -8,7 +8,7 @@ import { ChTypeRelCaTypeComponent } from './ChTypeRelCaType.component';
 
   name: "app.chtype.chtyperelations.chtyperelcatype",
   url: "/chtyperelcatype",
-  component: ChTypeRelCaTypeComponent,
+  component: ChTypeRelCaTypeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

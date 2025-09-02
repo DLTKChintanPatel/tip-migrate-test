@@ -17,7 +17,7 @@ import { SaveLabelDataResponseDTO } from "src/sm_client/app/common/dataservice/d
 import { StandardToolUsedHistoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GtProcessCaliResultsService {

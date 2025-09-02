@@ -28,7 +28,7 @@ import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
         FormsModule,
         LocationFindFormComponent,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain,

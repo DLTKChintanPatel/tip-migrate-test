@@ -149,16 +149,16 @@ export class StockRoomLocationFormView extends BaseComponentController implement
 
     openLoginIdFindForm(from: string) : void {
         switch(from) {
-            case 'primary':
+            case 'primary':;
                 this.openedFindForm = from;
                 break;
-            case 'secondary':
+            case 'secondary':;
                 this.openedFindForm = from;
                 break;
-            case 'alternate':
+            case 'alternate':;
                 this.openedFindForm = from;
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.info('openLoginIdFindForm invalid input from: ' + from);
                 break;
         }
@@ -167,13 +167,13 @@ export class StockRoomLocationFormView extends BaseComponentController implement
 
     loginIdFindFormClickOk(data) : void {
         switch(this.openedFindForm) {
-            case 'primary':
+            case 'primary':;
                 this.record.primaryGtLocationContact = data[0].loginId;
                 break;
-            case 'secondary':
+            case 'secondary':;
                 this.record.secondaryGtLocationContact = data[0].loginId;
                 break;
-            case 'alternate':
+            case 'alternate':;
                 this.record.alternateGtLocationContact = data[0].loginId;
                 break;
         }
@@ -199,17 +199,17 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     saveData() {
         if (this.validationCheck()) {
             let params : GtLocationRequestDTO = {
-                isNew:                      this.domain.isNewRecord(),
-                location:                   this.record.location,
-                gtLocationPk:               this.record.gtLocationPk || 0,
-                locationDesc:               this.record.locationDesc,
-                stockRoom:                  this.record.stockRoom,
-                gtype:                      this.record.gtype,
-                rstatus:                     "A",
-                businessUnit:               this.userData.businessUnit,
-                primaryGtLocationContact:   this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined,
+                isNew: this.domain.isNewRecord(),
+                location: this.record.location,
+                gtLocationPk: this.record.gtLocationPk || 0,
+                locationDesc: this.record.locationDesc,
+                stockRoom: this.record.stockRoom,
+                gtype: this.record.gtype,
+                rstatus: "A",
+                businessUnit: this.userData.businessUnit,
+                primaryGtLocationContact: this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined,
                 secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined,
-                alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined,
+                alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined
             };
     
             this.stockRoomLocationFormViewService.saveUpdateStockRoomLocation( params ).subscribe( data => {
@@ -240,7 +240,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -249,8 +249,8 @@ export class StockRoomLocationFormView extends BaseComponentController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

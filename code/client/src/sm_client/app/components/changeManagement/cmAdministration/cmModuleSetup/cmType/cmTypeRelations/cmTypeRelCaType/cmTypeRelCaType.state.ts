@@ -8,7 +8,7 @@ import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
 
   name: "app.cmtype.cmtyperelations.cmtyperelcatype",
   url: "/cmtyperelcatype",
-  component: CmTypeRelCaTypeComponent,
+  component: CmTypeRelCaTypeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

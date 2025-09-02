@@ -122,10 +122,10 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             if (this.domain.snParamsGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				});
 			}
             e.component.endUpdate();
@@ -179,7 +179,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {

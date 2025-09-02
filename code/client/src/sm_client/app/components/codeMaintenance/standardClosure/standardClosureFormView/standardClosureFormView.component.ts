@@ -122,27 +122,27 @@ export class StandardClosureFormView extends BaseComponentController implements 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "NC",
+            moduleType: "NC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.toolbarAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "NC",
+            moduleType: "NC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false,
-            useDmTemplate:       true,
-            excludeDocRev:       true
+            viewingDoc: false,
+            useDmTemplate: true,
+            excludeDocRev: true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);
@@ -198,11 +198,11 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
     saveData() {
         let params = {
-            "isNew":         this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "closureRecord": this.record,
-            "memoText":      this.memoText,
-            "textUpdated":   this.prevMemoText == this.memoText ? false : true,
-            "businessUnit":  this.userData.businessUnit
+            "memoText": this.memoText,
+            "textUpdated":   this.prevMemoText == this.memoText ? false !: true;
+            "businessUnit": this.userData.businessUnit
         };
 
         this.standardClosureFormViewService.saveUpdateStandardClosure(params).subscribe(data => {
@@ -224,9 +224,9 @@ export class StandardClosureFormView extends BaseComponentController implements 
         this.memoTextEdited = false;
         if (this.record.standCloseMtsn && this.record.standCloseMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      "A",
-                "mtsn":         this.record.standCloseMtsn,
-                "moduleType":   "NC",
+                "rStatus": "A",
+                "mtsn": this.record.standCloseMtsn,
+                "moduleType": "NC",
                 "businessUnit": this.record.businessUnit
             };
             this.standardClosureFormViewService.getMemo( params ).subscribe( data => {
@@ -258,7 +258,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -267,8 +267,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

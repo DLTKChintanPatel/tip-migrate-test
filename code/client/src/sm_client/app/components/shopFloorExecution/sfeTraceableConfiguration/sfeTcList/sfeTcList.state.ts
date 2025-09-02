@@ -11,7 +11,7 @@ import { TcList } from "../../../traceableConfiguration/tcList/tcList.component"
   component: TcList,
   params: {
     "accessType": null
-  },
+  }
 };*/
 
 // Angular Router equivalent configured in routing modules

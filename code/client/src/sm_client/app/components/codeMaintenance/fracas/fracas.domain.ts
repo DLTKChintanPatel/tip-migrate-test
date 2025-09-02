@@ -14,7 +14,7 @@ export type FracasDomainEventTypes =
     'DELETE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any> implements DomainInterface {
     active: boolean,

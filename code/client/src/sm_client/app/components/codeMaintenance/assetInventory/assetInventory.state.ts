@@ -12,7 +12,7 @@ export const assetInventoryState: Ng2StateDeclaration = { // declares that 'cont
   component: AssetInventory,
   abstract: true,
   params: {
-    "accessType": null,
+    "accessType": null
   }
 };*/
 

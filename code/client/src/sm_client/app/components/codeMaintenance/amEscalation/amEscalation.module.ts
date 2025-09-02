@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         AmEscalation
-    ],
+    ]
 })
 class AmEscalationModule { }
 

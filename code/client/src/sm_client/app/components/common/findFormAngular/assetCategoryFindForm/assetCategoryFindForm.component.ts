@@ -28,7 +28,7 @@ import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCatego
 export class AssetCategoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetCategoryFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AssetCategoryFindFormType,
     assetCategoryMRUValues: string[],
     angularDataService: AngularDataService,
@@ -53,10 +53,10 @@ export class AssetCategoryFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "asstCatFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getCaCategoryListGridColumns(), 
                                             this.multiSelect, this.assetCategoryGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class AssetCategoryFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'caCategory',
-                "caption":   this.lang.CATEGORY
+                "caption": this.lang.CATEGORY
             },
             {
                 "alignment": 'center',
                 "dataField": 'caCategoryDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -90,10 +90,10 @@ export class AssetCategoryFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "caCategory":     this.findFormData.assetCategory || null,
+            "caCategory": this.findFormData.assetCategory || null,
             "caCategoryDesc": this.findFormData.assetCategoryDesc || null,
-            "businessUnit":   this.userData.businessUnit,
-            "RStatus":        'A'
+            "businessUnit": this.userData.businessUnit,
+            "RStatus": 'A'
         };
 
         this.angularDataService.getCaCategoryListByQuery(params).subscribe(data => {

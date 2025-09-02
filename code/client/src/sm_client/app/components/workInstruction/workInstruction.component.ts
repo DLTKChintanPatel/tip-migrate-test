@@ -137,8 +137,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {
-                header: {},
-                selectedWo:{},
+                header!: {};
+                selectedWo!: {};
             };
             this.clearSpecificInstructionDomain();
         }
@@ -163,8 +163,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         // set moduleSetup parameter
         let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.workInstructionService.getSFEPwAdmin(params).subscribe(data => {
                 if (this.isNullOrEmpty(data.message)) {
@@ -186,7 +186,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.partNumberMRUValues = this.angularDataService.getMRUList( 'partNumberMRU' );
         this.angularDataService.getPlanningApprovalTypeList({
             "businessUnit": this.userData.businessUnit,
-            "active":       true
+            "active": true
         }).pipe(map(res => res.body)).subscribe(data => {
                 this.planApprovalTypes = [''].concat(data.approvalList.map(approval => approval.planningApprovalType).sort());
             });
@@ -194,8 +194,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     getSfeSetup() {
         let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         return this.workInstructionService.getSFEPwAdmin(params).subscribe(data => {
                 if (this.isNullOrEmpty(data.message)) {
@@ -236,7 +236,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.domain.workInstructions.header.routingSequenceId = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routingSequenceId);
                 }
                 break;
-            case "workOrder":
+            case "workOrder":;
                 if ( this.domain.workInstructions.selectedWo ) {
                     this.populateHeaderForWorkOrderType();
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
@@ -309,8 +309,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.queryData = [];
         this.dataObject = {};
         this.domain.workInstructions = {
-            header: {},
-            selectedWo:{},
+            header!: {};
+            selectedWo!: {};
         };
         this.domain.workInstructions.queryType = type;
         this.domain.dispatchEvent( 'WORK_INSTRUCTIONS_CLEARED' );
@@ -318,12 +318,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     refresh ( type ) {
         let header = {
-            "routeCode":         lodash.cloneDeep( this.domain.workInstructions.header.routeCode ),
-            "workOrder":         lodash.cloneDeep( this.domain.workInstructions.header.workOrder ),
-            "partNumber":        lodash.cloneDeep( this.domain.workInstructions.header.partNumber ),
-            "partRevision":      lodash.cloneDeep( this.domain.workInstructions.header.partRevision ),
+            "routeCode": lodash.cloneDeep( this.domain.workInstructions.header.routeCode ),
+            "workOrder": lodash.cloneDeep( this.domain.workInstructions.header.workOrder ),
+            "partNumber": lodash.cloneDeep( this.domain.workInstructions.header.partNumber ),
+            "partRevision": lodash.cloneDeep( this.domain.workInstructions.header.partRevision ),
             "routingSequenceId": lodash.cloneDeep( this.domain.workInstructions.header.routingSequenceId ),
-            "routeNumber":       lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
+            "routeNumber": lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
             "businessUnit": ''
         };
         this.queryData = [];
@@ -400,10 +400,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
                 this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
                 this.changeEventMassUpdateData = {
-                    "workOrder":         this.domain.workInstructions.selectedWo.workOrder,
-                    "planNumber":        this.domain.workInstructions.selectedWo.planNumber,
-                    "planRevision":      this.domain.workInstructions.selectedWo.planRevision,
-                    "woMaxStepOrder":    this.domain.woMaxStepOrder,
+                    "workOrder": this.domain.workInstructions.selectedWo.workOrder,
+                    "planNumber": this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision": this.domain.workInstructions.selectedWo.planRevision,
+                    "woMaxStepOrder": this.domain.woMaxStepOrder,
                     "woMaxStepOrderSub": this.domain.woMaxStepOrderSub
                 };
             } else {
@@ -462,10 +462,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
-                    "planItem":     "WORK ORDER",
-                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
+                    "planItem": "WORK ORDER",
+                    "planNumber": this.domain.workInstructions.selectedWo.planNumber,
                     "planRevision": this.domain.workInstructions.selectedWo.planRevision,
-                    "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
+                    "itemValue": this.domain.workInstructions.selectedWo.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.angularDataService.cancelChangeEvent(params).pipe(map(res => res.body)).subscribe(data => {
@@ -506,9 +506,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     getInstructionText() {
         if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.workInstructions.specificInstructions.specInstMtsn,
                 "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
             };
 
@@ -535,7 +535,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     initChangeEvent() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "qryResult":    this.domain.workInstructions.selectedWo
+            "qryResult": this.domain.workInstructions.selectedWo
         };
         this.angularDataService.workInstChangeEvent( params ).pipe(map(res => res.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
@@ -579,7 +579,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     initCancelEvent() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "qryResult":    this.domain.workInstructions.selectedWo
+            "qryResult": this.domain.workInstructions.selectedWo
         };
         this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body)).subscribe( data => {
                 data = data.data,
@@ -612,7 +612,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeReport() {
         // this.changeEventReportNumList = [];
-        // for (var i = 0,i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
+        // for (var i = 0; i < = this.domain.workInstructions.selectedWo.changeEventNum; i++) {
         //     this.changeEventReportNumList.push(i);
         // }
         // this.changeEventReportNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
@@ -630,13 +630,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         let travelerReportGridConfig = GridComponent.getGridDefaultConfig(this.opGridContainer);   //Load default config from Grid Component
         travelerReportGridConfig.filterRow  = {
             "applyFilter": 'auto',
-            "visible":     true
+            "visible": true
         };
         travelerReportGridConfig.columns =  [
             {
-                "alignment":      'center',
-                "dataField":      'operationStatus',
-                "caption":        this.vari[0].OPERATION_STATUS,
+                "alignment": 'center',
+                "dataField": 'operationStatus',
+                "caption": this.vari[0].OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -658,13 +658,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         cellElement.addClass('strike');
                     }
                     cellElement[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                },
+                }
             },
             {
-                "alignment":      'center',
-                "dataField":      'stepOrder',
-                "dataType":       "number",
-                "caption":        self.vari[0].STEP_ORDER,
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType": "number",
+                "caption": self.vari[0].STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -675,10 +675,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 }
             },
             {
-                "alignment":      'center',
-                "dataField":      'stepOrderSub',
-                "dataType":       "number",
-                "caption":        self.vari[0].SUB_STEP_ORDER,
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "dataType": "number",
+                "caption": self.vari[0].SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -689,9 +689,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 }
             },
             {
-                "alignment":      'center',
-                "dataField":      'stepOrderDesc',
-                "caption":        self.vari[0].STEP_ORDER_DESC,
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption": self.vari[0].STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -702,9 +702,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 }
             },
             {
-                "alignment":      'center',
-                "dataField":      'operationCode',
-                "caption":        self.vari[0].OPERATION_CODE,
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": self.vari[0].OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -715,9 +715,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 }
             },
             {
-                "alignment":      'center',
-                "dataField":      'altOperation',
-                "caption":        self.vari[0].OPERATION_METHOD,
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption": self.vari[0].OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -728,10 +728,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 }
             },
             {
-                "alignment":      'center',
-                "dataField":      'changeEventNum',
-                "dataType":       "number",
-                "caption":        this.vari[0].CHANGE_EVENT,
+                "alignment": 'center',
+                "dataField": 'changeEventNum',
+                "dataType": "number",
+                "caption": this.vari[0].CHANGE_EVENT,
                 "allowFiltering": true
             }
         ];
@@ -755,7 +755,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     getChangeInstReportData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+            "workOrder": this.domain.workInstructions.selectedWo.workOrder
         };
         this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
             // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
@@ -818,7 +818,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.domain.workInstructions.selectedWo.planningApprovalType = this.domain.planningApprovalType == '' ? null : lodash.cloneDeep(this.domain.planningApprovalType);
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "qryResult":    this.domain.workInstructions.selectedWo
+                "qryResult": this.domain.workInstructions.selectedWo
             };
             this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body)).subscribe( data => {
                     data = data.data,
@@ -835,7 +835,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     getIpSetup() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -877,9 +877,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     updateHoldStep(stepOrder, stepOrderSub) {
         let params = {
-            "workOrder":        this.getCurrentWorkOrderCode(),
-            "businessUnit":     this.userData.businessUnit,
-            "holdStepOrder":    stepOrder,
+            "workOrder": this.getCurrentWorkOrderCode(),
+            "businessUnit": this.userData.businessUnit,
+            "holdStepOrder": stepOrder,
             "holdStepOrderSub": stepOrderSub
         };
 
@@ -963,7 +963,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     headerPartNumberChanged() {
         let params = {
-            "partNumber":   this.domain.workInstructions.header.partNumber,
+            "partNumber": this.domain.workInstructions.header.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.workInstructionService.getPartNumberList(params).subscribe(data => {
@@ -994,10 +994,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     openZoomMemoFormChangeComments(): void {
         let zoomElement: ZoomElementDataType = {
-            "id":            "changeCommentsText",
-            "isReadOnly":    this.isChangeCommentsDisabled(),
-            "dataSource":    this.domain.workInstructions.header,
-            "bindValue":     "changeCommentsText",
+            "id": "changeCommentsText",
+            "isReadOnly": this.isChangeCommentsDisabled(),
+            "dataSource": this.domain.workInstructions.header,
+            "bindValue": "changeCommentsText",
             "ngChangeEvent": this.updateChangeComments.bind(this);
         };
         this.changeCommentsZoomMemoForm.openZoomMemoForm(zoomElement);
@@ -1006,15 +1006,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     initChangeCommentsAttachBar(): void {
         let attachGrp: number = this.domain.workInstructions.header.attachGrpChangeComments;
         this.domain.changeCommentsAttachSettings = {
-            "isViewOnly":          this.isChangeCommentsDisabled(),
-            "moduleType":          'G',
+            "isViewOnly": this.isChangeCommentsDisabled(),
+            "moduleType": 'G',
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       attachGrp ? attachGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": attachGrp ? attachGrp : 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.domain.changeCommentsAttachSettings);
     }
@@ -1042,7 +1042,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.copyWorOrder(this.domain.workInstructions.header, this.domain.workInstructions.selectedWo);
             let params: any = {
                 "businessUnit": this.userData.businessUnit,
-                "qryResult":    this.domain.workInstructions.selectedWo
+                "qryResult": this.domain.workInstructions.selectedWo
             };
             this.angularDataService.workOrderChangeCommentsSaveOrUpdate( params ).pipe(map(res => res.body)).subscribe( data => {
                     if ( data && data.message ) {

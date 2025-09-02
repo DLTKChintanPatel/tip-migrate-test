@@ -9,7 +9,7 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 
   name: "app.gtnotificationtemplate",
   url: "/gtnotificationtemplate",
-  component: GtNotificationTemplate,
+  component: GtNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

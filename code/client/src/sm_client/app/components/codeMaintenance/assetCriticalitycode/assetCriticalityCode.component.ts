@@ -64,13 +64,13 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":               false,
-            "businessUnit":        this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
-            "isDefault":           this.domain.currentSelectedRecord.isDefault,
-            "priority":            this.domain.currentSelectedRecord.priority,
-            "status":              isReactivating ? "A" : "I",
+            "isDefault": this.domain.currentSelectedRecord.isDefault,
+            "priority": this.domain.currentSelectedRecord.priority,
+            "status": isReactivating ? "A" : "I"
         };
         this.assetCriticalityCodeService.deleteAssetCriticality(params).subscribe(data => {
                 if (data.message) {

@@ -28,7 +28,7 @@ export class StandardClosureList extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
-        standardClosureDomain: StandardClosureDomain, 
+        standardClosureDomain: StandardClosureDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService);
 

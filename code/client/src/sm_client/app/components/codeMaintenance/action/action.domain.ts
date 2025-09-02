@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ActionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GActionCodes, ActionDomainEventTypes> {
     currentRecordIndex: number,
@@ -119,9 +119,9 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "rstatus":              'A',
-            "isReplacementAction":  'F'
+            "businessUnit": userData.businessUnit,
+            "rstatus": 'A',
+            "isReplacementAction": 'F'
         };
     }
 

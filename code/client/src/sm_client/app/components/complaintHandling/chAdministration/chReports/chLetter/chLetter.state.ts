@@ -8,7 +8,7 @@ import { ChLetter } from "./chLetter.component";
 
   name: "app.chreports.chletter",
   url: "/chletter",
-  component: ChLetter,
+  component: ChLetter
 };*/
 
 // Angular Router equivalent configured in routing modules

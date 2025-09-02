@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         FormsModule,
         CommonModule,
-        Qualitative],
+        Qualitative]
 })
 class QualitativeModule {
 }

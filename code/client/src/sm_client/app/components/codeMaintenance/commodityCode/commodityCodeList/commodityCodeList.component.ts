@@ -30,7 +30,7 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(commodityCodeListService: CommodityCodeListService, angularDataService: AngularDataService,
-        commodityCodeDomain: CommodityCodeDomain, 
+        commodityCodeDomain: CommodityCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("commodityCodeList", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 

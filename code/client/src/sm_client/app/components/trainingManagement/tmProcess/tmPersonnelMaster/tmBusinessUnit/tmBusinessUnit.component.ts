@@ -44,7 +44,7 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
         SupplierFindFormComponent,
         PersonnelIdFindFormComponent,
         TipInfoDrilldownComponent
-    ],    
+    ]    
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -232,7 +232,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             "mode": 'standard'
         };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.gridcanedit
         };
         gridConfig.export = {
@@ -323,40 +323,40 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     getTmBusinessUnitGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "allowEditing":    false,
-                "alignment":       'center',
-                "dataField":       'jobCode',
-                "dataType":        'string',
-                "caption":         lang['JOB_CODE'],
-                "cellTemplate":     "jobCodeViewTemplate",
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'jobCode',
+                "dataType": 'string',
+                "caption": lang['JOB_CODE'],
+                "cellTemplate": "jobCodeViewTemplate",
                 "editCellTemplate": "jobCodeEditTemplate",
-                "validationRules" : this.isJobCodeRequired() ? [
+                "validationRules" !: this.isJobCodeRequired() ? [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["ENTER_VALID_JOB_CODE"]
                     }
-                ] : undefined,
+                ] !: undefined;
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'jobCodeDesc',
-                "dataType":     'string',
-                "caption":      lang['DESCRIPTION']
+                "alignment": 'center',
+                "dataField": 'jobCodeDesc',
+                "dataType": 'string',
+                "caption": lang['DESCRIPTION']
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "dataType":     'string',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT']
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "dataType": 'string',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT']
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "dataType":     'string',
-                "caption":      lang['BUSINESS_UNIT']
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType": 'string',
+                "caption": lang['BUSINESS_UNIT']
             }
     ];
         return columns;
@@ -368,10 +368,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     createNewRelation () {
         let entry: TmpersonnelJobDTO = {
-            "jobCode":          this.domain.currentSelectedRecord.jobCode,
-            "businessUnit":     this.userData.businessUnit,
+            "jobCode": this.domain.currentSelectedRecord.jobCode,
+            "businessUnit": this.userData.businessUnit,
             "origBusinessUnit": this.userData.businessUnit,
-            "pisn":             this.domain.currentSelectedRecord.pisn
+            "pisn": this.domain.currentSelectedRecord.pisn
         };
         this.tmBusinessUnitListData.push(entry);
         this.selectedRelationKey = entry;
@@ -403,12 +403,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 jobList.push(keyData);
                 let params: TmPersonnelJobListDTO = {
                     "tmpersonnelJobDTO": jobList,
-                    "businessUnit":      this.userData.businessUnit,
-                    "loginId":           this.domain.currentSelectedRecord.loginid,
-                    "pisn":              this.domain.currentSelectedRecord.pisn
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId": this.domain.currentSelectedRecord.loginid,
+                    "pisn": this.domain.currentSelectedRecord.pisn
                 };
                 let repeatCount = 0;
-                for (let i = 0, i < this.tmBusinessUnitListData.length; i++) {
+                for (let i = 0; i < this.tmBusinessUnitListData.length; i++) {
                     if (this.tmBusinessUnitListData[i].jobCode == keyData.jobCode) {
                         repeatCount++;
                     }
@@ -519,11 +519,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         let locList = [];
         locList.push(record);
         let  params: TmPersonnelJobListDTO = {
-            "isDeleting":        true,
+            "isDeleting": true,
             "tmpersonnelJobDTO": locList,
-            "businessUnit":      this.userData.businessUnit,
-            "loginId":           this.domain.currentSelectedRecord.loginid,
-            "pisn":              this.domain.currentSelectedRecord.pisn
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.domain.currentSelectedRecord.loginid,
+            "pisn": this.domain.currentSelectedRecord.pisn
         };
         this.deletePersonnelJobCode(params);
     }
@@ -609,10 +609,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         setTimeout(() => {
             if (!isNullOrEmpty(fieldData) && type != null) {
                 let  params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  "",
+                    "drilldownValue": "",
                     "drilldownValue2": fieldData,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
+                    "businessUnit": this.userData.businessUnit,
+                    "drilldownType": type
                 };
                 this.infoDrillDownComponent
                     .loadComponent().then(element => {
@@ -644,7 +644,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
@@ -653,8 +653,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

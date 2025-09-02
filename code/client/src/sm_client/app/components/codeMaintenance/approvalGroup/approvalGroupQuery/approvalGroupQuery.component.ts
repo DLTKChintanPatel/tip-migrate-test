@@ -71,15 +71,15 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
 
     performQuery() {
         let params: ApprGroupsRequestDTOMod = {
-            "approvalGroup":     this.domain.userData.approvalGroup,
-            "groupName":         this.domain.userData.groupName ? this.domain.userData.groupName : "",
-            "businessUnit":      this.userData.businessUnit,
-            "forceLoginidUse":   this.domain.userData.forceLoginidUse == true ? "T" : (this.domain.userData.forceLoginidUse == false ? 'F' : this.domain.userData.forceLoginidUse),
-            "sendReminderEmail": this.domain.userData.sendReminderEmail == true ? "T" : (this.domain.userData.sendReminderEmail == false ? 'F' : this.domain.userData.sendReminderEmail),
-            "rstatus":           this.domain.active == true ? "A" : "I",
-            "queryLbu":          this.domain.usingChildren,
-            "supplierNumber":    this.domain.userData.supplierNumber,
-            "siteCode":          this.domain.userData.siteCode
+            "approvalGroup": this.domain.userData.approvalGroup,
+            "groupName": this.domain.userData.groupName ? this.domain.userData.groupName : "",
+            "businessUnit": this.userData.businessUnit,
+            "forceLoginidUse":   this.domain.userData.forceLoginidUse == true ? "T" : (this.domain.userData.forceLoginidUse == false ? 'F' !: this.domain.userData.forceLoginidUse);
+            "sendReminderEmail": this.domain.userData.sendReminderEmail == true ? "T" : (this.domain.userData.sendReminderEmail == false ? 'F' !: this.domain.userData.sendReminderEmail);
+            "rstatus":           this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.usingChildren,
+            "supplierNumber": this.domain.userData.supplierNumber,
+            "siteCode": this.domain.userData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("findApprovalGroup: ", data);

@@ -75,12 +75,12 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
         let params = {
             "isNew": false,
 
-            "businessUnit":         this.userData.businessUnit,
-            "commRefNum":           this.domain.currentSelectedRecord.commRefNum,
-            "commDesc":             this.domain.currentSelectedRecord.commDesc,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "commDesc": this.domain.currentSelectedRecord.commDesc,
             "appliesToCalibration": this.domain.currentSelectedRecord.appliesToCalibration,
-            "appliesToPm":          this.domain.currentSelectedRecord.appliesToPm,
-            "status":               isReactivating ? "A" : "I"
+            "appliesToPm": this.domain.currentSelectedRecord.appliesToPm,
+            "status": isReactivating ? "A" : "I"
         };
 
         this.procedureCodeService.deleteProcedureCode(params).subscribe(data => {

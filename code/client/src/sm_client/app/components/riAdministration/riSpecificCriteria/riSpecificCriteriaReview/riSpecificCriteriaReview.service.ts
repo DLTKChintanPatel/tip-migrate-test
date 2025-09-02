@@ -9,7 +9,7 @@ import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataser
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiSpecificCriteriaReviewService {
     angularDataService: AngularDataService;
@@ -41,77 +41,77 @@ export class RiSpecificCriteriaReviewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riSpecificCriteriaReviewGrid1',
+				"id": 'riSpecificCriteriaReviewGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRITERIA_CODE']
+                "caption": lang['SPECIFIC_CRITERIA_CODE']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid2',
+				"id": 'riSpecificCriteriaReviewGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid3',
+				"id": 'riSpecificCriteriaReviewGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid4',
+				"id": 'riSpecificCriteriaReviewGrid4',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid5',
+				"id": 'riSpecificCriteriaReviewGrid5',
                 "alignment": 'center',
                 "dataField": 'passFailRequired',
-                "caption":   lang['PASS_OR_FAIL_REQUIRED']
+                "caption": lang['PASS_OR_FAIL_REQUIRED']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid6',
+				"id": 'riSpecificCriteriaReviewGrid6',
                 "alignment": 'center',
                 "dataField": 'minScore',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid7',
+				"id": 'riSpecificCriteriaReviewGrid7',
                 "alignment": 'center',
                 "dataField": 'maxScore',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid8',
+				"id": 'riSpecificCriteriaReviewGrid8',
                 "alignment": 'center',
                 "dataField": 'weight',
-                "caption":   lang['WEIGHT']
+                "caption": lang['WEIGHT']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid9',
+				"id": 'riSpecificCriteriaReviewGrid9',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid10',
+				"id": 'riSpecificCriteriaReviewGrid10',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid11',
+				"id": 'riSpecificCriteriaReviewGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'riSpecificCriteriaReviewGrid12',
+				"id": 'riSpecificCriteriaReviewGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ]
         return columns;

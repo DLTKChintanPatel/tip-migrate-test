@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
   }
 ]),
         AmAuditTypeQuery
-    ],
+    ]
 })
 class AmAuditTypeQueryModule { }
 

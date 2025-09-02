@@ -11,7 +11,7 @@ export type SubscriptionIdentifierDomainEventTypes = 'SUBSCRIPTION_IDENTIFIER_RE
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SubscriptionIdentifierDomain extends EventQueueService<SubscriptionIdentifierDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -66,12 +66,12 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
         this.queryData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
         this.userData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
         this.recordEdited = false;
         this.newRecord = false;

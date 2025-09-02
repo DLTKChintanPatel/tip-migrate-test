@@ -30,7 +30,7 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
-        environmentDomain: EnvironmentDomain, 
+        environmentDomain: EnvironmentDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("environmentList", angularDataService, navigationService, environmentDomain, tipSharedService);
 

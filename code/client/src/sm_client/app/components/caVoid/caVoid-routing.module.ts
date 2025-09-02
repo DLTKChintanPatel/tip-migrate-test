@@ -47,7 +47,7 @@ export const routes: Routes = [
           breadcrumb: 'Form'
         }
       }
-    ],
+    ]
   }
 ];
 

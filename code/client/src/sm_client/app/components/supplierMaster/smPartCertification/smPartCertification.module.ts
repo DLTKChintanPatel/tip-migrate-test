@@ -33,6 +33,6 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 ]),
         SmPartCertificationComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmPartCertificationModule {}

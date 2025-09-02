@@ -39,10 +39,10 @@ import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/co
         TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
-    operationCodeservice : OperationCodeService,
-    angularDataService : AngularDataService,
-    vari : any[],
-    domain : OperationCodeDomain,
+    operationCodeservice !: OperationCodeService;
+    angularDataService !: AngularDataService;
+    vari !: any[];
+    domain !: OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     // MIGRATION: NavigationService replaced with NavigationService (available as this.navigationService)
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
@@ -51,7 +51,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     navigationService: NavigationService,
     tipSharedService: TipSharedService,
     warningMessage: string,
-    displayDetail : boolean,
+    displayDetail !: boolean;
     nmpOptions: { id: string; name: any; }[];
     isFromMfgPlan: any,
     approvalStateUrl: string,
@@ -105,16 +105,16 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         }
 
         this.nmpOptions = [ {
-            "id":   '',
+            "id": '',
             "name": ''
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
 
@@ -186,8 +186,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
     getSfeSetup() {
         let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         return this.operationCodeservice.getSFEPwAdmin(params).subscribe(data => {
                 if (isNullOrEmpty(data.message)) {
@@ -324,15 +324,15 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     copyOperation() {
         if ((this.domain.currentSelectedOperationRecord.operationCode != this.newOperationCode) && (this.newOperationCode != "")) {
             let params = {
-                "businessUnit":          this.domain.currentSelectedOperationRecord.businessUnit,
-                "oldOperationCode":      this.domain.currentSelectedOperationRecord.operationCode,
-                "newOperationCode":      this.newOperationCode ? this.newOperationCode.toUpperCase() : "",
-                "newOperationCodeDesc":  this.newOperationCodeDesc,
-                "newPlanNumber":         this.newPlanNumber,
-                "newPlanRevision":       this.newPlanRevision,
+                "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit,
+                "oldOperationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                "newOperationCode": this.newOperationCode ? this.newOperationCode.toUpperCase() : "",
+                "newOperationCodeDesc": this.newOperationCodeDesc,
+                "newPlanNumber": this.newPlanNumber,
+                "newPlanRevision": this.newPlanRevision,
                 "newPlanApprovalStatus": this.newPlanApprovalStatus,
-                "oldPlanNumber":         this.domain.currentSelectedOperationRecord.planNumber,
-                "oldPlanRevision":       this.domain.currentSelectedOperationRecord.planRevision
+                "oldPlanNumber": this.domain.currentSelectedOperationRecord.planNumber,
+                "oldPlanRevision": this.domain.currentSelectedOperationRecord.planRevision
             };
             this.operationCodeservice.copyOperationCode(params).subscribe(data =>{
                 if (data.message == "DUPLICATE_OPERATION_CODE") {
@@ -414,10 +414,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
                 let params = {
                     "operation": {
                         ...this.domain.currentSelectedOperationRecord,
-                        "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                        "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                        "planNumber": this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                        "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
                         "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus,
-                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation
+                        "commonOperation": this.domain.currentSelectedOperationRecord.commonOperation
                     },
                     "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
                 };
@@ -491,7 +491,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
        // angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
         showModal("#operationCodeAuditTrailWarningModal");
         let params = {
-            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+            "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit,
             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
             "planNumber":    lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planNumber', 0),
             "planRevision":  lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planRevision', 0);
@@ -547,12 +547,12 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     deleteOrReactivateOperationCode() {
         this.prepareOperationCodeBeforeSaving();
         let params = {
-            "isOperationCodeDetailUpdated":   true,
+            "isOperationCodeDetailUpdated": true,
             "isOpCodeToSkillLevelRelUpdated": false,
             "isOpCodeToDefectCodeRelUpdated": false,
-            "operationRecord":                this.domain.currentSelectedOperationRecord,
-            "opeartionCodeToSkillLevelList":  [],
-            "operationCodeToDefectCodeList":  []
+            "operationRecord": this.domain.currentSelectedOperationRecord,
+            "opeartionCodeToSkillLevelList": [],
+            "operationCodeToDefectCodeList": []
         };
         this.angularDataService.saveOrUpdateOperationCodeData(params).pipe(map(response => response.body )).subscribe( data =>{
             if ( data.message == "DUPLICATE_OPERATION_CODE" ) {

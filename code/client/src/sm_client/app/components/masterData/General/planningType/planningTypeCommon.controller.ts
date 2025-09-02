@@ -46,9 +46,9 @@ export class PlanningTypeCommonController extends BaseComponentController {
         let params = {
             "planningType": this.domain.query.planningType,
             "planningDesc": this.domain.query.planningDesc,
-            "rStatus":      this.domain.query.active == true ? "A" : "I",
+            "rStatus":      this.domain.query.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.query.usingChildren
+            "queryLbu": this.domain.query.usingChildren
         };
         // TODO: Fix hlog usage - $log.info('PARAMS = ', params);
         this.planningTypeService.listPlanningTypes( params ).subscribe( data => {

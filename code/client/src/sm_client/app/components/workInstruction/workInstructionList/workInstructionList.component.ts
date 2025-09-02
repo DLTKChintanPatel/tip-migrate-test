@@ -38,7 +38,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     routeListGridContainer: string,
     routeListGridGenericName: string,
     routeListGridHelper: GridHelper,
-    routeListGridConfig: TipGridConfig<RoutingListDTO>
+    routeListGridConfig: TipGridConfig<RoutingListDTO>,
     isGridFirstLoad: boolean,
     sortOptions: any,
     filter: any;
@@ -136,7 +136,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     createMapSource() {
         this.domain.mapSource = new DataSource( {
-            "store":    this.domain.workInstructions.workOrderList.slice(),
+            "store": this.domain.workInstructions.workOrderList.slice(),
             "paginate": false
         });
         this.domain.woListGridData = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
@@ -230,7 +230,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "mode": 'row'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -355,83 +355,83 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption": lang.ROUTE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang.ROUTE_NUMBER
+                "caption": lang.ROUTE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang.ROUTING_REVISION
+                "caption": lang.ROUTING_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
+                "caption": lang.ROUTING_RELEASED
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "caption": lang.MRP_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang.ROUTING_TYPE
+                "caption": lang.ROUTING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang.ALTERNATE
+                "caption": lang.ALTERNATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang.HOST_ORG
+                "caption": lang.HOST_ORG
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "caption": lang.ROUTE_SEQ_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'origRouteCode',
-                "caption":   lang.ORIGINAL_ROUTE_CODE
+                "caption": lang.ORIGINAL_ROUTE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'supersedePrev',
-                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "caption": lang.SUPERSEDE_PREVIOUS_REVISIONS
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER
+                "caption": lang.LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
     ];
         return columns;
@@ -442,226 +442,226 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'orderQty',
-                "caption":   lang.ORDER_QTY
+                "caption": lang.ORDER_QTY
             },
             {
-                "alignment":          'center',
-                "dataField":          'workOrderStatus',
-                "caption":            lang.WO_STATUS,
+                "alignment": 'center',
+                "dataField": 'workOrderStatus',
+                "caption": lang.WO_STATUS,
                 //This function will be reformed to a util in migration time
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
-                        case "REL":
+                        case "REL":;
                             return lang.RELEASED;
-                        case "WIP":
+                        case "WIP":;
                             return lang.STARTED;
-                        case "CMP":
+                        case "CMP":;
                             return lang.COMPLETE;
-                        case "CLS":
+                        case "CLS":;
                             return lang.CANCELLED;
-                        default:
+                        default:;
                             return "";
                     }
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'woPriority',
-                "caption":   lang.PRIORITY
+                "caption": lang.PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'adddate',
-                "dataType":  'date',
-                "caption":   lang.DATE_ADDED_TO_SYSTEM
+                "dataType": 'date',
+                "caption": lang.DATE_ADDED_TO_SYSTEM
             },
             {
                 "alignment": 'center',
-                "dataField": 'jobdate', // find the date
-                "dataType":  'date',
-                "caption":   lang.DATE_RELEASED
+                "dataField": 'jobdate', // find the date,
+                "dataType": 'date',
+                "caption": lang.DATE_RELEASED
             },
             {
                 "alignment": 'center',
-                "dataField": 'schCompleteDate', // find the date
-                "dataType":  'date',
-                "caption":   lang.DATE_COMPLETE_SCHED,
+                "dataField": 'schCompleteDate', // find the date,
+                "dataType": 'date',
+                "caption": lang.DATE_COMPLETE_SCHED
             },
             {
                 "alignment": 'center',
                 "dataField": 'snPattern',
-                "caption":   lang.SN_PATTERN_FORMAT
+                "caption": lang.SN_PATTERN_FORMAT
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption": lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
-                "caption":   lang.PLANNER
+                "caption": lang.PLANNER
             },
             {
                 "alignment": 'center',
                 "dataField": 'subjobNum',
-                "caption":   lang.SUB_JOB_NUMBER
+                "caption": lang.SUB_JOB_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerId',
-                "caption":   lang.CUSTOMER
+                "caption": lang.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'woOffset',
-                "caption":   lang.WORKORDER_OFFSET
+                "caption": lang.WORKORDER_OFFSET
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrderType',
-                "caption":   lang.WORK_ORDER_TYPE
+                "caption": lang.WORK_ORDER_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'configEffDate',
-                "caption":   lang.CONF_EFFECTIVE_DATE
+                "caption": lang.CONF_EFFECTIVE_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'bomConfigId',
-                "caption":   lang.BOM_CONF_ID
+                "caption": lang.BOM_CONF_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
-                "caption":   lang.PRODUCT_GROUP
+                "caption": lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
-                "caption":   lang.PRODUCT_SUB_GROUP
+                "caption": lang.PRODUCT_SUB_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "caption":   lang.FRACAS_IDENTIFIER
+                "caption": lang.FRACAS_IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workSupervisor',
-                "caption":   lang.WORK_SUPERVISOR
+                "caption": lang.WORK_SUPERVISOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.ROUTING_TEMPLATE_USED
+                "caption": lang.ROUTING_TEMPLATE_USED
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteRevUsed',
-                "caption":   lang.ROUTE_TEMPLATE_REV
+                "caption": lang.ROUTE_TEMPLATE_REV
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang.ROUTING_TYPE
+                "caption": lang.ROUTING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
+                "caption": lang.ROUTING_RELEASED
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteNumberUsed',
-                "caption":   lang.ROUTE_TEMPLATE_NUM
+                "caption": lang.ROUTE_TEMPLATE_NUM
             },
             {
                 "alignment": 'center',
                 "dataField": 'woRoutingTemplate',
-                "caption":   lang.WORK_ORDER_TEMPLATE_USED
+                "caption": lang.WORK_ORDER_TEMPLATE_USED
             },
             {
                 "alignment": 'center',
                 "dataField": 'woRoutingTemplateRev',
-                "caption":   lang.WO_TEMPLATE_REV
+                "caption": lang.WO_TEMPLATE_REV
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeRev', // FInd value
-                "caption":   lang.ROUTING_HEADER_REVISED
+                "dataField": 'routeRev', // FInd value,
+                "caption": lang.ROUTING_HEADER_REVISED
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateModifiedRouting', //Find Value
-                "dataType":  'date',
-                "caption":   lang.ROUTE_REV_DATE
+                "dataField": 'dateModifiedRouting', //Find Value,
+                "dataType": 'date',
+                "caption": lang.ROUTE_REV_DATE
             },
             {
                 "alignment": 'center',
-                "dataField": 'whoModifiedRouting', //Find Value
-                "caption":   lang.ROUTE_REV_BY
+                "dataField": 'whoModifiedRouting', //Find Value,
+                "caption": lang.ROUTE_REV_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "caption": lang.MRP_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'acctClassCode',
-                "caption":   lang.ACCT_CLASS_CODE
+                "caption": lang.ACCT_CLASS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'repairNumber',
-                "caption":   lang.REPAIR_NUMBER
+                "caption": lang.REPAIR_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang.ORGANIZATION
+                "caption": lang.ORGANIZATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingFromHost',
-                "caption":   lang.FROM_HOST
+                "caption": lang.FROM_HOST
             },
             {
                 "alignment": 'center',
                 "dataField": 'warehouse',
-                "caption":   lang.WAREHOUSE
+                "caption": lang.WAREHOUSE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'changeEventParentWorkOrder',
-                "caption":   lang.PARENT_WORK_ORDER
+                "caption": lang.PARENT_WORK_ORDER
             }
         ];
         return columns;
@@ -670,7 +670,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     findPartNumbers (routeCode) {
         let deferred = $.Deferred();
         let params = {
-            "routeCode":    routeCode ? ( routeCode ).toUpperCase() : routeCode,
+            "routeCode": routeCode ? ( routeCode ).toUpperCase() : routeCode,
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getPartNumberList( params ).subscribe( data =>{

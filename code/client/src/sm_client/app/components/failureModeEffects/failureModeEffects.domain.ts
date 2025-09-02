@@ -90,7 +90,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     userHasEditAccess: boolean,
     subscribedRecords: subscriptionType[],
     allAttachmentBarSettings: TipAttachmentSettings[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [],
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     editAfterNavigation: boolean,
     lockedByOther: boolean,
     supplierRestrictionObj: SupplierRestrictionObj,

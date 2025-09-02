@@ -28,7 +28,7 @@ import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/ac
 export class PersonnelTitleFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findForm: PersonnelTitleFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class PersonnelTitleFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'personnelTitleFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.personnelTitleGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class PersonnelTitleFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitle',
-                "caption":   this.lang.TITLE_OCCUPATION,
+                "caption": this.lang.TITLE_OCCUPATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitleDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -85,8 +85,8 @@ export class PersonnelTitleFindFormComponent implements OnInit {
     findPersonnelTitleList() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":       this.userData.businessUnit,
-            "personnelTitle":     this.findForm.personnelTitle,
+            "businessUnit": this.userData.businessUnit,
+            "personnelTitle": this.findForm.personnelTitle,
             "personnelTitleDesc": this.findForm.personnelTitleDesc
         };
 

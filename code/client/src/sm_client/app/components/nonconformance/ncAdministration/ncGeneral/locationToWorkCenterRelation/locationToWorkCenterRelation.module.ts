@@ -34,6 +34,6 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
   }
 ]),
         LocationToWorkCenterRelationComponent
-    ],
+    ]
 })
 export class LocationToWorkCenterRelationModule {}

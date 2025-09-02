@@ -15,7 +15,7 @@ import {FormsModule} from "@angular/forms";
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
-    ],
+    ]
 })
 
 class TcManageIndentureViewEventModule{ }

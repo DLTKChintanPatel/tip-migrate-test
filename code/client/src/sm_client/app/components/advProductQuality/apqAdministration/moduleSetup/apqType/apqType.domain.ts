@@ -16,7 +16,7 @@ export type ApqTypeDomainEventTypes =
     'UI_CONFIG_LANGUAGE_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[],
@@ -29,7 +29,7 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     isScreenReadOnly: boolean,
     savedIsScreenReadOnly: boolean,
     isCommentsUpdated: boolean,
-    comments: string
+    comments: string,
     currentRecordIndex: number,
     currentSelectedRecord: ApqType | ApqTypeHist,
     currentSelectedRecordOriginalData: ApqType | ApqTypeHist,

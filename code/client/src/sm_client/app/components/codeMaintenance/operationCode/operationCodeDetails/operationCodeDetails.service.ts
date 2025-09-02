@@ -11,7 +11,7 @@ import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationCodeDetailsService {
     angularDataService: AngularDataService;
@@ -39,20 +39,20 @@ export class OperationCodeDetailsService {
     getrequiredToolsGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCodeDetailsGrid1',
+				"id": 'operationCodeDetailsGrid1',
                 "alignment": 'center',
                 "dataField": 'assetName',
-                "caption":   lang["ASSET_NUMBER_ASSET_FAMILY"],
+                "caption": lang["ASSET_NUMBER_ASSET_FAMILY"],
                 "allowEditing": true,
                 "cellTemplate": 'assetNameViewTemplate',
                 "editCellTemplate": 'assetNameEditTemplate' 
             },
             {
-				"id":	'operationCodeDetailsGrid2',
-                "alignment":    'center',
-                "dataField":    'assetType',
+				"id": 'operationCodeDetailsGrid2',
+                "alignment": 'center',
+                "dataField": 'assetType',
                 "allowEditing": false,
-                "caption":      lang["ASSET_TYPE"]
+                "caption": lang["ASSET_TYPE"]
             } ];
         return columns;
     }

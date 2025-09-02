@@ -23,7 +23,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         DataSegmentFindFormModule, GridModule,
         DxTextBoxModule,
         ItemMasterRelatedSegments
-    ],
+    ]
 })
 class ItemMasterRelatedSegmentsModule {
 }

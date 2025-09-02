@@ -7,7 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AmAuditTypeToCommonCritService {
@@ -42,24 +42,24 @@ export class AmAuditTypeToCommonCritService {
                 "alignment": 'center',
                 "dataField": 'critDesc',
                 "caption": lang["DESCRIPTION"],
-                "allowEditing": false,
+                "allowEditing": false
             }, 
             {
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption": lang["DISPLAY_ORDER"],
+                "caption": lang["DISPLAY_ORDER"]
             }, 
             {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption": lang["ORIGINATING_BUSINESS_UNIT"],
-                "allowEditing": false,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang["BUSINESS_UNIT"],
-                "allowEditing": false,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
@@ -73,7 +73,7 @@ export class AmAuditTypeToCommonCritService {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption": lang["REVISED_BY"],
-                "allowEditing": false,
+                "allowEditing": false
             }
         ];
         return columns;

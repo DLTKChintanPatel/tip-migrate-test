@@ -26,19 +26,19 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     loginIdProjectAccessGridContainer: string,
-    loginIdProjectAccessGenericName:  string,
+    loginIdProjectAccessGenericName: string,
     loginIdProjectAccessGridData: ProjectAccessLoginIdDTO[],
-    projectHistoryGridContainer:  string,
-    projectHistoryGenericName:  string,
-    projectHistoryData:  any[],
-    allBusinessUnitsGridContainer:  string,
-    allBusinessUnitsGenericName:  string,
-    allBusinessUnitsData:  any[],
+    projectHistoryGridContainer: string,
+    projectHistoryGenericName: string,
+    projectHistoryData: any[],
+    allBusinessUnitsGridContainer: string,
+    allBusinessUnitsGenericName: string,
+    allBusinessUnitsData: any[],
     globalConfigList:  {};
     loginIdProjectAccessGridCanEdit: boolean,
     mapSource: DataSource,
@@ -113,7 +113,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         this.loginIdProjectAccessGridCanEdit = false;
 
         this.mapSource = new DataSource({
-            "store":    this.loginIdProjectAccessGridData.slice(),
+            "store": this.loginIdProjectAccessGridData.slice(),
             "paginate": false
         });
 
@@ -201,7 +201,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     loadLoginIdProjectAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
@@ -280,15 +280,15 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const newProjectAccess = {
-                    "project":        data.project,
-                    "contract":       data.contract,
-                    "whoModified":    this.angularDataService.getUser().getUserData().loginId,
-                    "dateModified":   dateToFrmtDateDetailed(result.currentDate),
+                    "project": data.project,
+                    "contract": data.contract,
+                    "whoModified": this.angularDataService.getUser().getUserData().loginId,
+                    "dateModified": dateToFrmtDateDetailed(result.currentDate),
                     "priorityRating": data.priorityRating,
-                    "new":            true,
-                    "rStatus":        this.domain.currentBusinessUnitDetail.projectAccess == "D" ? "I" : "A",
-                    "loginId":        this.domain.currentSelectedLoginIdRecord.loginid,
-                    "businessUnit":   this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "new": true,
+                    "rStatus":        this.domain.currentBusinessUnitDetail.projectAccess == "D" ? "I" !: "A";
+                    "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
 
                 if (Array.isArray(this.domain.newProjectAccessList)) {
@@ -321,7 +321,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     openAuditTrailModal() {
         this.projectHistoryGridConfig = this.getAuditTrailGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.projectHistoryData = [];

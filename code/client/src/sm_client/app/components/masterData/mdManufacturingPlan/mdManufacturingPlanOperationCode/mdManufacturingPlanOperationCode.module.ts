@@ -35,7 +35,7 @@ import { MdManufacturingPlanOperationCodeDataCaptureModule } from "./mdManufactu
   }
 ])
   
-  ],
+  ]
 })
 class MdManufacturingPlanOperationCodeModule { }
 

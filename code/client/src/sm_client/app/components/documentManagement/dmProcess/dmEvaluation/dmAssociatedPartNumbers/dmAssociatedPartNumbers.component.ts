@@ -304,7 +304,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         if (!this.selectMultipleRelation) {
             this.showManualPartNumberChangeInGrid(res[0]);
         } else {
-            for (var i = 0,i < res.length;i++) {
+            for (var i = 0; i < res.length; i++) {
                 let rec: DmItemDTO = {
                     "partNumber":          res[i].partNumber,
                     "partDesc":            res[i].partDesc,
@@ -317,7 +317,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     "dmsn":                this.domain.dmData.dmRecord.dmsn,
                     "businessUnit":        this.userData.businessUnit,
                     "whoModified":         this.userData.loginId,
-                    "dateModified":        dateToFrmtDate(this.todayDate),
+                    "dateModified":        dateToFrmtDate(this.todayDate)
                 };
                 this.gridData.push(rec);
                 this.modifiedList.push(rec);
@@ -370,12 +370,12 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         if(this.isDeletingAssociatedPN) {
             records.push(this.gridData[this.selectedRelationIndex]);
         } else {
-            for (var i = 0, i < this.modifiedList.length; i++) {
+            for (var i = 0; i < this.modifiedList.length; i++) {
                 let rec: GDmItemMasterRel = {
                     "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
                     "dmsn":               this.modifiedList[i].dmsn,
                     "partNumber":         this.modifiedList[i].partNumber,
-                    "businessUnit":       this.modifiedList[i].businessUnit,
+                    "businessUnit":       this.modifiedList[i].businessUnit
                 };
                 if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
                     nullOrEmptyPNFound = true;

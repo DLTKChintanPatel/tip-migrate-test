@@ -150,10 +150,10 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
 
     preventWarningMessageClickOk () {  
         switch ( this.warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:;
                 setTimeout( "$( '#critCode' ).focus()", 10 );
                 break;
-            default:
+            default:;
                 break;
         }
     }

@@ -20,7 +20,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         PartGroupClauseCodeRelation
-    ],
+    ]
 })
 
 export class PartGroupClauseCodeRelationModule {};

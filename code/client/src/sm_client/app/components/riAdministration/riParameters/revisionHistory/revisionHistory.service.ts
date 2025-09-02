@@ -9,7 +9,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class RevisionHistoryService {
@@ -22,20 +22,20 @@ export class RevisionHistoryService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'revisionHistoryGrid1',
+				"id": 'revisionHistoryGrid1',
                 alignment: 'center',
                 dataField: 'risetupSn',
                 caption: lang["REVISION"]
             },
             {
-				"id":	'revisionHistoryGrid2',
+				"id": 'revisionHistoryGrid2',
                 alignment: 'center',
                 dataField: 'revisionDate',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang["DATE_REVISED"]
             },
             {
-				"id":	'revisionHistoryGrid3',
+				"id": 'revisionHistoryGrid3',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang["REVISED_BY"]

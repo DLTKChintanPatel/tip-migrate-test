@@ -9,7 +9,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import * as lodash from "lodash";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class UserService {
     loginId: string = ''; //GE Alias or login from Postmessage
@@ -43,7 +43,7 @@ export class UserService {
         return this.processResult(this.postMessageData);
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
-        TODO: remove after dev or incorporate it into a proper $httpBackend
+        TODO: remove after dev or incorporate it into a proper $httpBackend,
          */
         // if(this.postMessageData.dummyLogin){
         //     return REST.get(this).getHttp().get('./'+this.loginId+'.user.json').then(result => {

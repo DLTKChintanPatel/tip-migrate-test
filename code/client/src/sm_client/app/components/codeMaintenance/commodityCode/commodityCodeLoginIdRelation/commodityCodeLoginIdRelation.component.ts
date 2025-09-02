@@ -116,7 +116,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig.export = {
             "enabled": true
@@ -181,7 +181,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         this.setScreenViewOnly();
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum ) {
             let params : CommCodeLoginIdRelationListRequestDTO = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.commodityCodeLoginIdRelationService.listCommodityCodeLoginIdRelations( params ).subscribe( data =>{
@@ -256,13 +256,13 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
             let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params: CommCodeLoginIdRelationUpdateRequestDTO = {
-                    "isNew":                 this.newRelation,
-                    "isUpdate":              !this.newRelation,
-                    "isDelete":              false,
-                    "commRefNum":            this.domain.currentSelectedRecord.commRefNum,
+                    "isNew": this.newRelation,
+                    "isUpdate": !this.newRelation,
+                    "isDelete": false,
+                    "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                     "gcommCodeToLoginRelPk": keyData.gcommCodeToLoginRelPk,
-                    "loginId":               keyData.loginId,
-                    "businessUnit":          this.userData.businessUnit
+                    "loginId": keyData.loginId,
+                    "businessUnit": this.userData.businessUnit
                 },
                 this.commodityCodeLoginIdRelationService.saveUpdateCommodityCodeLoginIdRelation(params).subscribe(data => {
                     if (data.message) {
@@ -294,11 +294,11 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     deleteRelation () {
         if (!this.relationDataEdit) {
             let params = {
-                "isNew":        false,
-                "isUpdate":     false,
-                "isDelete":     true,
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "loginId":      this.selectedRelationKey.loginId,
+                "isNew": false,
+                "isUpdate": false,
+                "isDelete": true,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "loginId": this.selectedRelationKey.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.commodityCodeLoginIdRelationService.saveUpdateCommodityCodeLoginIdRelation(params).subscribe(data => {
@@ -357,8 +357,8 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
             let entry = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "loginId":      '',
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "loginId": '',
                 "businessUnit": this.userData.businessUnit
             };
             this.commodityCodeLoginIdRelationListData.push(entry);
@@ -382,7 +382,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -391,8 +391,8 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

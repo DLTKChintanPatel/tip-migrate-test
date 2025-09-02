@@ -30,7 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],    
+    ]    
   })
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
     tmSkillLevelQueryService: TmSkillLevelQueryService,
@@ -67,21 +67,21 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
 
     queryData(): void {
         let params: InspSkillLevelQueryRequestDTO = {
-            "businessUnit":            this.userData.businessUnit,
-            "rStatus":                 this.domain.userData.active ? "A" : "I",
-            "skillLevel":              this.domain.userData.skillLevel,
-            "preSkillLevel":           this.domain.userData.preSkillLevel,
-            "skillDesc":               this.domain.userData.skillDesc,
-            "appliesToAm":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToAm),
-            "appliesToNc":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToNc),
-            "appliesToCa":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToCa),
-            "appliesToRi":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToRi),
-            "appliesToGt":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToGt),
-            "appliesToSn":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToSn),
-            "appliesToIp":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToIp),
-            "appliesToTm":             getStringValueForTriStateCheckbox(this.domain.userData.appliesToTm),
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": this.domain.userData.active ? "A" : "I",
+            "skillLevel": this.domain.userData.skillLevel,
+            "preSkillLevel": this.domain.userData.preSkillLevel,
+            "skillDesc": this.domain.userData.skillDesc,
+            "appliesToAm": getStringValueForTriStateCheckbox(this.domain.userData.appliesToAm),
+            "appliesToNc": getStringValueForTriStateCheckbox(this.domain.userData.appliesToNc),
+            "appliesToCa": getStringValueForTriStateCheckbox(this.domain.userData.appliesToCa),
+            "appliesToRi": getStringValueForTriStateCheckbox(this.domain.userData.appliesToRi),
+            "appliesToGt": getStringValueForTriStateCheckbox(this.domain.userData.appliesToGt),
+            "appliesToSn": getStringValueForTriStateCheckbox(this.domain.userData.appliesToSn),
+            "appliesToIp": getStringValueForTriStateCheckbox(this.domain.userData.appliesToIp),
+            "appliesToTm": getStringValueForTriStateCheckbox(this.domain.userData.appliesToTm),
             "allowSupervisorOverride": getStringValueForTriStateCheckbox(this.domain.userData.allowSupervisorOverride),
-            "queryLbu":                this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
         // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult, start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).subscribe(data =>{

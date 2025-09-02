@@ -29,7 +29,7 @@ import {RiPartGroupToCommonCritModule} from "./riPartGroupToCommonCrit/riPartGro
         RiPartGroupQueryModule,
         RiPartGroupToCommonCritModule,
         PartGroupToCommonRelation
-    ],
+    ]
 })
 class PartGroupToCommonRelationModule { }
 

@@ -6,7 +6,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { ActionCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ActionFormViewService {

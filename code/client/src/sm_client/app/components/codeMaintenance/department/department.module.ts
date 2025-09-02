@@ -21,7 +21,7 @@ import {Department} from "./department.component";
         DepartmentListModule,
         DepartmentFormViewModule,
         Department
-    ],
+    ]
 })
 
 class DepartmentModule { }

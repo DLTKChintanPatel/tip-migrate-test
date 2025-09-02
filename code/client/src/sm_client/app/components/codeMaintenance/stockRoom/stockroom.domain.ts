@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StockroomDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtStockRoomResponseDTO, StockroomDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     currentSelectedRecord: GtStockRoomResponseDTO,
     originalGridData: (GtStockRoomResponseDTO) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -123,7 +123,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         };
     }
 

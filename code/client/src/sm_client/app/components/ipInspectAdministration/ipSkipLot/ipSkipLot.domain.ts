@@ -15,7 +15,7 @@ export type IpSkipLotDomainEventTypes =
 const AP: WeakMap<any, any> = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes, any> implements DomainInterface {
 

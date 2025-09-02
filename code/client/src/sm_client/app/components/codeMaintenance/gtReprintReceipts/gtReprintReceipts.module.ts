@@ -28,7 +28,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         GtReprintReceipts
-    ],
+    ]
 })
 class GtReprintReceiptsModule { }
 

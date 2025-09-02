@@ -148,7 +148,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         // treeListConfig.expandedExpr = 'isExpanded';
         treeListConfig.focusedRowEnabled = true,
         treeListConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = treeListConfig.onContentReady;
@@ -244,7 +244,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             "businessUnit": this.userData.businessUnit
         };
         this.popupCodeSetupService.getPopupCodeSetupData(params).subscribe(data => {
-                let response: PopupSetupResponseDTO = data,
+                let response: PopupSetupResponseDTO = data;
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
@@ -331,14 +331,14 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.newPopupCode = true;
         let params: GDllCodes = {
             "gdllCodesPk": -1,
-            "codetypeSn":   this.currentSelectedPopupCode.codeTypeSn,
-            "codeId":       "",
-            "codeDesc":     "",
-            "rstatus":      "A",
-            "isDefault":    "F",
+            "codetypeSn": this.currentSelectedPopupCode.codeTypeSn,
+            "codeId": "",
+            "codeDesc": "",
+            "rstatus": "A",
+            "isDefault": "F",
             "businessUnit": this.userData.businessUnit,
-            "loginid":      "",
-            "parentPk":     parentPk
+            "loginid": "",
+            "parentPk": parentPk
         };
         this.popupCodeSetupGridData.push(params);
         //let treeRowIndex;
@@ -399,10 +399,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord(): void {
         let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
         let params: PopupSetupDataSaveRequestDTO = {
-            "gDllCodeRecord":   popupCodeData,
-            "isDeleting":       false,
-            "isNewRecord":      false,
-            "isReactivation":   true,
+            "gDllCodeRecord": popupCodeData,
+            "isDeleting": false,
+            "isNewRecord": false,
+            "isReactivation": true,
             "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
         };
         this.savePopupData(params);
@@ -411,10 +411,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     deletePopupCodeRecord(): void {
         let popupCodeData: GDllCodes = lodash.cloneDeep(this.selectedPopupCode);
         let params: PopupSetupDataSaveRequestDTO = {
-            "gDllCodeRecord":   popupCodeData,
-            "isDeleting":       true,
-            "isNewRecord":      false,
-            "isReactivation":   false,
+            "gDllCodeRecord": popupCodeData,
+            "isDeleting": true,
+            "isNewRecord": false,
+            "isReactivation": false,
             "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes
         };
         this.savePopupData(params);
@@ -426,10 +426,10 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_A_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: PopupSetupDataSaveRequestDTO = {
-                "gDllCodeRecord":   popupCodeData,
-                "isDeleting":       false,
-                "isNewRecord":      this.newPopupCode,
-                "isReactivation":   false,
+                "gDllCodeRecord": popupCodeData,
+                "isDeleting": false,
+                "isNewRecord": this.newPopupCode,
+                "isReactivation": false,
                 "allowNestedCodes": this.currentSelectedPopupName.allowNestedCodes,
                 "previousDefaultGDllCodeRecord": previousDefaultGDllCodeRecord
             };
@@ -453,7 +453,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     savePopupData(params: PopupSetupDataSaveRequestDTO): void {
         this.popupCodeSetupService.savePopupCodeSetupData(params).subscribe(data => {
-            let response: PopupSetupResponseDTO = data,
+            let response: PopupSetupResponseDTO = data;
             if (response.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -470,7 +470,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.popupCodeSetupDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -479,8 +479,8 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -520,7 +520,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     validateLoginId(loginid : string) : Promise<boolean>{
         let params: FindFormLoginIdRequestDTO = {
-            "loginId":      loginid,
+            "loginId": loginid,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {

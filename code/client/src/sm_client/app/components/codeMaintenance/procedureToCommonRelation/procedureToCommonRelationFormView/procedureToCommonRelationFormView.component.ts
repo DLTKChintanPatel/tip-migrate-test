@@ -121,10 +121,10 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     addCriteriaRelation(): void{
         this.setRelationDataFlag(true);
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "critCode":      "",
+            "businessUnit": this.userData.businessUnit,
+            "critCode": "",
             "critCodeOrder": 0,
-            "commRefNum":    this.domain.currentSelectedRecord.commRefNum,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
             "isNew": true
         };
         this.procedureToCommonRelationGridData.push(params);
@@ -150,7 +150,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         deletingRecord.isDeleting = true;
         selected.push(deletingRecord);
         let params: GtCommToCritRequestListDTO = {
-            "commRefNum":          this.domain.currentSelectedRecord.commRefNum,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
             "gtCommtoCritRequest": lodash.cloneDeep(selected);
         };
         this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(params).subscribe(data => {
@@ -192,9 +192,9 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }
 
         if (this.procedureToCommonRelationGridData.map(item => {
-            return item.critCode,
+            return item.critCode
         }).indexOf(this.selectedRelation.critCode) != this.procedureToCommonRelationGridData.map(item => {
-            return item.critCode,
+            return item.critCode
         }).lastIndexOf(this.selectedRelation.critCode)) {
             let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -206,7 +206,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     saveProcedureToCommonRelation(resp : GtCommToCritRequestDTO[]) {
         this.newRec = this.selectedRelationIndex;
         let gtCommToCritRequestListDTO = {
-            "commRefNum":          this.domain.currentSelectedRecord.commRefNum,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
             "gtCommtoCritRequest": lodash.cloneDeep(resp);
         };
         return this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(gtCommToCritRequestListDTO).subscribe(data => {
@@ -254,8 +254,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -362,7 +362,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             this.saveCommonCriteria(data);
         } else {
             let exist = false;
-            for (let j = 0,j < this.procedureToCommonRelationGridData.length;j++) {
+            for (let j = 0; j < this.procedureToCommonRelationGridData.length; j++) {
                 if (data[0].critCode === this.procedureToCommonRelationGridData[j].critCode) {
                     exist = true;
                     break;
@@ -387,8 +387,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     saveCommonCriteria(data): void {
         let dataToSave = [];
         let exist = false;
-        for (let i = 0, i < data.length; i++) {
-            for (let j = 0, j < this.procedureToCommonRelationGridData.length; j++) {
+        for (let i = 0; i < data.length; i++) {
+            for (let j = 0; j < this.procedureToCommonRelationGridData.length; j++) {
                 if (data[i].critCode === this.procedureToCommonRelationGridData[j].critCode) {
                     exist = true;
                     break;
@@ -407,10 +407,10 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
                 this.relationNewRecord = false;
                 this.newRec = this.selectedRelationIndex;
                 let param = {
-                    "critCode":      data[i].critCode,
+                    "critCode": data[i].critCode,
                     "critCodeOrder": '0',
-                    "businessUnit":  this.userData.businessUnit,
-                    "isNew":         true
+                    "businessUnit": this.userData.businessUnit,
+                    "isNew": true
                 };
                 dataToSave.push(param);
             }
@@ -424,7 +424,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -433,8 +433,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

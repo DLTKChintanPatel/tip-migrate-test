@@ -21,7 +21,7 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -106,8 +106,8 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     getExportLicenseList() {
         if (this.domain.currentSelectedLoginIdRecord) {
             let request: BaseLoginIdRequestDTO = {
-                "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
-                "businessUnit":       this.userData.businessUnit,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             };
 

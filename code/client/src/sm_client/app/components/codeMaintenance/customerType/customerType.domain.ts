@@ -10,7 +10,7 @@ const AP = new WeakMap();
 export type DomainEventTypes = 'CUSTOMER_TYPE_RECORD_CHANGED' | 'SAVE_CUSTOMER_TYPE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any> implements DomainInterface {
@@ -25,13 +25,13 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         active: boolean,
         usingChildren: boolean,
         customerType: string,
-        customerTypeDesc: string,
+        customerTypeDesc: string
     }
     userData: {
         active: boolean,
         usingChildren: boolean,
         customerType: string,
-        customerTypeDesc: string,
+        customerTypeDesc: string
     };
     businessUnit: string,
     saveDataDisable: boolean,
@@ -53,22 +53,22 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            active:        true,
+            active: true,
             usingChildren: false,
             customerType: "",
-            customerTypeDesc: "",
+            customerTypeDesc: ""
         };
         this.userData = {
-            active:        true,
+            active: true,
             usingChildren: false,
             customerType: "",
-            customerTypeDesc: "",
+            customerTypeDesc: ""
         };
     }
 
     createMapSource() {
         this.mapSource = {
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         }
     }

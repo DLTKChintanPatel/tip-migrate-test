@@ -30,7 +30,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     templateUrl: './supplierQuery.html',
     standalone: true,
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'supplier-query',
+    selector: 'supplier-query'
     
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -74,16 +74,16 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         };
         this.addCol.scheduledAssetsOnly = {
             "display": this.showChildBUCheckBox(),
-            "label":   'INCLUDE_CHILD_BU',
-            "val":     this.domain.getQuery()?.queryLbu
+            "label": 'INCLUDE_CHILD_BU',
+            "val": this.domain.getQuery()?.queryLbu
         };
         // query builder component initialization
         this.queryArg = {
-            "queryType":  'SM',
+            "queryType": 'SM',
             "accessName": 'SRfrmSupplier3',
             "useDefault": true,
-            "autoLoad":   listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
-            "addCol":     this.addCol
+            "autoLoad": listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
+            "addCol": this.addCol
         };
     }
 
@@ -135,8 +135,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "dataSource": this.smListGridCustomStore,
             "gridContainer": this.smListGridContainer,
             "gridHelper": this.smListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         };
     }

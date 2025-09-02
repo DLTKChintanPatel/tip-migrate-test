@@ -8,7 +8,7 @@ import { ReceivingInspectionIdentification } from "src/sm_client/app/components/
 
   name: "app.riparameters.uiconfiguration.identification",
   url: "/identification",
-  component: ReceivingInspectionIdentification,
+  component: ReceivingInspectionIdentification
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -107,7 +107,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         if (this.critRecord && this.critRecord.riCommCritPk > 0) {
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
-                "critCode":     this.critRecord.critCode
+                "critCode": this.critRecord.critCode
             };
             this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params).subscribe(data =>{
                     if (data.message) {
@@ -181,7 +181,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.riCommonPartGroupRelList = [];
         this.riCommonClauseRelList = [];
         if (gridData) {
-            for (let i = 0, i < gridData.length; i++) {
+            for (let i = 0; i < gridData.length; i++) {
                 gridData[i].businessUnit = this.critRecord.businessUnit;
                 if (gridData[i].critType == "C") {
                     this.riCommonCommodityRelList.push(gridData[i]);

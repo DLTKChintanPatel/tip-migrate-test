@@ -11,7 +11,7 @@ import { CaCauseCorrectiveActionComponent } from "./caCauseCorrectiveAction.comp
   component: CaCauseCorrectiveActionComponent,
   params: {
     "caTaskPlanSaved":	null,
-    "autoDisplayPopup82": false,
+    "autoDisplayPopup82": false
   }
 };*/
 

@@ -31,7 +31,7 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
-        apqEscalationDomain: ApqEscalationDomain, 
+        apqEscalationDomain: ApqEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 

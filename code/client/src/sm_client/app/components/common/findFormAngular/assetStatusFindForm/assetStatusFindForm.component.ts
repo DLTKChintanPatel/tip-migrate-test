@@ -28,7 +28,7 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 export class AssetStatusFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetStatusFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AssetStatusFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class AssetStatusFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'assetStatusFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.assetStatusGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class AssetStatusFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.ASSET_STATUS
+                "caption": this.lang.ASSET_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -87,7 +87,7 @@ export class AssetStatusFindFormComponent implements OnInit {
 
         let params = {
             "gtStatusCode": this.findFormData.gtStatusCode || null,
-            "statusDesc":   this.findFormData.statusDesc || null,
+            "statusDesc": this.findFormData.statusDesc || null,
             "businessUnit": this.userData.businessUnit
         };
 

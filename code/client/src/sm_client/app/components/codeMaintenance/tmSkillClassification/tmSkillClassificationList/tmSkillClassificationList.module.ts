@@ -16,7 +16,7 @@ import { TmSkillClassificationList } from './tmSkillClassificationList.component
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSkillClassificationList
-    ],
+    ]
 })
 class TmSkillClassificationListModule { }
 

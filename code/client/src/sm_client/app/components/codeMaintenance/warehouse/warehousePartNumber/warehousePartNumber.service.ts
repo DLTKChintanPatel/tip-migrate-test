@@ -6,7 +6,7 @@ import { WarehouseMassUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WarehousePartNumberService {
@@ -35,83 +35,83 @@ export class WarehousePartNumberService {
         let columns: Array<TipGridColumn> = [ {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'warehousePartNumberGrid1',
+				"id": 'warehousePartNumberGrid1',
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-				"id":	'warehousePartNumberGrid2',
-                "alignment":          'center',
-                "dataField":          'traceBySerialNumber',
-                "caption":            lang.TRACE_BY_SERIAL_NUMBER,
+				"id": 'warehousePartNumberGrid2',
+                "alignment": 'center',
+                "dataField": 'traceBySerialNumber',
+                "caption": lang.TRACE_BY_SERIAL_NUMBER,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByLotCode',
-                "caption":            lang.TRACE_BY_LOT_CODE,
+                "alignment": 'center',
+                "dataField": 'traceByLotCode',
+                "caption": lang.TRACE_BY_LOT_CODE,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceByLotCode == 'T' || data.traceByLotCode == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByShelfLife',
-                "caption":            lang.TRACE_BY_SHELF_LIFE,
+                "alignment": 'center',
+                "dataField": 'traceByShelfLife',
+                "caption": lang.TRACE_BY_SHELF_LIFE,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceByShelfLife == 'T' || data.traceByShelfLife == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLife',
-                "caption":   lang.SHELF_LIFE
+                "caption": lang.SHELF_LIFE
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByHeatCode',
-                "caption":            lang.TRACE_BY_HEAT_CODE,
+                "alignment": 'center',
+                "dataField": 'traceByHeatCode',
+                "caption": lang.TRACE_BY_HEAT_CODE,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceByHeatCode == 'T' || data.traceByHeatCode == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByTraceCode',
-                "caption":            lang.TRACE_BY_TRACE_CODE,
+                "alignment": 'center',
+                "dataField": 'traceByTraceCode',
+                "caption": lang.TRACE_BY_TRACE_CODE,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceByTraceCode == 'T' || data.traceByTraceCode == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByDateCode',
-                "caption":            lang.TRACE_BY_DATE_CODE,
+                "alignment": 'center',
+                "dataField": 'traceByDateCode',
+                "caption": lang.TRACE_BY_DATE_CODE,
                 "calculateCellValue": function (data) {
                     let cellValue = (data.traceByDateCode == 'T' || data.traceByDateCode == true) ? true : false;
                     return cellValue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE,
+                "caption": lang.ITEM_TYPE,
                 "lookup":    {
                     "dataSource": {
                         "store": {
                             "type": '[]',
-                            "data": [
+                            "data": [,
                                 { "id": 'M', "name": lang.MANUFACTURING },
                                 { "id": 'E', "name": lang.ENGINEERING },
                                 { "id": 'R', "name": lang.REPAIR }],
@@ -120,20 +120,20 @@ export class WarehousePartNumberService {
                         "pageSize": 10,
                         "paginate": true
                     },
-                    "valueExpr":   'id',
+                    "valueExpr": 'id',
                     "displayExpr": 'name'
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             }
         ];
         return columns;

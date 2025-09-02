@@ -65,8 +65,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         if (critRecordCopy && critRecordCopy.critSn > 0) {
             let params: RiCriteriaUsageListRequestDTO = {
                 businessUnit: critRecordCopy.businessUnit,
-                critSn:       critRecordCopy.critSn,
-                critCode:     critRecordCopy.critCode
+                critSn: critRecordCopy.critSn,
+                critCode: critRecordCopy.critCode
             };
             this.riSpecificCriteriaUsageService.getRiCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
@@ -83,8 +83,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSpecificCriteriaUsageGridContainer);
         gridConfig.columns = this.riSpecificCriteriaUsageService.getRiSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode:           'cell',
-            allowUpdating:  false
+            mode: 'cell',
+            allowUpdating: false
         };
         gridConfig.stateStoring = this.riSpecificCriteriaUsageGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.riSpecificCriteriaUsageGridHelper.getToolBarConfig(gridConfig.columns)

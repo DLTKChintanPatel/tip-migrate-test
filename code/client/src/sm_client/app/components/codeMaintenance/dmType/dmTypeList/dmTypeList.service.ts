@@ -5,7 +5,7 @@ import { map } from "rxjs/operators";
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmTypeListService {
     constructor (private angularDataService: AngularDataService) {
@@ -22,22 +22,22 @@ export class DmTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
-                "caption":   lang.DM_TYPE
+                "caption": lang.DM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION'],               
+                "caption": lang['REVISION'],
                 "cellTemplate": 'downloadModuleTypeSettingsTemplate'
             }];
         return columns;

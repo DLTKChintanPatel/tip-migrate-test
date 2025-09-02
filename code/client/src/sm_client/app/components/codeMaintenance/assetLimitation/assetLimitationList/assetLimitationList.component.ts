@@ -30,7 +30,7 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetLimitationListService: AssetLimitationListService, angularDataService: AngularDataService,
-        assetLimitationDomain: AssetLimitationDomain, 
+        assetLimitationDomain: AssetLimitationDomain,
         navigationService : NavigationService,tipSharedService: TipSharedService) {
         super("assetLimitationList", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 

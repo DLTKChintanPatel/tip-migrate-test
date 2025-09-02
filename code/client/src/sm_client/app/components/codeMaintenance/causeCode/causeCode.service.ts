@@ -6,7 +6,7 @@ import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CauseCodeService {

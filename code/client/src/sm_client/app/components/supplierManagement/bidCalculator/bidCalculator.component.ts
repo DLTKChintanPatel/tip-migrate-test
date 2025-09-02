@@ -155,10 +155,10 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     getParamBase() {
         return {
-            "loginId"               : this.userData.loginId,
-            "businessUnit"          : this.userData.businessUnit,
-            "partNumber"            : this.partNumber,
-            "masterBusinessUnit"    : this.userData.masterBusinessUnit
+            "loginId"               !: this.userData.loginId;
+            "businessUnit"          !: this.userData.businessUnit;
+            "partNumber"            !: this.partNumber;
+            "masterBusinessUnit"    !: this.userData.masterBusinessUnit;
         };
     }
 
@@ -175,9 +175,9 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowAdding"   : this.gridcanedit,
-            "allowDeleting" : this.gridcanedit,
-            "allowUpdating" : this.gridcanedit,
+            "allowAdding"   !: this.gridcanedit;
+            "allowDeleting" !: this.gridcanedit;
+            "allowUpdating" !: this.gridcanedit;
         };
 
         gridConfig.onRowRemoving = (e) => {
@@ -384,7 +384,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     reportDownloadDisabled() {
         let disable = false;
         if(this.supplierBidsAndData && this.supplierBidsAndData.length > 0 && !isNullOrEmpty(this.partNumber)){
-            for ( let i = 0, i < this.supplierBidsAndData.length; i++ ) {
+            for (let i = 0; i < this.supplierBidsAndData.length; i++) {
                 if(isNullOrEmpty(this.supplierBidsAndData[i].supplierName) 
                 || isNullOrEmpty(this.supplierBidsAndData[i].bidPrice)) {
                     disable = true;

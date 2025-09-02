@@ -83,10 +83,10 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
-                "stepOrderSub":  selectedOperationStep.stepOrderSub,
-                "stepOrder":     selectedOperationStep.stepOrder,
-                "businessUnit":  selectedOperationStep.businessUnit,
-                "partNumber":    currentRecord ? currentRecord.partNumber : "",
+                "stepOrderSub": selectedOperationStep.stepOrderSub,
+                "stepOrder": selectedOperationStep.stepOrder,
+                "businessUnit": selectedOperationStep.businessUnit,
+                "partNumber": currentRecord ? currentRecord.partNumber : ""
             };
             return firstValueFrom(this.specificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {

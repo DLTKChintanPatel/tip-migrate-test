@@ -30,7 +30,7 @@ export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
     name: string,
-    vari: Array<Map<string, string>>
+    vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;

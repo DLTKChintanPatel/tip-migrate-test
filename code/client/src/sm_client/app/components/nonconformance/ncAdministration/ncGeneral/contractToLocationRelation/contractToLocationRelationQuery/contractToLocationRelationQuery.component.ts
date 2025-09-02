@@ -41,7 +41,7 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, angularDataService: AngularDataService, 
-        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
         super("contractToLocationRelationQuery", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
             navigationService, contractToLocationRelationDomain, tipSharedService);
@@ -63,9 +63,9 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract:     this.domain.userData.contract,
+            contract: this.domain.userData.contract,
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.userData.usingChildren
+            queryLbu: this.domain.userData.usingChildren
         }
 
         this.contractToLocationRelationQueryService.getContractList(params).subscribe(data => {

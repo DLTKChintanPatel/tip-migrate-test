@@ -19,7 +19,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	selector: 'defect-to-factory-relation-list',
 	templateUrl: './defectToFactoryRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

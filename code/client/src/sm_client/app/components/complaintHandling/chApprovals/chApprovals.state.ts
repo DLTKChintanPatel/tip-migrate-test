@@ -10,7 +10,7 @@ import { ChApprovalsComponent } from "./chApprovals.component";
     url: '/chapprovals',
     component: ChApprovalsComponent,
     params: {
-        "canAutoProcess": null,
+        "canAutoProcess": null
     }
 }*/
 

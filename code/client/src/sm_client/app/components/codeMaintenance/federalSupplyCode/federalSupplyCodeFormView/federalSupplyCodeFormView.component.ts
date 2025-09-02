@@ -65,11 +65,11 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
             return;
         }
         let params = {
-            "isNew":             this.domain.newRecord,
-            "fedSupplyCode":     this.record.fedSupplyCode,
+            "isNew": this.domain.newRecord,
+            "fedSupplyCode": this.record.fedSupplyCode,
             "fedSupplyCodeDesc": this.record.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
-            "status":            "A",
+            "businessUnit": this.userData.businessUnit,
+            "status": "A"
         };
 
         this.federalSupplyCodeFormViewService.saveOrUpdateFederalSupplyCode(params).subscribe(data => {
@@ -93,7 +93,7 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -102,8 +102,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

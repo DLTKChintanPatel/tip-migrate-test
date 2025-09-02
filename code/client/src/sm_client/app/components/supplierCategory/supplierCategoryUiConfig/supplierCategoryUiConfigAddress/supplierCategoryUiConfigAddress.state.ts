@@ -8,7 +8,7 @@ import { SmAddressComponent } from "../../../supplierMaster/smAddress/smAddress.
 
     name: "app.suppliercategory.suppliercategoryuiconfig.address",
     url: "/address",
-    component: SmAddressComponent,
+    component: SmAddressComponent
   };
 */
 

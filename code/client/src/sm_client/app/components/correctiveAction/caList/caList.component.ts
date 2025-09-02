@@ -50,7 +50,7 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     TipConditionFormatComponent,
     MassReassCommForNcCaComponent
   ],
-    selector: 'ca-list',
+    selector: 'ca-list'
     
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -241,9 +241,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row',
-            'allowUpdating': false,
+            'allowUpdating'!: false;
             // 'allowDeleting': false,
-            // 'allowAdding': false,
+            // 'allowAdding': false
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -577,15 +577,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         var columnCount = datagrid.columnCount();
         var dateFields = [];
 
-        for (var i = 0, i < columnCount; i++) {
+        for (var i = 0; i < columnCount; i++) {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column['dataField']);
             }
         }
 
-        for (var j = 0, j < this.caListGridData.length; j++) {
-            for (var k = 0, k < dateFields.length; k++) {
+        for (var j = 0; j < this.caListGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
                 if (this.caListGridData[j][dateFields[k]]) {
                     this.caListGridData[j][dateFields[k]] = new Date(this.caListGridData[j][dateFields[k]]);
                 }
@@ -608,7 +608,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     "operationType": "LOCK"
                 };
                 let recListForLockingRecord = [];
-                for (let i = 0, i < selectRows.length; i++) {
+                for (let i = 0; i < selectRows.length; i++) {
                     let rec = {
                         "caNumber": selectRows[i].canumber,
                         "casn": selectRows[i].casn,

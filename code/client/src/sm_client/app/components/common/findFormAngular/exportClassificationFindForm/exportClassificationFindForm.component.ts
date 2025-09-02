@@ -29,7 +29,7 @@ import { AcExportClassification } from 'src/sm_client/app/common/dataservice/dom
 export class ExportClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AcExportClassificationFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: ExportClassificationFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -55,10 +55,10 @@ export class ExportClassificationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'exportClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.exportClassificationFindFormGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,12 +67,12 @@ export class ExportClassificationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'exportClassification',
-                "caption":    this.lang.EXPORT_CLASSIFICATION
+                "caption": this.lang.EXPORT_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'exportClassificationDesc',
-                "caption":    this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             }
         ];
 
@@ -82,10 +82,10 @@ export class ExportClassificationFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params = {
-            "exportClassification":     this.findFormData.exportClassification ? this.findFormData.exportClassification.toUpperCase() : "",
+            "exportClassification": this.findFormData.exportClassification ? this.findFormData.exportClassification.toUpperCase() : "",
             "exportClassificationDesc": this.findFormData.description,
-            "rStatus":                  "A",
-            "businessUnit":             this.userData.businessUnit
+            "rStatus": "A",
+            "businessUnit": this.userData.businessUnit
         };
         this.exportClassificationFindFormService.getExportClassificationForCodeMaintenance(params).subscribe(data =>{
             if (data?.message) {

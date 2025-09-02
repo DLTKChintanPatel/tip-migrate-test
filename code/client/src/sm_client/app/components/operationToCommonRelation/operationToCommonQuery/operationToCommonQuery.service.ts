@@ -4,7 +4,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import { map } from 'rxjs/operators';
 import {Injectable} from "@angular/core";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationToCommonQueryService {
 

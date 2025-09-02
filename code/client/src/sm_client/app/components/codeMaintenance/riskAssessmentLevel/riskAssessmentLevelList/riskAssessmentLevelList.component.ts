@@ -33,7 +33,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riskAssessmentLevelGridHelper: GridHelper,
-    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>
+    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>,
     riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>,
     mdRiskAssessmentLevelListGenericName: string,
     mdRiskAssessmentLevelListGridContainer: string;

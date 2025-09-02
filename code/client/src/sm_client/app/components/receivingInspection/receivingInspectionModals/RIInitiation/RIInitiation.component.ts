@@ -47,17 +47,17 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
     parentScope: RIInitiation,
     modalHeader: string,
-    headerList:any,
+    headerList: any,
     inspectionTypeList: any,
-    savedManufacturer:string,
+    savedManufacturer: string,
     inspectionParams: any = {};
     okOrCancelClickedInInitiationModal: boolean,
     sortableOptionsCriticalView: TipUiSortableOptions,
     criticalView: TipQaUiElement[],
     receiving: boolean,
     transactList: RiTransactDTO[],
-    isFieldsReadOnly:boolean,
-    oldIitype:string,
+    isFieldsReadOnly: boolean,
+    oldIitype: string,
     oldIiType: string,
     originalTransactList: RiTransactDTO[],
     defaultInspectionTypeSet: boolean,
@@ -113,10 +113,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.parentScope = this;
         this.modalHeader = '';
         this.headerList = {
-            'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
-            'L': 'STANDARD_LOT_INSPECTION',
-            'P': 'PERIODIC_INSPECTION',
-            'E': 'ENGINEERING_INSPECTION',
+            'F'!: 'FIRST_ARTICLE_INSPECTION_REQUIRED';
+            'L'!: 'STANDARD_LOT_INSPECTION';
+            'P'!: 'PERIODIC_INSPECTION';
+            'E'!: 'ENGINEERING_INSPECTION';
         };
         let self = this;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
@@ -156,10 +156,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         
         // Create basic validation params
         let params: RICriteriaRequestDTO = {
-            "serialList":               serialList,
-            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
-            "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "serialList": serialList,
+            "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings": this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "validateRiIdentification": validateRiIdentification
         };
         
@@ -309,7 +309,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 });
                 
                 console.log("🔧 [Initiation] Saving transact data before criteria loading", {
-                    serialCount: hasSerialNumber ? serialList.filter(item => item.beginningSn).length : 0,
+                    serialCount: hasSerialNumber ? serialList.filter(item => item.beginningSn).length !: 0;
                     totalTransactCount: serialList.length,
                     timestamp: new Date().toISOString();
                 });
@@ -377,7 +377,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         };
         if (this.userData.isWebAdmin == false) {
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -475,12 +475,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         // get list of fai
         let riFaiList:any[] = [];
         let params: any = {
-            "businessUnit":              this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
-            "partNumber":                this.domain.currentSelectedRI.partNumber,
-            "partRevision":              this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
-            "vnumber":                   this.domain.currentSelectedRI.supplier,
-            "siteCode":                  this.domain.currentSelectedRI.siteCode,
-            "manufacturer":              this.domain.currentSelectedRI.manufacturer,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+            "partNumber": this.domain.currentSelectedRI.partNumber,
+            "partRevision":              this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision !: null;
+            "vnumber": this.domain.currentSelectedRI.supplier,
+            "siteCode": this.domain.currentSelectedRI.siteCode,
+            "manufacturer": this.domain.currentSelectedRI.manufacturer,
             "includeMbu":                this.userData?.businessUnitObj?.controlInspectionsAtMbu == 'T',
             "filterWithFirstRcptKeyRel": true
         };
@@ -512,7 +512,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
             params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
-                hasReg = result.success,
+                hasReg = result.success
             });
             proms.push(regPromise);
         }
@@ -577,7 +577,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
         let params1 = {
             "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
-            "partNumber":   self.domain.currentSelectedRI.partNumber
+            "partNumber": self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
             this.itemMasterData = data1.itemMaster,
@@ -642,7 +642,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "reinspect":     this.domain.currentSelectedRI.reinspect,
                 "faiIncomplete": 'F',
                 "programCode":   this.domain.currentSelectedRI.programCode,
-                "wdsProject":    this.domain.currentSelectedRI.wdsProject,
+                "wdsProject":    this.domain.currentSelectedRI.wdsProject
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -724,7 +724,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "drawRedBorder":  this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSource":     this.inspectionParams,
                 "maxlength":      20,
-                "bindValue":      "partRevision",
+                "bindValue":      "partRevision"
             },
             {
                 "id":             "manufacturerInitiation",
@@ -752,7 +752,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "maxlength":      255,
                 "bindValue":      "factoryCode",
                 "ngClickEvent":   this.openFactoryFindForm.bind(this),
-                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this)
             },
             {
                 "id":             "locationInitiation",
@@ -766,7 +766,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "maxlength":      255,
                 "bindValue":      "location",
                 "ngClickEvent":   this.openLocationFindForm.bind(this),
-                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this),
+                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this)
             },
             {
                 "id":                  "supplierInitiation",
@@ -807,7 +807,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "maxlength":         255,
                 "bindValue":         "iitype",
                 "ngChangeEvent":     this.inspectionTypeChanged.bind(this),
-                "dropdownselection": this.inspectionTypeList,
+                "dropdownselection": this.inspectionTypeList
             },
             {
                 "id":             "reinspectInitiation",
@@ -1188,7 +1188,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
             "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
             "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
-            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup,
+            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup
         }
 
         // Only perform full field validation on the Identification tab save

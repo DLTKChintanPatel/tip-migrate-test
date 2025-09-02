@@ -148,10 +148,10 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             "endUsePartModel": {
                 ...this.domain.currentSelectedRecord,
 
-                "rstatus": reactivate ? 'A' : 'I',
+                "rstatus": reactivate ? 'A' : 'I'
             },
-            "isNew":          false,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": reactivate == true
         };
 

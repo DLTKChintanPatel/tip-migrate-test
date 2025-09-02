@@ -28,7 +28,7 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent,
     CommodityFindFormComponent
-  ],
+  ]
     
   })
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
@@ -71,12 +71,12 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
             this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
         }
         let params = {
-            "commodityCode":          this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : "",
-            "description":            this.domain.userData.description,
-            "businessUnit":           this.userData.businessUnit,
-            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "commodityCode": this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : "",
+            "description": this.domain.userData.description,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "queryLbu":               this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info( "performQuery", data );

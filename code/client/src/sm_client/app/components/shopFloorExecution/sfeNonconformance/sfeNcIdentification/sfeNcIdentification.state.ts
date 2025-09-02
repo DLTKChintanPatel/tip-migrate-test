@@ -23,7 +23,7 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
         // nonconformanceListDto: null,      //This parameter is intended to be used to pull or create a new Nonconformance.
         // ncSerial: [],
         // fromStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
-        // fromState: null,
+        // fromState: null
     }
 };
 */

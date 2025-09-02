@@ -28,7 +28,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     ]
   })
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCodeApprovalsService : OperationCodeApprovalsService,
+    operationCodeApprovalsService !: OperationCodeApprovalsService;
     domain: OperationCodeDomain,
     angularDataService: AngularDataService,
     screenIsViewOnly: boolean;
@@ -98,9 +98,9 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     refreshParentData() {
         let params = {
             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-            "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
-            "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
-            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+            "planNumber": this.domain.currentSelectedOperationRecord.planNumber,
+            "planRevision": this.domain.currentSelectedOperationRecord.planRevision,
+            "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit
         };
         this.angularDataService.getOperationCodeByPlanAndOperation(params).pipe(map(response => response.body )).subscribe(data => {
             if (data.message) {
@@ -116,15 +116,15 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                     if (this.domain.lockedSn > 0) {

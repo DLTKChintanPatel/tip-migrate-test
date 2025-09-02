@@ -30,7 +30,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         FormsModule,
         LocationFindFormComponent,
         ReassigneeFindFormComponent
-    ],    
+    ]    
 })
 export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeApprGroupRelDTO, ApqTypeDomain, ApqTypeRelApprovalGroupService> {

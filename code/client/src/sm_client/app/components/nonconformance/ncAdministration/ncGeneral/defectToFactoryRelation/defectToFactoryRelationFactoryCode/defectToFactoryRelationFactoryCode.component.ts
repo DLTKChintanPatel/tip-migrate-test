@@ -30,7 +30,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     FactoryFindFormComponent
-  ],
+  ]
     
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
@@ -117,7 +117,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -126,8 +126,8 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -142,9 +142,9 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
     loadDefectToFactoryData() {
         let params :DefectListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "defectCode":   this.domain.currentSelectedRecord.defectCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "defectCode": this.domain.currentSelectedRecord.defectCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('defectFactoryData: ', data);
@@ -168,8 +168,8 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         this.relationNewRecord = true;
         let params : NcGeneralDefectDataDTO = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "gfctryDfctRelPk":  0
+            "businessUnit": this.userData.businessUnit,
+            "gfctryDfctRelPk": 0
         };
         this.defectToFactoryRelationGridData.push(params);
         this.selectedRelationIndex = this.defectToFactoryRelationGridData.length - 1;
@@ -190,9 +190,9 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     deleteRelation() {
         let params : DefectFactoryRelDeleteRequestDTO = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
-            "defectCode":      this.domain.currentSelectedRecord.defectCode,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren,
+            "defectCode": this.domain.currentSelectedRecord.defectCode,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectToFactoryRelationFactoryCodeService.deleteDefectToFactoryCode(params).subscribe(data => {
             if (data.message) {
@@ -224,8 +224,8 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         let data = [];
         let param : NcGeneralDefectDataDTO = {
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
-            "factoryCode":     this.selectedRelation.factoryCode ? this.selectedRelation.factoryCode.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "factoryCode": this.selectedRelation.factoryCode ? this.selectedRelation.factoryCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFactoryFindForm) {
@@ -257,8 +257,8 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -373,12 +373,12 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
         let params : NcGeneralDefectDataDTO = {
             "gFctryDfctRel": [],
-            "defectCode":    null
+            "defectCode": null
         };
         let exists = this.checkEmptyFactoryCodeExists(data, params);
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.defectToFactoryRelationFactoryCodeService.saveDefectToFactoryCode(params).subscribe(result => {
                 if (result.message) {
@@ -405,16 +405,16 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         }
     }
     checkEmptyFactoryCodeExists(data: NcGeneralDefectDataDTO, params: NcGeneralDefectDataDTO) {
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].factoryCode) {
                 let defectFactoryRel = {
-                    "gfctryDfctRelPk":  data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
-                    "defectCode":       this.domain.currentSelectedRecord.defectCode,
-                    "factoryCode":      data[i].factoryCode,
-                    "whoModified":      this.userData.loginId,
-                    "dateModified":     null,
-                    "businessUnit":     this.userData.businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
+                    "gfctryDfctRelPk": data[i].gfctryDfctRelPk ? data[i].gfctryDfctRelPk : 0,
+                    "defectCode": this.domain.currentSelectedRecord.defectCode,
+                    "factoryCode": data[i].factoryCode,
+                    "whoModified": this.userData.loginId,
+                    "dateModified": null,
+                    "businessUnit": this.userData.businessUnit,
+                    "origBusinessUnit": data[i].businessUnit
                 };
                 params.gFctryDfctRel.push(defectFactoryRel);
                 params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;

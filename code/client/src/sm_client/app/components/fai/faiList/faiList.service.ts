@@ -13,105 +13,105 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'partNumber',
-                caption:   lang['PART_NUMBER']
+                caption: lang['PART_NUMBER']
             },
             {
                 alignment: "center",
                 dataField: 'partRevision',
-                caption:   lang['PART_REVISION']
+                caption: lang['PART_REVISION']
             },
             {
                 alignment: "center",
                 dataField: 'workOrder',
-                caption:   lang['WORK_ORDER']
+                caption: lang['WORK_ORDER']
             },
             {
                 alignment: "center",
                 dataField: 'operationCode',
-                caption:   lang['OPERATION_CODE']
+                caption: lang['OPERATION_CODE']
             },
             {
                 alignment: "center",
                 dataField: 'factoryCode',
-                caption:   lang['FACTORY_CODE']
+                caption: lang['FACTORY_CODE']
             },
             {
                 alignment: "center",
                 dataField: 'firstDate',
-                caption:   lang['DATE_FAI'],
-                dataType:  "date",
+                caption: lang['DATE_FAI'],
+                dataType: "date"
             },
             {
                 alignment: "center",
                 dataField: 'faiComplete',
-                caption:   lang['FIRST_ARTICLE_INSPECTION_COMPLETE']
+                caption: lang['FIRST_ARTICLE_INSPECTION_COMPLETE']
             },
             {
                 alignment: "center",
                 dataField: 'completedBy',
-                caption:   lang['COMPLETED_BY']
+                caption: lang['COMPLETED_BY']
             },
             {
                 alignment: "center",
                 dataField: 'dateCompleted',
-                caption:   lang['DATE_COMPLETED'],
-                dataType:  "date",
+                caption: lang['DATE_COMPLETED'],
+                dataType: "date"
             },
             {
                 alignment: "center",
                 dataField: 'forceFiOnNextR',
-                caption:   lang['REACTIVATE_FAI']
+                caption: lang['REACTIVATE_FAI']
             },
             {
                 alignment: "center",
                 dataField: 'reasonForReactivation',
-                caption:   lang['REACTIVATE_REASON']
+                caption: lang['REACTIVATE_REASON']
             },
             {
                 alignment: "center",
                 dataField: 'partType',
-                caption:   lang['PART_TYPE']
+                caption: lang['PART_TYPE']
             },
             {
                 alignment: "center",
                 dataField: 'faiType',
-                caption:   lang['FAI_TYPE']
+                caption: lang['FAI_TYPE']
             },
             {
                 alignment: "center",
                 dataField: 'reason',
-                caption:   lang['FAI_FULL_PARTIAL_REASON']
+                caption: lang['FAI_FULL_PARTIAL_REASON']
             },
             {
                 alignment: "center",
                 dataField: 'serialNum',
-                caption:   lang['SERIAL_NUMBER']
+                caption: lang['SERIAL_NUMBER']
             },
             {
                 alignment: "center",
                 dataField: 'reviewedBy',
-                caption:   lang['REVIEWED_BY']
+                caption: lang['REVIEWED_BY']
             },
             {
                 alignment: "center",
                 dataField: 'reviewDate',
-                caption:   lang['DATE_REVIEW'],
-                dataType:  "date",
+                caption: lang['DATE_REVIEW'],
+                dataType: "date"
             },
             {
                 alignment: "center",
                 dataField: 'faiOrgCode',
-                caption:   lang['FAI_SUPPLIER']
+                caption: lang['FAI_SUPPLIER']
             },
             {
                 alignment: "center",
                 dataField: 'poNumber',
-                caption:   lang['PO_NUMBER']
+                caption: lang['PO_NUMBER']
             },
             {
                 alignment: "center",
                 dataField: 'ipsn',
-                caption:   lang['FAI_IDENTIFIER'],
+                caption: lang['FAI_IDENTIFIER'],
                 headerCellTemplate: (headerElement, headerInfo) => {
                     $(headerElement).text(headerInfo.column.caption); // Set the column header text
                     $(headerElement).attr('title', lang['INSPECTION_SEQUENCE_NUMBER']); // Set the tooltip
@@ -120,100 +120,100 @@ export class FaiListService {
             {
                 alignment: "center",
                 dataField: 'hardCopy',
-                caption:   lang['HARD_COPY_PRINTOUT_ON_FILE']
+                caption: lang['HARD_COPY_PRINTOUT_ON_FILE']
             },
             {
                 alignment: "center",
                 dataField: 'designChange',
-                caption:   lang['DESIGN_CHANGE']
+                caption: lang['DESIGN_CHANGE']
             },
             {
                 alignment: "center",
                 dataField: 'configEffectiveDate',
-                caption:   lang['CONF_EFFECTIVE_DATE'],
-                dataType:  "date",
+                caption: lang['CONF_EFFECTIVE_DATE'],
+                dataType: "date"
             },
             {
                 alignment: "center",
                 dataField: 'mfgSources',
-                caption:   lang['MANUFACTURING_SOURCES']
+                caption: lang['MANUFACTURING_SOURCES']
             },
             {
                 alignment: "center",
                 dataField: 'mfgProcesses',
-                caption:   lang['MANUFACTURING_PROCESSES']
+                caption: lang['MANUFACTURING_PROCESSES']
             },
             {
                 alignment: "center",
                 dataField: 'mfgInspMethods',
-                caption:   lang['MANUFACTURING_INSPECTION_METHODS']
+                caption: lang['MANUFACTURING_INSPECTION_METHODS']
             },
             {
                 alignment: "center",
                 dataField: 'mfgLocation',
-                caption:   lang['MANUFACTURING_LOCATION']
+                caption: lang['MANUFACTURING_LOCATION']
             },
             {
                 alignment: "center",
                 dataField: 'toolingMaterials',
-                caption:   lang['TOOLING_MATERIALS']
+                caption: lang['TOOLING_MATERIALS']
             },
             {
                 alignment: "center",
                 dataField: 'naturalManMadeEvent',
-                caption:   lang['NATURAL_MAN_MADE_EVENT']
+                caption: lang['NATURAL_MAN_MADE_EVENT']
             },
             {
                 alignment: "center",
                 dataField: 'productionLapse',
-                caption:   lang['PRODUCTION_LAPSE']
+                caption: lang['PRODUCTION_LAPSE']
             },
             {
                 alignment: "center",
                 dataField: 'faiOther',
-                caption:   lang['OTHER']
+                caption: lang['OTHER']
             },
             {
                 alignment: "center",
                 dataField: 'supersededPartNumber',
-                caption:   lang['SUPERSEDED_PART']
+                caption: lang['SUPERSEDED_PART']
             },
             {
                 alignment: "center",
                 dataField: 'supersededPartRevision',
-                caption:   lang['SUPERSEDED_PARTREV']
+                caption: lang['SUPERSEDED_PARTREV']
             },
             {
                 alignment: "center",
                 dataField: 'customerApprovalReq',
-                caption:   lang['CUSTOMER_APPROVAL_REQUIRED']
+                caption: lang['CUSTOMER_APPROVAL_REQUIRED']
             },
             {
                 alignment: "center",
                 dataField: 'customerEngEval',
-                caption:   lang['CUSTOMER_ENGINEERING_EVALUATION']
+                caption: lang['CUSTOMER_ENGINEERING_EVALUATION']
             },
             {
                 alignment: "center",
                 dataField: 'customerOversightReq',
-                caption:   lang['CUSTOMER_OVERSIGHT_REQUIRED']
+                caption: lang['CUSTOMER_OVERSIGHT_REQUIRED']
             },
             {
                 alignment: "center",
                 dataField: 'revision',
-                caption:   lang['REVISION']
+                caption: lang['REVISION']
             },
             {
                 alignment: "center",
                 dataField: 'whoModified',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
                 alignment: "center",
                 dataField: 'dateModified',
-                caption:   lang['DATE_REVISED'],
-                dataType:  "date",
-                format:    "shortDateShortTime",
+                caption: lang['DATE_REVISED'],
+                dataType: "date",
+                format: "shortDateShortTime"
             }
         ];
         return columns;

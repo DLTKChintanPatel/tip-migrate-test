@@ -131,10 +131,10 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: PartGroupUpdateRequestDTO = {
-            "isNew":           false,
+            "isNew": false,
             "partGroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit,
-            "reactivating":    isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.partGroupRecord.RStatus = isReactivating ? "A" : "I";
 

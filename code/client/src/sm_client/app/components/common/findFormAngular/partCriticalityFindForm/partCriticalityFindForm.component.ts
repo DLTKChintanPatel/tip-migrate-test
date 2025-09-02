@@ -30,7 +30,7 @@ export class PartCriticalityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PartCriticalityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: PartCriticalityFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -54,10 +54,10 @@ export class PartCriticalityFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'partCriticalityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.partCriticalityGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,17 +67,17 @@ export class PartCriticalityFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'partCriticalityCode',
-                caption:   this.lang.PART_CRITICALITY_CODE
+                caption: this.lang.PART_CRITICALITY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'description',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -89,9 +89,9 @@ export class PartCriticalityFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params : FindFormPartCriticalityRequestDTO = {
             partCriticalityCode: this.findFormData.partCriticalityCode || null,
-            description:         this.findFormData.description || null,
-            businessUnit:        this.userData.businessUnit,
-            rStatus:             "A"
+            description: this.findFormData.description || null,
+            businessUnit: this.userData.businessUnit,
+            rStatus: "A"
         };
 
         this.angularDataService.findPartCriticality(params).subscribe(data =>{

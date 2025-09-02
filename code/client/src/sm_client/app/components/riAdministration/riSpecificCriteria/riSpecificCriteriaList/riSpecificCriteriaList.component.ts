@@ -61,10 +61,10 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
             let selectedOperationStep = this.domain.workInstructions.selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
-                "stepOrderSub":  selectedOperationStep.stepOrderSub,
-                "stepOrder":     selectedOperationStep.stepOrder,
-                "businessUnit":  selectedOperationStep.businessUnit,
-                "partNumber":    currentRecord ? currentRecord.partNumber : "",
+                "stepOrderSub": selectedOperationStep.stepOrderSub,
+                "stepOrder": selectedOperationStep.stepOrder,
+                "businessUnit": selectedOperationStep.businessUnit,
+                "partNumber": currentRecord ? currentRecord.partNumber : ""
             };
             return firstValueFrom(this.riSpecificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {

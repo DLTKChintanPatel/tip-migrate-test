@@ -8,7 +8,7 @@ import { CaFollowUpComponent } from "../../../../../caFollowUp/caFollowUp.compon
 
   name: "app.catype.catypeuiconfig.cafollowup",
   url: "/cafollowup",
-  component: CaFollowUpComponent,
+  component: CaFollowUpComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

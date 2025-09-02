@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CommodityToCommonRelationDomainEventTypes = DomainEventTypes | "COMMODITY_RECORD_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IpCommodityToCommonRelationDomain extends EventQueueService<CommodityToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCommCode, CommodityToCommonRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -45,19 +45,19 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     getDefaultTabInfoList() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonquery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonlist",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "app.ipcommoditytocommonrelation.commoditytocommonlist",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":     "app.ipcommoditytocommonrelation.commoditytocommoncriteria",
-                "title":    "COMMODITY_TO_COMMON_RELATION"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": "app.ipcommoditytocommonrelation.commoditytocommoncriteria",
+                "title": "COMMODITY_TO_COMMON_RELATION"
             }
         ]
     }
@@ -184,11 +184,11 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

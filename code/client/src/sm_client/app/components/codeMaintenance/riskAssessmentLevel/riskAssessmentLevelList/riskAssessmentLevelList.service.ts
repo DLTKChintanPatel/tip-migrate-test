@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class RiskAssessmentLevelListService {
     angularDataService: AngularDataService;
@@ -16,42 +16,42 @@ export class RiskAssessmentLevelListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'riskAssessmentLevelListGrid1',
+				"id": 'riskAssessmentLevelListGrid1',
                 "alignment": 'center',
                 "dataField": 'riskAssessmentLevel',
-                "caption":   lang["RISK_ASSESSMENT_LEVEL"]
+                "caption": lang["RISK_ASSESSMENT_LEVEL"]
             },
             {
-				"id":	'riskAssessmentLevelListGrid2',
+				"id": 'riskAssessmentLevelListGrid2',
                 "alignment": 'center',
                 "dataField": 'riskAssessmentDescription',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'riskAssessmentLevelListGrid3',
+				"id": 'riskAssessmentLevelListGrid3',
                 "alignment": 'center',
                 "dataField": 'displayOrder',
-                "caption":   lang["DISPLAY_ORDER"]
+                "caption": lang["DISPLAY_ORDER"]
             },
             {
-				"id":	'riskAssessmentLevelListGrid4',
+				"id": 'riskAssessmentLevelListGrid4',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'riskAssessmentLevelListGrid5',
+				"id": 'riskAssessmentLevelListGrid5',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'riskAssessmentLevelListGrid6',
+				"id": 'riskAssessmentLevelListGrid6',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang["DATE_REVISED"]
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang["DATE_REVISED"]
             }
         ];
         return columns;

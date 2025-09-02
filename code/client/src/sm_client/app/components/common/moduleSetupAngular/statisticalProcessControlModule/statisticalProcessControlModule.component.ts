@@ -50,9 +50,9 @@ export class StatisticalProcessControlModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup:  this.securityGroup,
-            businessUnit:   this.userData.businessUnit,
-            moduleType:     this.selectedModule,
+            securityGroup: this.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: this.selectedModule
         }
         return firstValueFrom(this.statisticalProcessControlModuleService.getModuleSetupData(params)).then(data => {
             if (data.message) {
@@ -66,7 +66,7 @@ export class StatisticalProcessControlModuleComponent {
 
     performUpdate() {
         let params: SaveStatisticalProcessControlModuleDTO = {
-            spcPwadmin: this.statisticalProcessControl,
+            spcPwadmin: this.statisticalProcessControl
         }
         params.spcPwadmin.businessUnit = this.userData.businessUnit;
         params.spcPwadmin.securityGroup = this.securityGroup;

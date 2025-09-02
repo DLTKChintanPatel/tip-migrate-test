@@ -24,6 +24,6 @@ import { DxCheckBoxModule } from "devextreme-angular";
   }
 ]),
         ChVoidRevisionReassignmentComponent
-    ],
+    ]
 })
 export class ChVoidRevisionReassignmentModule {  }

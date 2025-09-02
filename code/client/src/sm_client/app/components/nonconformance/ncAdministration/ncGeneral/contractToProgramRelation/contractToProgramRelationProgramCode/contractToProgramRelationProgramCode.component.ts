@@ -46,18 +46,18 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     record: ContractProgramRelDTO,
     vari: any[],
     readOnly: boolean,
-    relationDataEdited: boolean = false,
-    disableDeleteButton: boolean = false,
-    selectedRelation: ContractProgramRelDTO = null,
-    relationNewRecord: boolean = false,
-    contractToProgramRelationGridData: (ContractProgramRelDTO) [] = [],
-    multiSelectProgramFindForm: boolean = false,
+    relationDataEdited: boolean = false;
+    disableDeleteButton: boolean = false;
+    selectedRelation: ContractProgramRelDTO = null;
+    relationNewRecord: boolean = false;
+    contractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
+    multiSelectProgramFindForm: boolean = false;
     contractToProgramRelGridContainer: string,
     contractToProgramRelGridGenericName: string,
     contractToProgramRelGridHelper: GridHelper,
     contractToProgramRelGridConfig: TipGridConfig<ContractProgramRelDTO>,
     selectedRelationCopy: ContractProgramRelDTO,
-    originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [],
+    originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
     oldRecord: ContractProgramRelDTO = {};
     selectedRelationIndex: number,
     programGridkey: ContractProgramRelDTO = null;
@@ -108,8 +108,8 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -217,8 +217,8 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         this.relationNewRecord = true;
         this.multiSelectProgramFindForm = false;
         let params = {
-            "origBusinessUnit":      this.userData.businessUnit,
-            "businessUnit":          this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gcontractProgramRelPk": 0
         };
         this.contractToProgramRelationGridData.push(params);
@@ -238,9 +238,9 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     deleteRelation() {
         let params = {
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
-            "contract":              this.domain.currentSelectedRecord.contract,
-            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.userData.usingChildren,
+            "contract": this.domain.currentSelectedRecord.contract,
+            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.contractToProgramRelationProgramCodeService.deleteContractToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -258,8 +258,8 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         let data: ProgramCodeToSave[] = [];
         let param: ProgramCodeToSave = {
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
-            "programCode":           this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
-            "businessUnit":          this.selectedRelation.businessUnit
+            "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -273,7 +273,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.contractToProgramRelationProgramCodeService.saveContractToProgramCode(params).subscribe(data => {
                 if (data.message) {
@@ -298,7 +298,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
-        for (let j = 0, j < this.contractToProgramRelationGridData.length; j++) {
+        for (let j = 0; j < this.contractToProgramRelationGridData.length; j++) {
             exists = this.multiSelectProgramFindForm ? this.contractToProgramRelationGridData[j].programCode == newProgramCode 
                 : this.originalContractToProgramRelationGridData[j].programCode == newProgramCode;
             if (exists) {
@@ -318,18 +318,18 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         let exists = false;
-        for (let i = 0, i < recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].programCode) {
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {
                     let contractProgramRel = {
-                        "gcontractProgramRelPk":  recordsToSave[i].gcontractProgramRelPk ? recordsToSave[i].gcontractProgramRelPk : 0,
-                        "contract":               this.domain.currentSelectedRecord.contract,
-                        "programCode":            recordsToSave[i].programCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "gcontractProgramRelPk": recordsToSave[i].gcontractProgramRelPk ? recordsToSave[i].gcontractProgramRelPk : 0,
+                        "contract": this.domain.currentSelectedRecord.contract,
+                        "programCode": recordsToSave[i].programCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gContractProgramRel.push(contractProgramRel);
                     params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
@@ -437,7 +437,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -446,8 +446,8 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

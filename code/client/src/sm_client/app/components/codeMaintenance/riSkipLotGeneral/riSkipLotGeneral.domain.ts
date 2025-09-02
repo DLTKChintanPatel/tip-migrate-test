@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiSkipLotGeneralDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiSkipLotTmpl, RiSkipLotGeneralDomainEventTypes> {
     currentRecordIndex: number,
@@ -120,7 +120,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit,
             "qualLotsReq": 1,
-             "rstatus": 'A',
+             "rstatus": 'A'
         };
     }
 

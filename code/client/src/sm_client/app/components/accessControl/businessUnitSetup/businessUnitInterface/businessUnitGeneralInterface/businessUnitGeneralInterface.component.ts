@@ -44,7 +44,7 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
@@ -127,10 +127,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.activate();
         this.authTypes = {
             "bearerSamlToken": "BEARER_SAML_TOKEN",
-            "basicAuth":       "BASIC_AUTH"
+            "basicAuth": "BASIC_AUTH"
         };
         this.samlProviders = {
-            "okta":  "OKTA",
+            "okta": "OKTA",
             "azure": "AZURE",
             "other": "OTHER_SAML"
         };
@@ -149,13 +149,13 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     listAllowedMRPTypes(editMRP?: string) {
         var allowedMrpTypes = [];
         const mapForMrps = {
-            "ORACLE":      "iOracle",
-            "DELTEK":      "iDeltek",
-            "INFOR":       "iInfor",
+            "ORACLE": "iOracle",
+            "DELTEK": "iDeltek",
+            "INFOR": "iInfor",
             "MANUGISTICS": "iManu",
-            "SAP":         "iSAP",
-            "D365":        "iD365",
-            "TIPQA":       "iGeneric"
+            "SAP": "iSAP",
+            "D365": "iD365",
+            "TIPQA": "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
         var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
@@ -180,7 +180,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getModuleSetupData() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -440,13 +440,13 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
         buObjReq.sendOnlyCompletedReceiver = sendOnlyCompletedReceiver;
         let params: SaveOrUpdateBusinessUnitRequestDTO = {
-            "businessUnitObj":      buObjReq,
-            "isCreating":           false,
-            "isUpdating":           true,
-            "isDeleting":           false,
+            "businessUnitObj": buObjReq,
+            "isCreating": false,
+            "isUpdating": true,
+            "isDeleting": false,
             "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
-            "gtType":               this.domain.newGtType,
-            "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
+            "gtType": this.domain.newGtType,
+            "gtTypeBusUnit": this.domain.newGtTypeBusUnit
         };
 
         this.businessUnitSetupService.saveOrUpdateBusinessUnit(params).subscribe(data =>{
@@ -474,8 +474,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.showDeleteWarningMessage(message).then( confirm => {
             if (confirm == 'Yes') {
                 let params: InterfaceProfileRequestDTO = {
-                    "businessUnit":  query.businessUnit,
-                    "profileName":   query.profileName,
+                    "businessUnit": query.businessUnit,
+                    "profileName": query.profileName,
                     "deleteProfile": true,
                     ...profileToDelete
                 };
@@ -528,10 +528,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testDbConnection() {
 
         const params: DbConnectionRequestDTO = {
-            "dbConnUrl":      this.userData.dbConnUrl,
-            "schemaName":     this.userData.SchemaName,
+            "dbConnUrl": this.userData.dbConnUrl,
+            "schemaName": this.userData.SchemaName,
             "schemaPassword": this.userData.SchemaPassword,
-            "dbType":         this.userData.interfaceDbType
+            "dbType": this.userData.interfaceDbType
         };
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {
@@ -564,14 +564,14 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getSrCategoryList() {
         let params: SrCategoryListRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         this.businessUnitGeneralInterfaceService.getSupplierList(params).subscribe(data => {
             if (data.srCategoryList) {
                 this.srCategoryResults = data.srCategoryList;
                 this.srCategoryList = [];
-                for (var i = 0, i < this.srCategoryResults.length; i++) {
+                for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
                 this.srCategoryList.sort();
@@ -586,7 +586,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             this.ipTypeCodeList = [''],
             if (data.types) {
                 this.ipTypeCodeResults = data.types;
-                for (var i = 0, i < this.ipTypeCodeResults.length; i++) {
+                for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
             }
@@ -597,8 +597,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         let params = query;
         let buRecord = this.domain.currentBuRecord;
         this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')], { queryParams: {
-            "listData":        params,
-            "agentData":       null,
+            "listData": params,
+            "agentData": null,
             "currentBuRecord": buRecord
         }});
     }
@@ -611,16 +611,16 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     deltekWebServiceConfig() {
         this.deltekWebServiceConfigObject = {
-            "WebServiceURL":              "",
-            "WSTokenUsername":            "",
-            "WSTokenPassword":            "",
-            "WSTokenType":                "Password",
-            "DeltekSystem":               "",
-            "CompanyID":                  "",
-            "DefaultPIDForAutoRI":        "",
-            "outboundAgents":             [],
-            "optionKey":                  "TQAToDeltekOptions.Data",
-            "configEdited":               false,
+            "WebServiceURL": "",
+            "WSTokenUsername": "",
+            "WSTokenPassword": "",
+            "WSTokenType": "Password",
+            "DeltekSystem": "",
+            "CompanyID": "",
+            "DefaultPIDForAutoRI": "",
+            "outboundAgents": [],
+            "optionKey": "TQAToDeltekOptions.Data",
+            "configEdited": false,
             "handleConfigurationChanged": () => {
                 this.deltekWebServiceConfigObject.configEdited = true;
             },
@@ -661,7 +661,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getDeltekAgents() {
         let params: AgentsInfoRequestDTO = {
-            "serviceType":  "DELTEK",
+            "serviceType": "DELTEK",
             "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         return firstValueFrom(this.businessUnitGeneralInterfaceService
@@ -703,7 +703,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
 
             return {
-                "interfaceOptionsPk":     agent.interfaceOptionsPk,
+                "interfaceOptionsPk": agent.interfaceOptionsPk,
                 "interfaceOptionsString": JSON.stringify(agentOptionsJson)
             };
         });
@@ -719,9 +719,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         });
 
         let params: UpdateHostOrganizationRequestDTO = {
-            "agentList":    paramList,
+            "agentList": paramList,
             "businessUnit": this.domain.currentBuRecord.businessUnit,
-            "serviceType":  "DELTEK"
+            "serviceType": "DELTEK"
         };
         return this.businessUnitGeneralInterfaceService
             .updateHostOrganizationForAgents(params).subscribe(data => {
@@ -746,15 +746,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.deltekWebServiceMethodObject.soapMethodResponse = "";
         if (this.userData) {
             let params: SoapConnectionRequestDTO = {
-                "mrpType":         this.userData.mrpType,
-                "businessUnit":    this.userData.businessUnit,
-                "agentType":       "VendorApproval",
-                "systemName":      this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */
-                "companyId":       this.deltekWebServiceMethodObject.CompanyID,  /* "1" */
+                "mrpType": this.userData.mrpType,
+                "businessUnit": this.userData.businessUnit,
+                "agentType": "VendorApproval",
+                "systemName": this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */,
+                "companyId": this.deltekWebServiceMethodObject.CompanyID,  /* "1" */,
                 "wsTokenUserName": this.deltekWebServiceMethodObject.WSTokenUsername,
-                "wsTokenType":     this.deltekWebServiceMethodObject.WSTokenType,
-                "vendorId":        "TESTVENDOR",
-                "soapMethodXml":   this.deltekWebServiceMethodObject.soapMethodXml,
+                "wsTokenType": this.deltekWebServiceMethodObject.WSTokenType,
+                "vendorId": "TESTVENDOR",
+                "soapMethodXml": this.deltekWebServiceMethodObject.soapMethodXml
             };
 
             if (params.wsTokenType == 'JWT Token' && this.deltekWebServiceMethodObject.WSTokenPassword) {
@@ -787,15 +787,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     deltekWebServiceMethod() {
         this.deltekWebServiceMethodObject = {
-            "WebServiceURL":      "",
-            "WSTokenUsername":    "",
-            "WSTokenPassword":    "",
-            "WSTokenType":        "Password",
-            "DeltekSystem":       "",
-            "CompanyID":          "",
-            "method":             "test vendor",
-            "soapMethodXml":      "",
-            "soapMethodRequest":  "",
+            "WebServiceURL": "",
+            "WSTokenUsername": "",
+            "WSTokenPassword": "",
+            "WSTokenType": "Password",
+            "DeltekSystem": "",
+            "CompanyID": "",
+            "method": "test vendor",
+            "soapMethodXml": "",
+            "soapMethodRequest": "",
             "soapMethodResponse": ""
         };
         this.fetchSoapMethodXml().then(() => {
@@ -853,7 +853,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     setInterfaceProfileDefaultValues(mrpType) {
         if (mrpType === 'SAP') {
             this.userData.erpProperties = {
-                'sapNamespace': "/TIP/TIPQADATA_SRV_01",
+                'sapNamespace'!: "/TIP/TIPQADATA_SRV_01";
                 "sapClientId": ""
             };
         }
@@ -876,8 +876,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testSAPConnection() {
         const params: RestConnectionRequestDTO = {
             "webServiceUrl": this.userData.dbConnUrl,
-            "username":      this.userData.SchemaName,
-            "password":      this.userData.SchemaPassword,
+            "username": this.userData.SchemaName,
+            "password": this.userData.SchemaPassword,
             "testUrl":       "/sap/bc/ping?sap-client=" + this.userData.erpProperties.sapClientId
         };
 
@@ -960,7 +960,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         }
         let params: AgentsAdministrationRequestDTO = {
             "businessUnit": queryData.businessUnit,
-            "serviceType":  queryData.mrpType
+            "serviceType": queryData.mrpType
         };
 
         this.businessUnitGeneralInterfaceService.getAgentsAdministrationInfo(params).subscribe(data => {
@@ -975,15 +975,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     saveAgentAdministration() {
         let params: AgentsAdministrationSaveRequestDTO = {
-            "businessUnit":                this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "agentAdministrationInfoList": []
         };
         lodash.forEach(this.agentAdministrationInfoList, (element)=> {
             params.agentAdministrationInfoList.push({
                 "agentOptionsPk": element.agentOptionsPk,
-                "enableAgent":    element.enableAgent,
-                "agentType":      element.agentType,
-                "agentStatusPk":  element.agentStatusPk
+                "enableAgent": element.enableAgent,
+                "agentType": element.agentType,
+                "agentStatusPk": element.agentStatusPk
             });
         });
         this.businessUnitGeneralInterfaceService.saveAgentsAdministrationInfo(params).subscribe(data => {

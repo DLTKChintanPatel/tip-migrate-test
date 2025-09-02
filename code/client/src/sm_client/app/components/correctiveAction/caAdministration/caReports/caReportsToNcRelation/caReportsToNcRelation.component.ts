@@ -24,7 +24,7 @@ import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     domain: CaReportsDomain,
@@ -73,10 +73,10 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
 
     clearReport() {
         this.record = {
-            "caNumber":     "",
-            "caLocation":   "",
+            "caNumber": "",
+            "caLocation": "",
             "caPartNumber": "",
-            "showSqlQuery": false,
+            "showSqlQuery": false
         };
         this.domain.reportType = 'PDF';
     }

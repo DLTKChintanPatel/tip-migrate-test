@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes | "DEFECT_LOCATION_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DefectLocationToDefectRelationDomain extends EventQueueService<DefectLocationToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     currentSelectedRecord: NcGeneralDefectLocationDataDTO,
     originalGridData: (NcGeneralDefectLocationDataDTO) [],
     newRecord: boolean,
-    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -31,7 +31,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     menuAccessKey: string,
     tabInfoList: TabInfo[],
     viewOnly: boolean,
-    defectLocationDefectData: DefectLocationDefectRelDTO[]
+    defectLocationDefectData: DefectLocationDefectRelDTO[],
 
     constructor () {
         super();
@@ -54,13 +54,13 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
             active: true,
             usingChildren: false,
             defectLocation: null,
-            defectLocDesc: null,
+            defectLocDesc: null
         };
         this.userData = {
             active: true,
             usingChildren: false,
             defectLocation: null,
-            defectLocDesc: null,
+            defectLocDesc: null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,15 +168,15 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             defectLocation: null,
-            defectLocDesc: null,
+            defectLocDesc: null
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             defectLocation: null,
-            defectLocDesc: null,
+            defectLocDesc: null
         };
     }
 
@@ -185,19 +185,19 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "defectcode",
+                "title": formViewTitle
             }
         ];
     }

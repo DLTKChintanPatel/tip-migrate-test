@@ -37,13 +37,13 @@ export class TipAttachmentBarService {
   getAttachmentList(queryData: AttachmentRequestDTO) {
     let url = this.getBaseApiUrl() + "getAttachmentList";
     let queryJson = JSON.stringify(queryData);
-    return this.http.put<AttachmentResponseDTO[]>(url, queryJson, { observe: 'response' })
+    return this.http.put<AttachmentResponseDTO[]>(url, queryJson, { observe!: 'response' });
   }
 
   updateAttachment(queryData: AttachmentUpdateRequestDTO) {
     let url = this.getBaseApiUrl() + "updateAttachment";
     let queryJson = JSON.stringify(queryData);
-    return this.http.put<AttachmentResponseDTO>(url, queryJson, { observe: 'response' })
+    return this.http.put<AttachmentResponseDTO>(url, queryJson, { observe!: 'response' });
   }
 
   updateAttachmentWithMultipart(file, uploadRequestDTO: AttachmentUpdateRequestDTO) {
@@ -55,7 +55,7 @@ export class TipAttachmentBarService {
       "dmsn": attachment.dmsn,
       "isForAttachmentBar": 'T',
       "businessUnit": attachment.dmsnBusinessUnit,
-      "authenticated": authenticated,
+      "authenticated": authenticated
     };
     return this.angularDataService.retriveDMDocuments(params).toPromise().then(data => {
       /*commenting out following condition as it vanishes the DM Link if Document has been updated after being linked
@@ -120,7 +120,7 @@ export class TipAttachmentBarService {
     let intLen = 0;
     let charCodeZero = '0'.charCodeAt(0);
     let charCodeNine = '0'.charCodeAt(0);
-    for (let i = 0, i < docRev.length; i++) {
+    for (let i = 0; i < docRev.length; i++) {
       let charCode = docRev.charCodeAt(i);
       if (charCode >= charCodeZero && charCode <= charCodeNine) {
         intLen = i + 1;
@@ -322,7 +322,7 @@ export class TipAttachmentBarService {
     });
   }
 
-  async uploadFileChecks(isImageOrVideo: boolean,
+  async uploadFileChecks(isImageOrVideo!: boolean;
     fileRefList: TipAttachmentFileRef[],
     cameraAttachment: TipCameraAttachmentRef,
     settings: TipAttachmentSettings,
@@ -385,7 +385,7 @@ export class TipAttachmentBarService {
       existingFileWarningPromise = this.messageDialogBoxService.show(
         vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT,
         this.enums.MESSAGE_DIALOG_BOX.YESNO,
-        vari[0].WARNING + ":")
+        vari[0].WARNING + ": "),
         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
@@ -407,7 +407,7 @@ export class TipAttachmentBarService {
   uploadFileRefList(fileRefList: TipAttachmentFileRef[],
     settings: TipAttachmentSettings,
     vari: any[],
-    onSaveEachAttachment: SaveEachAttachmentResponse) { // will upload one file at a time
+    onSaveEachAttachment: SaveEachAttachmentResponse) { // will upload one file at a time,
     if (fileRefList && fileRefList.length > 0) {
       let fileObj = fileRefList.pop(); // stack; LIFO
       if (fileObj.attachmentDTO) {
@@ -458,7 +458,7 @@ export class TipAttachmentBarService {
   }
 
   isAttachmentWebLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO | ExtendedTipAttachment) {
-    return attachment.filename.startsWith('http://') || attachment.filename.startsWith('https://'); || attachment.filename.indexOf('ftp://') !== -1;,
+    return attachment.filename.startsWith('http://') || attachment.filename.startsWith('https://'); || attachment.filename.indexOf('ftp://') !== -1;;
   }
 
   isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
@@ -489,7 +489,7 @@ export class TipAttachmentBarService {
       return this.messageDialogBoxService.show(
         vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED,
         this.enums.MESSAGE_DIALOG_BOX.YESNO,
-        vari[0].WARNING + ":"
+        vari[0].WARNING + ": ",
       ).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F");
     }
     return Promise.resolve("F");

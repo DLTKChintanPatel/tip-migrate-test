@@ -204,7 +204,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       this.cleanup();
       setTimeout(() => {
         navigator.mediaDevices
-          .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } })
+          .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } }),
           .then((stream) => {
             // TODO: Fix hlog usage - $log.info('got user media!');
             this.previewVideo.srcObject = stream;
@@ -238,7 +238,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       class: "modal-md camera-modal-dialog",
       keyboard: true,
       ignoreBackdropClick: true,
-      animated: false,
+      animated: false
     });
     this.modalRef.onHidden
       .pipe(first()).subscribe(() => {
@@ -308,7 +308,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
     this.attachmentService.uploadFileChecks(
       true,
       null,
-      { name: filename, fileData: fileData },
+      { name: filename, fileData!: fileData };
       this.settings,
       this.vari,
       this.attachments,

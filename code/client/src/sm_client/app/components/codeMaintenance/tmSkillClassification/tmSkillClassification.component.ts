@@ -88,9 +88,9 @@ export class TmSkillClassification extends BaseComponentController implements On
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":                     false,
+            "isNew": false,
             "skillClassificationRecord": record,
-            "businessUnit":              this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.skillClassificationRecord.RStatus = isReactivating == true ? "A" : "I";
         params.skillClassificationRecord.dateRevised = null;

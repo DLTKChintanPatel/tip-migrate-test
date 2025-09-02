@@ -8,7 +8,7 @@ import { SnParamsTraceableConfigDetails } from './snParamsTraceableConfigDetails
 
   name: "app.snparams.snparamstraceableconfig.details",
   url: "/snparamstraceableconfig",
-  component: SnParamsTraceableConfigDetails,
+  component: SnParamsTraceableConfigDetails
 };*/
 
 // Angular Router equivalent configured in routing modules

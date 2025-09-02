@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {FracasIdentifierRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FracasService {

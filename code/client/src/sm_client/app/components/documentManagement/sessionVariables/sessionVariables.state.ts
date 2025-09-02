@@ -9,7 +9,7 @@ import { SessionVariables } from "./sessionVariables.component";
 
   name: "app.documentmanagement.sessionvariables",
   url: "/sessionvariables",
-  component: SessionVariables,
+  component: SessionVariables
 };*/
 
 // Angular Router equivalent configured in routing modules

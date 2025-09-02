@@ -66,7 +66,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
     TipQaUiModule,
     GridModule
     ],
-  declarations: [/* SfeTraceableElementTransactionsFormView */],
+  declarations: [/* SfeTraceableElementTransactionsFormView */]
 })
 class SfeTraceableElementTransactionsFormViewModule { }
 

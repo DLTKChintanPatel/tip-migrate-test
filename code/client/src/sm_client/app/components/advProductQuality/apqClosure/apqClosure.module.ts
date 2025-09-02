@@ -33,6 +33,6 @@ import { TipValidationTypeInfoModule } from 'src/sm_client/app/components/tipBas
     ],
     exports: [
         ApqClosureComponent
-    ],
+    ]
 })
 export class ApqClosureModule {}

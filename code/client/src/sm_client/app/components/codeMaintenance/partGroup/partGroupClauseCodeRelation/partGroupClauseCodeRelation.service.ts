@@ -8,7 +8,7 @@ import { PartGroupClauseCodeRelationUpdateRequestDTO } from 'src/sm_client/app/c
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartGroupClauseCodeRelationService {

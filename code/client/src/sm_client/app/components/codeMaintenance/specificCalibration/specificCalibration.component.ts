@@ -204,10 +204,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     deleteDataFromDb (reactivate?: boolean): void {
         if ( (!this.domain.deleteDisable || !this.domain.userData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "critCode":     this.domain.selectedListRow.critCode,
+                "critSn": this.domain.selectedListRow.critSn,
+                "critCode": this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "active":       reactivate
+                "active": reactivate
             };
             this.specificCalibrationService.deleteSpecificCalibration( params ).subscribe( data => {
                 if ( !lodash.isEmpty(data.message) ) {
@@ -364,7 +364,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             case this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING'):;
                 setTimeout( "$( '#critCode' ).trigger('focus')", 10 );
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -386,7 +386,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                    return element[0] == self.domain.focusId,
+                    return element[0] == self.domain.focusId
                 } );
 
                 if ( index > -1 ) {
@@ -406,7 +406,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             case this.getVariMessage('USE_COMM_HISTORY'):;
                 this.saveDataToDb("F");
                 break;
-            default:
+            default:;
                 this.doFocus();
                 break;
         }
@@ -444,7 +444,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             let dkey: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0],
+                let valType: string = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
                     //
@@ -519,10 +519,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.assetNumberFindFormOpenedFrom = "parent";
         if (this.domain.recordCreationInProcess) {
             let gtData: any = {
-                "gtype":         this.userData.gtData.gtype,
-                "stockRoom":     this.userData.gtData.stockRoom,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
                 "stockRoomList": this.userData.gtData.stockRoomList,
-                "readOnly":      true
+                "readOnly": true
             };
             this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm(false, gtData, null);
@@ -546,7 +546,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp,
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
         this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,

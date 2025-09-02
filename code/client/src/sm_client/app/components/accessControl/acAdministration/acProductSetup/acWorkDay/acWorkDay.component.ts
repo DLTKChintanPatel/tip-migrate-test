@@ -32,7 +32,7 @@ import { Router } from '@angular/router';
     TipDateFieldModule,
     FormsModule,
     CommonModule
-  ],
+  ]
     
   })
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
@@ -43,18 +43,18 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
-    showNewButton: boolean = true,
-    showDeleteButton: boolean = true,
+    showNewButton: boolean = true;
+    showDeleteButton: boolean = true;
     showSaveCancelButton: boolean = true;
 
     newStart: string,
     newEnd: string,
-    sun: boolean = false,
-    mon: boolean = false,
-    tue: boolean = false,
-    wed: boolean = false,
-    thu: boolean = false,
-    fri: boolean = false,
+    sun: boolean = false;
+    mon: boolean = false;
+    tue: boolean = false;
+    wed: boolean = false;
+    thu: boolean = false;
+    fri: boolean = false;
     sat: boolean = false;
 
     constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService, acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

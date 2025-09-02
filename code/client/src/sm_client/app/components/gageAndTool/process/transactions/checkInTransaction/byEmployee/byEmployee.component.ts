@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     AssetCriticalityFindFormComponent,
     StockRoomFindFormComponent
-  ],
+  ]
     
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -95,9 +95,9 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
 
     getDefaultCriticalityAndPriority() {
         let params: GtToolCriticalityRequestDTO = {
-            "status":       "A",
+            "status": "A",
             "businessUnit": this.userData.businessUnit,
-            "isDefault":    "T"
+            "isDefault": "T"
         }
         this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
             console.log( 'assetCriticalitCode:', data );
@@ -118,8 +118,8 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     getPriority() {
         if (this.domain.currentSelectedRecord.toolCriticalityCode.length > 0) {
             let params: GtToolCriticalityRequestDTO = {
-                "status":              "A",
-                "businessUnit":        this.userData.businessUnit,
+                "status": "A",
+                "businessUnit": this.userData.businessUnit,
                 "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode 
             }
             this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {

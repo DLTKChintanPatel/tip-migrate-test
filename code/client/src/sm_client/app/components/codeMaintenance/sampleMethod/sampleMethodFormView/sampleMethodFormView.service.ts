@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 import { SampleMethodUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodUpdateResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SampleMethodFormViewService {
     angularDataService: AngularDataService;

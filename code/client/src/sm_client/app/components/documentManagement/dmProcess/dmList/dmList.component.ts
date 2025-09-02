@@ -39,8 +39,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     stateParams: any,
     passedQuery: any,
     autoload: boolean,
-    clickTimer: any = null,
-    lastRowCLickedId: number = null,
+    clickTimer: any = null;
+    lastRowCLickedId: number = null;
     goingToStateWithoutSaving: string;
     
     @ViewChild('dmListGrid') dataGrid: GridComponent;
@@ -88,10 +88,10 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
 
         this.queryArg = {
-            "queryType":    'DM',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
+            "queryType": 'DM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload
         };
 
         this.dmListGridData = this.domain.dmResults;
@@ -152,14 +152,14 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             let dmNumber = url.searchParams.get("dmsn");
             if (dmNumber) {
                 let conditions = {
-                    "relation":   "AND",
-                    "conditions": [
+                    "relation": "AND",
+                    "conditions": [,
                         { "columnValue": 402, "operationValue": "51", "criteriaValue": [ dmNumber ] }
                     ]
                 };
 
                 let params = {
-                    "queryType":  "DM",
+                    "queryType": "DM",
                     "conditions": JSON.stringify(conditions)
                 };
 
@@ -179,8 +179,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "dataSource": this.dmListGridCustomStore,
             "gridContainer": this.dmListGridContainer,
             "gridHelper": this.gridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelectionChanged(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelectionChanged(data, navigateToRecord);
             "isMultiSelect": false
         } as TipGridConfigPreparationParams;
     }
@@ -315,13 +315,13 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.dataGrid.getGridInstance().endUpdate();		
 
             return Promise.resolve( {
-                "data":       data.resultList ?? [],
+                "data": data.resultList ?? [],
                 "totalCount": data.totalCount ?? 0
             });
         }).catch(err => {
             this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             return Promise.resolve({
-                "data":       [],
+                "data": [],
                 "totalCount": 0
             });
         });;
@@ -377,7 +377,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (eventType) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM - unless no dmsn then bypass because its either creating or just naving tabs
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
@@ -406,7 +406,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockDocument(true);
                 break;

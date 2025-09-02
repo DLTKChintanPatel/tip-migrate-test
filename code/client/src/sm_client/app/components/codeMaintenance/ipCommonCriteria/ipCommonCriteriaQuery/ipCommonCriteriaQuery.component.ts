@@ -120,24 +120,24 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
 
     queryClear () {
         this.ipCommonCriteriaDomain.query = {
-            "critCode":              "",
-            "skillLevel":            "",
-            "defectLocation":        "",
-            "referenceLocation":     "",
-            "critDate":              null,
-            "whoModified":           "",
-            "critStatus":            "",
-            "critDesc":              "",
-            "classification":        "",
+            "critCode": "",
+            "skillLevel": "",
+            "defectLocation": "",
+            "referenceLocation": "",
+            "critDate": null,
+            "whoModified": "",
+            "critStatus": "",
+            "critDesc": "",
+            "classification": "",
             "prvntIfPriorCritIncmp": undefined,
-            "approved":              undefined,
-            "completed":             undefined,
-            "revisionRequired":      undefined,
-            "dateApproved":          null,
-            "approvedBy":            "",
-            "dateCompleted":         null,
-            "completedBy":           "",
-            "accountabilityType":    ""
+            "approved": undefined,
+            "completed": undefined,
+            "revisionRequired": undefined,
+            "dateApproved": null,
+            "approvedBy": "",
+            "dateCompleted": null,
+            "completedBy": "",
+            "accountabilityType": ""
         };
         this.ipCommonCriteriaDomain.usingChildren = false;
     }

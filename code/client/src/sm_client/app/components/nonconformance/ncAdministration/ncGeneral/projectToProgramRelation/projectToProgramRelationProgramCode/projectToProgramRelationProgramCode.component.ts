@@ -45,11 +45,11 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService,
     vari: any[],
-    relationDataEdited: boolean = false,
-    relationNewRecord: boolean = false,
-    programGridkey: ProjectProgramRelDTO = null,
-    selectedRelation: ProjectProgramRelDTO = null,
-    multiSelectProgramFindForm: boolean = false,
+    relationDataEdited: boolean = false;
+    relationNewRecord: boolean = false;
+    programGridkey: ProjectProgramRelDTO = null;
+    selectedRelation: ProjectProgramRelDTO = null;
+    multiSelectProgramFindForm: boolean = false;
     oldRecord: ProjectProgramRelDTO = {};
     programCodeList: (GProgramCode) [],
     originalProjectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [],
@@ -121,8 +121,8 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !this.domain.isViewOnly()
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -230,8 +230,8 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.relationNewRecord = true;
         this.multiSelectProgramFindForm = false;
         let params: ProjectProgramRelDTO = {
-            "origBusinessUnit":      this.userData.businessUnit,
-            "businessUnit":          this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gprojectProgramRelPk": 0
         };
         this.projectToProgramRelationGridData.push(params);
@@ -251,9 +251,9 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     deleteRelation() {
         let params: ProjectProgramRelDeleteRequestDTO = {
             "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
-            "project":              this.domain.currentSelectedRecord.project,
-            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.userData.usingChildren,
+            "project": this.domain.currentSelectedRecord.project,
+            "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToProgramRelationProgramCodeService.deleteProjectToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -270,9 +270,9 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     saveProgramDataRelation() {
         let data: ProgramCodeToSave[] = [];
         let param: ProgramCodeToSave = {
-            "gprojectProgramRelPk":  this.selectedRelation.gprojectProgramRelPk,
-            "programCode":           this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
-            "businessUnit":          this.selectedRelation.businessUnit
+            "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
+            "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -286,7 +286,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.projectToProgramRelationProgramCodeService.saveProjectToProgramCode(params).subscribe(data => {
                 if (data.message) {
@@ -311,7 +311,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
-        for (let j = 0, j < this.projectToProgramRelationGridData.length; j++) {
+        for (let j = 0; j < this.projectToProgramRelationGridData.length; j++) {
             exists = this.multiSelectProgramFindForm ? this.projectToProgramRelationGridData[j].programCode == newProgramCode 
                 : this.originalProjectToProgramRelationGridData[j].programCode == newProgramCode;
             if (exists) {
@@ -331,18 +331,18 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         let exists = false;
-        for (let i = 0, i < recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].programCode) {
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {
                     let projectProgramRel = {
-                        "gprojectProgramRelPk":  recordsToSave[i].gprojectProgramRelPk ? recordsToSave[i].gprojectProgramRelPk : 0,
-                        "project":               this.domain.currentSelectedRecord.project,
-                        "programCode":            recordsToSave[i].programCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "gprojectProgramRelPk": recordsToSave[i].gprojectProgramRelPk ? recordsToSave[i].gprojectProgramRelPk : 0,
+                        "project": this.domain.currentSelectedRecord.project,
+                        "programCode": recordsToSave[i].programCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gProjectProgramRel.push(projectProgramRel);
                     params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
@@ -477,7 +477,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -486,8 +486,8 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

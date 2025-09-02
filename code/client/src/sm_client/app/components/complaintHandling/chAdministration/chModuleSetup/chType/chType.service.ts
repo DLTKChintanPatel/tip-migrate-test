@@ -11,7 +11,7 @@ import { ChTypeSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice
 import { ChTypeSaveUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ChTypeService {

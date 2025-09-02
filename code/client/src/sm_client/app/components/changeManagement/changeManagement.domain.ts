@@ -36,7 +36,7 @@ export interface ExtendedCmRecord extends Omit<CmRecord, CmDateTypeKeys>, CmAddi
 }
 
 export interface CmData extends Omit<ChangeManagementResponseDTO, "cmRecord"> {
-    cmRecord?: ExtendedCmRecord,
+    cmRecord?: ExtendedCmRecord
 }
 
 @Injectable ({
@@ -69,7 +69,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     subscribedRecords: any[],
     showDetail: boolean,
     allAttachmentBarSettings: TipAttachmentSettings[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [],
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: boolean,
     supplierRestrictionObj: any,
     defaultContacts: SupplierContactDTO[],
@@ -78,7 +78,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     CHANAGE_MANAGEMENT_ENUMS: any,
     cmTaskPlanGridData: CmTaskPlan[],
     doNotCheckRecordLockStatus: boolean,
-    isRecordRefreshing: boolean = false,
+    isRecordRefreshing: boolean = false;
     gridSettings: any;
     
     constructor () {
@@ -105,21 +105,21 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.cmTaskPlanGridData = [];
         this.CHANAGE_MANAGEMENT_ENUMS = {
             "screenNames": {
-                "Header":         "changemanagement",
-                "List":           "cmList",
+                "Header": "changemanagement",
+                "List": "cmList",
                 "Identification": "cmIdentification",
-                "Approvals":      "cmApproval",
-                "Closure":        "cmClosure"
+                "Approvals": "cmApproval",
+                "Closure": "cmClosure"
             },
-            "ModuleShortName":         "CM",
+            "ModuleShortName": "CM",
             "CustomDataSegmentModule": "CM",
             "cmStyles":                {
-                "documentManagementChangeRequest":     "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
-                "engineeringChangeRequest":            "ENGINEERING_CHANGE_REQUEST",
+                "documentManagementChangeRequest": "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
+                "engineeringChangeRequest": "ENGINEERING_CHANGE_REQUEST",
                 "manufacturingOrQualityChangeRequest": "MANUFACTUING_OR_QUALITY_CHANGE_REQUEST",
-                "manufacturingPlanChangeRequest":      "MANUFACTURING_PLAN_CHANGE_REQUEST",
-                "standardChangeRequest":               "STANDARD_CHANGE_REQUEST",
-                "supplierChangeRequest":               "SUPPLIER_CHANGE_REQUEST"
+                "manufacturingPlanChangeRequest": "MANUFACTURING_PLAN_CHANGE_REQUEST",
+                "standardChangeRequest": "STANDARD_CHANGE_REQUEST",
+                "supplierChangeRequest": "SUPPLIER_CHANGE_REQUEST"
             }
         };
         this.clear ();

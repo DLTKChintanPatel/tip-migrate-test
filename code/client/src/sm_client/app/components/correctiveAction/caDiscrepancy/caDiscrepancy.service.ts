@@ -47,7 +47,7 @@ export class CaDiscrepancyService {
     getCaTypeCurrentList (useRisk) {
         let userData = this.tipSharedService.angularDataService.getUser().getUserData();
         let params = {
-            "useRisk":      useRisk,
+            "useRisk": useRisk,
             "businessUnit": userData.businessUnit
         };
         return this.angularDataService.getCaTypeCurrentList(params).pipe(map(result => result.body));
@@ -62,14 +62,14 @@ export class CaDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "dataType":  'string',
-                "caption":   lang["STANDARD_TEXT_CODE"]
+                "dataType": 'string',
+                "caption": lang["STANDARD_TEXT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"]
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

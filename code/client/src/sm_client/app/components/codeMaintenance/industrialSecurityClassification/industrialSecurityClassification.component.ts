@@ -64,11 +64,11 @@ export class IndustrialSecurityClassification extends BaseComponentController im
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "industrialSecClass": this.domain.currentSelectedRecord.industrialSecClass,
             "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
-            "status":                 isReactivating ? "A" : "I",
+            "status": isReactivating ? "A" : "I"
         };
         this.industrialSecurityClassificationService.deleteIndustrialSecurityClassification(params)
             .subscribe(data => {

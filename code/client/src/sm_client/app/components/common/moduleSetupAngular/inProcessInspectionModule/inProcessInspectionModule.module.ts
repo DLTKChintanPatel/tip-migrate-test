@@ -13,7 +13,7 @@ import { InProcessInspectionModuleComponent  } from './inProcessInspectionModule
     ],
     exports: [
         InProcessInspectionModuleComponent
-    ],
+    ]
 })
 
 export class InProcessInspectionModuleModule {}

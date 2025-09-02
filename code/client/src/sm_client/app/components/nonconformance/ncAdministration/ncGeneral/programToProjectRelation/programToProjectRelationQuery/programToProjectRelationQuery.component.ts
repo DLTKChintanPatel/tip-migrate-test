@@ -65,11 +65,11 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
 
     queryProgram() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
-            "programDesc":       "",
+            "businessUnit": this.userData.businessUnit,
+            "programCode": this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
+            "programDesc": "",
             "useProgramMrbAppr": null,
-            "queryLbu":          this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToProjectRelationQueryService.getNCProgramList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProgramList: ', data);

@@ -5,7 +5,7 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { SaveSupplierRatingModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveSupplierRatingModuleDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierRatingModuleService {
 

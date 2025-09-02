@@ -121,15 +121,15 @@ export class Comments extends RiParametersCommonController implements OnInit, On
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFieldDisabled(),
-            "moduleType":          "RI",
+            "isViewOnly": this.isFieldDisabled(),
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRevision.attachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRevision.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBar = [ this.attachmentBarComponent ];

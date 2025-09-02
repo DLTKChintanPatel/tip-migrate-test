@@ -8,7 +8,7 @@ import {NcReportsPareto} from './ncReportsPareto.component';
 
   name: "app.ncreports.ncreportspareto",
   url: "/ncreportspareto",
-  component: NcReportsPareto,
+  component: NcReportsPareto
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -27,7 +27,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
   }
 ]),
         DmTypeComments
-    ],
+    ]
 })
   class DmTypeCommentsModule { }
   

@@ -20,7 +20,7 @@ import { DesignAuthority } from './designAuthority.component';
         DesignAuthorityListModule,
         DesignAuthorityFormViewModule,
         DesignAuthority
-    ],
+    ]
 })
 class DesignAuthorityModule {};
 

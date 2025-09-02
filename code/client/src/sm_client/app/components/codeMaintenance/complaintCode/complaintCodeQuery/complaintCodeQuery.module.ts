@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         ComplaintCodeQuery
-    ],
+    ]
 })
 class ComplaintCodeQueryModule { }
 

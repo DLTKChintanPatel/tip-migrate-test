@@ -33,7 +33,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
   }
 ]),
         MdManufacturingPlanRoutingOpStepComponent
-    ],
+    ]
 })
 
 class MdManufacturingPlanRoutingOpStepModule { }

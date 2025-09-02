@@ -10,7 +10,7 @@ import { ChCauseCorrectiveActionComponent } from "./chCauseCorrectiveAction.comp
   url: "/chcausecorrectiveaction",
   component: ChCauseCorrectiveActionComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 

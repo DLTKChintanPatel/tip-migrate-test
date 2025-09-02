@@ -9,7 +9,7 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 
   name: "app.chnotificationtemplate",
   url: "/chnotificationtemplate",
-  component: ChNotificationTemplate,
+  component: ChNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

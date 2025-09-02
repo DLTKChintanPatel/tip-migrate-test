@@ -37,7 +37,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         FormsModule,
         GridComponent,
         StandardDispositionFindFormComponent
-    ],    
+    ]    
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;
@@ -86,15 +86,15 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.multiSelectDispCommentFindForm = false;
         this.disableDeleteButton = false;
         this.dispCommentAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.dispCommentAttachSettings);
     }
@@ -140,8 +140,8 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.relationNewRecord = true;
         let params: FactoryDisposionCommentRelDTO = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "ncStdDspToFctPk":  0
+            "businessUnit": this.userData.businessUnit,
+            "ncStdDspToFctPk": 0
         };
         this.factoryToDispositionRelationGridData.push(params);
         this.selectedRelationIndex = this.factoryToDispositionRelationGridData.length - 1;
@@ -163,9 +163,9 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     deleteRelation() {
         let params: FactoryDispCommentlRelDeleteRequestDTO = {
             "ncStdDspToFctPk": this.selectedRelation.ncStdDspToFctPk,
-            "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
-            "queryLbu":        this.domain.userData.usingChildren,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "factoryCode": this.domain.currentSelectedRecord.factoryCode,
+            "queryLbu": this.domain.userData.usingChildren,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
         };
         this.factoryToDispositionRelationResultService.deleteFactoryToDispositionComment(params).subscribe(data => {
             if (data.message) {
@@ -197,9 +197,9 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         let data: FactoryDisposionCommentRelDTO[] = [];
         let param: FactoryDisposionCommentRelDTO = {
             "ncStdDspToFctPk": 0,
-            "uniquesn":        this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : 0,
-            "shortDesc":       this.selectedRelation.shortDesc,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "uniquesn": this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : 0,
+            "shortDesc": this.selectedRelation.shortDesc,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectDispCommentFindForm) {
@@ -236,8 +236,8 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
 
         gridConfig.onContentReady = (e) => {
@@ -350,14 +350,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         this.newRec = this.selectedRelationIndex;
         let params: FactoryDispositionCommentRelSaveRequestDTO = {
             "gFactoryDispositionRel": [],
-            "factoryCode":            null
+            "factoryCode": null
         };
         let exists = false;
 
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (data[i].shortDesc) {
                 exists = false;
-                for (let j = 0, j < this.factoryToDispositionRelationGridData.length; j++) {
+                for (let j = 0; j < this.factoryToDispositionRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectDispCommentFindForm && this.gridDataCopyBeforeInserting[j].shortDesc && (this.gridDataCopyBeforeInserting[j].shortDesc == data[i].shortDesc)) {
@@ -370,14 +370,14 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                 }
                 if (!exists) {
                     let FactoryDispRel: FactoryDisposionCommentRelDTO = {
-                        "ncStdDspToFctPk":  0,
-                        "factoryCode":      this.domain.currentSelectedRecord.factoryCode,
-                        "uniquesn":         data[i].uniquesn,
-                        "shortDesc":        data[i].shortDesc,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     this.userData.businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
+                        "ncStdDspToFctPk": 0,
+                        "factoryCode": this.domain.currentSelectedRecord.factoryCode,
+                        "uniquesn": data[i].uniquesn,
+                        "shortDesc": data[i].shortDesc,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": data[i].businessUnit
                     };
                     params.gFactoryDispositionRel.push(FactoryDispRel);
                     params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
@@ -456,7 +456,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -465,8 +465,8 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

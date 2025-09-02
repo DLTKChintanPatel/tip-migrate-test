@@ -15,7 +15,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ExportLicenseDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AcExportLicense, ExportLicenseDomainEventTypes> {
     currentRecordIndex: number,
@@ -59,34 +59,34 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title:  'QUERY',
-                url:    'query',
-                name:   CODE_MAINTENANCE_TABS.QUERY,
+                title: 'QUERY',
+                url: 'query',
+                name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title:  'LIST',
-                url:    'list',
-                name:   CODE_MAINTENANCE_TABS.LIST,
+                title: 'LIST',
+                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title:  'EXPORT_LICENSE',
-                url:    'formview',
-                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
+                title: 'EXPORT_LICENSE',
+                url: 'formview',
+                name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title:  'PART_NUMBER_RELATION',
-                url:    'partnumberrel',
-                name:   'partnumberrel',
+                title: 'PART_NUMBER_RELATION',
+                url: 'partnumberrel',
+                name: 'partnumberrel'
             },
             {
-                title:  'LOGIN_ID_RELATION',
-                url:    'loginidrel',
-                name:   'loginidrel',
+                title: 'LOGIN_ID_RELATION',
+                url: 'loginidrel',
+                name: 'loginidrel'
             },
             {
-                title:  'COUNTRY_CODE_REL',
-                url:    'countrycoderel',
-                name:   'countrycoderel',
+                title: 'COUNTRY_CODE_REL',
+                url: 'countrycoderel',
+                name: 'countrycoderel'
             }]
     }
 
@@ -170,13 +170,13 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
         this.exportLicenseRelations = [];
         this.copycurrentSelectedRecord = lodash.cloneDeep(this.currentSelectedRecord);
         return {
-            businessUnit:           userData.businessUnit,
-            RStatus:                "A",
-            acExportLicensePk:      0,
-            exportType:             "P",
-            exportLicense:          "",
-            exportLicenseDesc:      "",
-            exportCommentMtsn:      0,
+            businessUnit: userData.businessUnit,
+            RStatus: "A",
+            acExportLicensePk: 0,
+            exportType: "P",
+            exportLicense: "",
+            exportLicenseDesc: "",
+            exportCommentMtsn: 0
         };
     }
 
@@ -222,14 +222,14 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active:         true,
-            usingChildren:  false,
-            exportType:     "A",
+            active: true,
+            usingChildren: false,
+            exportType: "A"
         };
         this.userData = {
-            active:         true,
-            usingChildren:  false,
-            exportType:     "A",
+            active: true,
+            usingChildren: false,
+            exportType: "A"
         };
     }
 

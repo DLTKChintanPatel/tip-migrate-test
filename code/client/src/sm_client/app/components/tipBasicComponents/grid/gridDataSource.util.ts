@@ -10,11 +10,11 @@ type InitializeSelectionOptions<T> = {
 }
 
 type ApplyFilterSortingOptions<T> = {
-    changeRecordSelection: (record: T) => any,
+    changeRecordSelection: (record: T) => any
 }
 
 export class TipGridDataSource<T> {
-    firstLoad: boolean = true,
+    firstLoad: boolean = true;
     filters: any,
     sortOptions: any,
     mapSource: DataSource,
@@ -162,7 +162,7 @@ export class TipGridDataSource<T> {
 
     getIndexOf(list: any[], currentSelectedRecord: any): number {
         let currentSelectedIndex: number = -1;
-        for (let i = 0, i < list.length; i++) {
+        for (let i = 0; i < list.length; i++) {
             if (lodash.isEqual(list[i], currentSelectedRecord)) {
                 currentSelectedIndex = i;
                 break;

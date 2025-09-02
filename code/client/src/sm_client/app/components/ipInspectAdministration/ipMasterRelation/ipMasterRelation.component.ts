@@ -34,7 +34,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     OperationFindFormComponent,
     LanguageOptionsComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
@@ -98,7 +98,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
 
     openOperationFindForm() {
         this.domain.lookupParams = {
-            "unsetAll":  true,
+            "unsetAll": true,
             "appliesTo": [ "APPLIES_TO_IP" ]
         };
         this.domain.operationFindFormComponent.loadComponent().then(component => {
@@ -122,8 +122,8 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params : InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrilldown.showInfoDrilldown(caption, params);
         }

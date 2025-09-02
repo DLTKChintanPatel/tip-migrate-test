@@ -73,9 +73,9 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
         }
       
         let params = {
-            "isNew":                this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "surveyFollowUpRecord": this.record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params ).subscribe( data => {
@@ -104,7 +104,7 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -113,8 +113,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

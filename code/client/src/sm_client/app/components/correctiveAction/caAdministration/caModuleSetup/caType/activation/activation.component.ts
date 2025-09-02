@@ -25,7 +25,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         NotificationTemplateFindFormComponent,
         LoginIdFindFormComponent,
         ReassigneeFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeActivationService: CaTypeActivationService,
@@ -85,7 +85,7 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     validateLoginId(field: any) {
         if (this.domain.currentSelectedRecord[field]) {
             let params = {
-                "loginId": this.domain.currentSelectedRecord[field],
+                "loginId": this.domain.currentSelectedRecord[field]
             };
             this.angularDataService.validateAssignToData(params, true).subscribe(data => {
                 if (data.message) {

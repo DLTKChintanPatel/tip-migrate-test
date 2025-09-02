@@ -63,7 +63,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     queryArg: QueryBuilderConfig,
     siResultData: SiIdentificationResponseDTO,
     siRowData: RiRecordListDTO,
-    riPwadmin:  RiPwadmin,
+    riPwadmin: RiPwadmin,
     firstLoad: boolean,
     sourceListGridHelper: GridHelper,
     pivotGridHelper: TipPivotGridHelper,
@@ -121,7 +121,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.queryButton = false;
         this.sourceListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.mapSource = new DataSource({
-            "store":    this.siListGridData,
+            "store": this.siListGridData,
             "paginate": false
         });
        
@@ -138,10 +138,10 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         }
 
         this.queryArg = {
-            "queryType":    'SI',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     true,
+            "queryType": 'SI',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": true
         };
 
         // this.loadSIListGrid();
@@ -168,7 +168,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             "mode": 'row'
         };
         gridConfig.paging = {
-            "pageSize":  10,
+            "pageSize": 10
            
         };
 
@@ -285,7 +285,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         dataGrid.beginUpdate();
 
-        for (let i = 0, i < addon.length; i++) {
+        for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
@@ -296,11 +296,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 type = "number";
             }
             let column = {
-                "name":      name,
+                "name": name,
                 "alignment": 'center',
                 "dataField": field,
-                "dataType":  type,
-                "caption":   display
+                "dataType": type,
+                "caption": display
             };
             columns.push(column);
         }
@@ -309,7 +309,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         dataGrid.state(state);
 
-        for (let i = 0, i < addon.length; i++) {
+        for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
 
@@ -356,7 +356,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                     }
                     this.siUserAuth = this.domain.getSIAuth();
                     this.mapSource = new DataSource({
-                        "store":    this.siListGridData,
+                        "store": this.siListGridData,
                         "paginate": false
                     });
                     this.firstLoad = true;
@@ -385,16 +385,16 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     navigateBasedOnStatus(rowData) {
         var status = rowData.inspStatus.toLowerCase();
         switch (status) {
-            case 'w':
+            case 'w':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 's':
+            case 's':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 'c':
+            case 'c':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
                 break;
         }

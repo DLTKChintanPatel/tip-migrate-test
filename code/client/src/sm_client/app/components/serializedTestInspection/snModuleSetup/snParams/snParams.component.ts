@@ -59,7 +59,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -160,9 +160,9 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
                 let params: UpdateSnSetupRequestDTO = {
-                    "snSetupRecord":   this.domain.selectedListRow,
+                    "snSetupRecord": this.domain.selectedListRow,
                     "uiConfigChanges": this.domain.isFromUIConfig ? "T" : "F",
-                    "businessUnit":    this.domain.selectedListRow.businessUnit
+                    "businessUnit": this.domain.selectedListRow.businessUnit
                 };
                 this.snParamsService.updateSnSetup(params).subscribe(data =>{
                     if (data.message) {
@@ -192,7 +192,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.selectedListRow = data.snSetupRecord;
                         this.domain.selectedListRow.isActive = "T";
                         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', {
-                            payload : true
+                            payload !: true;
                         });
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);

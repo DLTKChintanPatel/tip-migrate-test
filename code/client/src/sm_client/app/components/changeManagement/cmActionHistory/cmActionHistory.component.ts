@@ -95,7 +95,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
                 dataGrid.deselectRows(selectedKeys);
             }
             const params: CmActionHistoryListRequestDTO = {
-                "cmsn":        this.cmRecord.cmsn,
+                "cmsn": this.cmRecord.cmsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.cmActionHistoryService.getCmActionHistoryList(params).subscribe(data => {
@@ -156,9 +156,9 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
-                "mtsn":         mtsn,
-                "moduleType":   "CM",
-                "rStatus":      "A",
+                "mtsn": mtsn,
+                "moduleType": "CM",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.cmActionHistoryService.getMemo(params).subscribe(data => {
@@ -173,15 +173,15 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
 
     setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CM",
+            "isViewOnly": true,
+            "moduleType": "CM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       attachmentGrp ? attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": attachmentGrp ? attachmentGrp : 0,
+            "viewingDoc": false
         };
     }
 

@@ -30,7 +30,7 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(supplierTypeListService: SupplierTypeListService, angularDataService: AngularDataService,
-        supplierTypeDomain: SupplierTypeDomain, 
+        supplierTypeDomain: SupplierTypeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("supplierTypeList", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
 

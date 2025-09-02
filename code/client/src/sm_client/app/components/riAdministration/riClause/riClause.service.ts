@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ClauseCodeDeleteOrReactivateRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeDeleteOrReactivateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiClauseService {

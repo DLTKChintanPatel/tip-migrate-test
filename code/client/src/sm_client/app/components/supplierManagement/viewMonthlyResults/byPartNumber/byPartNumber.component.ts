@@ -28,7 +28,7 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
     domain: ViewMonthlyResultsDomain,
     navigationService: NavigationService,
     vari: any[],
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    viewMonthlyResultsService: ViewMonthlyResultsService,
 
     gridContainer: string,
     viewMonthByPartGenericName: string,

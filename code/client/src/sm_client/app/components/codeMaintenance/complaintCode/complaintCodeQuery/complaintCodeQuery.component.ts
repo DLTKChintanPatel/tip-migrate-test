@@ -58,7 +58,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
         this.domain.userData = {
             "usingChildren": false,
             "complaintCode": "",
-            "complaintDesc": "",
+            "complaintDesc": ""
         }
         this.domain.active = true;
     }
@@ -66,11 +66,11 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ComplaintCodeListRequestDTO = {
-            complaintCode : this.domain.userData.complaintCode,
-            complaintDesc : this.domain.userData.complaintDesc,
-            rStatus :       this.domain.active == true ? "A" : "I",
-            businessUnit:  this.userData.businessUnit,
-            queryLbu:      this.domain.userData.usingChildren
+            complaintCode !: this.domain.userData.complaintCode;
+            complaintDesc !: this.domain.userData.complaintDesc;
+            rStatus :       this.domain.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.userData.usingChildren
         };
         this.complaintCodeQueryService.getComplaintCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getComplaintCodeList: ', data );

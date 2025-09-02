@@ -15,6 +15,6 @@ import { RiPriorityByPartNumberList } from './riPriorityByPartNumberList.compone
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RiPriorityByPartNumberList
-    ],
+    ]
 })
 export class RiPriorityByPartNumberListModule {}

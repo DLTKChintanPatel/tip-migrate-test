@@ -20,7 +20,7 @@ import {FracasFormView} from './fracasFormView.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         FracasFormView
-    ],
+    ]
 })
 class FracasFormViewModule { }
 

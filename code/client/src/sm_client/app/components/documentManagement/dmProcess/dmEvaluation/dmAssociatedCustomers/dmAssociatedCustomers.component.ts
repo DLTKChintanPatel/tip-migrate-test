@@ -241,7 +241,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "address3":       null,
             "address4":       null,
             "businessUnit":   this.userData.businessUnit,
-            "notification":   "T",
+            "notification":   "T"
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -276,7 +276,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 "siteId":       this.gridData[this.selectedRelationIndex].siteId,
                 "businessUnit": this.userData.businessUnit,
                 "customer":     this.gridData[this.selectedRelationIndex].customerNumber,
-                "notification": this.gridData[this.selectedRelationIndex].notification,
+                "notification": this.gridData[this.selectedRelationIndex].notification
             };
             dataToSave.push(list);
             if (dataToSave.length > 0) {
@@ -284,7 +284,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     "dmDocumentPk":      this.domain.dmData.dmRecord.dmDocumentPk,
                     "dmCustomerRelList": lodash.cloneDeep(dataToSave),
                     "businessUnit":     this.userData.businessUnit,
-                    "dmsn":            this.domain.dmData.dmRecord.dmsn,
+                    "dmsn":            this.domain.dmData.dmRecord.dmsn
                 };
                 if (params.dmDocumentPk > 0) {
                     this.relationService.updateSaveRelationRecord(params).subscribe(data => {
@@ -329,7 +329,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "businessUnit":     this.userData.businessUnit,
             "whoModified":      this.userData.loginId,
             "dateModified":     dateToFrmtDate(this.todayDate),
-            "dmsn":            this.domain.dmData.dmRecord.dmsn,
+            "dmsn":            this.domain.dmData.dmRecord.dmsn
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (!data.success) {

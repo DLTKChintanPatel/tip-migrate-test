@@ -33,7 +33,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryButtonRowComponent,
     TipDateFieldComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {

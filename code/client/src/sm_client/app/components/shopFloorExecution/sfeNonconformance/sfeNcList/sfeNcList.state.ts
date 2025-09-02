@@ -8,7 +8,7 @@ import { NcListComponent } from "../../../nonconformance/ncList/ncList.component
 
   name: 'app.shopfloorexecution.sfenonconformance.sfenclist',
   url:  '/sfenclist',
-  component: NcListComponent,
+  component: NcListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -59,7 +59,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     faiScopeAttachSettings: TipAttachmentSettings,
     focusId: string,
     validData: boolean,
-    savedDataWarningMsgs: string[][] = [],
+    savedDataWarningMsgs: string[][] = [];
     ynSelect: string,
     goingToStateWithoutSaving: string,
     zoomElement: TipQaUiElement,
@@ -150,10 +150,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     getFaiScope () {
         if ( this.domain.currentRecord.faiScopeMtsn && this.domain.currentRecord.faiScopeMtsn > 0 && !this.domain.currentRecord.faiScope ) {
             let params: MemoRequestDTO = {
-                "moduleType"    : "IP",
-                "rStatus"       : "A",
-                "mtsn"          : this.domain.currentRecord.faiScopeMtsn,
-                "businessUnit"  : this.domain.currentRecord.businessUnit
+                "moduleType"    !: "IP";
+                "rStatus"       !: "A";
+                "mtsn"          !: this.domain.currentRecord.faiScopeMtsn;
+                "businessUnit"  !: this.domain.currentRecord.businessUnit;
             };
 
             this.faiInspectService.getMemoText(params).subscribe( data => {
@@ -184,15 +184,15 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     initAttachmentBars () {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          !this.userCanEdit,
-            "moduleType":          "IP",
+            "isViewOnly": !this.userCanEdit,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.faiScopeAttachSettings );
@@ -228,542 +228,542 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "dateModified",
-                "elementType":    "datetime",
+                "id": "dateModified",
+                "elementType": "datetime",
                 "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "whoModified",
-                "elementType":    "mixedcaseinput",
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "REVISED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "whoModified",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "revision",
-                "elementType":    "number",
+                "id": "revision",
+                "elementType": "number",
                 "displayLabelID": "REVISION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "revision",
-                "helpdoc_key":    "REVISION"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "revision",
+                "helpdoc_key": "REVISION"
             },
             {
-                "id":                "partNumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.currentRecord,
-                "bindValue":         "partNumber",
-                "ngClickEvent":      this.openPartFind.bind(this),
-                "ngChangeEvent":     this.partNumberChanged.bind(this),
-                "ngBlurEvent":       this.partBlurred.bind(this),
-                "helpdoc_key":       "PART_NUMBER"
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "partNumber",
+                "ngClickEvent": this.openPartFind.bind(this),
+                "ngChangeEvent": this.partNumberChanged.bind(this),
+                "ngBlurEvent": this.partBlurred.bind(this),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                "partRevision",
-                "elementType":       "input",
-                "displayLabelID":    "PART_REVISION",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.turnOffPartRev || this.domain.userViewOnly,
-                "isRequired":        !this.turnOffPartRev && this.userCanEdit,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.currentRecord,
-                "bindValue":         "partRevision",
-                "maxlength":          20,
-                "ngChangeEvent":     this.valChanged.bind(this),
-                "helpdoc_key":       "PART_REVISION"
+                "id": "partRevision",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.turnOffPartRev || this.domain.userViewOnly,
+                "isRequired": !this.turnOffPartRev && this.userCanEdit,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "partRevision",
+                "maxlength": 20,
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":                "workOrder",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "workOrder",
-                "ngClickEvent":  this.openWorkOrderFind.bind(this),
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "WORK_ORDER"
+                "id": "workOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "workOrder",
+                "ngClickEvent": this.openWorkOrderFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "WORK_ORDER"
             },
             {
-                "id":                "operationCode",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "OPERATION_CODE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        this.opCodeRequired,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "operationCode",
-                "ngClickEvent":  this.openOperationFind.bind(this),
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "maxlength":         15,
-                "helpdoc_key":       "OPERATION_CODE"
+                "id": "operationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": this.opCodeRequired,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "operationCode",
+                "ngClickEvent": this.openOperationFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "maxlength": 15,
+                "helpdoc_key": "OPERATION_CODE"
             },
             {
-                "id":                "factoryCode",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "FACTORY_CODE",
-                "isVisible":         true,
-                "isReadOnly":        true, 
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "factoryCode",
-                "ngClickEvent":  this.openFactoryFind.bind(this),
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "FACTORY_CODE"
+                "id": "factoryCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "factoryCode",
+                "ngClickEvent": this.openFactoryFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
-                "id":                "firstDate",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_FAI",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "firstDate",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "DATE_FIRST_ARTICLE"
+                "id": "firstDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_FAI",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "firstDate",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DATE_FIRST_ARTICLE"
             },
             {
-                "id":                "partType",
-                "elementType":       "dropdownOper",
-                "displayLabelID":    "PART_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "partType",
+                "id": "partType",
+                "elementType": "dropdownOper",
+                "displayLabelID": "PART_TYPE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "partType",
                 "dropdownselection": "partTypeChoice",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "PART_TYPE"
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PART_TYPE"
             },
             {
-                "id":             "reviewDate",
-                "elementType":    "date",
+                "id": "reviewDate",
+                "elementType": "date",
                 "displayLabelID": "DATE_REVIEW",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "reviewDate",
-                "helpdoc_key":    "REVIEW_DATE"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "reviewDate",
+                "helpdoc_key": "REVIEW_DATE"
             },
             {
-                "id":             "reviewedBy",
-                "elementType":    "mixedcaseinput",
+                "id": "reviewedBy",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "REVIEWED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "reviewedBy",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "reviewedBy",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":               "review",
-                "elementType":      "button",
-                "displayLabelID":   "REVIEW",
-                "isVisible":        this.userCanEdit,
-                "isDisabled":       this.noReview,
-                "isRequired":       false,
-                "drawRedBorder":    false,
+                "id": "review",
+                "elementType": "button",
+                "displayLabelID": "REVIEW",
+                "isVisible": this.userCanEdit,
+                "isDisabled": this.noReview,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "ngClickEvent": this.doReview.bind(this),
-                "helpdoc_key":      "REVIEW_BUTTON"
+                "helpdoc_key": "REVIEW_BUTTON"
             },
             {
-                "id":                "faiType",
-                "elementType":       "dropdownOper",
-                "displayLabelID":    "FAI_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "faiType",
+                "id": "faiType",
+                "elementType": "dropdownOper",
+                "displayLabelID": "FAI_TYPE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "faiType",
                 "dropdownselection": "faiTypeChoice",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "FAI_TYPE"
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "FAI_TYPE"
             },
             {
-                "id":                "reason",
-                "maxlength":               30,
-                "elementType":       "input",
-                "displayLabelID":    "FAI_FULL_PARTIAL_REASON",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        true,
-                "drawRedBorder":     true,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "reason",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "FAI_FULL_PARTIAL_REASON"
+                "id": "reason",
+                "maxlength": 30,
+                "elementType": "input",
+                "displayLabelID": "FAI_FULL_PARTIAL_REASON",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "reason",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "FAI_FULL_PARTIAL_REASON"
             },
             {
-                "id":                "forceFiOnNextR",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "REACTIVATE_FAI",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "forceFiOnNextR",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "REACTIVATE_FIRST_RECEIPT_ART_INSP"
+                "id": "forceFiOnNextR",
+                "elementType": "uicheckbox",
+                "displayLabelID": "REACTIVATE_FAI",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "forceFiOnNextR",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "REACTIVATE_FIRST_RECEIPT_ART_INSP"
             },
             {
-                "id":                "reasonForReactivation",
-                "maxlength":               60,
-                "elementType":       "input",
-                "displayLabelID":    "REACTIVATE_REASON",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "reasonForReactivation",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "REASON_FOR_REACTIVATION"
+                "id": "reasonForReactivation",
+                "maxlength": 60,
+                "elementType": "input",
+                "displayLabelID": "REACTIVATE_REASON",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "reasonForReactivation",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "REASON_FOR_REACTIVATION"
             },
             {
-                "id":                "faiComplete",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "FIRST_ARTICLE_INSPECTION_COMPLETE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.turnOffComplete || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "faiComplete",
-                "ngChangeEvent":    this.completeChanged.bind(this),
-                "helpdoc_key":       "FAI_COMPLETE"
+                "id": "faiComplete",
+                "elementType": "uicheckbox",
+                "displayLabelID": "FIRST_ARTICLE_INSPECTION_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.turnOffComplete || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "faiComplete",
+                "ngChangeEvent": this.completeChanged.bind(this),
+                "helpdoc_key": "FAI_COMPLETE"
             },
             {
-                "id":                "completedBy",
-                "elementType":       "mixedcasesearchableinput",
-                "displayLabelID":    "COMPLETED_BY",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "completedBy",
-                "ngClickEvent":  this.openLoginFind.bind(this),
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "maxlength":          8,
-                "helpdoc_key":       "COMPLETED_BY"
+                "id": "completedBy",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "COMPLETED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "completedBy",
+                "ngClickEvent": this.openLoginFind.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "maxlength": 8,
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
-                "id":                "dateCompleted",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_COMPLETED",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "dateCompleted",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "DATE_COMPLETED"
+                "id": "dateCompleted",
+                "elementType": "date",
+                "displayLabelID": "DATE_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "dateCompleted",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
-                "id":                "hardCopy",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "HARD_COPY_PRINTOUT_ON_FILE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "hardCopy",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "HARD_COPY_ON_FILE"
+                "id": "hardCopy",
+                "elementType": "uicheckbox",
+                "displayLabelID": "HARD_COPY_PRINTOUT_ON_FILE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "hardCopy",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "HARD_COPY_ON_FILE"
             }
         ];
 
         this.eventView = [
             {
-                "id":                "designChange",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "DESIGN_CHANGE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "designChange",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "DESIGN_CHANGE"
+                "id": "designChange",
+                "elementType": "uicheckbox",
+                "displayLabelID": "DESIGN_CHANGE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "designChange",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "DESIGN_CHANGE"
             },
             {
-                "id":                "configEffectiveDate",
-                "elementType":       "date",
-                "displayLabelID":    "CONF_EFFECTIVE_DATE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "configEffectiveDate",
+                "id": "configEffectiveDate",
+                "elementType": "date",
+                "displayLabelID": "CONF_EFFECTIVE_DATE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "configEffectiveDate",
                 "ngChangeEvent":    this.valChanged.bind(this);
             },
             {
-                "id":                "productionLapse",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "PRODUCTION_LAPSE",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "productionLapse",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "PRODUCTION_LAPSE"
+                "id": "productionLapse",
+                "elementType": "uicheckbox",
+                "displayLabelID": "PRODUCTION_LAPSE",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "productionLapse",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PRODUCTION_LAPSE"
             },
             {
-                "id":                "naturalManMadeEvent",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "NATURAL_MAN_MADE_EVENT",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "naturalManMadeEvent",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "NATURAL_MAN_MADE_EVENT"
+                "id": "naturalManMadeEvent",
+                "elementType": "uicheckbox",
+                "displayLabelID": "NATURAL_MAN_MADE_EVENT",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "naturalManMadeEvent",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "NATURAL_MAN_MADE_EVENT"
             },
             {
-                "id":                "toolingMaterials",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "TOOLING_MATERIALS",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "toolingMaterials",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "TOOLING_MATERIALS"
+                "id": "toolingMaterials",
+                "elementType": "uicheckbox",
+                "displayLabelID": "TOOLING_MATERIALS",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "toolingMaterials",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "TOOLING_MATERIALS"
             },
             {
-                "id":                "faiOther",
-                "elementType":       "input",
-                "displayLabelID":    "OTHER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "faiOther",
-                "maxlength":          255,
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "OTHER"
+                "id": "faiOther",
+                "elementType": "input",
+                "displayLabelID": "OTHER",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "faiOther",
+                "maxlength": 255,
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "OTHER"
             }
         ];
 
         this.mfgView = [
             {
-                "id":                "mfgSources",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "MANUFACTURING_SOURCES",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "mfgSources",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "MANUFACTURING_SOURCES"
+                "id": "mfgSources",
+                "elementType": "uicheckbox",
+                "displayLabelID": "MANUFACTURING_SOURCES",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "mfgSources",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "MANUFACTURING_SOURCES"
             },
             {
-                "id":                "mfgProcesses",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "MANUFACTURING_PROCESSES",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "mfgProcesses",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "MANUFACTURING_PROCESSES"
+                "id": "mfgProcesses",
+                "elementType": "uicheckbox",
+                "displayLabelID": "MANUFACTURING_PROCESSES",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "mfgProcesses",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "MANUFACTURING_PROCESSES"
             },
             {
-                "id":                "mfgInspMethods",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "MANUFACTURING_INSPECTION_METHODS",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "mfgInspMethods",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "MANUFACTURING_INSPECTION_METHODS"
+                "id": "mfgInspMethods",
+                "elementType": "uicheckbox",
+                "displayLabelID": "MANUFACTURING_INSPECTION_METHODS",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "mfgInspMethods",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "MANUFACTURING_INSPECTION_METHODS"
             },
             {
-                "id":                "mfgLocation",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "MANUFACTURING_LOCATION",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "mfgLocation",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "MANUFACTURING_LOCATION"
+                "id": "mfgLocation",
+                "elementType": "uicheckbox",
+                "displayLabelID": "MANUFACTURING_LOCATION",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "mfgLocation",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "MANUFACTURING_LOCATION"
             }
         ];
 
         this.customerView = [
             {
-                "id":                "customerApprovalReq",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "CUSTOMER_APPROVAL_REQUIRED",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "customerApprovalReq",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "CUSTOMER_APPROVAL_REQUIRED"
+                "id": "customerApprovalReq",
+                "elementType": "uicheckbox",
+                "displayLabelID": "CUSTOMER_APPROVAL_REQUIRED",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "customerApprovalReq",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "CUSTOMER_APPROVAL_REQUIRED"
             },
             {
-                "id":                "customerEngEval",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "CUSTOMER_ENGINEERING_EVALUATION",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "customerEngEval",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "CUSTOMER_ENGINEERING_EVALUATION"
+                "id": "customerEngEval",
+                "elementType": "uicheckbox",
+                "displayLabelID": "CUSTOMER_ENGINEERING_EVALUATION",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "customerEngEval",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "CUSTOMER_ENGINEERING_EVALUATION"
             },
             {
-                "id":                "customerOversightReq",
-                "elementType":       "uicheckbox",
-                "displayLabelID":    "CUSTOMER_OVERSIGHT_REQUIRED",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "customerOversightReq",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "CUSTOMER_OVERSIGHT_REQUIRED"
+                "id": "customerOversightReq",
+                "elementType": "uicheckbox",
+                "displayLabelID": "CUSTOMER_OVERSIGHT_REQUIRED",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "customerOversightReq",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "CUSTOMER_OVERSIGHT_REQUIRED"
             }
         ];
 
         this.standardView = [
             {
-                "id":                      "faiScope",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "SCOPE_FAI",
-                "isVisible":               true,
-                "isReadOnly":              this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":           this.domain.currentRecord,
-                "bindValue":               "faiScope",
-                "zoomMemoEvent":            this.openZoomMemo.bind(this),
-                "attachmentSettings":   this.faiScopeAttachSettings,
-                "attachmentSaveEvent":  this.saveFaiScopeAttachments.bind(this),
-                "ngChangeEvent":        this.valChanged.bind(this),
-                "helpdoc_key":             "SCOPE_FAI"
+                "id": "faiScope",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "SCOPE_FAI",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "faiScope",
+                "zoomMemoEvent": this.openZoomMemo.bind(this),
+                "attachmentSettings": this.faiScopeAttachSettings,
+                "attachmentSaveEvent": this.saveFaiScopeAttachments.bind(this),
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "SCOPE_FAI"
             },
             {
-                "id":               "stdRemark",
-                "elementType":      "button",
-                "displayLabelID":   "STANDARD_REMARKS",
-                "isVisible":        this.userCanEdit,
-                "isDisabled":       this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":       false,
-                "drawRedBorder":    false,
+                "id": "stdRemark",
+                "elementType": "button",
+                "displayLabelID": "STANDARD_REMARKS",
+                "isVisible": this.userCanEdit,
+                "isDisabled": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "ngClickEvent":     this.openStandardTextFind.bind(this);
             },
             {
-                "id":                "faiOrgCode",
-                "maxlength":               30,
-                "elementType":       "input",
-                "displayLabelID":    "FAI_SUPPLIER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "faiOrgCode",
+                "id": "faiOrgCode",
+                "maxlength": 30,
+                "elementType": "input",
+                "displayLabelID": "FAI_SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "faiOrgCode",
                 "ngChangeEvent":    this.valChanged.bind(this);
             },
             {
-                "id":                "poNumber",
-                "maxlength":               20,
-                "elementType":       "input",
-                "displayLabelID":    "PO_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.domain.currentRecord,
-                "bindValue":         "poNumber",
-                "ngChangeEvent":    this.valChanged.bind(this),
-                "helpdoc_key":       "PO_NUMBER"
+                "id": "poNumber",
+                "maxlength": 20,
+                "elementType": "input",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": this.userViewOnly || this.domain.userViewOnly,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "poNumber",
+                "ngChangeEvent": this.valChanged.bind(this),
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "ipsn",
-                "elementType":    "input",
+                "id": "ipsn",
+                "elementType": "input",
                 "displayLabelID": "FAI_IDENTIFIER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "ipsn",
-                "helpdoc_key":    "FAI_IDENTIFIER",
-                "title":          "INSPECTION_SEQUENCE_NUMBER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "ipsn",
+                "helpdoc_key": "FAI_IDENTIFIER",
+                "title": "INSPECTION_SEQUENCE_NUMBER"
             },
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":   this.domain.currentRecord,
-                "bindValue":      "businessUnit",
-                "helpdoc_key":    "BUSINESS_UNIT"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.currentRecord,
+                "bindValue": "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }
@@ -772,11 +772,11 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "messageHandler":
+            case "messageHandler":;
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "stateChange":
+            case "stateChange":;
                 const goingToState = transitionInfo.goingToState;
                 if ( transitionInfo ) {
                     //Need to show warning when user wants to navigate to different screen without saving
@@ -798,12 +798,12 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     //this.unlockAudit();
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 doLogout = true;
                 break;
@@ -873,11 +873,11 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             if ( this.domain.isNewRecord ) {
                 let params: FaiDTO = {
                     ...this.domain.currentRecord,
-                    "firstDate"           : dateToFrmtDateDetailed(this.domain.currentRecord.firstDate),
-                    "dateModified"        : dateToFrmtDateDetailed(this.domain.currentRecord.dateModified),
-                    "reviewDate"          : dateToFrmtDateDetailed(this.domain.currentRecord.reviewDate),
-                    "dateCompleted"       : dateToFrmtDateDetailed(this.domain.currentRecord.dateCompleted),
-                    "configEffectiveDate" : dateToFrmtDateDetailed(this.domain.currentRecord.configEffectiveDate),
+                    "firstDate"           !: dateToFrmtDateDetailed(this.domain.currentRecord.firstDate);
+                    "dateModified"        !: dateToFrmtDateDetailed(this.domain.currentRecord.dateModified);
+                    "reviewDate"          !: dateToFrmtDateDetailed(this.domain.currentRecord.reviewDate);
+                    "dateCompleted"       !: dateToFrmtDateDetailed(this.domain.currentRecord.dateCompleted);
+                    "configEffectiveDate" !: dateToFrmtDateDetailed(this.domain.currentRecord.configEffectiveDate);
                 }
 
                 this.faiInspectService.saveFirstReceipt(params).subscribe( data => {
@@ -902,11 +902,11 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 }
                 let params: FaiDTO = {
                     ...this.domain.currentRecord,
-                    "firstDate"           : dateToFrmtDateDetailed(this.domain.currentRecord.firstDate),
-                    "dateModified"        : dateToFrmtDateDetailed(this.domain.currentRecord.dateModified),
-                    "reviewDate"          : dateToFrmtDateDetailed(this.domain.currentRecord.reviewDate),
-                    "dateCompleted"       : dateToFrmtDateDetailed(this.domain.currentRecord.dateCompleted),
-                    "configEffectiveDate" : dateToFrmtDateDetailed(this.domain.currentRecord.configEffectiveDate)
+                    "firstDate"           !: dateToFrmtDateDetailed(this.domain.currentRecord.firstDate);
+                    "dateModified"        !: dateToFrmtDateDetailed(this.domain.currentRecord.dateModified);
+                    "reviewDate"          !: dateToFrmtDateDetailed(this.domain.currentRecord.reviewDate);
+                    "dateCompleted"       !: dateToFrmtDateDetailed(this.domain.currentRecord.dateCompleted);
+                    "configEffectiveDate" !: dateToFrmtDateDetailed(this.domain.currentRecord.configEffectiveDate);
                 }
 
                 this.faiInspectService.saveFirstReceipt(params).subscribe( data => {
@@ -980,8 +980,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     getLinkedNCCount (): Promise<void> {
         let params: GetTotalNcQtyForLinkedNCRequestDTO = {
-            "modLinkFrom":  "IP",
-            "modLinkSN":    this.domain.currentRecord.ipsn,
+            "modLinkFrom": "IP",
+            "modLinkSN": this.domain.currentRecord.ipsn,
             "businessUnit": this.domain.currentRecord.businessUnit
         };
         return firstValueFrom(this.faiInspectService.getLinkedNCCount( params )).then( data =>{
@@ -1098,10 +1098,10 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     clickWarningYes () {
         switch ( this.ynSelect ) {
-            case "clearReview":
+            case "clearReview":;
                 this.clearReview();
                 break;
-            case "setReview":
+            case "setReview":;
                 // Set validation on review functionality
                 if (this.domain.currentRecord.completedBy == this.userData.loginId) {
                     this.warningMessage = this.vari[0].AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
@@ -1130,13 +1130,13 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
 
     clickWarningNo () {
         switch ( this.ynSelect ) {
-            case "clearReview":
+            case "clearReview":;
                 //Do nothing on No click
                 break;
-            case "setReview":
+            case "setReview":;
                 //Do nothing on No click
                 break;
-            default:
+            default:;
                 this.doFocus();
                 break;
         }
@@ -1198,7 +1198,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     partBlurred () {
         if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   this.domain.currentRecord.partNumber,
+                "partNumber": this.domain.currentRecord.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.faiInspectService.getItemMaster(params).subscribe(data => {
@@ -1279,9 +1279,9 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             busUnit = this.domain.currentRecord.businessUnit;
         }
         let copyToAttachmentDTO = {
-            "moduleType":    this.faiScopeAttachSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.faiScopeAttachSettings.businessUnit,
+            "moduleType": this.faiScopeAttachSettings.moduleType,
+            "rStatus": "A",
+            "businessUnit": this.faiScopeAttachSettings.businessUnit,
             "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
         };
         this.standardTextFindForm.loadComponent().then(component => {
@@ -1314,8 +1314,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 dmWhereUsedDTOList: [{
                     prevAttachGrp: this.prevAttachGrp,
                     attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
-                    moduleType:    faiScopeAttach.settings.moduleType,
-                    businessUnit:  faiScopeAttach.settings.businessUnit,
+                    moduleType: faiScopeAttach.settings.moduleType,
+                    businessUnit: faiScopeAttach.settings.businessUnit,
                     paramTypeCode: null,
                     partAssetNum: this.domain.currentRecord.partNumber,
                     critTaskSerial: null,

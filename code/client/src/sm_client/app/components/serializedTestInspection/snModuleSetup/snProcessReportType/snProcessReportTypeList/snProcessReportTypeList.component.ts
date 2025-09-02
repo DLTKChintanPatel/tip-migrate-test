@@ -32,7 +32,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     domain: SnProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,

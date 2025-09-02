@@ -40,29 +40,29 @@ export class DocumentViewerQueryService {
     getTcListGridColumns ( lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcListGrid1',
+				"id": 'tcListGrid1',
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
-                "caption":  lang['UPPER_LEVEL_SERIAL_NUMBER']
+                "caption": lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
-				"id":	'tcListGrid2',
+				"id": 'tcListGrid2',
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
-                "caption":  lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
-				"id":	'tcListGrid3',
+				"id": 'tcListGrid3',
                 "alignment": 'center',
                 "dataField": 'ulOperation',
-                "caption":  lang['OPERATION_CODE']
+                "caption": lang['OPERATION_CODE']
             },
             {
-				"id":	'tcListGrid4',
-                "alignment":          'center',
-                "dataField":          'isConfigComplete',
-                "dataType":           "boolean",
-                "caption":           lang['CONFIGURATION_COMPLETE'],
+				"id": 'tcListGrid4',
+                "alignment": 'center',
+                "dataField": 'isConfigComplete',
+                "dataType": "boolean",
+                "caption": lang['CONFIGURATION_COMPLETE'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
                     return cellvalue;
@@ -70,13 +70,13 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'deviceApproved',
-                "dataType":           "boolean",
-                "caption":           lang['DEVICE_APPROVED'],
+                "alignment": 'center',
+                "dataField": 'deviceApproved',
+                "dataType": "boolean",
+                "caption": lang['DEVICE_APPROVED'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
                     return cellvalue;
@@ -84,54 +84,54 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
                 "alignment": 'center',
-                "dataType":  "date",
+                "dataType": "date",
                 "dataField": 'dateModified',
-                "caption":  lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":  lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartNumber',
-                "caption":  lang['UPPER_LEVEL_PART_NUMBER']
+                "caption": lang['UPPER_LEVEL_PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDescription',
-                "caption":  lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partCriticality',
-                "caption":  lang['PART_CRITICALITY_CODE']
+                "caption": lang['PART_CRITICALITY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartRev',
-                "caption":  lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":  lang['UPPER_LEVEL_WORK_ORDER']
+                "caption": lang['UPPER_LEVEL_WORK_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulReceiverNumber',
-                "caption":  lang['UPPER_LEVEL_RECEIVER_NUMBER']
+                "caption": lang['UPPER_LEVEL_RECEIVER_NUMBER']
             },
             {
-                "alignment":          'center',
-                "dataType":           "boolean",
-                "dataField":          'externallyManaged',
-                "caption":           lang['EXTERNALLY_MANAGED'],
+                "alignment": 'center',
+                "dataType": "boolean",
+                "dataField": 'externallyManaged',
+                "caption": lang['EXTERNALLY_MANAGED'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
                     return cellvalue;
@@ -139,80 +139,80 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerSerialNumber',
-                "caption":  lang['CUSTOMER_SERIAL_NUMBER']
+                "caption": lang['CUSTOMER_SERIAL_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulRev',
-                "caption":  lang['CONFIGURATION_REVISION']
+                "caption": lang['CONFIGURATION_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulQuantity',
-                "caption":  lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulDateCode',
-                "dataType":  'date',
-                "caption":  lang['DATE_CODE']
+                "dataType": 'date',
+                "caption": lang['DATE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulHeatCode',
-                "caption":  lang['HEAT_CODE']
+                "caption": lang['HEAT_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulTraceCode',
-                "caption":  lang['TRACE_CODE']
+                "caption": lang['TRACE_CODE']
             },
             {
                 "alignment": 'center',
-                "dataType":  "date",
+                "dataType": "date",
                 "dataField": 'configEffDate',
-                "caption":  lang['DATE_CONFIGURATION_EFFECTIVE']
+                "caption": lang['DATE_CONFIGURATION_EFFECTIVE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":  lang['STORED_UID']
+                "caption": lang['STORED_UID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":  lang['CONCATENATED_UID']
+                "caption": lang['CONCATENATED_UID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingRev',
-                "caption":  lang['DRAWING_REVISION']
+                "caption": lang['DRAWING_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingNumber',
-                "caption":  lang['DRAWING_NUMBER']
+                "caption": lang['DRAWING_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'systemVersion',
-                "caption":  lang['SYSTEM_VERSION']
+                "caption": lang['SYSTEM_VERSION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'systemRevision',
-                "caption":  lang['SYSTEM_REVISION']
+                "caption": lang['SYSTEM_REVISION']
             },
             {
-                "alignment":          'center',
-                "dataType":           "boolean",
-                "dataField":          'lineReplaceableUnit',
-                "caption":           lang['LINE_REPLACEMENT_UNIT'],
+                "alignment": 'center',
+                "dataType": "boolean",
+                "dataField": 'lineReplaceableUnit',
+                "caption": lang['LINE_REPLACEMENT_UNIT'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
@@ -220,13 +220,13 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataType":           "boolean",
-                "dataField":          'customerReportable',
-                "caption":           lang['CUSTOMER_REPORTABLE'],
+                "alignment": 'center',
+                "dataType": "boolean",
+                "dataField": 'customerReportable',
+                "caption": lang['CUSTOMER_REPORTABLE'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
@@ -234,17 +234,17 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartPlanner',
-                "caption":  lang['PART_PLANNER']
+                "caption": lang['PART_PLANNER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":  lang['UPPER_LEVEL_INVENTORY_ITEM_NUMBER']
+                "caption": lang['UPPER_LEVEL_INVENTORY_ITEM_NUMBER']
             }
         ];
         return columns;
@@ -253,43 +253,43 @@ export class DocumentViewerQueryService {
     getTcCompletionApprovalGridColumns(lang: Map<string, string>, self ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcListGrid5',
+				"id": 'tcListGrid5',
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
-                "caption":  lang['SERIAL_NUMBER']
+                "caption": lang['SERIAL_NUMBER']
             },
             {
-				"id":	'tcListGrid6',
+				"id": 'tcListGrid6',
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
-                "caption":  lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
-				"id":	'tcListGrid7',
+				"id": 'tcListGrid7',
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":  lang['INVENTORY_ITEM_NUMBER']
+                "caption": lang['INVENTORY_ITEM_NUMBER']
             },
             {
-				"id":	'tcListGrid8',
+				"id": 'tcListGrid8',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":  lang['WORK_ORDER']
+                "caption": lang['WORK_ORDER']
             },
             {
-				"id":	'tcListGrid9',
-                "alignment":    'center',
-                "dataField":    'ulPartNumber',
-                "caption":     lang['PART_NUMBER'],
+				"id": 'tcListGrid9',
+                "alignment": 'center',
+                "dataField": 'ulPartNumber',
+                "caption": lang['PART_NUMBER'],
                 "cellTemplate": "partNumberViewTemplate"
                 
             },
             {
-				"id":	'tcListGrid10',
-                "alignment":          'center',
-                "dataField":          'isConfigComplete',
-                "dataType":           "boolean",
-                "caption":           lang['CONFIGURATION_COMPLETE'],
+				"id": 'tcListGrid10',
+                "alignment": 'center',
+                "dataField": 'isConfigComplete',
+                "dataType": "boolean",
+                "caption": lang['CONFIGURATION_COMPLETE'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
                     return cellvalue;
@@ -297,13 +297,13 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'deviceApproved',
-                "dataType":           "boolean",
-                "caption":           lang['DEVICE_APPROVED'],
+                "alignment": 'center',
+                "dataField": 'deviceApproved',
+                "dataType": "boolean",
+                "caption": lang['DEVICE_APPROVED'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
                     return cellvalue;
@@ -311,12 +311,12 @@ export class DocumentViewerQueryService {
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'passFail',
-                "caption":  lang['PASS_FAIL']
+                "caption": lang['PASS_FAIL']
             }
         ];
         return columns;

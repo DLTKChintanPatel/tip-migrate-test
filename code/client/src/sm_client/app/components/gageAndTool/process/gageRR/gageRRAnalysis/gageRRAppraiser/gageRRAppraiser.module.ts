@@ -21,7 +21,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LoginIdFindFormModule,
         PartNumberFindFormModule,
         FormsModule,
-        TipAttributeDirectivesModule, GageRRAppraiser],
+        TipAttributeDirectivesModule, GageRRAppraiser]
 })
 
 export class GageRRAppraiserModule {};

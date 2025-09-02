@@ -24,8 +24,8 @@ export class GtTypeCommonController extends BaseComponentController {
     
     deleteGTType(changeSelectedRow?: Function): void {
         let params: GtTypeRequestDTO = {
-            businessUnit:   this.domain.gtType.businessUnit,
-            gtype:          this.domain.gtType.gtype,
+            businessUnit: this.domain.gtType.businessUnit,
+            gtype: this.domain.gtType.gtype
         };
         this.gtTypeService.deleteGtType(params).subscribe(data => {
             if (data.message) {

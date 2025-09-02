@@ -25,7 +25,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class GenericHistory implements AfterViewInit {
     commentAttachmentSetting: TipAttachmentSettings,
@@ -79,15 +79,15 @@ export class GenericHistory implements AfterViewInit {
 
     initAttachmentBars () {
         this.commentAttachmentSetting = {
-            "isViewOnly":          !this.canEdit,
-            "moduleType":          this.moduleType,
+            "isViewOnly": !this.canEdit,
+            "moduleType": this.moduleType,
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars.emit(this.commentAttachmentSetting);
@@ -144,14 +144,14 @@ export class GenericHistory implements AfterViewInit {
     loadCommentData(histReocrd) {
         if (histReocrd && histReocrd[this.commentMtsnFieldName] > 0) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   this.moduleType,
-                "rStatus":      "A",
-                "mtsn":         histReocrd[this.commentMtsnFieldName],
+                "moduleType": this.moduleType,
+                "rStatus": "A",
+                "mtsn": histReocrd[this.commentMtsnFieldName],
                 "businessUnit": histReocrd.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.genericHistoryService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.commentString = data.memoHtml,
+                        this.commentString = data.memoHtml
                     } );
             } else {
                 this.commentString = "";

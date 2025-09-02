@@ -108,7 +108,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
                             "businessUnit": item.businessUnit
                         };
                         this.tipSkillLevelOverrideService.getMemoText(params1).subscribe(data => {
-                            item.overrideText = data?.text,
+                            item.overrideText = data?.text
                         });
                     } else {
                         item.overrideText = '';
@@ -153,15 +153,15 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
 
     initAttachmentBars() {
         this.skillLevelOverrideAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          this.moduleType2,
+            "isViewOnly": true,
+            "moduleType": this.moduleType2,
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.skillLevelOverrideAttachSettings);
     }

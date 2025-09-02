@@ -66,7 +66,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-    ],
+    ]
 })
 class WorkInstructionQueryModule {};
 

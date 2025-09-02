@@ -25,7 +25,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -60,9 +60,9 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     displayTraceableConfigurationList: boolean,
     noListExpanded: boolean,
     initializeGrids: boolean,
-    ipInspectRecordDetailListExpanded : boolean,
-    testInspectRecordDetailListExpanded : boolean,
-    nonconformanceListExpanded : boolean,
+    ipInspectRecordDetailListExpanded !: boolean;
+    testInspectRecordDetailListExpanded !: boolean;
+    nonconformanceListExpanded !: boolean;
     traceableConfigurationListExpanded : boolean;
 
     @ViewChild("ipInspectRecordDetailGrid") ipInspectRecordDetailDataGrid: GridComponent;

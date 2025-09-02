@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PartGroupToCommonRelationDomainEventTypes = 'PART_GROUP_RECORD_CHANGED' | 'STATE_LOADED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroupToCommonRelationDomainEventTypes, any> implements DomainInterface {
 
@@ -24,7 +24,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     currentPartGroupData: GRiPartGroupList,
     partGroupListForUI: GRiPartGroupList [],
     dataGrid: GridComponent,
-    partGroupGridState:any,
+    partGroupGridState: any,
     originalGridData: GRiPartGroupList[],
     userData: any,
     buIndependent: boolean,
@@ -35,8 +35,8 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     riPartGroupToCommonCritListGridData: RiPgrpToComCritDTO[],
     partGroupCritList: RiPgrpToComCritDTO[],
     currentSelectedRecord: RiPgrpToComCritDTO,
-    currentPGCritIndex:number,
-    partGroupToCommonRelationGridState:any,
+    currentPGCritIndex: number,
+    partGroupToCommonRelationGridState: any,
     OriginalPartGroupList: GRiPartGroupList,
     riPartGroupListGridData: GRiPartGroupList[];
     constructor() {

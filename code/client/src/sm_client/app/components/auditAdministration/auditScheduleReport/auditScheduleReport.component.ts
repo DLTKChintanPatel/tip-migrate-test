@@ -222,7 +222,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     getSiteCodeForSupplier() {
         let params : SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         this.auditScheduleReportService.getSupplierName(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getSupplierName result: ", data);
@@ -264,32 +264,32 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
         let status = [];
 
         let type = [];
-        for (var i = 0, i < this.record.auditType.length; i++) {
+        for (var i = 0; i < this.record.auditType.length; i++) {
             type.push(this.record.auditType[i].auditTypeCode);
         }
 
         let params = {
-            "auditType":           type,
-            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":            this.record.supplier ? this.record.supplier : "",
-            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
-            "location":            this.record.location ? this.record.location : "",
-            "project":             this.record.project ? this.record.project : "",
-            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
-            "processCode":         this.record.processCode ? this.record.processCode : "",
-            "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "fromDate":            this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "waitingAudit":        this.record.waitingAudit,
-            "startedAudit":        this.record.startedAudit,
-            "completedAudit":      this.record.completedAudit,
-            "showInactive":        this.record.showInactive,
-            "businessUnit":        this.userData.businessUnit,
-            "excludeSupplier":     this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
-            "groupBy":             this.record.groupBy,
+            "auditType": type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn !: "";
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "siteCode": this.record.siteCode ? this.record.siteCode : "",
+            "location": this.record.location ? this.record.location : "",
+            "project": this.record.project ? this.record.project : "",
+            "factoryCode": this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo": this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited": this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber": this.record.partNumber ? this.record.partNumber : "",
+            "processCode": this.record.processCode ? this.record.processCode : "",
+            "programCode": this.record.programCode ? this.record.programCode : "",
+            "toDate": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "waitingAudit": this.record.waitingAudit,
+            "startedAudit": this.record.startedAudit,
+            "completedAudit": this.record.completedAudit,
+            "showInactive": this.record.showInactive,
+            "businessUnit": this.userData.businessUnit,
+            "excludeSupplier": this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
+            "groupBy": this.record.groupBy,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 

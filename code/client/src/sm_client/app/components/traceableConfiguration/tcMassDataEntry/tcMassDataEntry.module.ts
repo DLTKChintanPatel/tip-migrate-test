@@ -30,7 +30,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
   }
 ]),
         TcMassDataEntry
-    ],
+    ]
 })
 export class TcMassDataEntryModule { }
 

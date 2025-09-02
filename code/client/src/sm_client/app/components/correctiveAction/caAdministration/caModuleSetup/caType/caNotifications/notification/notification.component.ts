@@ -19,7 +19,7 @@ import { CaNotificationService } from './notification.service';
         CommonModule,
         FormsModule,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
   })
 export class CaNotification extends CaTypeCommonController implements OnInit, OnDestroy {
     caNotificationService: CaNotificationService,

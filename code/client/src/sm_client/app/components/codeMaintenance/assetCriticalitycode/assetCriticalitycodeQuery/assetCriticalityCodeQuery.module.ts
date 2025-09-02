@@ -31,7 +31,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         AssetCriticalityCodeQuery
-    ],
+    ]
 })
 class AssetCriticalityCodeQueryModule { }
 

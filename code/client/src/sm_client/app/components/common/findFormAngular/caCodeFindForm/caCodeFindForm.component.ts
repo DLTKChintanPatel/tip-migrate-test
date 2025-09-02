@@ -32,7 +32,7 @@ import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.mod
 export class CaCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CaCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CaFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -57,10 +57,10 @@ export class CaCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'caCodefindFormDataGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.caCodeClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,52 +70,52 @@ export class CaCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'correctCode',
-                caption:   this.lang.CORRECTIVE_ACTION_CODE
+                caption: this.lang.CORRECTIVE_ACTION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'correctLongDesc',
-                caption:   this.lang.CORRECTIVE_ACTION_CODE_DESC
+                caption: this.lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
-                alignment:           'center',
-                dataField:           'ncTrace',
-                dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_NC,
+                alignment: 'center',
+                dataField: 'ncTrace',
+                dataType: 'boolean',
+                caption: this.lang.APPLIES_TO_NC,
                 calculateCellValue: (data) => data.ncTrace === 'T'
             },
             {
-                alignment:           'center',
-                dataField:           'caTrace',
-                dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_CA,
+                alignment: 'center',
+                dataField: 'caTrace',
+                dataType: 'boolean',
+                caption: this.lang.APPLIES_TO_CA,
                 calculateCellValue: (data) => data.caTrace === 'T'
             },
             {
-                alignment:           'center',
-                dataField:           'chTrace',
-                dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_CH,
+                alignment: 'center',
+                dataField: 'chTrace',
+                dataType: 'boolean',
+                caption: this.lang.APPLIES_TO_CH,
                 calculateCellValue: (data) => data.chTrace === 'T'
             },
             {
-                alignment:           'center',
-                dataField:           'appliesToFracas',
-                dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_FRACAS,
+                alignment: 'center',
+                dataField: 'appliesToFracas',
+                dataType: 'boolean',
+                caption: this.lang.APPLIES_TO_FRACAS,
                 calculateCellValue: (data) => data.appliesToFracas === 'T'
             },
             {
-                alignment:           'center',
-                dataField:           'appliesToSpr',
-                dataType:            'boolean',
-                caption:             this.lang.APPLIES_TO_SPR,
+                alignment: 'center',
+                dataField: 'appliesToSpr',
+                dataType: 'boolean',
+                caption: this.lang.APPLIES_TO_SPR,
                 calculateCellValue: (data) => data.appliesToSpr === 'T'
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -130,15 +130,15 @@ export class CaCodeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : CaCodeListRequestDTO = {
-            correctCode:     this.findFormData.correctCode || null,
+            correctCode: this.findFormData.correctCode || null,
             correctLongDesc: this.findFormData.correctLongDesc || null,
-            ncTrace:         this.findFormData.ncTrace === true ? 'T' : this.findFormData.ncTrace === false ? 'F' : null,
-            caTrace:         this.findFormData.caTrace === true ? 'T' : this.findFormData.caTrace === false ? 'F' : null,
-            chTrace:         this.findFormData.chTrace === true ? 'T' : this.findFormData.chTrace === false ? 'F' : null,
-            appliesToFracas: this.findFormData.appliesToFracas === true ? 'T' : this.findFormData.appliesToFracas === false ? 'F' : null,
-            appliestoSpr:    this.findFormData.appliestoSpr === true ? 'T' : this.findFormData.appliestoSpr === false ? 'F' : null,
-            businessUnit:    this.userData.businessUnit,
-            rStatus:         'A'
+            ncTrace:         this.findFormData.ncTrace === true ? 'T' : this.findFormData.ncTrace === false ? 'F' !: null;
+            caTrace:         this.findFormData.caTrace === true ? 'T' : this.findFormData.caTrace === false ? 'F' !: null;
+            chTrace:         this.findFormData.chTrace === true ? 'T' : this.findFormData.chTrace === false ? 'F' !: null;
+            appliesToFracas: this.findFormData.appliesToFracas === true ? 'T' : this.findFormData.appliesToFracas === false ? 'F' !: null;
+            appliestoSpr:    this.findFormData.appliestoSpr === true ? 'T' : this.findFormData.appliestoSpr === false ? 'F' !: null;
+            businessUnit: this.userData.businessUnit,
+            rStatus: 'A'
         };
 
         this.angularDataService.getCaCodeList(params).subscribe(data =>{
@@ -175,10 +175,10 @@ export class CaCodeFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         switch (appliesTo) {
-            case "NC":
+            case "NC":;
                 this.findFormData.ncTrace = true;
                 break;
-            case "CA":
+            case "CA":;
                 this.findFormData.caTrace = true;
                 break;
         }

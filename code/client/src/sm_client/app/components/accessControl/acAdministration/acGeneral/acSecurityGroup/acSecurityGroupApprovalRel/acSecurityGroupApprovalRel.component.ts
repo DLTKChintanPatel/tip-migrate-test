@@ -31,7 +31,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule,
         GridComponent,
         ReassigneeFindFormComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -128,8 +128,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
     loadSecGrpToApprRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToApprRelationGridData: ', data);
@@ -153,8 +153,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
             "gsecToApprGrpPk": 0
         };
         this.secGrpToApprRelationGridData.push(params);
@@ -181,9 +181,9 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     deleteRelation() {
         let params: SecGrpToApprRelSaveRequestDTO = {
             "secGrpToApprRelList": [],
-            "securityGroup":       this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":        this.userData.businessUnit,
-            "isDeleting":          true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToApprRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToApprRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -215,8 +215,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         let data: any[] = [];
         let param = {
             "gsecToApprGrpPk": 0,
-            "approvalGroup":   this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "approvalGroup": this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -254,8 +254,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -325,7 +325,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                 if (col.dataField === 'approvalGroup') {
                     col.validationRules = [
                         {
-                            "type":    "required",
+                            "type": "required",
                             "message": self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
                         }
     ];
@@ -340,12 +340,12 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
             if ( ( e.oldData.approvalGroup != e.newData.approvalGroup ) && e.newData.approvalGroup ) {
                 let params = {
-                    "isSearchByPerson":                false,
-                    "isSearchByApprGrp":               true,
-                    "isSearchByCommCode":              false,
+                    "isSearchByPerson": false,
+                    "isSearchByApprGrp": true,
+                    "isSearchByCommCode": false,
                     "isSearchByEndUsePartModelNumber": false,
-                    "apprGrp":                         e.newData.approvalGroup,
-                    "businessUnit":                    this.userData.businessUnit
+                    "apprGrp": e.newData.approvalGroup,
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.angularDataService.findAssigneeList( params ).subscribe( data =>{
                     if (data.message) {
@@ -430,14 +430,14 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
         let params: SecGrpToApprRelSaveRequestDTO = {
             "secGrpToApprRelList": [],
-            "securityGroup":       "",
-            "businessUnit":        this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].approvalGroup) {
                 exists = false;
-                for (var j = 0, j < this.secGrpToApprRelationGridData.length; j++) {
+                for (var j = 0; j < this.secGrpToApprRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].approvalGroup && (this.gridDataCopyBeforeInserting[j].approvalGroup == data[i].approvalGroup)) {
@@ -451,11 +451,11 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                 if (!exists) {
                     var secGrpToApprRel : GSecToApprGrp = {
                         "gsecToApprGrpPk": this.oldRecord.gsecToApprGrpPk ? this.oldRecord.gsecToApprGrpPk : 0,
-                        "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-                        "approvalGroup":   data[i].approvalGroup,
-                        "businessUnit":    data[i].businessUnit,
-                        "whoModified":     this.userData.loginId,
-                        "dateModified":    dateToFrmtDateDetailedWithoutAmPm(this.getCurrentDate(), true)
+                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                        "approvalGroup": data[i].approvalGroup,
+                        "businessUnit": data[i].businessUnit,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": dateToFrmtDateDetailedWithoutAmPm(this.getCurrentDate(), true)
                     };
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;

@@ -31,7 +31,7 @@ export class DefectLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: DefectLocationFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -57,10 +57,10 @@ export class DefectLocationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'defectLocationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.defectLocationGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,17 +70,17 @@ export class DefectLocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.lang.DEFECT_LOCATION,
+                "caption": this.lang.DEFECT_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -91,10 +91,10 @@ export class DefectLocationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "moduleType":     this.moduleType,
+            "moduleType": this.moduleType,
             "defectLocation": this.findFormData.defectLocation,
-            "defectLocDesc":  this.findFormData.description,
-            "businessUnit":   this.userData.businessUnit
+            "defectLocDesc": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.findDefectLocationList(params).subscribe(data => {

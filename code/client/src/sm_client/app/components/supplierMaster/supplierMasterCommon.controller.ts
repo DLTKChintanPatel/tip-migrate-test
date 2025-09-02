@@ -46,7 +46,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     customElementData: any,
     focusId: string,
     srCategoryList: SrCategoryList[],
-    adminDrawerView: TipQaUiElement[] = [],
+    adminDrawerView: TipQaUiElement[] = [];
     hasCustomElement: boolean,
     isCustomElementUpdated: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
@@ -105,7 +105,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getSrSetupRecord(categoryInfo: any): Promise<SrSetup> {
         let request: SrCategoryRequestDTO = {
             "supplierCategory": categoryInfo.srCategory,
-            "businessUnit":     categoryInfo.businessUnit
+            "businessUnit": categoryInfo.businessUnit
         };
         return firstValueFrom(this.supplierMasterService.getSrSetup(request)).then(data => data.supplierCategory);
     }
@@ -180,12 +180,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
         let moduleSn = 0;
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     moduleFk,
-            "moduleRev":    moduleRev,
-            "moduleSn":     moduleSn,
+            "moduleFk": moduleFk,
+            "moduleRev": moduleRev,
+            "moduleSn": moduleSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   "SR",
-            "screenName":   this.name
+            "moduleName": "SR",
+            "screenName": this.name
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -197,7 +197,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0, i < data.elements.length; i++) {
+                        for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -335,16 +335,16 @@ export class SupplierMasterCommonController extends BaseComponentController {
                                 data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -368,9 +368,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
         if (!isNullOrEmpty(smRecord) && !isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params: SrCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
-                "vnumber":       isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
+                "vnumber": isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
                 "screenName":    this.name;
-                "businessUnit":  smRecord.businessUnit
+                "businessUnit": smRecord.businessUnit
             };
             return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
                 let message = data.message,
@@ -389,18 +389,18 @@ export class SupplierMasterCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: SrCustomData[]): void {
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0, i < dataFromDb.length; i++) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text,
@@ -413,19 +413,19 @@ export class SupplierMasterCommonController extends BaseComponentController {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -437,9 +437,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'SR',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'SR',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.supplierMasterService.getMemoText(params)).then(data => {
             if (data) {
@@ -454,10 +454,10 @@ export class SupplierMasterCommonController extends BaseComponentController {
         if (smRecord) {
             let params: SrCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "vnumber":            isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + smRecord.siteCode,
-                "screenName":         this.name
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "vnumber": isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + smRecord.siteCode,
+                "screenName": this.name
             };
             firstValueFrom(this.supplierMasterService.saveCustomElementDataForSr(params)).then(data => {
                 if (data.message) {
@@ -484,13 +484,13 @@ export class SupplierMasterCommonController extends BaseComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          moduleFk,
-                "moduleRev":         moduleRev,
-                "moduleName":        "SR",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": moduleFk,
+                "moduleRev": moduleRev,
+                "moduleName": "SR",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.supplierMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message,
@@ -505,15 +505,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     getAttachmentSettings(isReadOnly: boolean) {
         let attachmentSetting = {
-            "isViewOnly":          this.customElementDataReadOnly(isReadOnly),
-            "moduleType":          "SR",
+            "isViewOnly": this.customElementDataReadOnly(isReadOnly),
+            "moduleType": "SR",
             "canInsertAttachment": this.customElementDataReadOnly(isReadOnly),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -522,19 +522,19 @@ export class SupplierMasterCommonController extends BaseComponentController {
     customElementDataReadOnly(isReadOnly: boolean): boolean {
         let accessMap = '';
         switch (this.name) {
-            case 'smGeneral':
+            case 'smGeneral':;
                 accessMap = this.domain.accessMap.tsGeneralInfo7;
                 break;
-            case 'smAddress':
+            case 'smAddress':;
                 accessMap = this.domain.accessMap.tsAddress7;
                 break;
-            case 'smReportSetup':
+            case 'smReportSetup':;
                 accessMap = this.domain.accessMap.tsReportSetup7;
                 break;
-            case 'smSurveyResults':
+            case 'smSurveyResults':;
                 accessMap = this.domain.accessMap.tsSurveyResults7;
                 break;
-            case 'smCurrentRating':
+            case 'smCurrentRating':;
                 accessMap = this.domain.accessMap.tsCurrentRatings7;
                 break;
         }
@@ -560,7 +560,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0, i < selectedElements.length; i++) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
@@ -573,22 +573,22 @@ export class SupplierMasterCommonController extends BaseComponentController {
                     this.isCustomElementUpdated = true;
 
                     switch (this.name) {
-                        case "smGeneral":
+                        case "smGeneral":;
                             this.updateSMGeneral();
                             break;
-                        case "smAddress":
+                        case "smAddress":;
                             this.updateSMAddress();
                             break;
-                        case "smReportSetup":
+                        case "smReportSetup":;
                             this.updateSMReportSetup();
                             break;
-                        case "smSurveyResults":
+                        case "smSurveyResults":;
                             this.updateSMSurveyResults();
                             break;
-                        case "smCurrentRating":
+                        case "smCurrentRating":;
                             this.updateSMCurrentRating();
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -673,9 +673,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel(): Record<string, string> {
         return {
-            'supplierType':     'SM_SUPPLIER_TYPE',
-            'parentSupplierID': 'SM_PARENT_SUPPLIER_ID',
-            'surveyBy':         'SURVEY_BY'
+            'supplierType'!: 'SM_SUPPLIER_TYPE';
+            'parentSupplierID'!: 'SM_PARENT_SUPPLIER_ID';
+            'surveyBy'!: 'SURVEY_BY';
         };
     }
 
@@ -710,7 +710,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let userData = this.angularDataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.supplierMasterService.getSupplierList(request)).then(result => result);
     }

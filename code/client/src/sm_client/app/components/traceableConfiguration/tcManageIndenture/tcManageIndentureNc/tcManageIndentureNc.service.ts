@@ -4,7 +4,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class TcManageIndentureNcService {
@@ -19,287 +19,287 @@ export class TcManageIndentureNcService {
             {
                 "alignment": 'center',
                 "dataField": 'ncSupplier',
-                "caption":   lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang['SITE_CODE']
+                "caption": lang['SITE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang['NC_NUMBER']
+                "caption": lang['NC_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang['SUPPLIER_NAME']
+                "caption": lang['SUPPLIER_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncType',
-                "caption":   lang['TYPE']
+                "caption": lang['TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "caption":   lang['STATUS']
+                "caption": lang['STATUS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPn',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPnDesc',
-                "caption":   lang['PART_DESCRIPTION']
+                "caption": lang['PART_DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
-                "dataType":  "date",
-                "caption":   lang['DATE_CREATED']
+                "dataType": "date",
+                "caption": lang['DATE_CREATED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCls',
-                "dataType":  "date",
-                "caption":   lang['NC_DATE_CLOSED']
+                "dataType": "date",
+                "caption": lang['NC_DATE_CLOSED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncSummary',
-                "caption":   lang['NC_SUMMARY']
+                "caption": lang['NC_SUMMARY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPo',
-                "caption":   lang['NC_PO']
+                "caption": lang['NC_PO']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLn',
-                "caption":   lang['NC_PO_LN']
+                "caption": lang['NC_PO_LN']
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   lang['RELEASE_NUM']
+                "caption": lang['RELEASE_NUM']
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedOut',
-                "dataType":  'date',
-                "caption":   lang['DATE_CHECKED_OUT'],
-                "visible":   false,
+                "dataType": 'date',
+                "caption": lang['DATE_CHECKED_OUT'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'checkedOutBy',
-                "caption":   lang['CHECKED_OUT_BY'],
-                "visible":   false,
+                "caption": lang['CHECKED_OUT_BY'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCheckedIn',
-                "dataType":  'date',
-                "caption":   lang['DATE_CHECKED_IN'],
-                "visible":   false,
+                "dataType": 'date',
+                "caption": lang['DATE_CHECKED_IN'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'checkedInBy',
-                "caption":   lang['CHECKED_IN_BY'],
-                "visible":   false,
+                "caption": lang['CHECKED_IN_BY'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateReleased',
-                "dataType":  'date',
-                "caption":   lang['DATE_RELEASED'],
-                "visible":   false,
+                "dataType": 'date',
+                "caption": lang['DATE_RELEASED'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'releasedBy',
-                "caption":   lang['RELEASED_BY'],
-                "visible":   false,
+                "caption": lang['RELEASED_BY'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'checkedStatus',
-                "caption":   lang['PHYSICAL_ACCOUNTABILITY_STATUS'],
-                "visible":   false,
+                "caption": lang['PHYSICAL_ACCOUNTABILITY_STATUS'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'physicalAccountability',
-                "caption":   lang['PHYSICAL_ACCOUNTABILITY'],
-                "visible":   false,
+                "caption": lang['PHYSICAL_ACCOUNTABILITY'],
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLotQty',
-                "caption":   lang['LOT_QUANTITY']
+                "caption": lang['LOT_QUANTITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncQtyNc',
-                "caption":   lang['QUANTITY_NC']
+                "caption": lang['QUANTITY_NC']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncWhoResp',
-                "caption":   lang['ASSIGNED_TO']
+                "caption": lang['ASSIGNED_TO']
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignedToName',
-                "caption":   lang['ASSIGNED_TO_NAME']
+                "caption": lang['ASSIGNED_TO_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncInspector',
-                "caption":   lang['AUTHOR']
+                "caption": lang['AUTHOR']
             },
             {
                 "alignment": 'center',
                 "dataField": 'authorName',
-                "caption":   lang['AUTHOR_NAME']
+                "caption": lang['AUTHOR_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPnRev',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncBuyer',
-                "caption":   lang['Buyer']
+                "caption": lang['Buyer']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncRecNum',
-                "caption":   lang['RECEIVER_NUMBER']
+                "caption": lang['RECEIVER_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang['WORK_ORDER']
+                "caption": lang['WORK_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncCommodity',
-                "caption":   lang['COMMODITY_CODE']
+                "caption": lang['COMMODITY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncFactoryCode',
-                "caption":   lang['FACTORY_CODE']
+                "caption": lang['FACTORY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLocation',
-                "caption":   lang['LOCATION_CODE']
+                "caption": lang['LOCATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncContract',
-                "caption":   lang['CONTRACT']
+                "caption": lang['CONTRACT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProject',
-                "caption":   lang['PROJECT']
+                "caption": lang['PROJECT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPriority',
-                "caption":   lang['PRIORITY_RATING']
+                "caption": lang['PRIORITY_RATING']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProgramcode',
-                "caption":   lang['PROGRAM_CODE']
+                "caption": lang['PROGRAM_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncRev',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
-                "caption":   lang['PLANNER']
+                "caption": lang['PLANNER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   lang['MANUFACTURER']
+                "caption": lang['MANUFACTURER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastEscLoginid',
-                "caption":   lang['LAST_ESC_ID']
+                "caption": lang['LAST_ESC_ID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  "date",
-                "caption":   lang['DATE_NEXT_ESC_DUE']
+                "dataType": "date",
+                "caption": lang['DATE_NEXT_ESC_DUE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   lang['CUSTOMER_NUM']
+                "caption": lang['CUSTOMER_NUM']
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   lang['CUSTOMER_NAME']
+                "caption": lang['CUSTOMER_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCca',
-                "dataType":  "date",
-                "caption":   lang['DATE_NC_CCA']
+                "dataType": "date",
+                "caption": lang['DATE_NC_CCA']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDatePre',
-                "dataType":  "date",
-                "caption":   lang['DATE_NC_PRE']
+                "dataType": "date",
+                "caption": lang['DATE_NC_PRE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateAppr',
-                "dataType":  "date",
-                "caption":   lang['DATE_APPROVED']
+                "dataType": "date",
+                "caption": lang['DATE_APPROVED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  "date",
-                "caption":   lang['DATE_MODIFIED']
+                "dataType": "date",
+                "caption": lang['DATE_MODIFIED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  "date",
-                "caption":   lang['DUE_DATE']
+                "dataType": "date",
+                "caption": lang['DUE_DATE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDocumentPriority',
-                "caption":   lang['NC_DOCUMENT_PRIORITY']
+                "caption": lang['NC_DOCUMENT_PRIORITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNcnumber',
-                "caption":   lang['CUSTOMER_NC_NUMBER']
+                "caption": lang['CUSTOMER_NC_NUMBER']
             }];
     }
 }

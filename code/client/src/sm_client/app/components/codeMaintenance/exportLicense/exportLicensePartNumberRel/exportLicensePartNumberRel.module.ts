@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
   }
 ]),
         ExportLicensePartNumberRel
-    ],
+    ]
 })
 class ExportLicensePartNumberRelModule { }
 

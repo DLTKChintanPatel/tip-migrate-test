@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent,
     ProjectFindFormComponent
-  ],
+  ]
     
   })
 export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -67,11 +67,11 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
 
     queryData(){
         let params : ProjectListRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "project":        this.domain.userData.project ? this.domain.userData.project.toUpperCase() : "",
-            "contract":       this.domain.userData.contract ? this.domain.userData.contract : "",
+            "businessUnit": this.userData.businessUnit,
+            "project": this.domain.userData.project ? this.domain.userData.project.toUpperCase() : "",
+            "contract": this.domain.userData.contract ? this.domain.userData.contract : "",
             "priorityRating": this.domain.userData.priorityRating ? this.domain.userData.priorityRating : "",
-            "queryLbu":       this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationQueryService.getNCProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProjectList: ', data);

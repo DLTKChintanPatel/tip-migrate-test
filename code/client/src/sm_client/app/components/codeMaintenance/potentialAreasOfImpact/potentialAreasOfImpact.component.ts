@@ -74,10 +74,10 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
             "rskPotAreaOfImpact": {
                 ...this.domain.currentSelectedRecord,
-                "RStatus" : isReactivating ? "A" : "I"
+                "RStatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":         this.userData.businessUnit,
-            "reactivate":           isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord( params ).subscribe( data => {
                 if ( data.message ) {

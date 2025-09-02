@@ -198,10 +198,10 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         if (this.domain.record) {
             if (this.domain.record.exportCommentMtsn > 0) {
                 let params: MemoRequestDTO = {
-                    moduleType:     "AC",
-                    businessUnit:   this.domain.record.businessUnit,
-                    rStatus:        "A",
-                    mtsn:           this.domain.record.exportCommentMtsn,
+                    moduleType: "AC",
+                    businessUnit: this.domain.record.businessUnit,
+                    rStatus: "A",
+                    mtsn: this.domain.record.exportCommentMtsn
                 };
                 this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
                     if (data.message) {
@@ -219,10 +219,10 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getAuditMemoText() {
         if (this.domain.record && this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
             let params: MemoRequestDTO = {
-                moduleType:     "AC",
-                businessUnit:   this.currentSelecteAuditExportLicenseRecord.businessUnit,
-                rStatus:        "A",
-                mtsn:           this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn,
+                moduleType: "AC",
+                businessUnit: this.currentSelecteAuditExportLicenseRecord.businessUnit,
+                rStatus: "A",
+                mtsn: this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn
             };
             this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
                 if (data.message) {
@@ -252,7 +252,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
 
         let params: ExportLicenseGetRequestDTO = {
-            "elsn":         this.domain.record.elsn,
+            "elsn": this.domain.record.elsn,
             "businessUnit": this.domain.record.businessUnit
         };
         this.exportLicenseFormViewService.getExportLicenseAuditTrailData(params).subscribe(data => {
@@ -273,7 +273,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         gridConfig.columns = this.exportLicenseFormViewService.getExportLicenseAuditGridColumns(this.vari[0]);
         gridConfig.height = 300;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.scrolling = {
@@ -323,9 +323,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         this.auditCommentAttachSettings.attachmentGrp = this.currentSelecteAuditExportLicenseRecord?.attachmentGrp;
         this.getAuditMemoText();
         let params: ExportLicenseGetRequestDTO = {
-            "elsn":         this.currentSelecteAuditExportLicenseRecord?.elsn,
+            "elsn": this.currentSelecteAuditExportLicenseRecord?.elsn,
             "businessUnit": this.currentSelecteAuditExportLicenseRecord?.businessUnit,
-            "revision":     this.currentSelecteAuditExportLicenseRecord?.revision
+            "revision": this.currentSelecteAuditExportLicenseRecord?.revision
         };
         this.exportLicenseFormViewService.getExportLicenseData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
@@ -396,16 +396,16 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
     auditSubTabChanged(subTab: string) {
         switch (subTab) {
-            case "exportLicense":
+            case "exportLicense":;
                 this.auditSubTabGridContainer = this.auditExportLicenseGridContainer;
                 break;
-            case "partNumRel":
+            case "partNumRel":;
                 this.auditSubTabGridContainer = this.auditUpperPartNumRelListGridContainer;
                 break;
-            case "loginIdRel":
+            case "loginIdRel":;
                 this.auditSubTabGridContainer = this.auditLoginIdRelationListGridContainer;
                 break;
-            case "countryCodeRel":
+            case "countryCodeRel":;
                 this.auditSubTabGridContainer = this.auditCountryCodeRelationListGridContainer;
                 break;
         }
@@ -418,27 +418,27 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
     getAttachmentSettings() {
         this.commentAttachSettings = {
-            isViewOnly:          this.domain.readOnly || this.objectIsNullOrEmpty(this.domain.record) || 
+            isViewOnly: this.domain.readOnly || this.objectIsNullOrEmpty(this.domain.record) || ,
                                  this.domain.record?.RStatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "AC",
+            moduleType: "AC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.auditCommentAttachSettings = {
-            isViewOnly:          true,
-            moduleType:          "AC",
+            isViewOnly: true,
+            moduleType: "AC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.currentSelecteAuditExportLicenseRecord, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.currentSelecteAuditExportLicenseRecord, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.setupAttachBars(this.commentAttachSettings);
         this.setupAttachBars(this.auditCommentAttachSettings);
@@ -492,7 +492,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getDuplicateRecords(list) {
         list.sort();
         let results = [];
-        for (let i = 0, i < list.length - 1; i++) {
+        for (let i = 0; i < list.length - 1; i++) {
             if (list[i + 1] == list[i]) {
                 results.push(list[i]);
             }

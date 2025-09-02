@@ -15,7 +15,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type NcTaskPlanTemplateDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes> {
     currentRecordIndex: number,
@@ -25,7 +25,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     currentSelectedRecord: NcTaskPlanTemplateUpper,
     originalGridData: (NcTaskPlanTemplateUpper) [],
     newRecord: boolean,
-    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -124,9 +124,9 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
 
     getNewRecord(queryData: any) {
         return {
-            "templateName":     '',
-            "templateDesc":     '',
-            "businessUnit":     queryData.businessUnit,
+            "templateName": '',
+            "templateDesc": '',
+            "businessUnit": queryData.businessUnit
         };
     }
 
@@ -168,13 +168,13 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
             active: true,
             usingChildren: false,
             templateName: '',
-            templateDesc: '',
+            templateDesc: ''
         };
         this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',
-            templateDesc: '',
+            templateDesc: ''
         };
     }
 }

@@ -29,7 +29,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
-        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, 
+        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
 

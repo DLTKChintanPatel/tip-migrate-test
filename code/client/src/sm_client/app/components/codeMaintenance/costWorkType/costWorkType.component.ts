@@ -72,10 +72,10 @@ export class CostWorkType extends BaseComponentController implements OnInit, OnD
             "costWorkType": {
                 ...this.domain.currentSelectedRecord,
                 "RStatus": isReactivating ? "A" : "I",
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             },
             "businessUnit": this.userData.businessUnit,
-            "isNew":        false,
+            "isNew": false,
             "isReactivating": isReactivating
         };
 

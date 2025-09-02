@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { ActionCodeDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ActionService {

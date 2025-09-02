@@ -72,12 +72,12 @@ export class ApqEscalationFormView extends BaseComponentController implements On
           if(isResolved) {
             this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
             let params = {
-                "apqRecord":      this.record,
-                "apqType":        this.domain.queriedData.apqType ? this.domain.queriedData.apqType : null,
-                "apqNumber":      this.domain.queriedData.apqNumber ? this.domain.queriedData.apqNumber : null,
-                "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
-                "businessUnit":   this.userData.businessUnit,
-                "selectedStatus": this.domain.queriedData.selectedStatus,
+                "apqRecord": this.record,
+                "apqType": this.domain.queriedData.apqType ? this.domain.queriedData.apqType : null,
+                "apqNumber": this.domain.queriedData.apqNumber ? this.domain.queriedData.apqNumber : null,
+                "nextEscDate": this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queriedData.nextEscDate) : null,
+                "businessUnit": this.userData.businessUnit,
+                "selectedStatus": this.domain.queriedData.selectedStatus
             };
             this.apqEscalationFormViewService.saveApqEscalationData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveApqEscalationData: ', data);
@@ -119,7 +119,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.apqEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
@@ -146,7 +146,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -155,8 +155,8 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

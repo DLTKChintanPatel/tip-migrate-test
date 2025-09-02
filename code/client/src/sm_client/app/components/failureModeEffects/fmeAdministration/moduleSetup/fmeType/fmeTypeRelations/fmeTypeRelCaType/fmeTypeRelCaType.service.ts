@@ -9,7 +9,7 @@ import { FmeCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { FmeCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -39,10 +39,10 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
         let lang: Map<string, string> = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'fmeTypeRelCaTypeGrid1',
+				"id": 'fmeTypeRelCaTypeGrid1',
                 alignment: 'center',
                 dataField: 'caType',
-                caption:   lang['CA_TYPE'],
+                caption: lang['CA_TYPE'],
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -50,45 +50,45 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
                         };
                         return dataSourceConfiguration;
                     },
-                    valueExpr:   'type',
+                    valueExpr: 'type',
                     displayExpr: 'type'
                 }
             },
             {
-                alignment:    'center',
-                dataField:    'description',
-                caption:      lang['DESCRIPTION'],
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang['DESCRIPTION'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'dateModified',
-                caption:      lang['DATE_REVISED'],
-                dataType:     'date',
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang['DATE_REVISED'],
+                dataType: 'date',
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'whoModified',
-                caption:      lang['REVISED_BY'],
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang['REVISED_BY'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'businessUnit',
-                caption:      lang['BUSINESS_UNIT'],
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-                alignment:    'center',
-                dataField:    'origBusinessUnit',
-                caption:      lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

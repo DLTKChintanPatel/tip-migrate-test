@@ -29,7 +29,7 @@ export class DmNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() customQueryParams: any;
     @Output() onOkClicked= new EventEmitter<DmNumberFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findForm: DMNumberFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -55,10 +55,10 @@ export class DmNumberFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'dmNumberFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.dmNumberGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -68,50 +68,50 @@ export class DmNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'dmsn',
-                "caption":   this.lang.DM_NUMBER,
-                "cssClass":  'readonly'
+                "caption": this.lang.DM_NUMBER,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'docTitle',
-                "caption":   this.lang.TITLE,
-                "cssClass":  'readonly'
+                "caption": this.lang.TITLE,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'docRev',
-                "caption":   this.lang.DOCUMENT_REVISION,
-                "cssClass":  'readonly'
+                "caption": this.lang.DOCUMENT_REVISION,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmCategory',
-                "caption":   this.lang.DM_CATEGORY_CODE,
-                "cssClass":  'readonly'
+                "caption": this.lang.DM_CATEGORY_CODE,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
-                "caption":   this.lang.DM_TYPE_CODE,
-                "cssClass":  'readonly'
+                "caption": this.lang.DM_TYPE_CODE,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmReferenceDoc',
-                "caption":   this.lang.REFERENCE_DOCUMENT,
-                "cssClass":  'readonly'
+                "caption": this.lang.REFERENCE_DOCUMENT,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   this.lang.FACTORY_CODE,
-                "cssClass":  'readonly'
+                "caption": this.lang.FACTORY_CODE,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.LOCATION,
-                "cssClass":  'readonly'
+                "caption": this.lang.LOCATION,
+                "cssClass": 'readonly'
             }
     ];
 
@@ -122,15 +122,15 @@ export class DmNumberFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "dmsn":           this.findForm.dmsn ? this.findForm.dmsn : null,
-            "docTitle":       this.findForm.docTitle ? this.findForm.docTitle : null,
-            "dmTypeCode":     this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
-            "dmCategory":     this.findForm.dmCategory ? this.findForm.dmCategory : null,
+            "dmsn": this.findForm.dmsn ? this.findForm.dmsn : null,
+            "docTitle": this.findForm.docTitle ? this.findForm.docTitle : null,
+            "dmTypeCode": this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
+            "dmCategory": this.findForm.dmCategory ? this.findForm.dmCategory : null,
             "dmReferenceDoc": this.findForm.dmReferenceDoc ? this.findForm.dmReferenceDoc : null,
-            "factoryCode":    this.findForm.factoryCode ? this.findForm.factoryCode : null,
-            "location":       this.findForm.location ? this.findForm.location : null,
-            "keyword":        this.findForm.keyword ? this.findForm.keyword : null,
-            "businessUnit":   this.userData.businessUnit,
+            "factoryCode": this.findForm.factoryCode ? this.findForm.factoryCode : null,
+            "location": this.findForm.location ? this.findForm.location : null,
+            "keyword": this.findForm.keyword ? this.findForm.keyword : null,
+            "businessUnit": this.userData.businessUnit,
             ...this.customQueryParams
         };
         this.angularDataService.findDmNumberList(params).subscribe(data => {

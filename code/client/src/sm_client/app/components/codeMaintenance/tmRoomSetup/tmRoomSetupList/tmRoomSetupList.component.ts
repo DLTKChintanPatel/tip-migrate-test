@@ -30,7 +30,7 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
-        tmRoomSetupDomain: TmRoomSetupDomain, 
+        tmRoomSetupDomain: TmRoomSetupDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmRoomSetupList", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 

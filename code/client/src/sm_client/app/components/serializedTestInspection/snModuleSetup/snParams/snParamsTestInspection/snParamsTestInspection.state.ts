@@ -8,7 +8,7 @@ import { SnParamsTestInspection } from "./snParamsTestInspection.component";
 
     name: "app.snparams.snparamstestinspection",
     url: "/snparamstestinspection",
-    component: SnParamsTestInspection,
+    component: SnParamsTestInspection
 };*/
 
 // Angular Router equivalent configured in routing modules

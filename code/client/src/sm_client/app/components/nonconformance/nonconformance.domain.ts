@@ -79,7 +79,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     caPwAdmin: CaPwadmin,
     userHasEditAccess: boolean,
     startMs: number,
-    previousState: string
+    previousState: string,
     isShopFloorNc: boolean,
     externalCreateFlag: boolean,
     isNcUpdating: boolean,
@@ -138,18 +138,18 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     stepOrderOkClick: Function,
     topicSubscribers: any[] = [],
     displayLabelID: {
-        "supplier":     string,
-        "siteCode":     string,
+        "supplier": string,
+        "siteCode": string,
         "manufacturer": string,
-        "location":     string,
-        "factoryCode":  string,
-        "programCode":  string,
-        "wdsProject":   string,
-        "contract":     string,
-        "poNumber":     string,
-        "partFamily":   string,
+        "location": string,
+        "factoryCode": string,
+        "programCode": string,
+        "wdsProject": string,
+        "contract": string,
+        "poNumber": string,
+        "partFamily": string,
         "partRevision": string,
-        "lotResult":    string 
+        "lotResult": string 
     };
     headerInfo: {
         revision?: number;
@@ -186,7 +186,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     isRecordRefreshing: boolean = false;
     
     ncListForDownload: NcSQMListDTO[],
-    copyNcTaskPlan: boolean = false,
+    copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean,
 	lastInsertedTempTpsn: number,
     readOnlyForSupplierRestrictedUser: boolean;
@@ -196,18 +196,18 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.isStateFromNcUIConfig = false;
         this.modLinkList = [ 'NC', 'CH', 'RI', 'IP' ];
         this.displayLabelID  = {
-            "supplier":     'SUPPLIER',
-            "siteCode":     'SITE_CODE',
+            "supplier": 'SUPPLIER',
+            "siteCode": 'SITE_CODE',
             "manufacturer": 'MANUFACTURER',
-            "location":     'LOCATION_CODE',
-            "factoryCode":  'FACTORY_CODE',
-            "programCode":  'PROGRAM_CODE',
-            "wdsProject":   'PROJECT',
-            "contract":     'CONTRACT',
-            "poNumber":     'PO_NUMBER',
-            "partFamily":   'PART_FAMILY',
+            "location": 'LOCATION_CODE',
+            "factoryCode": 'FACTORY_CODE',
+            "programCode": 'PROGRAM_CODE',
+            "wdsProject": 'PROJECT',
+            "contract": 'CONTRACT',
+            "poNumber": 'PO_NUMBER',
+            "partFamily": 'PART_FAMILY',
             "partRevision": 'PART_REVISION',
-            "lotResult":    'INSPECTORS_REMARKS'
+            "lotResult": 'INSPECTORS_REMARKS'
         };
         this.clear();
     }

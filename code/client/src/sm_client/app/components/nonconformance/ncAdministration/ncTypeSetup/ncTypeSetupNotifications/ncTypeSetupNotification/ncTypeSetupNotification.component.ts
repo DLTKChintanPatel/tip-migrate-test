@@ -18,7 +18,7 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
         CommonModule,
         FormsModule,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupNotification extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain,
@@ -83,7 +83,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
             return;
         }
         let params = {
-            "moduleType":   'NC',
+            "moduleType": 'NC',
             "businessUnit": this.userData.businessUnit
         };
         return this.ncTypeSetupNotificationService.getNotificationTemplates(params).subscribe(data => {
@@ -107,7 +107,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -115,13 +115,13 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

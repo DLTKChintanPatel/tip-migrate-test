@@ -27,7 +27,7 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
 export class DmTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DmType[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     userData: any,
     gridInfo: FindFormGridInfo<DmType> = {};
@@ -46,10 +46,10 @@ export class DmTypeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'dmTypeFindFormListGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -58,17 +58,17 @@ export class DmTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
-                "caption":   this.lang.FIND_FORM_DM_TYPE_CODE
+                "caption": this.lang.FIND_FORM_DM_TYPE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -79,9 +79,9 @@ export class DmTypeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : DmType = {
-            "dmTypeCode":   this.findFormData.dmTypeCode ? this.findFormData.dmTypeCode : null,
+            "dmTypeCode": this.findFormData.dmTypeCode ? this.findFormData.dmTypeCode : null,
             "businessUnit": this.userData.businessUnit,
-            "typeDesc":     this.findFormData.typeDesc ? this.findFormData.typeDesc : null
+            "typeDesc": this.findFormData.typeDesc ? this.findFormData.typeDesc : null
         };
 
         this.angularDataService.findDmTypeList(params).subscribe(data => {

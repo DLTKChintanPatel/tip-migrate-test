@@ -36,7 +36,7 @@ interface TmSkillLevelQueryData {
 }
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GInspSkillLevel, TmSkillLevelDomainEventTypes> {
@@ -209,7 +209,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             skillLevel: "",
             preSkillLevel: "",
             skillDesc: "",
@@ -225,7 +225,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             skillLevel: "",
             preSkillLevel: "",
             skillDesc: "",
@@ -246,24 +246,24 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     TM_SKILL_LEVEL_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": TM_SKILL_LEVEL_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     TM_SKILL_LEVEL_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": TM_SKILL_LEVEL_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     TM_SKILL_LEVEL_TABS.FORM_VIEW,
-                "url":      baseUrl + skillLevelDetailUrl,
-                "title":    "SKILL_LEVEL"
+                "name": TM_SKILL_LEVEL_TABS.FORM_VIEW,
+                "url": baseUrl + skillLevelDetailUrl,
+                "title": "SKILL_LEVEL"
             },
             {
-                "name":     TM_SKILL_LEVEL_TABS.TRAINING,
-                "url":      baseUrl + skillLevelTrainingUrl,
-                "title":    "SKILL_TRAINING"
+                "name": TM_SKILL_LEVEL_TABS.TRAINING,
+                "url": baseUrl + skillLevelTrainingUrl,
+                "title": "SKILL_TRAINING"
             }
         ]
     }

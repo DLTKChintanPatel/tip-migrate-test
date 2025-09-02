@@ -72,10 +72,10 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "failureMode": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "reactivate":       isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         params.failureMode.RStatus = isReactivating ? "A" : "I";
         this.failureModeService.saveUpdateFailureMode(params).subscribe(data => {

@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SpcParametersDomain,
@@ -74,7 +74,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];

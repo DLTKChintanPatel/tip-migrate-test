@@ -100,7 +100,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         let currentAccessVariable = this.userData.moduleId === 'SFE'
-            ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented
+            ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented;
 
         this.domain.accessType = currentAccessVariable && currentAccessVariable.accessType === "E" ? 'E' : 'V';
         this.domain.isNew = false;
@@ -219,8 +219,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     getSfeSetup() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);)
             .pipe(map(response => response.body ))).then(data => {
@@ -417,17 +417,17 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         let { state, accessType } = stateInfoObj;
         if (this.domain.selectedStep && this.domain.selectedStep.operationCode) {
             stateParams = {
-                "accessType":    accessType,
+                "accessType": accessType,
                 "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
-                "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
+                "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null)
             };
         } else {
             stateParams = {
-                "accessType":    accessType,
+                "accessType": accessType,
                 "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
-                "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
+                "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null)
             };
         }
         this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: stateParams });
@@ -443,7 +443,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     getMfgPlanOpCodeStateInfo() {
         return {
-            "state":      "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
+            "state": "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
             "accessType": this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
         };
     }

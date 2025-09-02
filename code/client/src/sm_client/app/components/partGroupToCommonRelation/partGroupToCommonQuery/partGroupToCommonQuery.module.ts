@@ -33,7 +33,7 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
   }
 ]),
         PartGroupToCommonQuery
-    ],
+    ]
 })
 
   class PartGroupToCommonQueryModule { }

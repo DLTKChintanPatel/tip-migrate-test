@@ -45,13 +45,13 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
         this.domain.validNotificationTemplate = true;
         this.allowTypeList = getAllowTypeList(this.vari[0]);
         this.alwChkoutLtZeroList = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0]['NMP_NO_MESSAGE']
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0]['NMP_MESSAGE']
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0]['NMP_PREVENT']
         } ];
 	}

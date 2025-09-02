@@ -52,20 +52,20 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "includeChild": false,
-            "active":       true
+            "active": true
         };
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: FindingCodeListRequestDTO = {
-            "findingCode":              this.domain.userData.findingCode,
-            "findingCodeDesc":          this.domain.userData.findingCodeDesc,
-            "isReplacementFinding":     this.domain.userData.isReplacementFinding == null ? null : (this.domain.userData.isReplacementFinding == true ? "T" : "F"),
-            "isDfltReplacementFinding": this.domain.userData.isDfltReplacementFinding == null ? null : (this.domain.userData.isDfltReplacementFinding == true ? "T" : "F"),
-            "RStatus":                  this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "queryLbu":                 this.domain.userData.includeChild
+            "findingCode": this.domain.userData.findingCode,
+            "findingCodeDesc": this.domain.userData.findingCodeDesc,
+            "isReplacementFinding":     this.domain.userData.isReplacementFinding == null ? null : (this.domain.userData.isReplacementFinding == true ? "T" !: "F");
+            "isDfltReplacementFinding": this.domain.userData.isDfltReplacementFinding == null ? null : (this.domain.userData.isDfltReplacementFinding == true ? "T" !: "F");
+            "RStatus":                  this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.includeChild
         };
         this.findingCodeQueryService.getFindingCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'findingCodeList: ', data );

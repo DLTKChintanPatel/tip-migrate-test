@@ -37,7 +37,7 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
         GridComponent,
         TipInfoDrilldownComponent,
         CountryCodeFindFormComponent
-    ],    
+    ]    
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -198,18 +198,18 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     initAttachmentBars() {
         this.domain.digitalSignatureAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "AC",
-            "canInsertAttachment":    true,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "???",
-            "attachmentGrp":          0,
-            "viewingDoc":             true,
+            "isViewOnly": false,
+            "moduleType": "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "???",
+            "attachmentGrp": 0,
+            "viewingDoc": true,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
-            "invalidFileMessage":     this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
+            "invalidFileMessage": this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
@@ -452,8 +452,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
-                "drilldownType":  type
+                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -475,8 +475,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'infinite'

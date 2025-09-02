@@ -15,7 +15,7 @@ import { SupplierPartNumberRelResponseDTO } from 'src/sm_client/app/common/datas
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmAssociatedPartNumbersService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {
@@ -50,94 +50,94 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'dmAssociatedPartNumbersGrid1',
+				"id": 'dmAssociatedPartNumbersGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "dataType":  'string',
-                "caption":   lang["PART_NUMBER"],
+                "dataType": 'string',
+                "caption": lang["PART_NUMBER"],
                 "cellTemplate": "partNumberViewTemplate",
                 "editCellTemplate": "partNumberEditTemplate"
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid2',
-                "alignment":    'center',
-                "dataField":    'partDesc',
-                "dataType":     'string',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'dmAssociatedPartNumbersGrid2',
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "dataType": 'string',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid3',
-                "alignment":    'center',
-                "dataField":    'designAuthority',
-                "dataType":     'string',
-                "caption":      lang["DESIGN_AUTHORITY"],
+				"id": 'dmAssociatedPartNumbersGrid3',
+                "alignment": 'center',
+                "dataField": 'designAuthority',
+                "dataType": 'string',
+                "caption": lang["DESIGN_AUTHORITY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid4',
-                "alignment":    'center',
-                "dataField":    'partGroup',
-                "dataType":     'string',
-                "caption":      lang["PART_GROUP"],
+				"id": 'dmAssociatedPartNumbersGrid4',
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "dataType": 'string',
+                "caption": lang["PART_GROUP"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid5',
-                "alignment":    'center',
-                "dataField":    'partCriticalityCode',
-                "dataType":     'string',
-                "caption":      lang["PART_CRITICALITY_CODE"],
+				"id": 'dmAssociatedPartNumbersGrid5',
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "dataType": 'string',
+                "caption": lang["PART_CRITICALITY_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid6',
-                "alignment":    'center',
-                "dataField":    'commRefNum',
-                "dataType":     'string',
-                "caption":      lang["COMMODITY_CODE"],
+				"id": 'dmAssociatedPartNumbersGrid6',
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "dataType": 'string',
+                "caption": lang["COMMODITY_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid7',
-                "alignment":    'center',
-                "dataField":    'partBuyer',
-                "dataType":     'string',
-                "caption":      lang["BUYER"],
+				"id": 'dmAssociatedPartNumbersGrid7',
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "dataType": 'string',
+                "caption": lang["BUYER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid8',
-                "alignment":    'center',
-                "dataField":    'partPlanner',
-                "dataType":     'string',
-                "caption":      lang["PLANNER"],
+				"id": 'dmAssociatedPartNumbersGrid8',
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "dataType": 'string',
+                "caption": lang["PLANNER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid9',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
-                "caption":      lang["DATE_REVISED"],
+				"id": 'dmAssociatedPartNumbersGrid9',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'dmAssociatedPartNumbersGrid10',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "dataType":     'string',
-                "caption":      lang["REVISED_BY"],
+				"id": 'dmAssociatedPartNumbersGrid10',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType": 'string',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }
@@ -145,41 +145,41 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     getSupplierPartNumberGridColumns(lang: Map<string, string>, isDeleting: boolean = false): TipGridColumn[] {
         let pnColumns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER']
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDesc',
-                "caption":      lang['DESCRIPTION']
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption": lang['DESCRIPTION']
             }
         ];
         let otherColumns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'supplierNumber',
-                "caption":      lang['SUPPLIER_NUMBER']
+                "alignment": 'center',
+                "dataField": 'supplierNumber',
+                "caption": lang['SUPPLIER_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierName',
-                "caption":      lang['SUPPLIER_NAME']
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption": lang['SUPPLIER_NAME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SUPPLIER_SITE_CODE_NAME']
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SUPPLIER_SITE_CODE_NAME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierStatus',
-                "caption":      lang['PART_SUPPLIER_STATUS']
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption": lang['PART_SUPPLIER_STATUS']
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang['HOST_ORGANIZATION']
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang['HOST_ORGANIZATION']
             }
         ];
         return isDeleting ? otherColumns : [...pnColumns, ...otherColumns];

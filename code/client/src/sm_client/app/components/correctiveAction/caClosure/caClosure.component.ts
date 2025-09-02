@@ -38,7 +38,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         CommonModule,
         TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
@@ -72,7 +72,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	caData: CaData,
 	updateHeader : boolean = true;
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
@@ -261,7 +261,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.setupAttachBars(this.effectivenessAttachSettings);
 	}
 
-	/** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
+	/** bindDataToScreen binds the CADiscrepancy information to the UI!: Fields, grids and the CADiscrepancy Objective attachment bar. */;
 	bindDataToScreen() {
 		this.caData = this.domain.getCaData();
 		this.caLineItem = this.getCALine(this.caData.caClosure, this.getLowestCALine(this.caData.caClosure).caLetter);
@@ -401,7 +401,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
-			for (let i = 0, i < this.adminDrawerView.length; i++) {
+			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
@@ -452,243 +452,243 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         ];
         this.d7EffectivenessView = [
             {
-                "id":                      "effectVerified",
-                "elementType":             "checkbox",
-                "displayLabelID":          "CA_EFFECTIVENESS_VERIFIED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "effectVerified",
-                "isRequired":              this.caType && this.caType?.effectiveness === 'T',
-                "drawRedBorder":           false,
-                "ngChangeEvent":       	   this.setResetEffectiveness.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "effectVerified",
+                "elementType": "checkbox",
+                "displayLabelID": "CA_EFFECTIVENESS_VERIFIED",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "effectVerified",
+                "isRequired":              this.caType && this.caType?.effectiveness === 'T';
+                "drawRedBorder": false,
+                "ngChangeEvent": this.setResetEffectiveness.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "VERIFIED"
+                "helpdoc_key": "VERIFIED"
             },
             {
-                "id":                      "dateEffectivenessDue",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "dateEffectivenessDue",
-                "ngChangeEvent":           this.dateEffectivenessDueModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateEffectivenessDue",
+                "elementType": "date",
+                "displayLabelID": "DATE_EFFECTIVENESS_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "dateEffectivenessDue",
+                "ngChangeEvent": this.dateEffectivenessDueModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
-                "id":                      "effectVerifiedBy",
-                "elementType":             "input",
-                "displayLabelID":          "EFFECTIVENESS_VERIFIED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "effectVerifiedBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent": 	   this.drilldownEffectVerifiedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "effectVerifiedBy",
+                "elementType": "input",
+                "displayLabelID": "EFFECTIVENESS_VERIFIED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "effectVerifiedBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownEffectVerifiedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "VERIFIED_BY"
+                "helpdoc_key": "VERIFIED_BY"
             },
             {
-                "id":                      "dateEffectVerified",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_EFFECTIVITY_VERIFIED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "dateEffectVerified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateEffectVerified",
+                "elementType": "date",
+                "displayLabelID": "DATE_EFFECTIVITY_VERIFIED",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "dateEffectVerified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_VERIFIED"
+                "helpdoc_key": "DATE_VERIFIED"
             },
             {
-                "id":                      "effectivenessText",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "EFFECTIVENESS_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-12 col-md-12',
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "attachmentSettings": 	   this.effectivenessAttachSettings,
-                "attachmentSaveEvent": 	   this.saveEffectivenessAttachments.bind(this),
-                "isRequired":              this.caType && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T',
-                "drawRedBorder":           false,
-                "ngChangeEvent":           this.updateEffectivenessText.bind(this),
-                "bindValue":               "effectivenessText",
-                "zoomMemoEvent":           this.openZoomMemoFormCaClosure.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "effectivenessText",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "EFFECTIVENESS_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-12 col-md-12',
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "attachmentSettings": this.effectivenessAttachSettings,
+                "attachmentSaveEvent": this.saveEffectivenessAttachments.bind(this),
+                "isRequired":              this.caType && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T';
+                "drawRedBorder": false,
+                "ngChangeEvent": this.updateEffectivenessText.bind(this),
+                "bindValue": "effectivenessText",
+                "zoomMemoEvent": this.openZoomMemoFormCaClosure.bind(this),
+                "disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
     ];
 
         this.generalView = [
             {
-                "id":                      "caLetter",
-                "elementType":             "input",
-                "displayLabelID":          "LETTER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "caLetter",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caLetter",
+                "elementType": "input",
+                "displayLabelID": "LETTER",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "caLetter",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "LETTER"
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":                      "letterHighest",
-                "elementType":             "input",
-                "displayLabelID":          "HIGHEST_LETTER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSourceName":          "scope",
-				"dataSource": 	  		   this.currentLetterScope,
-                "bindValue":               "letterHighest",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "cssClass":                "uppercase",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "letterHighest",
+                "elementType": "input",
+                "displayLabelID": "HIGHEST_LETTER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "scope",
+				"dataSource": this.currentLetterScope,
+                "bindValue": "letterHighest",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "cssClass": "uppercase",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "HIGHEST_LETTER"
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":                      "revisedBy",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "revisedBy",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEvent": 	   this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "revisedBy",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "revisedBy",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "revisedDate",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "revisedDate",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "revisedDate",
+                "elementType": "input",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "revisedDate",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "attachmentSettings":  	   this.closureAttachSettings,
-                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
-                "ngChangeEvent":           this.updateClosureComment.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoFormCaClosure.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "closureComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLOSURE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "attachmentSettings": this.closureAttachSettings,
+                "attachmentSaveEvent": this.saveClosureAttachments.bind(this),
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "closureComment",
+                "width": "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4',
+                "ngChangeEvent": this.updateClosureComment.bind(this),
+                "zoomMemoEvent": this.openZoomMemoFormCaClosure.bind(this),
+                "disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
         this.teamRecognitionView = [
             {
-                "id":                      "teamRecognized",
-                "elementType":             "checkbox",
-                "displayLabelID":          "TEAM_RECOGNIZED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "teamRecognized",
-                "ngChangeEvent":           this.setResetTeamRecognition.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "teamRecognized",
+                "elementType": "checkbox",
+                "displayLabelID": "TEAM_RECOGNIZED",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "teamRecognized",
+                "ngChangeEvent": this.setResetTeamRecognition.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "dateTeamRecognized",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_RECOGNITION_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "dateTeamRecognized",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateTeamRecognized",
+                "elementType": "input",
+                "displayLabelID": "DATE_RECOGNITION_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "dateTeamRecognized",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "teamRecognizedBy",
-                "elementType":             "input",
-                "displayLabelID":          "RECOGNITION_PERFORMED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "teamRecognizedBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownTeamRecognizedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "teamRecognizedBy",
+                "elementType": "input",
+                "displayLabelID": "RECOGNITION_PERFORMED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caLineItem,
+                "dataSourceName": "caLineItem",
+                "bindValue": "teamRecognizedBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownTeamRecognizedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             }
         ];
@@ -839,7 +839,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		let today = new Date();
 		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = dateToFrmtDate(today) : this.caLineItem.dateTeamRecognized = null;
 		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
-		for (let i = 0, i < this.caData.caClosure.length; i++) {
+		for (let i = 0; i < this.caData.caClosure.length; i++) {
 			if (this.caLineItem.calineClsPk === this.caData.caClosure[i].calineClsPk) {
 				this.caData.caClosure[i].teamRecognized = this.caLineItem.teamRecognized;
 				this.caData.caClosure[i].dateTeamRecognized = this.caLineItem.dateTeamRecognized;
@@ -857,7 +857,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	resetMemoTextFlags() {
 		if (this.caData.caClosure) {
-			for (let i = 0, i < this.caData.caClosure.length; i++) {
+			for (let i = 0; i < this.caData.caClosure.length; i++) {
 				this.caData.caClosure[i].isTextRevised = 'F';
 				this.caData.caClosure[i].isAttachmentRevised = 'F';
 			}
@@ -964,7 +964,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveData(cleanup: boolean = false): Promise<void> {
 		return this.saveCustomElementsData(this.caLineItem.caLetter).then(() => {
 			let caClosureList = lodash.clone(this.caData.caClosure);
-			for (var i = 0, i < caClosureList.length; i++) {
+			for (var i = 0; i < caClosureList.length; i++) {
 				caClosureList[i].revisedDate = dateToFrmtDate(caClosureList[i].revisedDate);
 			}
 			let params = {
@@ -1128,7 +1128,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     validateCaLines () {
         this.warningMessage = '';
-        for ( let i = 0, i < this.caData.caClosure.length; i++ ) {
+        for (let i = 0; i < this.caData.caClosure.length; i++) {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
             }
@@ -1160,12 +1160,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	processToCLS (reassignTo?: string): void {
         let params = {
-            "nextState":    'CLS',
+            "nextState": 'CLS',
             "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
+            "casn": this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "reassignTo":   reassignTo,
+            "loginId": this.userData.loginId,
+            "reassignTo": reassignTo
         };
 		this.correctiveActionService.processCa( params ).subscribe( data => {
             let message = data?.message,
@@ -1260,7 +1260,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	getCALineItem ( currentLetter ) {
         if ( currentLetter != '' ) {
             if ( this.caData.caClosure && this.caData.caClosure.length > 0 ) {
-                for ( let i = 0, i < this.caData.caClosure.length; i++ ) {
+                for (let i = 0; i < this.caData.caClosure.length; i++) {
                     if ( this.caData.caClosure[i].caLetter === currentLetter ) {
                         return this.caData.caClosure[i];
                     }
@@ -1455,17 +1455,17 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType:     clsAttachment.settings.moduleType,
-						businessUnit:   clsAttachment.settings.businessUnit,
-						partAssetNum:   this.domain.getCaRecord().caPn,
+						moduleType: clsAttachment.settings.moduleType,
+						businessUnit: clsAttachment.settings.businessUnit,
+						partAssetNum: this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
-						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
-						attachBarName:  "Closure Comments",
+						seqSuppNum: this.domain.getCaRecord().casn.toString(),
+						attachBarName: "Closure Comments"
 					};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
 						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
 						attachmentGrp: savedLine.attachmentGrp ?? 0,
-						...tempObjForDmWhereDTO,
+						...tempObjForDmWhereDTO
 					});
 					dmAttachmentBarComponents.push(clsAttachment);
 				}
@@ -1490,7 +1490,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 if (event) {
                     //Warn user if leaving without saving
                     if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
@@ -1526,16 +1526,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 if ( this.closureAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
                     this.closureAttachSettings.viewingDoc = false;
                     this.effectivenessAttachSettings.viewingDoc = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );

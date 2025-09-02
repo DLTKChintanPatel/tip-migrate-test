@@ -77,9 +77,9 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "partNumber":         this.domain.userData.partNumber,
-            "inspPriority":       this.domain.userData.inspPriority,
-            "businessUnit":       this.userData.businessUnit,
+            "partNumber": this.domain.userData.partNumber,
+            "inspPriority": this.domain.userData.inspPriority,
+            "businessUnit": this.userData.businessUnit,
             "onlyWithPartNumber": true
         };
         this.updateMRUs();

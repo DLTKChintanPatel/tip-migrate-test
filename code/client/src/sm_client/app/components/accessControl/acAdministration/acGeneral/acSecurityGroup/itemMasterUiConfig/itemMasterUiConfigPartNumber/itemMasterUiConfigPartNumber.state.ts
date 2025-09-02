@@ -8,7 +8,7 @@
 
   name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber",
   url: "/partnumber",
-  component: ItemMasterPartNumber,
+  component: ItemMasterPartNumber
 };
 
 */

@@ -30,7 +30,7 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riPriorityByInspectionListService: RiPriorityByInspectionListService, angularDataService: AngularDataService,
-        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, 
+        riPriorityByInspectionDomain: RiPriorityByInspectionDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByInspectionList", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 

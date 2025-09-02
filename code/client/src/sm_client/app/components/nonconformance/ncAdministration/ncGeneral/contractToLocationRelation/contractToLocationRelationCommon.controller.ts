@@ -41,9 +41,9 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                    contractData.businessUnit : this.userData.businessUnit,
-                "contract":     contractData.contract,
-                "queryLbu":     this.domain.userData.usingChildren
+                    contractData.businessUnit !: this.userData.businessUnit;
+                "contract": contractData.contract,
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params)).then(data => {
                     if (data.message) {

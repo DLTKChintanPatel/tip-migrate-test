@@ -40,7 +40,7 @@ export class NcTypeListModal implements AfterViewInit {
 	ncTypeListGenericName: string,
     ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
 	ncTypeListGridContainer: string,
-    ncTypeListGridData: NcTypeExtDTO[] = [],
+    ncTypeListGridData: NcTypeExtDTO[] = [];
     ncTypeListGridHelper: GridHelper,
     userData: any;
 
@@ -77,8 +77,8 @@ export class NcTypeListModal implements AfterViewInit {
     getNcTypeList(ncTypeListParams: NcTypeListParams): Promise<boolean> {
         let request: NcTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  ncTypeListParams.modLinkFrom,
-            "typeSrClass":  ncTypeListParams.typeSrClass
+            "modLinkFrom": ncTypeListParams.modLinkFrom,
+            "typeSrClass": ncTypeListParams.typeSrClass
         };
         return firstValueFrom(this.angularDataService.getNcTypeList(request).pipe(map(response => response.body))).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -88,7 +88,7 @@ export class NcTypeListModal implements AfterViewInit {
             } else if(!listNullOrEmpty(data.ncTypeList)) {
                 this.ncTypeListGridData = data.ncTypeList;
                 if(ncTypeListParams.filterCurrentNcType) {
-                    for (let i = 0, i < this.ncTypeListGridData.length; i++) {
+                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
                         if (this.ncTypeListGridData[i].typeCode == this.currentNcType) {
                             this.ncTypeListGridData.splice(i, 1);
                             break;
@@ -153,17 +153,17 @@ export class NcTypeListModal implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   this.lang.NC_TYPE
+                "caption": this.lang.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   this.lang.NC_TYPE_DESCRIPTION
+                "caption": this.lang.NC_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
-                "caption":   this.lang.TYPE_CLASSIFICATION
+                "caption": this.lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;

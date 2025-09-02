@@ -27,7 +27,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     amCommodityCodeListGenericName: string,
     amCommodityCodeListGridConfig: TipGridConfig<any>,
     amCommodityCodeListGridContainer: string,
-    amCommodityListGridData: GCommCode[] = [],
+    amCommodityListGridData: GCommCode[] = [];
     amCommodityCodeListService: AmCommodityCodeListService,
     domain: AmCommodityToCommonRealtionDomain,
     firstLoad: boolean,
@@ -40,7 +40,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     constructor(
         amCommodityCodeListService: AmCommodityCodeListService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
     ) {
         super('amCommodityCodeList', domain, tipSharedService);
 
@@ -79,8 +79,8 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store"     : this.amCommodityListGridData? this.amCommodityListGridData.slice() : [],
-            "paginate"  : false
+            "store"     !: this.amCommodityListGridData? this.amCommodityListGridData.slice() : [];
+            "paginate"  !: false;
         });
     }
 
@@ -90,11 +90,11 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig.height = 500;
         gridConfig.scrolling = {
-            "mode"              : 'standard',
-            "showScrollbar"     : 'always',
-            "useNative"         : false,
-            "scrollByContent"   : true,
-            "scrollByThumb"     : true
+            "mode"              !: 'standard';
+            "showScrollbar"     !: 'always';
+            "useNative"         !: false;
+            "scrollByContent"   !: true;
+            "scrollByThumb"     !: true;
         };
 
         let superOnContentReady = gridConfig.onContentReady;

@@ -23,7 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         ConsumableInventoryFindFormComponent
-    ],
+    ]
 })
 class ConsumableInventoryFindFormModule { }
 

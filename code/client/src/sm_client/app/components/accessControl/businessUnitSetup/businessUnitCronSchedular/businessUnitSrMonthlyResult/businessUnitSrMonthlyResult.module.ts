@@ -28,6 +28,6 @@ import { ScheduleModule } from './schedule/schedule.module';
   }
 ]),
         BusinessUnitSrMonthlyResultComponent
-    ],
+    ]
 })
 export class BusinessUnitSrMonthlyResultModule {};

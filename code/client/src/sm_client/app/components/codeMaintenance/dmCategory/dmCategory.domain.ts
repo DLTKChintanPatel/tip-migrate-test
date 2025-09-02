@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmCategoryDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmCategory, DmCategoryDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
     currentSelectedRecord: DmCategory,
     originalGridData: (DmCategory) [],
     newRecord: boolean,
-    queryData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -119,10 +119,10 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
 
     getNewRecord(userData: any) {
         return {
-            "dmCategory":        '',
-            "dmCategoryDesc":    '',
-            "businessUnit":      userData.businessUnit,
-            "appliesToDmViewer": 'F',
+            "dmCategory": '',
+            "dmCategoryDesc": '',
+            "businessUnit": userData.businessUnit,
+            "appliesToDmViewer": 'F'
         };
     }
 
@@ -163,13 +163,13 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
             active: true,
             usingChildren: false,
             dmCategory: '',
-            dmCategoryDesc: '',
+            dmCategoryDesc: ''
         };
         this.userData = {
             active: true,
             usingChildren: false,
             dmCategory: '',
-            dmCategoryDesc: '',
+            dmCategoryDesc: ''
         };
     }
 }

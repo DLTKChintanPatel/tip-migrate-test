@@ -8,7 +8,7 @@ import { RiCommonCriteriaDetail } from "./riCommonCriteriaDetail.component";
 
     name: "app.ricommoncriteria.ricommoncriteriadetail",
     url: "/ricommoncriteriadetail",
-    component: RiCommonCriteriaDetail,
+    component: RiCommonCriteriaDetail
 };*/
 
 // Angular Router equivalent configured in routing modules

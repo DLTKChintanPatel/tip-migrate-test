@@ -30,7 +30,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
-        eventLocationDomain: EventLocationDomain, 
+        eventLocationDomain: EventLocationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService);
 

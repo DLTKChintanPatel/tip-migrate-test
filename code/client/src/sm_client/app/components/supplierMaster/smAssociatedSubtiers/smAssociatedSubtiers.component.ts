@@ -28,7 +28,7 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmAssociatedSubtiersComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -170,7 +170,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
     loadSMAssociatedSubtiersGrid(): void {
         let associatedSubtiersRequestDTO: SupplierListRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
+            "businessUnit": this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
             "siteCode":       this.domain.getCurrentSiteCode();
         };
@@ -241,14 +241,14 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     supplierFindFormGridClickOK(selectedRows: SupplierFindFormEvent): void {
         if (selectedRows?.length > 0) {
             let supplierRowData: SubtierSupplierListItemDTO = {
-                "businessUnit":   selectedRows[0].businessUnit,
-                "parentNumber":   selectedRows[0].parentVNumber,
-                "srCategory":     selectedRows[0].srCategory,
+                "businessUnit": selectedRows[0].businessUnit,
+                "parentNumber": selectedRows[0].parentVNumber,
+                "srCategory": selectedRows[0].srCategory,
                 "supplierNumber": selectedRows[0].supplierNumber,
                 "supplierStatus": selectedRows[0].supplierStatus,
-                "supplierName":   selectedRows[0].vName,
-                "subTierType":    selectedRows[0].subtierType,
-                "supplierType":   selectedRows[0].vType
+                "supplierName": selectedRows[0].vName,
+                "subTierType": selectedRows[0].subtierType,
+                "supplierType": selectedRows[0].vType
             };
             this.smAssociatedSubtiersGridData.unshift(supplierRowData);
             this.subtAdd = false;
@@ -282,9 +282,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         }
 
         let SubtierSupplierAddDTO: SubtierSupplierAddDTO = {
-            "supplierNumber":   this.domain.currentSupplierNumber,
-            "businessUnit":     this.userData.businessUnit,
-            "siteCode":         this.currentSiteCode,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "businessUnit": this.userData.businessUnit,
+            "siteCode": this.currentSiteCode,
             "newSubtierNumber": newNum
         };
         // call to create
@@ -334,9 +334,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 return;
             }
             let SubtierSupplierDeleteDTO: SubtierSupplierDeleteDTO = {
-                "supplierNumber":   this.domain.currentSupplierNumber,
-                "businessUnit":     this.userData.businessUnit,
-                "siteCode":         this.currentSiteCode,
+                "supplierNumber": this.domain.currentSupplierNumber,
+                "businessUnit": this.userData.businessUnit,
+                "siteCode": this.currentSiteCode,
                 "delSubtierNumber": rdata[0].supplierNumber
             };
             this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {

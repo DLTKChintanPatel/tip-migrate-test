@@ -78,7 +78,7 @@ export const routes: Routes = [
         path: 'administration',
         loadChildren: () => import('./chAdministration/chAdministration-routing.module').then(m => m.ChAdministrationRoutingModule)
       }
-    ],
+    ]
   }
 ];
 

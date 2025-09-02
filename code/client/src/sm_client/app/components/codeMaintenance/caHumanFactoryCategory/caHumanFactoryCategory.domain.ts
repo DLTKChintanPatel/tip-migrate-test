@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFactoryCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaHumanFactorCategory, CaHumanFactoryCategoryDomainEventTypes> {
     currentRecordIndex: number,
@@ -56,12 +56,12 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.queryData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,12 +168,12 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.queryData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
     }
 

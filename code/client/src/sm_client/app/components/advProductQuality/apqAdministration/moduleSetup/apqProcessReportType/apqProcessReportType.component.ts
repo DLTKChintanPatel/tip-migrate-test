@@ -23,7 +23,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
     apqProcessReportTypeService: ApqProcessReportTypeService,
@@ -109,8 +109,8 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.getCheckboxNameList());
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.apqProcessReportTypeService.updateSaveApqProcessReportRecord( params ).subscribe( data => {
@@ -158,7 +158,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
     deleteSegment() {
         let params: ApqProcessReportDeleteRequestDTO = {
-            "apqRptType":   this.domain.currentSelectedRecord.apqRptType,
+            "apqRptType": this.domain.currentSelectedRecord.apqRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

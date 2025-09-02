@@ -22,7 +22,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
     rskProcessReportTypeService: RskProcessReportTypeService,
@@ -32,7 +32,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -107,8 +107,8 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.rskProcessReportTypeService.updateSaveRskProcessReportRecord( params ).subscribe( data => {
@@ -156,7 +156,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
     deleteSegment() {
         let params: RskProcessReportDeleteRequestDTO = {
-            "rskRptType":   this.domain.currentSelectedRecord.rskRptType,
+            "rskRptType": this.domain.currentSelectedRecord.rskRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

@@ -15,6 +15,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     ],
     exports: [
         NcWorkFlowHoldStatusPromptComponent
-    ],
+    ]
 })
 export class NcUworkUflowUholdUstatusUpromptModule {}

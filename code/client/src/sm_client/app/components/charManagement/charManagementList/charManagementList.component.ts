@@ -91,7 +91,7 @@ export class CharManagementList extends CharManagementCommonController implement
 
     createMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
+            "store": this.domain.originalGridData.slice(),
             "paginate": false
         });
         this.domain.charManagementListGridData = (this.domain.mapSource.store() as any)._array;
@@ -121,7 +121,7 @@ export class CharManagementList extends CharManagementCommonController implement
             "mode": 'virtual'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         let superOnContentReady = gridConfig.onContentReady;

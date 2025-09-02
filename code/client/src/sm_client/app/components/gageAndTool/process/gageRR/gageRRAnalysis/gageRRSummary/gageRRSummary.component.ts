@@ -16,7 +16,7 @@ import { GageRRDomain } from "../../gageRR.domain";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class GageRRSummary extends GageRRCommonController implements OnInit, OnDestroy{

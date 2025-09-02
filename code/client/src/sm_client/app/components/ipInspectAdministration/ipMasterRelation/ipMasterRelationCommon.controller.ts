@@ -64,10 +64,10 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk >= 0) {
             let params : IpSampLevelSaveUpdateRequestDTO = {
-                "ipMaster":       this.domain.currentSelectedRecord,
-                "businessUnit":   this.userData.businessUnit,
-                "isDeleting":     isDeleting ? true : false,
-                "isReactivating": isReactivating ? true : false,
+                "ipMaster": this.domain.currentSelectedRecord,
+                "businessUnit": this.userData.businessUnit,
+                "isDeleting": isDeleting ? true : false,
+                "isReactivating": isReactivating ? true : false
             };
 
             this.ipMasterRelationService.deleteOrReactiveIpMasterRecord( params ).subscribe( data => {

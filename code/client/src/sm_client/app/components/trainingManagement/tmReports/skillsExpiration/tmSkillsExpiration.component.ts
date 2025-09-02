@@ -94,8 +94,8 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         dateSkillExpiresTo.setDate(dateSkillExpiresFrom.getDate() + 90);
         this.record = {
             "dateSkillExpiresFrom": dateSkillExpiresFrom,
-            "dateSkillExpiresTo":   dateSkillExpiresTo,
-            "groupBy":              "loginId"
+            "dateSkillExpiresTo": dateSkillExpiresTo,
+            "groupBy": "loginId"
         };
         if (this.domain.tmPwadmin.personnelAccess == 0) {
             this.record.loginId = this.userData.loginId;
@@ -158,7 +158,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         }
         let params : TmSkillsReportRequestDTO = {
             ...this.record,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'tm/skillsExpiration', fields: params});

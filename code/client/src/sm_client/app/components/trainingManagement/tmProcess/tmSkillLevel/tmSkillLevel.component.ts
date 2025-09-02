@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent,
         GridComponent
-    ],
+    ]
     
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
@@ -116,11 +116,11 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     getSkillLevelHistoryListAndOpenAuditTrailModal(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) {
             let params: FindFormSkillLevelRequestDTO = {
-                "skillLevel":   this.domain.currentSelectedRecord.skillLevel,
+                "skillLevel": this.domain.currentSelectedRecord.skillLevel,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.tmSkillLevelService.getSkillLevelHistoryList(params).subscribe(data =>{
-                let response: SkillLevelHistoryResponseDTO = data,
+                let response: SkillLevelHistoryResponseDTO = data;
                 if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

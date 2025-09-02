@@ -109,7 +109,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.initMinorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.initMajorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -118,7 +118,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.initMajorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
     }

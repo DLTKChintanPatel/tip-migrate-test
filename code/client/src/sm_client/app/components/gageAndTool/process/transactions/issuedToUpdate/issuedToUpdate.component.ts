@@ -45,7 +45,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         LocationFindFormComponent,
         ProgramFindFormComponent,
         FactoryFindFormComponent
-    ],    
+    ]    
 })
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -151,7 +151,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             // but the blur event being triggered as the find form is in  the span element
         } else if (!isNullOrEmpty(this.domain.header.loginId)) {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      this.domain.header.loginId,
+                "loginId": this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -187,8 +187,8 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         this.domain.header = {
             ...this.domain.header,
             "firstName": '',
-            "lastName":  '',
-            "deptNum":   '',
+            "lastName": '',
+            "deptNum": '',
             "workShift": ''
         };
     }
@@ -209,11 +209,11 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         }
         let params: GtIssuedToUpdateRequestDTO = {
             "transactionList": [ this.domain.userData ],
-            "gtType":          this.userData.gtData.gtype,
-            "stockRoom":       this.userData.gtData.stockRoom,
-            "employee":        this.domain.header.loginId,
+            "gtType": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "employee": this.domain.header.loginId,
             "warningAccepted": warningAccepted,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.issuedToUpdateService.saveGtIssuedToUpdate(params).subscribe(result => {
@@ -235,8 +235,8 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         let preventToolList: string[] = [];
         this.fieldLabels = {
             "locationCode": this.vari[0].LOCATION_CODE,
-            "workOrder":    this.vari[0].WORK_ORDER,
-            "workCenter":   this.vari[0].WORK_CENTER
+            "workOrder": this.vari[0].WORK_ORDER,
+            "workCenter": this.vari[0].WORK_CENTER
         };
         for (let tool in failsList) {
             let fails = failsList[tool];
@@ -286,9 +286,9 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     checkAssetNumberValidity() {
         let params: GtMasterRequestDTO = {
-            "toolNum":      this.domain.userData.toolNum,
+            "toolNum": this.domain.userData.toolNum,
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "RStatus": 'A'
         };
         this.issuedToUpdateService.getGTMasterRecord(params).subscribe(data => {
             if (data && !data.toolNum) {
@@ -325,8 +325,8 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         let statusList = this.domain.statusList;
         let gtData = {
             "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T',
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData, {
             "statusList": [ ...statusList ]
@@ -388,10 +388,10 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     getGtToolUse() {
         if (this.domain.userData.toolNum != null && this.domain.userData.toolNum != '') {
             let params: GtToolUseRequestDTO = {
-                "toolNum":       this.domain.userData.toolNum,
-                "gtype":         this.userData.gtData.gtype,
+                "toolNum": this.domain.userData.toolNum,
+                "gtype": this.userData.gtData.gtype,
                 "toolNumStatus": 'O',
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.issuedToUpdateService.getGtToolUse(params).subscribe(result => {
                 if (result) {
@@ -403,10 +403,10 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
                         this.showWarningMessage(message).then(res => this.clearQuery() );
                     } else {
                         let memoParams: MemoRequestDTO = {
-                            "moduleType":   "GT",
-                            "rStatus":      "A",
+                            "moduleType": "GT",
+                            "rStatus": "A",
                             "businessUnit": this.userData.businessUnit,
-                            "mtsn":         result.gtToolUse.toolUseOutMtsn
+                            "mtsn": result.gtToolUse.toolUseOutMtsn
                         };
                         this.issuedToUpdateService.getMemoText(memoParams).subscribe(res => {
                             if (res && !res.message) {
@@ -432,7 +432,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     getGtType() {
         let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         this.issuedToUpdateService.getGtType(params).subscribe(data => {
             if (data) {
@@ -499,7 +499,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     validatePassword() {
         let params: ValidatePasswordRequestDTO = {
-            "loginId":  this.domain.requestingEmployee.loginId,
+            "loginId": this.domain.requestingEmployee.loginId,
             "password": this.domain.requestingEmployee.password
         };
 

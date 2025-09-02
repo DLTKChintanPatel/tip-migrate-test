@@ -5,7 +5,7 @@ import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataser
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ManufacturerSiteFormViewService {

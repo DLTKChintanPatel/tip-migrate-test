@@ -8,7 +8,7 @@ import {RiFaiReport} from './riFaiReport.component';
 
   name: "app.rifaireport",
   url: "/rifaireport",
-  component: RiFaiReport,
+  component: RiFaiReport
 };*/
 
 // Angular Router equivalent configured in routing modules

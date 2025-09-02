@@ -15,7 +15,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmTaskPlanTemplateDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GTaskPlanTemplateUpper, DmTaskPlanTemplateDomainEventTypes> {
     currentRecordIndex: number,
@@ -24,7 +24,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     currentSelectedRecord: GTaskPlanTemplateUpper,
     originalGridData: (GTaskPlanTemplateUpper) [],
     newRecord: boolean,
-    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -132,12 +132,12 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
 
     getNewRecord(userData: any) {
         return {
-            "dmTaskPlanTemplate":        '',
-            "dmTaskPlanTemplateDesc":    '',
-            "businessUnit":      userData.businessUnit,
-            "appliesToDM":  this.fromModule == 'DM' ? 'T' : 'F',
-            "appliesToAPQ": this.fromModule == 'APQ' ? 'T' : 'F',
-            "appliesToCM":  this.fromModule == 'CM' ? 'T' : 'F',
+            "dmTaskPlanTemplate": '',
+            "dmTaskPlanTemplateDesc": '',
+            "businessUnit": userData.businessUnit,
+            "appliesToDM":  this.fromModule == 'DM' ? 'T' !: 'F';
+            "appliesToAPQ": this.fromModule == 'APQ' ? 'T' !: 'F';
+            "appliesToCM":  this.fromModule == 'CM' ? 'T' !: 'F';
         };
     }
 
@@ -180,18 +180,18 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
             usingChildren: false,
             templateName: '',
             templateDesc: '',
-            appliesToDM: this.fromModule == 'DM' ? true : null,
-            appliesToAPQ: this.fromModule == 'APQ' ? true : null,
-            appliesToCM: this.fromModule == 'CM' ? true : null,
+            appliesToDM: this.fromModule == 'DM' ? true !: null;
+            appliesToAPQ: this.fromModule == 'APQ' ? true !: null;
+            appliesToCM: this.fromModule == 'CM' ? true !: null;
         };
         this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',
             templateDesc: '',
-            appliesToDM: this.fromModule == 'DM' ? true : null,
-            appliesToAPQ: this.fromModule == 'APQ' ? true : null,
-            appliesToCM: this.fromModule == 'CM' ? true : null,
+            appliesToDM: this.fromModule == 'DM' ? true !: null;
+            appliesToAPQ: this.fromModule == 'APQ' ? true !: null;
+            appliesToCM: this.fromModule == 'CM' ? true !: null;
         };
     }
 }

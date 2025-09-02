@@ -36,7 +36,7 @@ export class ProgramToNotificationRelationCommonController extends BaseComponent
         } else {
             let params: GtProgramToLoginRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "programCode":  programData.programCode,
+                "programCode": programData.programCode
             };
             return firstValueFrom(this.programToNotificationRelationService.getProgramToLoginRelList(params))
                 .then(data => {

@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetCriticalityCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticalityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolCriticalityResponseDTO, AssetCriticalityCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -119,8 +119,8 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     getNewRecord(userData: any) {
         return {
             "businessUnit": userData.businessUnit,
-            "priority":     "",
-            "isDefault":    "F",
+            "priority": "",
+            "isDefault": "F"
         };
     }
 

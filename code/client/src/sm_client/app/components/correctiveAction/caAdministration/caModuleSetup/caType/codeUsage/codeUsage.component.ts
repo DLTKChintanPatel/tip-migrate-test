@@ -38,7 +38,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         FormsModule,
         ProcessFindFormComponent,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService,
@@ -189,8 +189,8 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	async getStandardTextList(dataField: string, shortDesc?: string): Promise<GStandardText[]> {
 		let params: StandardTextListRequestDTO = {
 			"standardText": {
-				"appliesToCaDiscrepancy": dataField == 'discrepancyDesc' ? 'T' : undefined,
-				"appliesToCaFollowup": dataField == 'followUpDesc' ? 'T' : undefined,
+				"appliesToCaDiscrepancy": dataField == 'discrepancyDesc' ? 'T' !: undefined;
+				"appliesToCaFollowup": dataField == 'followUpDesc' ? 'T' !: undefined;
 				"businessUnit": this.userData.businessUnit,
 				"RStatus": 'A',
 				"shortDesc": shortDesc
@@ -276,7 +276,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 		};
 		if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
 			this.caTypeCodeUsageService.getMemoText(standardTextMemoReqDto).subscribe(data => {
-					this.standardTextModalValue = data?.text,
+					this.standardTextModalValue = data?.text
 				});
 		} else {
 			this.standardTextModalValue = '';

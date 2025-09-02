@@ -21,7 +21,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
         DmHeaderPageBody
-    ],
+    ]
 })
 class DmHeaderPageBodyModule { }
 

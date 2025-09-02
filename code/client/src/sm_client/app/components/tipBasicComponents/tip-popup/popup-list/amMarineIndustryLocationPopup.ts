@@ -49,7 +49,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "ngChangeEvent":        self.dataModified.bind(self),
                                                 "cssClass":             "col-sm-6   form-control",
                                                 "cssClassLabel":        "col-sm-4 no-padding",
-                                                "cssClassParent":       "col-sm-3  form-inline",
+                                                "cssClassParent":       "col-sm-3  form-inline"
                                             },
                                             {
                                                 "id":                   "caMarineReversedBy",
@@ -324,7 +324,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "maxlength":            40,
                                                 "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
                                                 "cssClassLabel":        "col-sm-2  no-padding",
-                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline"
                                             },
                                             {
                                                 "id":                   "caMarineCompartment3",
@@ -357,7 +357,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "maxlength":            40,
                                                 "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
                                                 "cssClassLabel":        "col-sm-2  no-padding",
-                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline"
                                             },
                                             {
                                                 "id":                   "caMarineCompartment5",
@@ -390,9 +390,9 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "maxlength":            40,
                                                 "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
                                                 "cssClassLabel":        "col-sm-2  no-padding",
-                                                "cssClassParent":       "col-sm-5 no-padding   form-inline",
+                                                "cssClassParent":       "col-sm-5 no-padding   form-inline"
                                             }],
-                "cssClassParent":       "col-sm-12 no-padding form-inline",
+                "cssClassParent":       "col-sm-12 no-padding form-inline"
             },
             {
                 "id":                   "caCodeOfQualityAnalysis",
@@ -422,5 +422,5 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                 ],
                 "cssClassParent":       "col-sm-12 no-padding form-inline"
             }]
-    },
+    }
 }

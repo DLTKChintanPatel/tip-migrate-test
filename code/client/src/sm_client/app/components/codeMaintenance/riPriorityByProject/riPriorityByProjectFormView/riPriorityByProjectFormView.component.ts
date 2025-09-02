@@ -96,8 +96,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
         this.updateMRUs();
         let params: RiPriorityUpdateRequestDTO = {
             "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
-            "businessUnit":     this.record.businessUnit,
-            "isNew":            this.domain.newRecord
+            "businessUnit": this.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
         this.riPriorityByProjectFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
             if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -126,8 +126,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     updateRiRecordsPrioritys() {
         let params = {
             "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
-            "loginId":          this.userData.loginId,
-            "businessUnit":     this.userData.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.riPriorityByProjectFormViewService.updateRiRecordsPriority(params).subscribe(data => {
@@ -164,7 +164,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -173,8 +173,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

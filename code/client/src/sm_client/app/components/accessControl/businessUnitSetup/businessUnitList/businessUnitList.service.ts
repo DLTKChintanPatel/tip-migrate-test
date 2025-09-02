@@ -13,52 +13,52 @@ export class BusinessUnitListService {
     getBusinessUnitListColumns(lang) {
         let columns: TipTreeListColumn[] = [
             {
-                id:        'businessUnit',
+                id: 'businessUnit',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
                 allowReordering: false
             },
             {
-                id:        'parentBu',
+                id: 'parentBu',
                 alignment: 'center',
                 dataField: 'parentBu',
                 caption: lang.PARENT_BUSINESS_UNIT
             },
             {
-                id:        'businessUnitRev',
+                id: 'businessUnitRev',
                 alignment: 'center',
                 dataField: 'businessUnitRev',
                 caption: lang.REVISION,
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
-                id:        'businessUnitDesc',
+                id: 'businessUnitDesc',
                 alignment: 'center',
                 dataField: 'businessUnitDesc',
                 caption: lang.DESCRIPTION
             },
             {
-                id:        'administrator',
+                id: 'administrator',
                 alignment: 'center',
                 dataField: 'administrator',
                 caption: lang.ADMINISTRATOR
             },
             {
-                id:        'revisedBy',
+                id: 'revisedBy',
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             },
             {
-                id:        'dateRevised',
+                id: 'dateRevised',
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
                 dataType: 'date'
             },
             {
-                id:        'buIsMasterBu',
+                id: 'buIsMasterBu',
                 alignment: 'center',
                 dataField: 'buIsMasterBu',
                 caption: lang.MASTER_BUSINESS_UNIT,
@@ -66,7 +66,7 @@ export class BusinessUnitListService {
                 "calculateCellValue": function ( data ) {
                      let cellvalue = ( data.buIsMasterBu == 'T' || data.buIsMasterBu == true ) ? true : false;
                      return cellvalue;
-                 },
+                 }
             }];
         return columns;
     }

@@ -14,7 +14,7 @@ import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterfac
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

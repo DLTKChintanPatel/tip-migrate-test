@@ -76,7 +76,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
     imageDimensionValidPromise.push(Promise.resolve(true));
     if (selectedFiles) { // converting the file list to array list with populating some other attributes
       fileRefList = [];
-      for (let i = 0, i < selectedFiles.length; i++) {
+      for (let i = 0; i < selectedFiles.length; i++) {
         fileRefList.push({ "name": selectedFiles[i].name, "fileRef": selectedFiles[i], "attachmentDTO": null });
         if (this.isImageFile(selectedFiles[i]) && this.isEligibleToCheckImageDimension()) {
           let promise = this.isImageDimensionValid(selectedFiles[i]);

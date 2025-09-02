@@ -22,7 +22,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ViewConsumableTransactionsFormView
-    ],
+    ]
 })
 class ViewConsumableTransactionsFormViewModule { }
 

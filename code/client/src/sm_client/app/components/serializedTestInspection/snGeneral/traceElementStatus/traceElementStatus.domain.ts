@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
     currentRecordIndex: number,
@@ -193,7 +193,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             dateCompSchedTo: null,
             workOrderStatus: "",
             priority: "",
-            nextWorkCenter: "",
+            nextWorkCenter: ""
         };
     }
 

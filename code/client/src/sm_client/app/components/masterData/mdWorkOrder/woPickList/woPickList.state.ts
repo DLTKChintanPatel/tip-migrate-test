@@ -9,7 +9,7 @@ import { WOPickListComponent } from "./woPickList.component";
 
   name: "app.masterdata.mdworkorder.wopicklist",
   url: "/wopicklist",
-  component: WOPickListComponent,
+  component: WOPickListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -37,7 +37,7 @@ export interface ExtdRiFirstArticle extends Omit<RiFaiSaveUpdateDTO, MultiType> 
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  implements DomainInterface {

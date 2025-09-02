@@ -29,7 +29,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
@@ -64,7 +64,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -142,22 +142,22 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         };
 
         let conditions = {
-            "relation":   "AND",
-            "conditions": [
+            "relation": "AND",
+            "conditions": [,
                 {
-                    "columnValue":    1265,
+                    "columnValue": 1265,
                     "operationValue": "452",
-                    "criteriaValue":  [ this.domain.currentSelectedRecord.type ]
+                    "criteriaValue": [ this.domain.currentSelectedRecord.type ]
                 },
                 {
-                    "columnValue":    1264,
+                    "columnValue": 1264,
                     "operationValue": "20",
-                    "criteriaValue":  [ "VD" ]
+                    "criteriaValue": [ "VD" ]
                 },
                 {
-                    "columnValue":    1264,
+                    "columnValue": 1264,
                     "operationValue": "20",
-                    "criteriaValue":  [ "CLS" ]
+                    "criteriaValue": [ "CLS" ]
                 }
             ]
         };
@@ -188,7 +188,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     deleteSelectedRecord(): void {
         let params: CmTypeRequestDTO = {
-            "type":         this.domain.currentSelectedRecord.type,
+            "type": this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.cmTypeService.deleteCmType(params).subscribe(data => {
@@ -232,11 +232,11 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     saveChanges(): void {
         let params: CmTypeSaveOrUpdateRequestDTO = {
-            "cmType":            lodash.cloneDeep(this.domain.currentSelectedRecord),
-            "newRecord":         this.domain.newRecord,
-            "useHistory":        this.useHistory,
+            "cmType": lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "newRecord": this.domain.newRecord,
+            "useHistory": this.useHistory,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments
+            "comments": this.domain.comments
         };
 
         if (this.validateCmType(params.cmType)) {
@@ -311,7 +311,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         if (!this.domain.showHistory) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params: CmTypeRequestDTO = {
-                    "type":         this.domain.currentSelectedRecord.type,
+                    "type": this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.cmTypeService.getCmTypeHistList(params).subscribe(data => {

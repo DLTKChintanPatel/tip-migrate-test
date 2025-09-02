@@ -198,16 +198,16 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getAttachmentSettings() {
         this.caCodeAttachmentSettings = {
-            isViewOnly:          this.readOnly || this.domain.isRecordEdited(),
-            moduleType:          "G",
+            isViewOnly: this.readOnly || this.domain.isRecordEdited(),
+            moduleType: "G",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-            viewingDoc:          false,
-            whereUsedModule:     "CA"
+            viewingDoc: false,
+            whereUsedModule: "CA"
         };
         this.setupAttachBars(this.caCodeAttachmentSettings);
     }
@@ -257,8 +257,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.readOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.readOnly
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -356,10 +356,10 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: CaTaskPlanTemplateLowerDTO = {
-            "templateUlsn":             this.domain.currentSelectedRecord.templateUlsn,
-            "businessUnit":             this.userData.businessUnit,
-            "caTaskPlanTemplateLowPk":  0,
-            "taskSequence":             this.findNextSequenceNumber(),
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn,
+            "businessUnit": this.userData.businessUnit,
+            "caTaskPlanTemplateLowPk": 0,
+            "taskSequence": this.findNextSequenceNumber()
         };
         this.currentCaTaskPlanTemplateRelationGridData.push(params);
         this.caTaskPlanTemplateRelationGridData.push(params);
@@ -381,8 +381,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     deleteRelation() {
         let params: CaTaskPlanCaCodeTemplateDeleteRequestDTO = {
             "caTaskPlanTemplateLowPk": this.selectedRelation.caTaskPlanTemplateLowPk,
-            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-            "businessUnit":            this.selectedRelation.businessUnit,
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         this.caTaskPlanTemplateFormViewService.deleteCaCodeTemplateData(params).subscribe(data => {
             if (data.message) {
@@ -417,47 +417,47 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     saveRelation() {
         let param: CaTaskPlanTemplateLowerDTO = {
             "caTaskPlanTemplateLowPk": this.selectedRelation.caTaskPlanTemplateLowPk,
-            "correctCode":             this.selectedRelation.correctCode ? this.selectedRelation.correctCode.toUpperCase() : null,
-            "businessUnit":            this.selectedRelation.businessUnit,
-            "correctLongDesc":         this.selectedRelation.correctLongDesc ? this.selectedRelation.correctLongDesc : null,
-            "assignTo":                this.selectedRelation.assignTo ? this.selectedRelation.assignTo : null,
-            "templateLlsn":            this.selectedRelation.templateLlsn ? this.selectedRelation.templateLlsn : 0,
-            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-            "attachGrpTaskPlan":       this.selectedRelation.attachGrpTaskPlan ? this.selectedRelation.attachGrpTaskPlan : 0,
-            "memoText":                this.memoText ? this.memoText : null,
-            "textEdited":              this.selectedRelation.textEdited ? true : false,
-            "codeEdited":              this.selectedRelation.codeEdited ? true : false,
-            "taskSequence":            this.selectedRelation.taskSequence,
+            "correctCode": this.selectedRelation.correctCode ? this.selectedRelation.correctCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit,
+            "correctLongDesc": this.selectedRelation.correctLongDesc ? this.selectedRelation.correctLongDesc : null,
+            "assignTo": this.selectedRelation.assignTo ? this.selectedRelation.assignTo : null,
+            "templateLlsn": this.selectedRelation.templateLlsn ? this.selectedRelation.templateLlsn : 0,
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn,
+            "attachGrpTaskPlan": this.selectedRelation.attachGrpTaskPlan ? this.selectedRelation.attachGrpTaskPlan : 0,
+            "memoText": this.memoText ? this.memoText : null,
+            "textEdited": this.selectedRelation.textEdited ? true : false,
+            "codeEdited": this.selectedRelation.codeEdited ? true : false,
+            "taskSequence": this.selectedRelation.taskSequence
         };
         this.saveCaTaskPlanTemplateLower([param]);
     }
 
     prepareSaveRequestParams(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = {
-            taskPlanTemplateLowerData:      [],
-            templateUlsn:                   this.domain.currentSelectedRecord.templateUlsn,
-            businessUnit:                   this.userData.businessUnit,
-            queryLbu:                       this.domain.userData.usingChildren,
+            taskPlanTemplateLowerData: [],
+            templateUlsn: this.domain.currentSelectedRecord.templateUlsn,
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.userData.usingChildren
         }
         let invalid = false;
         let warningMessage = "";
         let nextSeqNum = this.findNextSequenceNumber();
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].correctCode) {
                 recordsToSave[i].templateUlsn = this.record.templateUlsn;
                 let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
                     "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
-                    "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
-                    "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-                    "correctCode":             recordsToSave[i].correctCode,
-                    "correctLongDesc":         recordsToSave[i].correctLongDesc,
-                    "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
-                    "businessUnit":            this.userData.businessUnit,
-                    "assignTo":                recordsToSave[i].assignTo,
-                    "attachGrpTaskPlan":       recordsToSave[i].attachGrpTaskPlan,
-                    "memoText":                recordsToSave[i].memoText,
-                    "textEdited":              recordsToSave[i].textEdited,
-                    "codeEdited":              this.relationDataEdited,
+                    "templateLlsn": recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
+                    "templateUlsn": this.domain.currentSelectedRecord.templateUlsn,
+                    "correctCode": recordsToSave[i].correctCode,
+                    "correctLongDesc": recordsToSave[i].correctLongDesc,
+                    "taskSequence": recordsToSave[i].taskSequence || nextSeqNum++,
+                    "businessUnit": this.userData.businessUnit,
+                    "assignTo": recordsToSave[i].assignTo,
+                    "attachGrpTaskPlan": recordsToSave[i].attachGrpTaskPlan,
+                    "memoText": recordsToSave[i].memoText,
+                    "textEdited": recordsToSave[i].textEdited,
+                    "codeEdited": this.relationDataEdited
                 };
                 params.taskPlanTemplateLowerData.push(caCodeRelation);
             } else {
@@ -476,7 +476,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         return {
             invalid: invalid,
-            params: params,
+            params: params
         }
     }
 
@@ -518,7 +518,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         } else {
             let params: CaTaskPlanTemplateNameRequestDTO = {
                 "businessUnit": this.record.businessUnit,
-                "templateUlsn": this.record.templateUlsn,
+                "templateUlsn": this.record.templateUlsn
             };
             return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params)).then(data => {
                     if (data.message) {
@@ -711,12 +711,12 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         if (!this.validationCheck()) {
             let params: SaveCaTaskPlanTemplateUpperDTO = {
                 "caTaskPlanTemplateUppPk": this.record.caTaskPlanTemplateUppPk,
-                "templateUlsn":            this.record.templateUlsn,
-                "templateName":            this.record.templateName,
-                "templateDesc":            this.record.templateDesc,
-                "businessUnit":            this.userData.businessUnit,
+                "templateUlsn": this.record.templateUlsn,
+                "templateName": this.record.templateName,
+                "templateDesc": this.record.templateDesc,
+                "businessUnit": this.userData.businessUnit,
                 "LastQueriedTemplateName": this.domain.userData.templateName,
-                "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
+                "LastQueriedTemplateDesc": this.domain.userData.templateDesc
             };
             this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateCaTaskPlanTemplate: ', data);
@@ -741,7 +741,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -750,8 +750,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -781,8 +781,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.caCodeAttachment.settings.moduleType,
-                    businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                    moduleType: this.caCodeAttachment.settings.moduleType,
+                    businessUnit: this.caCodeAttachment.settings.businessUnit,
                     paramTypeCode: null,
                     partAssetNum: null,
                     critTaskSerial: savedRow.correctCode,
@@ -796,8 +796,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                         dmWhereUsedDTOList: [{
                             prevAttachGrp: prevRow.attachGrpTaskPlan,
                             attachmentGrp: savedRow.attachGrpTaskPlan,
-                            moduleType:    this.caCodeAttachment.settings.moduleType,
-                            businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                            moduleType: this.caCodeAttachment.settings.moduleType,
+                            businessUnit: this.caCodeAttachment.settings.businessUnit,
                             paramTypeCode: null,
                             partAssetNum: null,
                             critTaskSerial: savedRow.correctCode,

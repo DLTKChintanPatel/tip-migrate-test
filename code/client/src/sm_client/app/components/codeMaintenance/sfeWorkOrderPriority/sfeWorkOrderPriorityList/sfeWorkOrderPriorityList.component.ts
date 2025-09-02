@@ -30,7 +30,7 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, angularDataService: AngularDataService,
-        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, 
+        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sfeWorkOrderPriorityList", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 

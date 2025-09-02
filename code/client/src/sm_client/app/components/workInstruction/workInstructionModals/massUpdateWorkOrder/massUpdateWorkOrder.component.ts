@@ -51,7 +51,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
     angularDataService: AngularDataService,
     userData: any,
-    enums: Enums = new Enums(),
+    enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService,
     vari: any,
     upperGridContainer: string,
@@ -113,18 +113,18 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
             params = {
-                "operationCode":  this.currentStep.operationCode,
-                "partNumber":     this.currentWorkOrder.partNumber,
-                "partRevision":   this.currentWorkOrder.partRevision,
-                "workOrder":      this.currentStep.workOrder,
-                "stepOrder":      this.currentStep.stepOrder,
-                "planNumber":     this.currentStep.planNumber,
-                "planRevision":   this.currentStep.planRevision,
-                "subStepOrder":   this.currentStep.stepOrderSub,
+                "operationCode": this.currentStep.operationCode,
+                "partNumber": this.currentWorkOrder.partNumber,
+                "partRevision": this.currentWorkOrder.partRevision,
+                "workOrder": this.currentStep.workOrder,
+                "stepOrder": this.currentStep.stepOrder,
+                "planNumber": this.currentStep.planNumber,
+                "planRevision": this.currentStep.planRevision,
+                "subStepOrder": this.currentStep.stepOrderSub,
                 "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-                "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
-                "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
-                "businessUnit":   this.userData.businessUnit
+                "routeCode": this.currentWorkOrder.templateRouteCodeUsed,
+                "routeNumber": this.currentWorkOrder.templateRouteNumberUsed,
+                "businessUnit": this.userData.businessUnit
             };
         } else {
             params = request;
@@ -172,29 +172,29 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
     setAttachment() {
         this.attachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
     setStepOrderAttachment(grp, businessUnit) {
         this.stepOrderAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        businessUnit,
-            "attachmentGrp":       grp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": businessUnit,
+            "attachmentGrp": grp,
+            "viewingDoc": false
         };
     }
 
@@ -228,7 +228,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         //     "dataSource": 'vm.results'
         // };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superContentReady = gridConfig.onContentReady;
@@ -270,19 +270,19 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO = {};
         if (this.changeEventMassUpdateData) {
             params = {
-                "businessUnit":             this.userData.businessUnit,
-                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder as unknown as string,
-                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub as unknown as string,
-                "planNumber":               this.changeEventMassUpdateData.planNumber,
-                "planRevision":             this.changeEventMassUpdateData.planRevision,
+                "businessUnit": this.userData.businessUnit,
+                "stepOrder": this.changeEventMassUpdateData.woMaxStepOrder as unknown as string,
+                "stepOrderSub": this.changeEventMassUpdateData.woMaxStepOrderSub as unknown as string,
+                "planNumber": this.changeEventMassUpdateData.planNumber,
+                "planRevision": this.changeEventMassUpdateData.planRevision,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
         } else {
             params = {
-                "businessUnit":  this.userData.businessUnit,
-                "stepOrder":     this.specificInstruction.stepOrder ? this.specificInstruction.stepOrder : '0',
-                "stepOrderSub":  this.specificInstruction.stepOrderSub ? this.specificInstruction.stepOrderSub : '0',
-                "operationCode": this.specificInstruction.operationCode,
+                "businessUnit": this.userData.businessUnit,
+                "stepOrder": this.specificInstruction.stepOrder ? this.specificInstruction.stepOrder : '0',
+                "stepOrderSub": this.specificInstruction.stepOrderSub ? this.specificInstruction.stepOrderSub : '0',
+                "operationCode": this.specificInstruction.operationCode
             };
         }
         return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
@@ -323,12 +323,12 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO= {
-                "workOrder":                this.currentWorkOrder.workOrder,
-                "stepOrder":                this.specificInstruction.stepOrder,
-                "stepOrderSub":             this.specificInstruction.stepOrderSub,
-                "routeRev":                 this.currentWorkOrder.routeRev,
-                "operationCode":            this.specificInstruction.operationCode,
-                "businessUnit":             this.userData.businessUnit,
+                "workOrder": this.currentWorkOrder.workOrder,
+                "stepOrder": this.specificInstruction.stepOrder,
+                "stepOrderSub": this.specificInstruction.stepOrderSub,
+                "routeRev": this.currentWorkOrder.routeRev,
+                "operationCode": this.specificInstruction.operationCode,
+                "businessUnit": this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
             this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
@@ -396,9 +396,9 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 }, 0);
             } else {
                 let params = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "G",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": businessUnit
                 };
                 this.angularDataService.getMemo(params).pipe(map(response => response.body)).subscribe(data => {
@@ -420,107 +420,107 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
     getWorkOrderGridColumns(lang) {
         let columns: TipGridColumn[]  = [ {
-            "alignment":    'center',
-            "dataField":    'selected',
-            "caption":      lang.SELECTED,
-            "dataType":     'boolean',
+            "alignment": 'center',
+            "dataField": 'selected',
+            "caption": lang.SELECTED,
+            "dataType": 'boolean',
             "allowEditing": true
         },
         {
-            "alignment":    'center',
-            "dataField":    'updated',
-            "caption":      lang.UPDATED,
-            "dataType":     'boolean',
+            "alignment": 'center',
+            "dataField": 'updated',
+            "caption": lang.UPDATED,
+            "dataType": 'boolean',
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'workOrder',
-            "caption":      lang.WORK_ORDER,
+            "alignment": 'center',
+            "dataField": 'workOrder',
+            "caption": lang.WORK_ORDER,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'partNumber',
-            "caption":      lang.PART_NUMBER,
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption": lang.PART_NUMBER,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'partRevision',
-            "caption":      lang.PART_REVISION,
+            "alignment": 'center',
+            "dataField": 'partRevision',
+            "caption": lang.PART_REVISION,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'orderQty',
-            "caption":      lang.ORDER_QTY,
+            "alignment": 'center',
+            "dataField": 'orderQty',
+            "caption": lang.ORDER_QTY,
             "allowEditing": false
         }, {
-            "alignment":          'center',
-            "dataField":          'workOrderStatus',
-            "caption":            lang.WO_STATUS,
-            "allowEditing":       false,
+            "alignment": 'center',
+            "dataField": 'workOrderStatus',
+            "caption": lang.WO_STATUS,
+            "allowEditing": false,
             //This function will be reformed to a util in migration time
             "calculateCellValue": function (data) {
                 switch (data.workOrderStatus) {
-                    case "REL":
+                    case "REL":;
                         return lang.RELEASED;
-                    case "WIP":
+                    case "WIP":;
                         return lang.STARTED;
-                    case "CMP":
+                    case "CMP":;
                         return lang.COMPLETE;
-                    case "CLS":
+                    case "CLS":;
                         return lang.CANCELLED;
-                    default:
+                    default:;
                         return "";
                 }
-            },
+            }
         }, {
-            "alignment":    'center',
-            "dataField":    'project',
-            "caption":      lang.PROJECT,
+            "alignment": 'center',
+            "dataField": 'project',
+            "caption": lang.PROJECT,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'jobdate',
-            "caption":      lang.DATE_RELEASED,
+            "alignment": 'center',
+            "dataField": 'jobdate',
+            "caption": lang.DATE_RELEASED,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'schCompleteDate',
-            "caption":      lang.DATE_COMPLETE_SCHED,
+            "alignment": 'center',
+            "dataField": 'schCompleteDate',
+            "caption": lang.DATE_COMPLETE_SCHED,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'planner',
-            "caption":      lang.PLANNER,
+            "alignment": 'center',
+            "dataField": 'planner',
+            "caption": lang.PLANNER,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'customerId',
-            "caption":      lang.CUSTOMER,
+            "alignment": 'center',
+            "dataField": 'customerId',
+            "caption": lang.CUSTOMER,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'templateRouteCodeUsed',
-            "caption":      lang.ROUTING_TEMPLATE_USED,
+            "alignment": 'center',
+            "dataField": 'templateRouteCodeUsed',
+            "caption": lang.ROUTING_TEMPLATE_USED,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'templateRouteRevUsed',
-            "caption":      lang.ROUTE_TEMPLATE_REV,
+            "alignment": 'center',
+            "dataField": 'templateRouteRevUsed',
+            "caption": lang.ROUTE_TEMPLATE_REV,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang.WO_TEMPLATE_REV,
+            "alignment": 'center',
+            "dataField": 'woRoutingTemplateRev',
+            "caption": lang.WO_TEMPLATE_REV,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'productGroup',
-            "caption":      lang.PRODUCT_GROUP,
+            "alignment": 'center',
+            "dataField": 'productGroup',
+            "caption": lang.PRODUCT_GROUP,
             "allowEditing": false
         }, {
-            "alignment":    'center',
-            "dataField":    'businessUnit',
-            "caption":      lang.BUSINESS_UNIT,
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption": lang.BUSINESS_UNIT,
             "allowEditing": false
         }
     ];
@@ -531,27 +531,27 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang.STEP_ORDER
+            "caption": lang.STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
-            "caption":   lang.STEP_ORDER_DESCRIPTION
+            "caption": lang.STEP_ORDER_DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
-            "caption":   lang.SUB_STEP_ORDER
+            "caption": lang.SUB_STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "caption": lang.OPERATION_CODE
         },
         {
-            "alignment":    'center',
-            "dataField":    'operationStatus',
-            "caption":      lang.OPERATION_STATUS,
+            "alignment": 'center',
+            "dataField": 'operationStatus',
+            "caption": lang.OPERATION_STATUS,
             "cellTemplate": function (container, options) {
                 let cellElement = $(container);
                 cellElement[0].innerText = options.data.operationStatus;
@@ -567,68 +567,68 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         {
             "alignment": 'center',
             "dataField": 'launchExternalType',
-            "caption":   lang.OPERATION_METHOD
+            "caption": lang.OPERATION_METHOD
         },
         {
             "alignment": 'center',
             "dataField": 'qtyAccepted',
-            "caption":   lang.ACCEPTED_QTY
+            "caption": lang.ACCEPTED_QTY
         },
         {
             "alignment": 'center',
             "dataField": 'qtyScrap',
-            "caption":   lang.SCRAPPED_QTY
+            "caption": lang.SCRAPPED_QTY
         },
         {
             "alignment": 'center',
             "dataField": 'qtyNcr',
-            "caption":   lang.NCR_QTY
+            "caption": lang.NCR_QTY
         },
         {
             "alignment": 'center',
             "dataField": 'qtyMfg',
-            "caption":   lang.MFG_COMPLETION_QTY
+            "caption": lang.MFG_COMPLETION_QTY
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlInspection',
-            "caption":            lang.INSPECTION,
+            "alignment": 'center',
+            "dataField": 'opControlInspection',
+            "caption": lang.INSPECTION,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlManufacturing',
-            "caption":            lang.MANUFACTURING,
+            "alignment": 'center',
+            "dataField": 'opControlManufacturing',
+            "caption": lang.MANUFACTURING,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlOsp',
-            "caption":            lang.OSP,
+            "alignment": 'center',
+            "dataField": 'opControlOsp',
+            "caption": lang.OSP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'opcodeRevision',
-            "caption":   lang.OPERATION_CODE_REVISION,
+            "caption": lang.OPERATION_CODE_REVISION
         },
         {
-            "alignment":          'center',
-            "dataField":          'preventIfPriorInComplete',
-            "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+            "alignment": 'center',
+            "dataField": 'preventIfPriorInComplete',
+            "caption": lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
-            },
+            }
         }
     ];
         return columns;
@@ -693,16 +693,16 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         let selectedRows: any = [];
         if (changeEventMassUpdateRows != null) {
             params = {
-                "workOrderList":              changeEventMassUpdateRows,
-                "businessUnit":               this.userData.businessUnit,
-                "changeEventParentWorkOrder": this.changeEventMassUpdateData.workOrder,
+                "workOrderList": changeEventMassUpdateRows,
+                "businessUnit": this.userData.businessUnit,
+                "changeEventParentWorkOrder": this.changeEventMassUpdateData.workOrder
             };
         } else {
             selectedRows = this.upperGridData.filter(row => row.selected == true);
             params = {
-                "workOrderList":       selectedRows,
+                "workOrderList": selectedRows,
                 "specificInstruction": this.specificInstruction,
-                "businessUnit":        this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
         }
         this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).pipe(map(response => response.body)).subscribe(data => {
@@ -736,26 +736,26 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
     prepareAttachmentSettings() {
         this.attachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.stepOrderAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        (this.currentStep && this.currentStep.businessUnit) ? this.currentStep.businessUnit : "",
-            "attachmentGrp":       (this.currentStep && this.currentStep.stepOrderAttachmentGrp) ? this.currentStep.stepOrderAttachmentGrp: 0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": (this.currentStep && this.currentStep.businessUnit) ? this.currentStep.businessUnit : "",
+            "attachmentGrp": (this.currentStep && this.currentStep.stepOrderAttachmentGrp) ? this.currentStep.stepOrderAttachmentGrp: 0,
+            "viewingDoc": false
         };
     }
 

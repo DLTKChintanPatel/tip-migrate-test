@@ -34,7 +34,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         LoginIdFindFormModule,
         TipZoomMemoFormModule,
         FaiInspectComponent
-    ],
+    ]
 })
 class FaiInspectModule {}; 
 export { FaiInspectModule };

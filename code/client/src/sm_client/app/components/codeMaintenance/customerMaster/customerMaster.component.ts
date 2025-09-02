@@ -64,10 +64,10 @@ export class CustomerMaster extends CustomerMasterCommonController {
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let params : CustomerMasterInactivateCustomerRequestDTO = {
-            "gcustomerPk":    this.domain.currentSelectedRecord.gcustomerPk,
+            "gcustomerPk": this.domain.currentSelectedRecord.gcustomerPk,
             "customerNumber": this.domain.currentSelectedRecord.customerNumber,
-            "businessUnit":   this.userData.businessUnit,
-            "RStatus":        isReactivating ? "A" : "I"
+            "businessUnit": this.userData.businessUnit,
+            "RStatus": isReactivating ? "A" : "I"
         };
         this.customerMasterService.inactivateOrActiveCustomer(params).
             subscribe(data => {

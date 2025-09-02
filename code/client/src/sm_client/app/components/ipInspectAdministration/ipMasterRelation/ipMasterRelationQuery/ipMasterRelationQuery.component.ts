@@ -40,7 +40,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
   })
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
@@ -128,21 +128,21 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
         let params : IpMasterRelationQueryDTO = {
-            "businessUnit":         this.userData.businessUnit,
-            "partNumber":           this.domain.userData.partNumber,
-            "operationCode":        this.domain.userData.operationCode,
-            "currLevel":            this.domain.userData.currLevel,
-            "prevLevel":            this.domain.userData.prevLevel,
-            "changeDirection":      this.domain.userData.changeDirection,
-            "changeId":             this.domain.userData.changeId,
-            "changeSource":         this.domain.userData.changeSource,
-            "changeReason":         this.domain.userData.changeReason,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.domain.userData.partNumber,
+            "operationCode": this.domain.userData.operationCode,
+            "currLevel": this.domain.userData.currLevel,
+            "prevLevel": this.domain.userData.prevLevel,
+            "changeDirection": this.domain.userData.changeDirection,
+            "changeId": this.domain.userData.changeId,
+            "changeSource": this.domain.userData.changeSource,
+            "changeReason": this.domain.userData.changeReason,
             "currentLevelRevision": this.domain.userData.currentLevelRevision,
-            "changeDateFrom":       this.domain.userData.changeDateFrom ? dateToFrmtDate(this.domain.userData.changeDateFrom) : this.domain.userData.changeDateFrom,
-            "changeDateTo":         this.domain.userData.changeDateTo ? dateToFrmtDate(this.domain.userData.changeDateTo) : this.domain.userData.changeDateTo,
-            "discontinue":          this.domain.userData.discontinue != undefined ? (this.domain.userData.discontinue ? "T" : "F") : null,
-            "useAsSamp":            this.domain.userData.useAsSamp != undefined ? (this.domain.userData.useAsSamp ? "T" : "F") : null,
-            "rStatus":              this.domain.userData.active ? "A" : "I"
+            "changeDateFrom": this.domain.userData.changeDateFrom ? dateToFrmtDate(this.domain.userData.changeDateFrom) : this.domain.userData.changeDateFrom,
+            "changeDateTo": this.domain.userData.changeDateTo ? dateToFrmtDate(this.domain.userData.changeDateTo) : this.domain.userData.changeDateTo,
+            "discontinue":          this.domain.userData.discontinue != undefined ? (this.domain.userData.discontinue ? "T" !: "F") : null;
+            "useAsSamp":            this.domain.userData.useAsSamp != undefined ? (this.domain.userData.useAsSamp ? "T" !: "F") : null;
+            "rStatus": this.domain.userData.active ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIPMasterRelationQueryResult(params).subscribe(data => {
                 if (data.message) {
@@ -162,7 +162,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
 
     openOperationFindFormForQuery() {
         this.domain.lookupParams = {
-            "unsetAll": true,
+            "unsetAll": true
         };
         this.domain.operationFindFormComponent.loadComponent().then(component => {
             component.showFindForm();

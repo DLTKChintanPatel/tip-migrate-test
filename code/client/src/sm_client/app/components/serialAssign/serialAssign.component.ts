@@ -348,7 +348,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getPwadmin () {
         let self = this;
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getSnPwAdmin( params ).pipe(map(response => response.body))).then( data => {
@@ -384,7 +384,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         let ginst = this.sfeSnAssignGridComponent.getGridInstance();
         let rows = ginst.getSelectedRowsData();
         // validate
-        for (let i = 0, i < rows.length; i++) {
+        for (let i = 0; i < rows.length; i++) {
             if (rows[i].custSerialNumber) {
                 let message = "CUSTOMER_SERIAL_NUMBER_ALREADY_ASSIGNED";
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -393,10 +393,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
         }
         // run
         let params = {
-            "workOrder":         this.workOrderData.workOrder,
-            "customerNumber":    this.workOrderData.customerId,
-            "partNumber":        this.workOrderData.partNumber,
-            "businessUnit":      this.userData.businessUnit,
+            "workOrder": this.workOrderData.workOrder,
+            "customerNumber": this.workOrderData.customerId,
+            "partNumber": this.workOrderData.partNumber,
+            "businessUnit": this.userData.businessUnit,
             "serialAssignments": rows
         };
         this.serialAssignService.autoAssignCustSerialNumbers(params).subscribe(data => {
@@ -431,8 +431,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'row',
-            "allowUpdating": false,
+            "mode": 'row',
+            "allowUpdating": false
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -463,10 +463,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
     openTcTraceability(selectedRow) {
         if (selectedRow.configCreated == 'T' && this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'N') {
             let params = {
-                "serialNum":  selectedRow.serialNum,
+                "serialNum": selectedRow.serialNum,
                 "partNumber": selectedRow.partNumber,
-                "snSetup":    this.snSetup,
-                "snPwadmin":  this.snPwadmin,
+                "snSetup": this.snSetup,
+                "snPwadmin": this.snPwadmin,
                 "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType
             };
 
@@ -494,7 +494,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             "enabled": true
         };
         gridConfig.selection = {
-            "mode":               'multiple',
+            "mode": 'multiple',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.paging.enabled = false;
@@ -587,8 +587,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.export = {
             "enabled": true
@@ -661,104 +661,104 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getCriticalView () {
         this.criticalView = [
             {
-                "id":             "operator",
-                "elementType":    "input",
+                "id": "operator",
+                "elementType": "input",
                 "displayLabelID": "OPERATOR",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "headerData",
-                "bindValue":      "operator",
-                "helpdoc_key":    "OPERATOR"
+                "bindValue": "operator",
+                "helpdoc_key": "OPERATOR"
             },
             {
-                "id":               "workOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "workOrderData",
-                "bindValue":        "workOrder",
-                "ngClickEventName": "openWorkOrderFind",
-                "ngBlurEventName":  "woChanged",
-                "helpdoc_key":      "WORK_ORDER"
-            },
-            {
-                "id":             "orderQty",
-                "elementType":    "input",
-                "displayLabelID": "WO_QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "id": "workOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
                 "dataSourceName": "workOrderData",
-                "bindValue":      "orderQty",
-                "helpdoc_key":    "Work_Order_QTY"
+                "bindValue": "workOrder",
+                "ngClickEventName": "openWorkOrderFind",
+                "ngBlurEventName": "woChanged",
+                "helpdoc_key": "WORK_ORDER"
             },
             {
-                "id":             "totAssign",
-                "elementType":    "input",
+                "id": "orderQty",
+                "elementType": "input",
+                "displayLabelID": "WO_QUANTITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "workOrderData",
+                "bindValue": "orderQty",
+                "helpdoc_key": "Work_Order_QTY"
+            },
+            {
+                "id": "totAssign",
+                "elementType": "input",
                 "displayLabelID": "TOTAL_SERIAL_ASSIGN",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "headerData",
-                "bindValue":      "totAssign",
-                "helpdoc_key":    "TOTAL_SNS_ASSIGNED"
+                "bindValue": "totAssign",
+                "helpdoc_key": "TOTAL_SNS_ASSIGNED"
             },
             {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "workOrderData",
-                "bindValue":        "partNumber",
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "workOrderData",
+                "bindValue": "partNumber",
                 "ngClickEventName": "openPartFind",
-                "ngBlurEventName":  "partNumberChanged",
-                "helpdoc_key":      "PART_NUMBER"
+                "ngBlurEventName": "partNumberChanged",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":              "partRevision",
-                "elementType":     "input",
-                "displayLabelID":  "PART_REVISION",
-                "isVisible":       true,
-                "isReadOnly":      true,
-                "isRequired":      false,
-                "drawRedBorder":   false,
-                "dataSourceName":  "workOrderData",
-                "bindValue":       "partRevision",
-                "maxlength":       20,
+                "id": "partRevision",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "workOrderData",
+                "bindValue": "partRevision",
+                "maxlength": 20,
                 "ngBlurEventName": "partRevChanged",
-                "helpdoc_key":     "PART_REVISION"
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":             "phantomQty",
-                "elementType":    "input",
+                "id": "phantomQty",
+                "elementType": "input",
                 "displayLabelID": "PHANTOM_QTY_PER_ASSEMBLY",
-                "isVisible":      false,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": false,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "headerData",
-                "bindValue":      "phantomQty",
+                "bindValue": "phantomQty"
             },
             {
-                "id":             "totPhantomAssign",
-                "elementType":    "input",
+                "id": "totPhantomAssign",
+                "elementType": "input",
                 "displayLabelID": "TOTAL_PHANTOM_SN_ASSIGN",
-                "isVisible":      false,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": false,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "headerData",
-                "bindValue":      "totPhantomAssign"
+                "bindValue": "totPhantomAssign"
             }
         ];
     }
@@ -766,38 +766,38 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getStandardBU () {
         this.standardView = [
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "userData.businessUnitObj",
-                "bindValue":      "businessUnit"
+                "bindValue": "businessUnit"
             },
             {
-                "id":             "enterpriseIdentifier",
-                "elementType":    "input",
+                "id": "enterpriseIdentifier",
+                "elementType": "input",
                 "displayLabelID": "ENTERPRISE_IDENTIFIER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "userData.businessUnitObj",
-                "bindValue":      "enterpriseIdentifier"
+                "bindValue": "enterpriseIdentifier"
             },
             {
-                "id":             "issuingAgencyCode",
-                "elementType":    "input",
+                "id": "issuingAgencyCode",
+                "elementType": "input",
                 "displayLabelID": "ISSUING_AGENCY_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "userData.businessUnitObj",
-                "bindValue":      "issuingAgencyCode",
-                "helpdoc_key":    "ISSUING_AGENCY_CODE"
+                "bindValue": "issuingAgencyCode",
+                "helpdoc_key": "ISSUING_AGENCY_CODE"
             }
 
         ];
@@ -806,39 +806,39 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getStandardCU () {
         this.standardView = [
             {
-                "id":                "customerNumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CUSTOMER",
-                "isVisible":         true,
-                "isReadOnly":        this.userData.restrictCustomer,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "customerData",
-                "bindValue":         "customerNumber",
-                "ngClickEventName":  "openCustomerFind",
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "isReadOnly": this.userData.restrictCustomer,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "customerData",
+                "bindValue": "customerNumber",
+                "ngClickEventName": "openCustomerFind",
                 "ngChangeEventName": "custChanged"
             },
             {
-                "id":             "enterpriseIdentifier",
-                "elementType":    "input",
+                "id": "enterpriseIdentifier",
+                "elementType": "input",
                 "displayLabelID": "ENTERPRISE_IDENTIFIER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "customerData",
-                "bindValue":      "enterpriseIdentifier"
+                "bindValue": "enterpriseIdentifier"
             },
             {
-                "id":             "issuingAgencyCode",
-                "elementType":    "input",
+                "id": "issuingAgencyCode",
+                "elementType": "input",
                 "displayLabelID": "ISSUING_AGENCY_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "customerData",
-                "bindValue":      "issuingAgencyCode"
+                "bindValue": "issuingAgencyCode"
             }
 
         ];
@@ -847,63 +847,63 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getTccTop () {
         this.tccTopView = [
             {
-                "id":               "tccOperationCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "OPERATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "bindValue":        "operationCode",
+                "id": "tccOperationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "bindValue": "operationCode",
                 "ngClickEventName": "openOperationFind"
             },
             {
-                "id":               "tccWorkOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "bindValue":        "workOrder",
-                "ngClickEventName": "openTccWorkOrderFind",
+                "id": "tccWorkOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "bindValue": "workOrder",
+                "ngClickEventName": "openTccWorkOrderFind"
             },
             {
-                "id":               "tccPartNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "bindValue":        "partNumber",
+                "id": "tccPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "bindValue": "partNumber",
                 "ngClickEventName": "openTccPartFind"
             },
             {
-                "id":             "tccPartRevision",
-                "elementType":    "input",
+                "id": "tccPartRevision",
+                "elementType": "input",
                 "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     this.snSetup.revFromBomRecv == "N" ? false : true,
-                "isRequired":     true,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly":     this.snSetup.revFromBomRecv == "N" ? false !: true;
+                "isRequired": true,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "maxlength":      20,
-                "bindValue":      "partRevision"
+                "maxlength": 20,
+                "bindValue": "partRevision"
             },
             {
-                "id":             "tccSerialNumber",
-                "elementType":    "input",
+                "id": "tccSerialNumber",
+                "elementType": "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "serialNumber"
+                "bindValue": "serialNumber"
             }
         ];
     }
@@ -911,70 +911,70 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getTccMiddle () {
         this.tccMiddleView = [
             {
-                "id":             "tccQuantity",
-                "elementType":    "number",
+                "id": "tccQuantity",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "quantity"
+                "bindValue": "quantity"
             },
             {
-                "id":             "tccLotCode",
-                "elementType":    "input",
+                "id": "tccLotCode",
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "lotCode"
+                "bindValue": "lotCode"
             },
             {
-                "id":             "tccDateCode",
-                "elementType":    "input",
+                "id": "tccDateCode",
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "dateCode"
+                "bindValue": "dateCode"
             },
             {
-                "id":             "tccHeatCode",
-                "elementType":    "input",
+                "id": "tccHeatCode",
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "heatCode"
+                "bindValue": "heatCode"
             },
             {
-                "id":             "tccTraceCode",
-                "elementType":    "input",
+                "id": "tccTraceCode",
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "traceCode"
+                "bindValue": "traceCode"
             },
             {
-                "id":             "tccReceiverNum",
-                "elementType":    "input",
+                "id": "tccReceiverNum",
+                "elementType": "input",
                 "displayLabelID": "RECEIVER_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "receiverNum"
+                "bindValue": "receiverNum"
             }
         ];
     }
@@ -982,39 +982,39 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getTccBottom () {
         this.tccBottomView = [
             {
-                "id":             "useTraceBom",
-                "elementType":    "uicheckbox",
+                "id": "useTraceBom",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_TRACE_BOM",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "useTraceBom"
+                "bindValue": "useTraceBom"
             },
             {
-                "id":             "usePickList",
-                "elementType":    "uicheckbox",
+                "id": "usePickList",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_WO_PICK_LIST",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSourceName": "tccData",
-                "bindValue":      "usePickList"
+                "bindValue": "usePickList"
             },
             {
-                "id":                "ulComments",
-                "elementType":       "textarea",
-                "displayLabelID":    "UPPER_LEVEL_COMMENTS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "tccData",
-                "bindValue":         "ulComments",
+                "id": "ulComments",
+                "elementType": "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "bindValue": "ulComments",
                 "ngChangeEventName": "updateComment",
-                "zoomMemoEventName": "openZoomMemoForm",
+                "zoomMemoEventName": "openZoomMemoForm"
             }
         ];
     }
@@ -1176,10 +1176,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
        console.log("Here in the selectWorkOrderFind ===>>", selectedRow);
        console.log("woFrom ===>>",this.woFrom);
         switch ( this.woFrom ) {
-            case 'tcc':
+            case 'tcc':;
                 this.tccData.workOrder = selectedRow.workOrder;
                 break;
-            default:
+            default:;
                 this.workOrderData.workOrder = selectedRow.workOrder;
                 this.woChanged();
                 break;
@@ -1191,7 +1191,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( this.workOrderData && !isNullOrEmpty( this.workOrderData.workOrder ) && ( this.workOrderData.workOrder != this.currentWoNumber ) ) {
             var self = this;
             let params = {
-                "workOrder":    this.workOrderData.workOrder,
+                "workOrder": this.workOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getWorkOrderData( params ).subscribe( data => {
@@ -1245,8 +1245,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if (this.workOrderData && this.workOrderData.customerId && this.itemMaster && this.itemMaster.partNumber) {
             let params = {
                 "customerNumber": this.workOrderData.customerId,
-                "partNumber":     this.itemMaster.partNumber,
-                "businessUnit":   this.userData.businessUnit
+                "partNumber": this.itemMaster.partNumber,
+                "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getCustomerPartRel(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info("getCustomerPartRel result: ", data);
@@ -1267,7 +1267,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( this.workOrderData && !this.isNullOrEmpty( this.workOrderData.workOrder ) ) {
             var self = this;
             let params = {
-                "workOrder":    this.workOrderData.workOrder,
+                "workOrder": this.workOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getSerialAssign( params ).subscribe( data => {
@@ -1317,10 +1317,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
         //angular.element( '#partNumberQuery' ).modal( 'hide' );
         hideModal('#partNumberQuery');
         switch ( this.partFrom ) {
-            case 'tcc':
+            case 'tcc':;
                 this.tccData.partNumber = selectedRow[0].partNumber;
                 break;
-            default:
+            default:;
                 this.workOrderData.partNumber = selectedRow[0].partNumber;
                 this.workOrderData.partRevision = selectedRow[0].partRevision;
                 this.loadItemMaster();
@@ -1330,7 +1330,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     loadItemMaster () {
         let params = {
-            "partNumber":   this.workOrderData.partNumber,
+            "partNumber": this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         var self = this;
@@ -1389,7 +1389,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         setTimeout(() => {
             this.itemMasterControlFindFormComponent.getItemMasterHold( this.itemMaster.partNumber, this.partHoldChecks, false).then( result =>{
                 if ( result && result.length > 0 ) {
-                    for ( let i = 0, i < result.length; i++ ) {
+                    for (let i = 0; i < result.length; i++) {
                         if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
                             this.partIsOnHold = true;
                         }
@@ -1418,7 +1418,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             // For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy WR-III-35482-0004.08 - 0004.10
             let self = this;
             let params = {
-                "workOrder":    this.workOrderData.workOrder,
+                "workOrder": this.workOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit,
                 "llPartNumber": this.itemMaster.partNumber,
                 "ulPartNumber": this.origWoPartNumber
@@ -1521,39 +1521,39 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
         if ( rowData.length > 0 ) {
             let serialNum = '';
-            for ( let i = 0, i < rowData.length; i++ ) {
+            for (let i = 0; i < rowData.length; i++) {
                 serialNum = rowData[i].serialNum;
                 let serialNumObj = {
-                    "workOrder":        this.workOrderData.workOrder,
-                    "businessUnit":     this.userData.businessUnit,
-                    "configCreated":    null,
-                    "operator":         this.userData.loginId,
-                    "serialNum":        serialNum,
-                    "partNumber":       this.itemMaster.partNumber,
-                    "partRevision":     this.itemMaster.partRevision,
-                    "itemType":         this.itemMaster.itemType,
-                    "labelPrinted":     "F",
+                    "workOrder": this.workOrderData.workOrder,
+                    "businessUnit": this.userData.businessUnit,
+                    "configCreated": null,
+                    "operator": this.userData.loginId,
+                    "serialNum": serialNum,
+                    "partNumber": this.itemMaster.partNumber,
+                    "partRevision": this.itemMaster.partRevision,
+                    "itemType": this.itemMaster.itemType,
+                    "labelPrinted": "F",
                     "custSerialNumber": "",
-                    "assetId":          "",
-                    "locateCode":       "",
-                    "contract":         "",
-                    "contractLine":     "",
-                    "customerNumber":   "",
-                    "concatenatedUid":  "",
-                    "storedUid":        ""
+                    "assetId": "",
+                    "locateCode": "",
+                    "contract": "",
+                    "contractLine": "",
+                    "customerNumber": "",
+                    "concatenatedUid": "",
+                    "storedUid": ""
                 };
                 serialNumberList.push( serialNumObj );
             }
         }
 
         let params = {
-            "workOrder":         this.workOrderData.workOrder,
-            "businessUnit":      this.userData.businessUnit,
-            "operator":          this.userData.loginId,
-            "partNumber":        this.itemMaster.partNumber,
-            "partRevision":      this.itemMaster.partRevision,
+            "workOrder": this.workOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operator": this.userData.loginId,
+            "partNumber": this.itemMaster.partNumber,
+            "partRevision": this.itemMaster.partRevision,
             "serialAssignments": serialNumberList,
-            "lotQuantity":       serialNumberList.length
+            "lotQuantity": serialNumberList.length
         };
 
         this.serialAssignService.unassignSerialNumbersFromWO( params ).subscribe ( ( data ) => {
@@ -1580,7 +1580,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if (!isSerialListDirty) {
             serverSerialNumberList.forEach(nItem => {
                 let found = assignGridData.find(oItem => {
-                    return oItem.serialNum == nItem.serialNum,
+                    return oItem.serialNum == nItem.serialNum
                 });
                 if (!found) {
                     isSerialListDirty = true;
@@ -1595,7 +1595,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if (this.workOrderData && !isNullOrEmpty(this.workOrderData.workOrder)) {
             let self = this;
             let params = {
-                "workOrder":    self.workOrderData.workOrder,
+                "workOrder": self.workOrderData.workOrder,
                 "businessUnit": self.userData.businessUnit
             };
             self.serialAssignService.getSerialAssign(params).subscribe(data => {
@@ -1764,7 +1764,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         }
 
         let rowData:any = {};
-        for ( let i = 0, i < this.snRangeGridData.length; i++ ) {
+        for (let i = 0; i < this.snRangeGridData.length; i++) {
             rowData = this.snRangeGridData[i];
             if ( this.isNullOrEmpty( rowData.custSerialNumber ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
@@ -1818,7 +1818,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             return;
         }
 
-        for ( let i = 0, i < this.snRangeGridData.length; i++ ) {
+        for (let i = 0; i < this.snRangeGridData.length; i++) {
             // serialNum = this.snRangeGridData[i].serialNumber;
             rowData = this.snRangeGridData[i];
             let uids;
@@ -1826,30 +1826,30 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 uids = this.generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
             } else {
                 uids = {
-                    "storedUid":       "",
-                    "rawUid":          "",
+                    "storedUid": "",
+                    "rawUid": "",
                     "concatenatedUid": ""
                 };
             }
             let serialNumObj = {
-                "workOrder":        this.workOrderData.workOrder,
-                "businessUnit":     this.userData.businessUnit,
-                "configCreated":    null,
-                "operator":         this.userData.loginId,
-                "serialNum":        rowData.serialNumber,
-                "partNumber":       this.itemMaster.partNumber,
-                "partRevision":     this.itemMaster.partRevision,
-                "itemType":         this.itemMaster.itemType,
-                "labelPrinted":     "F",
+                "workOrder": this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "configCreated": null,
+                "operator": this.userData.loginId,
+                "serialNum": rowData.serialNumber,
+                "partNumber": this.itemMaster.partNumber,
+                "partRevision": this.itemMaster.partRevision,
+                "itemType": this.itemMaster.itemType,
+                "labelPrinted": "F",
                 "custSerialNumber": rowData.custSerialNumber ? rowData.custSerialNumber : "",
-                "assetId":          rowData.assetId ? rowData.assetId : "",
-                "locateCode":       rowData.locateCode ? rowData.locateCode : "",
-                "contract":         rowData.contract ? rowData.contract : "",
-                "contractLine":     rowData.contractLine ? rowData.contractLine : "",
-                "customerNumber":   rowData.customerNumber ? rowData.customerNumber : "",
-                "concatenatedUid":  uids.concatenatedUid,
-                "storedUid":        uids.storeUid,
-                "rawUid":           uids.rawUid
+                "assetId": rowData.assetId ? rowData.assetId : "",
+                "locateCode": rowData.locateCode ? rowData.locateCode : "",
+                "contract": rowData.contract ? rowData.contract : "",
+                "contractLine": rowData.contractLine ? rowData.contractLine : "",
+                "customerNumber": rowData.customerNumber ? rowData.customerNumber : "",
+                "concatenatedUid": uids.concatenatedUid,
+                "storedUid": uids.storeUid,
+                "rawUid": uids.rawUid
             };
             serialNumberList.push( serialNumObj );
         }
@@ -1858,24 +1858,24 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     getEncodedIssuingAgencyCode (issuingAgencyCode?) {
         switch (issuingAgencyCode) {
-            case "D":
+            case "D":;
                 return '17V';
-            case "LD":
+            case "LD":;
                 return '7L';
-            case "UN":
+            case "UN":;
                 return '12V';
-            case "0":
-            case "1":
-            case "2":
-            case "3":
-            case "4":
-            case "5":
-            case "6":
-            case "7":
-            case "8":
-            case "9":
+            case "0":;
+            case "1":;
+            case "2":;
+            case "3":;
+            case "4":;
+            case "5":;
+            case "6":;
+            case "7":;
+            case "8":;
+            case "9":;
                 return '3V';
-            default:
+            default:;
                 return '';
         }
     }
@@ -1887,8 +1887,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         }
         let encodedIssuingAgencyCode = this.getEncodedIssuingAgencyCode();
         return {
-            "storedUid":       "[}>06" + encodedIssuingAgencyCode + enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
-            "rawUid":          "[)>06" + encodedIssuingAgencyCode + enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
+            "storedUid": "[}>06" + encodedIssuingAgencyCode + enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
+            "rawUid": "[)>06" + encodedIssuingAgencyCode + enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
             "concatenatedUid": "[}>06" + issuingAgencyCode + partNumber + serialNumber
         };
     }
@@ -2194,7 +2194,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 //angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
                 this.snRangeGridData = data.serialAssignments;
-                for (let i = 0, i < this.snRangeGridData.length; i++) {
+                for (let i = 0; i < this.snRangeGridData.length; i++) {
                     this.snRangeGridData[i].serialNumber = this.snRangeGridData[i].serialNum;
                 }
                 if (this.itemMaster.promptCustSnInfo == 'T' && (this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T')) {
@@ -2285,7 +2285,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     hasAllSerialsWithoutConfiguration ( selectedRows ) {
         let createConfig = true;
-        for ( let i = 0, i < selectedRows.length && createConfig; i++ ) {
+        for (let i = 0; i < selectedRows.length && createConfig; i++) {
             createConfig = selectedRows[i].configCreated === 'T' ? false : true;
         }
         if ( createConfig && selectedRows.length == 0 ) {
@@ -2465,7 +2465,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     getUserPreference () {
         let params = {
-            "loginId": this.userData.loginId,
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.angularDataService.getUserPref( params ).pipe(map(response => response.body))).then( result =>{
             if ( result.ldata ) {
@@ -2710,7 +2710,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         let serialNumberList:any[] = [];
         let rowData:any = {};
 
-        for ( let i = 0, i < this.reassignGridData.length; i++ ) {
+        for (let i = 0; i < this.reassignGridData.length; i++) {
             rowData = this.reassignGridData[i];
             let serialNumObj = {
                 "workOrder":        this.workOrderData.workOrder,

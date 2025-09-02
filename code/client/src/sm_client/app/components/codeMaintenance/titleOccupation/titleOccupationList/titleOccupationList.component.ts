@@ -108,10 +108,10 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.paging = {
             "pageSize": 8

@@ -8,7 +8,7 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiTracebleElementSelectService {
     constructor(public angularDataService: AngularDataService) {}
@@ -28,50 +28,50 @@ export class RiTracebleElementSelectService {
     getTraceableElementSelectColumns(lang: Map<string, string>) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":     "center",
-                "dataField":     "lotCode",
-                "caption":       lang["LOT_CODE"],
-                "allowEditing":  false,
+                "alignment": "center",
+                "dataField": "lotCode",
+                "caption": lang["LOT_CODE"],
+                "allowEditing": false,
                 "customizeText": (cell) => {
                     return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "dateCode",
-                "caption":       lang["DATE_CODE"],
-                "allowEditing":  false,
+                "alignment": "center",
+                "dataField": "dateCode",
+                "caption": lang["DATE_CODE"],
+                "allowEditing": false,
                 "customizeText": (cell) => {
                     return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "heatCode",
-                "caption":       lang["HEAT_CODE"],
-                "allowEditing":  false,
+                "alignment": "center",
+                "dataField": "heatCode",
+                "caption": lang["HEAT_CODE"],
+                "allowEditing": false,
                 "customizeText": (cell) => {
                     return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    "qtySn",
-                "caption":      lang["QUANTITY"],
+                "alignment": "center",
+                "dataField": "qtySn",
+                "caption": lang["QUANTITY"],
                 "allowEditing": false,
-                "dataType":     "number"
+                "dataType": "number"
             },
             {
-                "alignment":    "center",
-                "dataField":    "traceCode",
+                "alignment": "center",
+                "dataField": "traceCode",
                 "allowEditing": false,
-                "caption":      lang["TRACE_CODE"]
+                "caption": lang["TRACE_CODE"]
             },
             {
-                "alignment":    "center",
-                "dataField":    "systemLot",
+                "alignment": "center",
+                "dataField": "systemLot",
                 "allowEditing": false,
-                "caption":      lang["SYSTEM_LOT"]
+                "caption": lang["SYSTEM_LOT"]
             }
         ];
 

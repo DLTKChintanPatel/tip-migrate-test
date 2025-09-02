@@ -5,7 +5,7 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type AuditScheduleReportDomainEventTypes = "";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AuditScheduleReportDomain extends EventQueueService<AuditScheduleReportDomainEventTypes, any> implements DomainInterface{

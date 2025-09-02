@@ -23,8 +23,8 @@ const FILE_URL_PREFIX = "file:///"
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string,
-  enums: Enums
-  allPromisesUsedForSave: Promise<any>[] = [],
+  enums: Enums,
+  allPromisesUsedForSave: Promise<any>[] = [];
   modalRef: BsModalRef<unknown>,
   restoreTabIndex: Function;
 
@@ -120,7 +120,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
         this.saveAttachment.emit(attachment);
       })
       .catch(err => {
-        let message = err.message ? err.message : err,
+        let message = err.message ? err.message !: err;
         this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":");
         console.log(err);
       })

@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
-    ],
+    ]
     
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {

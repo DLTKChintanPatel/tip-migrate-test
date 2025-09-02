@@ -37,9 +37,9 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     colsrc: any,
     mfgPlanGridListHelper: GridHelper;
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
-    mdManufacturingPlanComponent : MdManufacturingPlanComponent,
+    mdManufacturingPlanComponent !: MdManufacturingPlanComponent;
     mapSource: DataSource,
-    filter: any = null,
+    filter: any = null;
     sortOptions: any = null;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
@@ -71,23 +71,23 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         }
 
         this.domain.addCol.radio = {
-            "model":  "latestWip",
+            "model": "latestWip",
             "radio1": { "val": "latestWip", "display": "LATEST_WIP_APPROVAL_REVISIONS", "check": true },
             "radio2": { "val": "latestAppr", "display": "LATEST_APPROVAL_REVISIONS", "check": false },
             "radio3": { "val": "all", "display": "ALL_PLANS_AND_REVISIONS", "check": false }
         };
 
         this.queryArg = {
-            "queryType":           'MANUFAC_PLAN',
-            "accessName":          '',
-            "useDefault":          true,
-            "loadFunction":        this.userData,
-            "autoLoad":            false,
-            "ctx":                 this,
-            "addCol":              this.domain.addCol,
-            "hideQueryBuilder":    true,
-            "hideSavedQueries":    true,
-            "barCodeHandleMethod": this.barCodeHandleMethod,
+            "queryType": 'MANUFAC_PLAN',
+            "accessName": '',
+            "useDefault": true,
+            "loadFunction": this.userData,
+            "autoLoad": false,
+            "ctx": this,
+            "addCol": this.domain.addCol,
+            "hideQueryBuilder": true,
+            "hideSavedQueries": true,
+            "barCodeHandleMethod": this.barCodeHandleMethod
         };
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
@@ -164,7 +164,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let tempData = data.manufacturingPlanList.map(item => {
-                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false,
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true !: false;
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
@@ -266,8 +266,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
     updateMapsource() {
         this.mapSource = new DataSource({
-            "store":    this.domain.manufacturingPlanListGridData.slice(),
-            "paginate": false,
+            "store": this.domain.manufacturingPlanListGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -276,87 +276,87 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'prodGroup',
-                "caption":   lang["PRODUCT_GROUP"]
+                "caption": lang["PRODUCT_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang["PART_GROUP"]
+                "caption": lang["PART_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang["COMMODITY_CODE"]
+                "caption": lang["COMMODITY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNumber',
-                "caption":   lang["END_USE_PART_MODEL_NUM"]
+                "caption": lang["END_USE_PART_MODEL_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang["PLAN_NUMBER"]
+                "caption": lang["PLAN_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang["PLAN_REVISION"]
+                "caption": lang["PLAN_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planApprovalStatus',
-                "caption":   lang["PLAN_APPROVAL_STATUS"]
+                "caption": lang["PLAN_APPROVAL_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planningType',
-                "caption":   lang["PLANNING_TYPE"]
+                "caption": lang["PLANNING_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
-                "caption":   lang["PLAN_APPROVAL_TYPE"]
+                "caption": lang["PLAN_APPROVAL_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang["ALTERNATE"]
+                "caption": lang["ALTERNATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang["DATE_REVISED"]
+                "caption": lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partPlanner',
-                "caption":   lang["PLANNER"]
+                "caption": lang["PLANNER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "caption": lang["MRP_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang["ROUTING_NUMBER"]
+                "caption": lang["ROUTING_NUMBER"]
             }
         ];
 

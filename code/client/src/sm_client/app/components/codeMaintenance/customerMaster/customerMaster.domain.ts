@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCustomer, CustomerMasterDomainEventTypes> {
     currentRecordIndex: number,
@@ -56,11 +56,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -202,11 +202,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

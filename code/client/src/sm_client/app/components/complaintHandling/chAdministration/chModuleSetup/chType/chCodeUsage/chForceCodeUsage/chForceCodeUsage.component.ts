@@ -18,7 +18,7 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChForceCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

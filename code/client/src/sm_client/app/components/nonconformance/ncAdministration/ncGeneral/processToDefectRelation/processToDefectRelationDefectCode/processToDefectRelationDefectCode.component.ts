@@ -33,7 +33,7 @@ interface DefectCodeToSave extends GDefectCodes {
         CommonModule,
         GridComponent,        FormsModule,
         DefectCodeFindFormComponent
-    ],    
+    ]    
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService,
@@ -114,8 +114,8 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -196,8 +196,8 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         this.setRelationEditedFlagValue(true);
         this.relationNewRecord = true;
         let params = {
-            "origBusinessUnit":      this.userData.businessUnit,
-            "businessUnit":          this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gprocessToDefectRelPk": 0
         };
         this.processToDefectRelationGridData.push(params);
@@ -220,9 +220,9 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     deleteRelation() {
         let params: ProcessDefectRelDeleteRequestDTO = {
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
-            "processCode":  this.domain.currentSelectedRecord.processCode,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "processCode": this.domain.currentSelectedRecord.processCode,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.processToDefectRelationDefectCodeService.deleteProcessToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -249,8 +249,8 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         let data: DefectCodeToSave[] = [];
         let param = {
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
-            "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
-            "businessUnit":    this.selectedRelation.origBusinessUnit
+            "defectCode": lodash.toUpper(this.selectedRelation.defectCode),
+            "businessUnit": this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -281,7 +281,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     isNewDefectCodeAlreadyExists(newDefectCode: string) {
         let exists = false;
-        for (let j = 0, j < this.processToDefectRelationGridData.length; j++) {
+        for (let j = 0; j < this.processToDefectRelationGridData.length; j++) {
             exists = this.multiSelectDefectCodeFindForm ? this.processToDefectRelationGridData[j].defectCode == newDefectCode 
                 : this.gridDataCopyBeforeInserting[j].defectCode == newDefectCode;
             if (exists) {
@@ -301,18 +301,18 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         let exists = false;
-        for (let i = 0, i < recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].defectCode) {
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     let processToDefectCodeRel = {
-                        "gprocessToDefectRelPk":  recordsToSave[i].gprocessToDefectRelPk ? recordsToSave[i].gprocessToDefectRelPk : 0,
-                        "processCode":            this.domain.currentSelectedRecord.processCode,
-                        "defectCode":             recordsToSave[i].defectCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "gprocessToDefectRelPk": recordsToSave[i].gprocessToDefectRelPk ? recordsToSave[i].gprocessToDefectRelPk : 0,
+                        "processCode": this.domain.currentSelectedRecord.processCode,
+                        "defectCode": recordsToSave[i].defectCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gProcessToDefectRel.push(processToDefectCodeRel);
                     params.oldRecordKey = this.oldRecord.gprocessToDefectRelPk ? this.oldRecord.gprocessToDefectRelPk : 0;
@@ -341,7 +341,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.processToDefectRelationDefectCodeService.saveProcessToDefectCode(params).subscribe(data => {
                 if (data.message) {
@@ -453,7 +453,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -462,8 +462,8 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

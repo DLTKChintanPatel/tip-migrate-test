@@ -26,7 +26,7 @@ import { ViewAllocationsCommonController } from './viewAllocationsCommon.control
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ViewAllocations extends ViewAllocationsCommonController implements OnInit, OnDestroy{
     viewAllocationsService: ViewAllocationsService,

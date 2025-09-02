@@ -32,7 +32,7 @@ import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGr
             }
         ])
         // AccessControlComponent removed - standalone components don't need wrapper modules
-    ],
+    ]
 })
 
 export class AccessControlModule {};

@@ -27,14 +27,14 @@ import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservic
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeListService: ChProcessReportTypeListService,
     domain: ChProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,
@@ -124,7 +124,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 12
         };
         let superOnContentReady = gridConfig.onContentReady;

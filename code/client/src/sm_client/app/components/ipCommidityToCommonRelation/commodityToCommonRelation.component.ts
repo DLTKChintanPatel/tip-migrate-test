@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
     FormsModule
-  ],
+  ]
     
   })
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{

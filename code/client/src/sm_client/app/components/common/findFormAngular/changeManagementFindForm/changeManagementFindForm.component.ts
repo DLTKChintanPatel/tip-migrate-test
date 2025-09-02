@@ -28,7 +28,7 @@ import { FindFormChangeManagementListRequestDTO } from 'src/sm_client/app/common
 export class ChangeManagementFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: ChangeManagementFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class ChangeManagementFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'changeManagementFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.changeManagementGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,37 +65,37 @@ export class ChangeManagementFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'cmnumber',
-                caption:   this.lang.CM_NUMBER
+                caption: this.lang.CM_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSummary',
-                caption:   this.lang.SUMMARY
+                caption: this.lang.SUMMARY
             },
             {
                 alignment: 'center',
                 dataField: 'cmType',
-                caption:   this.lang.CM_TYPE
+                caption: this.lang.CM_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'cmStyle',
-                caption:   this.lang.CM_STYLE
+                caption: this.lang.CM_STYLE
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER
+                caption: this.lang.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'cmSupplier',
-                caption:   this.lang.SUPPLIER
+                caption: this.lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -106,12 +106,12 @@ export class ChangeManagementFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormChangeManagementListRequestDTO = {
-            cmnumber:     this.findFormData.cmnumber,
-            cmSummary:    this.findFormData.cmSummary,
-            cmType:       this.findFormData.cmType,
-            cmStyle:      this.findFormData.cmStyle,
-            partNumber:   this.findFormData.partNumber,
-            cmSupplier:   this.findFormData.cmSupplier,
+            cmnumber: this.findFormData.cmnumber,
+            cmSummary: this.findFormData.cmSummary,
+            cmType: this.findFormData.cmType,
+            cmStyle: this.findFormData.cmStyle,
+            partNumber: this.findFormData.partNumber,
+            cmSupplier: this.findFormData.cmSupplier,
             businessUnit: this.userData.businessUnit
         };
 

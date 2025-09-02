@@ -14,7 +14,7 @@ export interface ExtendedTmSetup extends TmSetup {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, any> implements DomainInterface{

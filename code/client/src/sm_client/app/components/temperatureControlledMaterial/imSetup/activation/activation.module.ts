@@ -28,7 +28,7 @@ import {StockRoomFindFormModule} from "src/sm_client/app/components/common/findF
         StockRoomFindFormModule,
         NotificationTemplateFindFormModule,
         Activation
-    ],
+    ]
 })
 class ActivationModule {
 }

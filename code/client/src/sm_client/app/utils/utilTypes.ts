@@ -18,5 +18,5 @@ export type TaskPlanUtilParamsType<ComponentType> = {
     columns: TipGridColumn[],
     taskPlanGridDataName: string,
     taskPlanGridName: string,
-    gridHelper: GridHelper,
+    gridHelper: GridHelper
 }

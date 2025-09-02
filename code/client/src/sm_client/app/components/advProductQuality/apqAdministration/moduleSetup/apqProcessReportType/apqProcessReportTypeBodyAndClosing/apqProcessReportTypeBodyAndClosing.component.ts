@@ -26,7 +26,7 @@ import {
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
 })
 export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService,
@@ -116,11 +116,11 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
 
     openZoomMemoClosing( ) {
         let closeTextElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'closeText',
+            "ngChangeEvent": this.closeTextEdit.bind(this)
         };
 
         this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
@@ -128,11 +128,11 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

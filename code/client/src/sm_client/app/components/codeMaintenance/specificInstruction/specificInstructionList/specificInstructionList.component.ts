@@ -172,14 +172,14 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             this.specificInstructionGridData = lodash.cloneDeep(this.domain.specificInstructionGridData);
             //needs to be the filtered list
             this.mapSource = new DataSource({
-                "store":    this.specificInstructionGridData.slice(),
+                "store": this.specificInstructionGridData.slice(),
                 "paginate": false
             });
         } else {
             this.specificInstructionGridData = [];
             //needs to be the filtered list
             this.mapSource = new DataSource({
-                "store":    [],
+                "store": [],
                 "paginate": false
             });
         }
@@ -199,7 +199,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             "mode": 'virtual'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.height = 500;
@@ -263,7 +263,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(row => {
                     return row.operationCode === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.operationCode
                         && row.stepOrder === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrder
-                        && row.stepOrderSub === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrderSub,
+                        && row.stepOrderSub === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrderSub
                 });
                 if (this.domain.currentRecordIndex != -1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex];
@@ -413,7 +413,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
     processToDeleteSpcificIns() {
         let params = {
-            "specInstructions": this.specificInstructionRecord,
+            "specInstructions": this.specificInstructionRecord
         };
         this.angularDataService.deletespecificinstructiondata(params).pipe(map(response => response.body )).subscribe( data =>{
             if (data.message) {
@@ -421,7 +421,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 showModal("#specificInstructionWarningModal");
             } else {
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {
-                    return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk,
+                    return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk
                 });
                 this.specificInstructionGridData.splice( rowIndex, 1);
                 if (rowIndex == this.specificInstructionGridData.length) {

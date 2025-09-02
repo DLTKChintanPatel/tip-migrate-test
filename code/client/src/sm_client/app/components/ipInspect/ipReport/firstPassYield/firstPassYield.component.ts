@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,
-    toDate?: Date,
+    toDate?: Date
 };  
 
 @Component({
@@ -54,7 +54,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   commodityCodeMRUValues: string[],
   params: QueryParamsType,
   operationFindFormParams: any = {
-        unsetAll:  true,
+        unsetAll: true,
         appliesTo: "APPLIES_TO_IP"
   };
 

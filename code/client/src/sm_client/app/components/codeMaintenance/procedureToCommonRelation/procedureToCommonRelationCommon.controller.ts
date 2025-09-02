@@ -40,7 +40,7 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
             return Promise.resolve(false);
         } else {
             let params: GtCommToCritRequestDTO = {
-                "commRefNum":   commonCode.commRefNum,
+                "commRefNum": commonCode.commRefNum,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.procedureToCommonRelationService.getCommToCritData(params)).then(data => {

@@ -8,7 +8,7 @@ import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
 
     name: "app.snparams.snparamsdeviceappr",
     url: "/snparamsdeviceappr",
-    component: SnParamsDeviceAppr,
+    component: SnParamsDeviceAppr
 };*/
 
 // Angular Router equivalent configured in routing modules

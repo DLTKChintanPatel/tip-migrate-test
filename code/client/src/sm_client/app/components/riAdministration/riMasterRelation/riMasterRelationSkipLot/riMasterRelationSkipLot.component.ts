@@ -69,10 +69,10 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
 
     getSkipLotAuditList() {
         let params: RiFirstRcptSkipLotSampleListRequestDTO = {
-            "partNumber":   this.domain.currentSelectedRecord.partNumber,
+            "partNumber": this.domain.currentSelectedRecord.partNumber,
             "partRevision": this.domain.currentSelectedRecord.partRevision,
-            "supplier":     this.domain.currentSelectedRecord.supplier,
-            "siteCode":     this.domain.currentSelectedRecord.siteCode,
+            "supplier": this.domain.currentSelectedRecord.supplier,
+            "siteCode": this.domain.currentSelectedRecord.siteCode,
             "manufacturer": this.domain.currentSelectedRecord.manufacturer,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };

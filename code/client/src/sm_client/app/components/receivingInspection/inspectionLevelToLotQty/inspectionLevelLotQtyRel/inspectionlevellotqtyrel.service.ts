@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { InspToLotQtySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class InspectionlevellotqtyrelService {
@@ -26,25 +26,25 @@ export class InspectionlevellotqtyrelService {
     getLotQtyRelCurrentGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'inspectionlevellotqtyrelGrid1',
+				"id": 'inspectionlevellotqtyrelGrid1',
                 "alignment": 'center',
                 "dataField": 'codeLetter',
-                "caption":   lang.LOT_QUANTITY_CODE,
-                "dataType":  'string'
+                "caption": lang.LOT_QUANTITY_CODE,
+                "dataType": 'string'
             },
             {
-				"id":	'inspectionlevellotqtyrelGrid2',
+				"id": 'inspectionlevellotqtyrelGrid2',
                 "alignment": 'center',
                 "dataField": 'lotSize',
-                "caption":   lang.LOT_QUANTITY,
-                "dataType":  'number',
+                "caption": lang.LOT_QUANTITY,
+                "dataType": 'number'
             },
             {
-				"id":	'inspectionlevellotqtyrelGrid3',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                'allowEditing': false
+				"id": 'inspectionlevellotqtyrelGrid3',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
+                'allowEditing'!: false;
             }];
         return columns;
     }

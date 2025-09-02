@@ -17,7 +17,7 @@ export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED"
     | "DOWNLOAD_REPORT_CLICKED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomainEventTypes, any> implements DomainInterface {
     buIndependent: boolean,
@@ -92,7 +92,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
     populateGtToolSetup () {
         this.gtTool = {
             hideTool: true,
-            disabledbtn: {},
+            disabledbtn!: {};
             menuGtAccessRecord: { 
                                 gtype: '',
                                 gtypeDesc: '',

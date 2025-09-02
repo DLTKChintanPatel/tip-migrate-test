@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RepairListService {
@@ -14,38 +14,38 @@ export class RepairListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'repairListGrid1',
+				"id": 'repairListGrid1',
             "alignment": 'center',
             "dataField": 'repairCode',
-            "caption":   lang["REPAIR_CODE"]
+            "caption": lang["REPAIR_CODE"]
         },
         {
-				"id":	'repairListGrid2',
+				"id": 'repairListGrid2',
             "alignment": 'center',
             "dataField": 'repairDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
 
         },
         {
-				"id":	'repairListGrid3',
+				"id": 'repairListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
 
         },
         {
-				"id":	'repairListGrid4',
+				"id": 'repairListGrid4',
             "alignment": 'center',
-            "dataType":  'date',
-            "caption":   lang["DATE_REVISED"],
+            "dataType": 'date',
+            "caption": lang["DATE_REVISED"],
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
+            "format": 'MM/dd/yyyy HH:mm:ss'
         },
         {
-				"id":	'repairListGrid5',
+				"id": 'repairListGrid5',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
 
         }
         ]

@@ -8,7 +8,7 @@ import { RskLoginIdRelationComponent } from './rskLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.rskloginidrelation",
   url: "/rskloginidrelation",
-  component: RskLoginIdRelationComponent,
+  component: RskLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

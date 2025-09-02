@@ -23,7 +23,7 @@ import { WONotesComponent } from "./woNotes.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WONotesComponent
-    ],
+    ]
 })
 class WONotesModule {};
 

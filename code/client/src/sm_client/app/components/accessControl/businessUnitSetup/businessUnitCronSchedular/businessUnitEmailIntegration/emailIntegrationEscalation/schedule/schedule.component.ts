@@ -20,7 +20,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ScheduleComponent extends EmailIntegrationEscalationCommonController implements  OnInit, OnDestroy {
 
@@ -77,12 +77,12 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
         agentOptionsJson["TEscalationOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.agentInfoListEscalation.agentServer
+            "updateOptions": false,
+            "agentServer": this.agentInfoListEscalation.agentServer
         };
         this.scheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {

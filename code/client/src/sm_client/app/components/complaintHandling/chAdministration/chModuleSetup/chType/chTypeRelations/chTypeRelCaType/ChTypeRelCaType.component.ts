@@ -31,7 +31,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeCaTypeDTO, ChTypeDomain, ChTypeRelCaTypeService> {

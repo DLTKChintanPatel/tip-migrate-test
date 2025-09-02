@@ -23,8 +23,8 @@ import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform
     ],})
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureNcService : TcManageIndentureNcService,
-    domain : TraceableConfigurationDomain,
+    tcManageIndentureNcService !: TcManageIndentureNcService;
+    domain !: TraceableConfigurationDomain;
     gridContainer: string,
     gridGenericName: string,
     gridConfig: TipGridConfig<Nonconform>,

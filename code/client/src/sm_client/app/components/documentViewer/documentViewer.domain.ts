@@ -17,7 +17,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocumentResultDTO, DocumentViewerDomainEventTypes> {
     currentRecordIndex: number,
@@ -26,7 +26,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     currentSelectedRecord: DmDocumentResultDTO,
     originalGridData: (DmDocumentResultDTO) [],
     newRecord: boolean,
-    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
+    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData;
     userData: DocumentViewerQueryType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -38,7 +38,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     dmPwadmin: DmPwadmin,
     dmTypes: any[],
     departmentNumbers: GDepartments[],
-    parentDmNumber: number = 0,
+    parentDmNumber: number = 0;
     supplierRestrictionObj: SupplierRestrictionObj,
     businessUnitList: BusinessUnitDTO[],
     departmentNumbersBu: any[];

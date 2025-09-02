@@ -49,9 +49,9 @@ export class SupplierRatingModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup:  this.securityGroup,
-            businessUnit:   this.userData.businessUnit,
-            moduleType:     this.selectedModule,
+            securityGroup: this.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: this.selectedModule
         }
         return firstValueFrom(this.supplierRatingModuleService.getModuleSetupData(params)).then(data => {
             if (data) {
@@ -63,7 +63,7 @@ export class SupplierRatingModuleComponent {
 
     performUpdate() {
         let params: SaveSupplierRatingModuleDTO = {
-            srPwadmin: this.supplierRating,
+            srPwadmin: this.supplierRating
         }
 
         this.supplierRatingModuleService.saveOrUpdateSupplierRatingModule(params).subscribe(data => {

@@ -76,10 +76,10 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
         let params : StandardTextUpdateRequestDTO = {
             standardText: {
                 ...this.domain.currentSelectedRecord,
-                RStatus: isReactivating ? "A" : "I",
+                RStatus: isReactivating ? "A" : "I"
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false
+            isNew: false
         };
 
         this.standardTextService.updateSaveStandardText(params).subscribe(data => {

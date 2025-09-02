@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelProductSubgroupService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -37,20 +37,20 @@ export class ChTypeRelProductSubgroupService implements RelationTabServiceInterf
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelProductSubGroupGrid1',
+				"id": 'ChTypeRelProductSubGroupGrid1',
                 alignment: 'center',
                 dataField: 'productSubgroup',
                 caption: lang['PRODUCT_SUB_GROUP'],
                 "cellTemplate": "productSubgroupViewTemplate",
                 "editCellTemplate": "productSubgroupEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_PRODUCT_SUB_GROUP']
                     }]
             },
             {
-				"id":	'ChTypeRelProductSubGroupGrid2',
+				"id": 'ChTypeRelProductSubGroupGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,20 +58,20 @@ export class ChTypeRelProductSubgroupService implements RelationTabServiceInterf
                 cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProductSubGroupGrid3',
+				"id": 'ChTypeRelProductSubGroupGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProductSubGroupGrid4',
+				"id": 'ChTypeRelProductSubGroupGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

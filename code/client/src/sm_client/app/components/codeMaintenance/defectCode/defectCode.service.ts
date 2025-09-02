@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/DefectCodeUpdateRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DefectCodeService {

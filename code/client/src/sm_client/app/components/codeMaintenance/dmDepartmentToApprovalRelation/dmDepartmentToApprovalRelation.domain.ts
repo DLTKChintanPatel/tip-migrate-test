@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmDepartmentToApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDepartmentToApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
     currentSelectedRecord: GDepartments,
     originalGridData: (GDepartments) array,
     newRecord: boolean,
-    queryData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData
+    queryData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,

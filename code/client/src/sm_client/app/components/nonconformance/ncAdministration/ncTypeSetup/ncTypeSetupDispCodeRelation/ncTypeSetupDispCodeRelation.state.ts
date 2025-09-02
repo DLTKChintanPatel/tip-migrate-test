@@ -8,7 +8,7 @@ import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.compo
 
   name: "app.nctypesetup.nctypesetupdispcoderelation",
   url: "/nctypesetupdispcoderelation",
-  component: NcTypeSetupDispCodeRelation,
+  component: NcTypeSetupDispCodeRelation
 };*/
 
 // Angular Router equivalent configured in routing modules

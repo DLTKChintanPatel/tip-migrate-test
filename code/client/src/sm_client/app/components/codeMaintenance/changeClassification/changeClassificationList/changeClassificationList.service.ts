@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChangeClassificationListService {
@@ -13,36 +13,36 @@ export class ChangeClassificationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'changeClassificationListGrid1',
+				"id": 'changeClassificationListGrid1',
                 "alignment": 'center',
                 "dataField": 'changeClassification',
-                "caption":   lang['CHANGE_CLASSIFICATION']
+                "caption": lang['CHANGE_CLASSIFICATION']
             },
             {
-				"id":	'changeClassificationListGrid2',
+				"id": 'changeClassificationListGrid2',
                 "alignment": 'center',
                 "dataField": 'changeClassificationDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'changeClassificationListGrid3',
+				"id": 'changeClassificationListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'changeClassificationListGrid4',
+				"id": 'changeClassificationListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'changeClassificationListGrid5',
+				"id": 'changeClassificationListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             }
         ];
         return columns;

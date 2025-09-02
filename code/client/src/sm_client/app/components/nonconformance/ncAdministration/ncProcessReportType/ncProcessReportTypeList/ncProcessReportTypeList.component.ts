@@ -25,14 +25,14 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeListService: NcProcessReportTypeListService,
     domain: NcProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,
@@ -125,11 +125,11 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            "mode":             "standard",
-            "showScrollbar":    "always",
-            "useNative":        false,
-            "scrollByContent":  true,
-            "scrollByThumb":    true
+            "mode": "standard",
+            "showScrollbar": "always",
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

@@ -35,12 +35,12 @@ export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
     
-    currentSelectedRecord : any,
+    currentSelectedRecord !: any;
     latestManufacturingPlan: ManufacturingPlanDTO,
     recordEdited: boolean,
     isScreenReadOnly: boolean,

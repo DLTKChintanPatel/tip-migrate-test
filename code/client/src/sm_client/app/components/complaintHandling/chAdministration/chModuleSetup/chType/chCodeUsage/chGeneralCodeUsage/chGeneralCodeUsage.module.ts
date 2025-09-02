@@ -25,6 +25,6 @@ import { DxCheckBoxModule } from "devextreme-angular";
   }
 ]),
         ChGeneralCodeUsageComponent
-    ],
+    ]
 })
 export class ChGeneralCodeUsageModule {  }

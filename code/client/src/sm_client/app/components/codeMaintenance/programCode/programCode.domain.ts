@@ -15,7 +15,7 @@ export type ProgramCodeDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventTypes, any> implements DomainInterface {

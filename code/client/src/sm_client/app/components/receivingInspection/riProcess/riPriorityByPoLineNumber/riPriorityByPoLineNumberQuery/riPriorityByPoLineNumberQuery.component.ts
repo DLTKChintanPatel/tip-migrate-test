@@ -80,10 +80,10 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
         }
 
         let params : RiPriorityListRequestDTO = {
-            poNumber:             this.domain.userData.poNumber,
-            lineNumber:           this.domain.userData.lineNumber,
-            inspPriority:         this.domain.userData.inspPriority,
-            businessUnit:         this.userData.businessUnit,
+            poNumber: this.domain.userData.poNumber,
+            lineNumber: this.domain.userData.lineNumber,
+            inspPriority: this.domain.userData.inspPriority,
+            businessUnit: this.userData.businessUnit,
             onlyWithPoLineNumber: true
         };
         this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params ).subscribe( data => {

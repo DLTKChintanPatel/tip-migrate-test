@@ -35,7 +35,7 @@ const AGENT_STATUS_OPTIONS = {
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AgentLogComponent extends EmailIntegrationEscalationCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -90,7 +90,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
 
     configAgentGrid() : void {
         this.customStore = new CustomStore({
-            "key":  "logId",
+            "key": "logId",
             "load": (loadOptions) => {
                 let params: AgentsInfoRequestDTO = {};
                 if (loadOptions.skip) {
@@ -101,7 +101,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
                 }
                 if (objectIsEmpty(this.userData)) {
                     return Promise.resolve({
-                        "data":       [],
+                        "data": [],
                         "totalCount": 0
                     });
                 }
@@ -110,28 +110,28 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
                     params = {
                         ...params,
                         "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-                        "serviceType":  SERVICE_TYPE,
-                        "processType":  SERVICE_TYPE,
-                        "agentType":    AGENT_TYPE
+                        "serviceType": SERVICE_TYPE,
+                        "processType": SERVICE_TYPE,
+                        "agentType": AGENT_TYPE
                     };
                     return firstValueFrom(this.agentLogService.getAgentLog(params)).then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                                 return Promise.resolve({
-                                    "data":       [],
+                                    "data": [],
                                     "totalCount": 0
                                 });
                             }
                             this.agentLogList = lodash.cloneDeep(data.agentLogList);
                             return Promise.resolve( {
-                                "data":       data.agentLogList,
+                                "data": data.agentLogList,
                                 "totalCount": data.totalCount
                             })
                         })
                         .catch(err => {
                             console.log(err);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         });
@@ -153,14 +153,14 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
         gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 100
         };
         gridConfig.pager = {
             "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-            "showInfo":             true
+            "showInfo": true
         }; 
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
@@ -175,11 +175,11 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
         const agent = this.domain.agentData;
 
         let params = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": this.convertScheduleTimeToString(),
-            "scheduleType":     this.TEscalationOptions.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
+            "scheduleType": this.TEscalationOptions.ScheduleType,
+            "businessUnit": this.userData.businessUnit,
+            "mrpType": agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
 
@@ -196,10 +196,10 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
     triggerRunOnce(): void {
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.domain.agentData.mrpType,
-                "agentType":     this.domain.agentData.agentType,
-                "businessUnit":  this.domain.agentData.businessUnit,
-                "interfaceType": this.domain.agentData.interfaceType,
+                "mrpType": this.domain.agentData.mrpType,
+                "agentType": this.domain.agentData.agentType,
+                "businessUnit": this.domain.agentData.businessUnit,
+                "interfaceType": this.domain.agentData.interfaceType
             };
             this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params).subscribe(data => {
                     this.showWarningMessage(data.message);
@@ -222,7 +222,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.agentLogService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {

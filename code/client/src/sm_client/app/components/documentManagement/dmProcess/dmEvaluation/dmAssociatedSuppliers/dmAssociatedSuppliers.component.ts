@@ -178,7 +178,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             "whoModified":    null,
             "dateModified":   null,
             "businessUnit":   this.userData.businessUnit,
-            "notification":   "T",
+            "notification":   "T"
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -210,7 +210,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
          ** user tries to modify an existing record into duplicate of another existing relation
          */
         let nRelation = this.gridData.length;
-        for(let idx=0, idx<nRelation; idx++){
+        for (let idx = 0; idx < nRelation; idx++){
             if(idx==selectedRelationIndex){
                 continue;
             }
@@ -336,7 +336,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 "dataType":  'string',
                 "caption":   lang["SUPPLIER"],
                 "cellTemplate": "supplierViewTemplate",
-                "editCellTemplate": "supplierEditTemplate",
+                "editCellTemplate": "supplierEditTemplate"
             },
             {
 				"id":	'dmAssociatedSuppliersGrid2',
@@ -355,7 +355,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 "caption":      lang["SITE_CODE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "visible":      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false,
+                "visible":      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false
             },
             {
 				"id":	'dmAssociatedSuppliersGrid4',

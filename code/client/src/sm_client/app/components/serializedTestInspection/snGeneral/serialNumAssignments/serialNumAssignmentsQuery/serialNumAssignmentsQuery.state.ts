@@ -10,9 +10,9 @@ import {SerialNumAssignmentsQuery} from './serialNumAssignmentsQuery.component';
   url: "/serialnumassignmentsquery",
   component: SerialNumAssignmentsQuery,
   params:   {
-    "accessType": null,
-  },
-};
+    "accessType": null
+  }
+},
 */
 
 // Angular Router equivalent configured in routing modules

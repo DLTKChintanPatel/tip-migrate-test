@@ -20,11 +20,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmCourseTemplateList').then(m => m.Component),
+    loadComponent: () => import('./tmCourseTemplateList').then(m => m.Component)
   }
 ]),
         TmCourseTemplateList
-    ],
+    ]
 })
 
 class TmCourseTemplateListModule{};

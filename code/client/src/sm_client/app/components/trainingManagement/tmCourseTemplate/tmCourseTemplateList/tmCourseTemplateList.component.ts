@@ -23,7 +23,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tm-course-template-list',
     templateUrl: './tmCourseTemplateList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent],
+    imports: [QueryBuilderComponent, GridComponent]
     
 })
 
@@ -51,11 +51,11 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         }
 
         this.domain.queryArg = {
-            "queryType":    'TM_CTP',
-            "accessName":   '',
-            "useDefault":   false,
-            "autoLoad":     true,
-            "addCol":       this.domain.activeRecords
+            "queryType": 'TM_CTP',
+            "accessName": '',
+            "useDefault": false,
+            "autoLoad": true,
+            "addCol": this.domain.activeRecords
         };
     }
 
@@ -111,7 +111,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.tmCourseTemplateListData,
+                    "store": this.domain.tmCourseTemplateListData,
                     "paginate": false
                 });
             }
@@ -130,10 +130,10 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
             "mode": 'infinite',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -160,7 +160,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
 
                 if (!this.mapSource) {
                     this.mapSource = new DataSource({
-                        "store":    this.domain.tmCourseTemplateListData,
+                        "store": this.domain.tmCourseTemplateListData,
                         "paginate": false
                     });
                 }

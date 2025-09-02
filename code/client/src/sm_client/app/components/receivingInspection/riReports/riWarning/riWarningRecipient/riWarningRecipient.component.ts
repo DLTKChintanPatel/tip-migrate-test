@@ -87,9 +87,9 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         this.isCreatingNewRecipient = false;
         this.isDataModified = false;
         this.btnState = {
-            "disableNew":    false,
-            "disableDel":    true,
-            "disableOk":     true,
+            "disableNew": false,
+            "disableDel": true,
+            "disableOk": true,
             "disableCancel": true
         };
 
@@ -111,9 +111,9 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     dataChanged() {
         this.isDataModified = true;
         this.btnState = {
-            "disableNew":    false,
-            "disableDel":    false,
-            "disableOk":     false,
+            "disableNew": false,
+            "disableDel": false,
+            "disableOk": false,
             "disableCancel": false
         };
     }
@@ -122,8 +122,8 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         this.gridConfig = this.getGridConfig();
         this.btnState.disableDel = false;
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "agentType":     "RIWARNING",
+            "businessUnit": this.userData.businessUnit,
+            "agentType": "RIWARNING",
             "interfaceType": "REPORTS"
         };
 
@@ -131,7 +131,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             if (data.agentInfoList && data.agentInfoList.length > 0) {
                 this.userData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
-                this.riWarningRecipientService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(',') })
+                this.riWarningRecipientService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(',') }),
                 .subscribe(data => {
                     this.gridData = lodash.cloneDeep(data.loginIdList);
                     this.originalGridData = lodash.cloneDeep(data.loginIdList);
@@ -156,7 +156,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.isScreenReadOnly
         };
 
@@ -244,9 +244,9 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     addEditRowInDataGrid(row) {
         this.dataChanged();
         let newRelation = {
-            "loginId":   row.loginId,
+            "loginId": row.loginId,
             "firstName": row.firstName,
-            "lastName":  row.lastName
+            "lastName": row.lastName
         };
         if (!this.isCreatingNewRecipient) {
             this.gridData[this.selectedRelationIndex] = newRelation;
@@ -279,9 +279,9 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         this.isCreatingNewRecipient = false;
         this.isDataModified = false;
         this.btnState = {
-            "disableNew":    false,
-            "disableDel":    false,
-            "disableOk":     true,
+            "disableNew": false,
+            "disableDel": false,
+            "disableOk": true,
             "disableCancel": true
         };
     }
@@ -295,20 +295,20 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "TRIWarningOptions.Data": {
                 "EmailRecipient":   recipientList.join(","),
                 "ScheduleInterval": this.tRIWarningOptions.ScheduleInterval,
-                "ScheduleType":     this.tRIWarningOptions.ScheduleType,
-                "LogFileSize":      this.tRIWarningOptions.LogFileSize,
-                "AdminLoginId":     this.tRIWarningOptions.AdminLoginId,
+                "ScheduleType": this.tRIWarningOptions.ScheduleType,
+                "LogFileSize": this.tRIWarningOptions.LogFileSize,
+                "AdminLoginId": this.tRIWarningOptions.AdminLoginId,
                 "ErrorLoggingName": this.tRIWarningOptions.ErrorLoggingName,
-                "PageContent":      this.tRIWarningOptions.PageContent
+                "PageContent": this.tRIWarningOptions.PageContent
             }
         };
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
         this.riWarningRecipientService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
@@ -317,9 +317,9 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
                     this.isCreatingNewRecipient = false;
                     this.isDataModified = false;
                     this.btnState = {
-                        "disableNew":    false,
-                        "disableDel":    false,
-                        "disableOk":     true,
+                        "disableNew": false,
+                        "disableDel": false,
+                        "disableOk": true,
                         "disableCancel": true
                     };
                     this.originalGridData = lodash.cloneDeep(this.gridData);

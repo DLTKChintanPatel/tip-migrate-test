@@ -27,7 +27,7 @@ import {DxCheckBoxModule} from 'devextreme-angular';
         GenericCodeMaintenanceQueryButtonRowModule,
         DxCheckBoxModule,
         CustomerMasterQuery
-    ],
+    ]
 })
 class CustomerMasterQueryModule {
 }

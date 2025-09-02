@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent,
     LocationFindFormComponent
-  ],
+  ]
     
 })
 export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy {
@@ -51,9 +51,9 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
     queryData(): void {
         let params: LocationCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.domain.userData.locateCode ? this.domain.userData.locateCode.toUpperCase() : "",
-            "rStatus":      "A",
-            "queryLbu":     this.domain.userData.usingChildren
+            "locateCode": this.domain.userData.locateCode ? this.domain.userData.locateCode.toUpperCase() : "",
+            "rStatus": "A",
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.locationToFactoryRelationQueryService.listLocationCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('listLocationCodes: ', data);

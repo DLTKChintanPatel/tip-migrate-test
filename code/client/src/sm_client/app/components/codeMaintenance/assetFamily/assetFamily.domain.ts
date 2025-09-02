@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetFamilyDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolFamilyResponseDTO, AssetFamilyDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
     currentSelectedRecord: GtToolFamilyResponseDTO,
     originalGridData: (GtToolFamilyResponseDTO) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -126,7 +126,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
     getNewRecord(userData: any) {
         return {
             businessUnit: userData.businessUnit,
-            active: true,
+            active: true
         };
     }
 
@@ -165,11 +165,11 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

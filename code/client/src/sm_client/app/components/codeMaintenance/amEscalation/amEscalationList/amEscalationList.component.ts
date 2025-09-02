@@ -31,7 +31,7 @@ export class AmEscalationList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amEscalationListService: AmEscalationListService, angularDataService: AngularDataService,
-        amEscalationDomain: AmEscalationDomain, 
+        amEscalationDomain: AmEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amEscalationList", angularDataService, navigationService, amEscalationDomain, tipSharedService);
 

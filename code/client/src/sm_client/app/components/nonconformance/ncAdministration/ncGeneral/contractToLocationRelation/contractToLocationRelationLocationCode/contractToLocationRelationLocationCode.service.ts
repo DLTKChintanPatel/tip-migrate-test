@@ -8,7 +8,7 @@ import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ContractToLocationRelationLocationCodeService {
@@ -33,46 +33,46 @@ export class ContractToLocationRelationLocationCodeService {
     getListGridColumns(lang): TipGridColumn[] {
         let columns:TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'locateCode',
-                "caption":      lang.LOCATION_CODE,
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption": lang.LOCATION_CODE,
                 "cellTemplate": "locationCodeViewTemplate",
                 "editCellTemplate": "locationCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'locateCodeDesc',
-                "caption":      lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'locateCodeDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

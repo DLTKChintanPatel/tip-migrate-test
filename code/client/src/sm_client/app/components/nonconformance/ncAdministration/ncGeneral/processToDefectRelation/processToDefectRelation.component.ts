@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{

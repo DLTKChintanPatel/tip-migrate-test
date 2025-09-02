@@ -28,7 +28,7 @@ import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gIn
 export class SkillClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class SkillClassificationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'skillClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class SkillClassificationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillClass',
-                "caption":   this.lang.SKILL_CLASSIFICATION,
+                "caption": this.lang.SKILL_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillClassDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -86,9 +86,9 @@ export class SkillClassificationFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            "skillClass":     this.findFormData.skillClass,
+            "skillClass": this.findFormData.skillClass,
             "skillClassDesc": this.findFormData.skillClassDesc,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getTmSkillClassificationList(params).subscribe(data =>{

@@ -31,7 +31,7 @@ export class StockroomList extends BaseComponentController implements OnInit, On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
-        stockroomDomain: StockroomDomain, 
+        stockroomDomain: StockroomDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockroomList", angularDataService, navigationService, stockroomDomain, tipSharedService);
 

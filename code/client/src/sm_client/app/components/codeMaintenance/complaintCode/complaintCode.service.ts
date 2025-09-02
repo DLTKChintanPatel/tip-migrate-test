@@ -6,7 +6,7 @@ import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ComplaintCodeService {

@@ -30,7 +30,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         FactoryToDefectRelation
-    ],
+    ]
 })
 class FactoryToDefectRelationModule { }
 

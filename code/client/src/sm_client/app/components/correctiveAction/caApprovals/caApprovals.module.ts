@@ -36,6 +36,6 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         CaApprovalsComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CaApprovalsModule {}

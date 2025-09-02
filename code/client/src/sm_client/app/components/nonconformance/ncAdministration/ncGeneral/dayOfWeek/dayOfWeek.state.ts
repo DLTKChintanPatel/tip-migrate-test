@@ -8,7 +8,7 @@ import { DayOfWeek } from './dayOfWeek.component';
 
     name: 'app.dayofweek',
     url: '/dayofweek',
-    component: DayOfWeek,
+    component: DayOfWeek
 };*/
 
 // Angular Router equivalent configured in routing modules

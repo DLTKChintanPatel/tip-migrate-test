@@ -8,7 +8,7 @@ import IpDefaultCriteria from "./ipDefaultCriteria.component";
 
     name: "app.ipdefaultcriteria",
     url: "/ipdefaultcriteria",
-    component: IpDefaultCriteria,
+    component: IpDefaultCriteria
   };*/
 
 // Angular Router equivalent configured in routing modules

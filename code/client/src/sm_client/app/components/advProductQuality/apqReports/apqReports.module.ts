@@ -22,7 +22,7 @@ import { ApqTrackingReportModule } from './apqTrackingReport/apqTrackingReport.m
   }
 ]),
         ApqReports
-    ],
+    ]
 })
 
 export class ApqReportsModule {};

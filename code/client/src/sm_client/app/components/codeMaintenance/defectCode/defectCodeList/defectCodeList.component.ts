@@ -110,10 +110,10 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.paging = {
             "pageSize": 8

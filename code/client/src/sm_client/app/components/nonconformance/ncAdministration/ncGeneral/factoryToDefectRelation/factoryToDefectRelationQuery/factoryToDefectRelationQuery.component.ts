@@ -37,7 +37,7 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
     constructor(factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService, angularDataService: AngularDataService, 
-        factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationQuery", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
             navigationService, factoryToDefectRelationDomain, tipSharedService);
@@ -59,8 +59,8 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     queryContract() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.userData.factoryCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "factoryCode": this.domain.userData.factoryCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.factoryToDefectRelationQueryService.getNcFactoryList(params).subscribe(data => {
                 if (data.message) {

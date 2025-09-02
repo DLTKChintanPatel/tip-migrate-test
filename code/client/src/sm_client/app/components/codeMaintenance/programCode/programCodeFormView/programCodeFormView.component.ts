@@ -48,10 +48,10 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
         }
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit":        this.userData.businessUnit,
-                "appliesToFracas":     "F",
+                "businessUnit": this.userData.businessUnit,
+                "appliesToFracas": "F",
                 "useAutogenTraceInRi": "F",
-                "useProgramMrbAppr":   "F",
+                "useProgramMrbAppr": "F"
             };
         }
 
@@ -75,10 +75,10 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "businessUnit":        this.userData.businessUnit,
-                "appliesToFracas":     "F",
+                "businessUnit": this.userData.businessUnit,
+                "appliesToFracas": "F",
                 "useAutogenTraceInRi": "F",
-                "useProgramMrbAppr":   "F",
+                "useProgramMrbAppr": "F"
             };
         })
 
@@ -94,7 +94,7 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -103,8 +103,8 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

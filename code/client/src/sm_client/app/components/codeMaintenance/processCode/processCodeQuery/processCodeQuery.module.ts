@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         ProcessCodeQuery
-    ],
+    ]
 })
 
 export class ProcessCodeQueryModule {}

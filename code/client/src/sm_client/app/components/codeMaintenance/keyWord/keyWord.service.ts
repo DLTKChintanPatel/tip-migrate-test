@@ -5,7 +5,7 @@ import {KeywordRequestDTO} from "src/sm_client/app/common/dataservice/dto/keywor
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class KeyWordService {

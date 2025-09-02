@@ -65,8 +65,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     loadRiNcHistory(isShowLimitedRecords) {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "partNumber":        this.domain.currentSelectedRI.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.domain.currentSelectedRI.partNumber,
             "showLimitedRecord": isShowLimitedRecords
         };
         this.riNcHistoryService.riGetRiNcHistory(params).subscribe(data => {

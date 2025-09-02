@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ViewDpmResultsDomainEventTypes = DomainEventTypes | '';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes> {
     currentRecordIndex: number,
@@ -38,9 +38,9 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
         this.menuAccessKey = 'SNfrmViewDPMResults5';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");
         let additionalTab = {
-            "name":   "ipRecord",
-            "url":    "app.viewdpmresults.viewdpmresultsiprecord",
-            "title":  "INSPECTION"
+            "name": "ipRecord",
+            "url": "app.viewdpmresults.viewdpmresultsiprecord",
+            "title": "INSPECTION"
         };
         this.tabInfoList.push(additionalTab);
         this.clearQueryData();
@@ -172,7 +172,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
             dateCalculatedTo: null,
             appliesToAll: false,
             appliesToIp: false,
-            appliesToSn: true,
+            appliesToSn: true
         };
         this.userData = {
             partNumber: "",
@@ -186,7 +186,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
             dateCalculatedTo: null,
             appliesToAll: false,
             appliesToIp: false,
-            appliesToSn: true,
+            appliesToSn: true
         };
     }
 }

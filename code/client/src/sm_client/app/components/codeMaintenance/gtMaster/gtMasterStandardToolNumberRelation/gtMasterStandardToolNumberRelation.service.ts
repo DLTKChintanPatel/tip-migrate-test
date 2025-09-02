@@ -29,56 +29,56 @@ export class GtMasterStandardToolNumberRelationService {
             {
                 "alignment": 'center',
                 "dataField": 'stdToolNum',
-                "caption":   lang.STANDARD_TOOL_NUMBER_WITH_PARENTHESIS,
-                "cssClass":  "uppercase",
-                "cellTemplate":     'stdToolNumViewTemplate',
+                "caption": lang.STANDARD_TOOL_NUMBER_WITH_PARENTHESIS,
+                "cssClass": "uppercase",
+                "cellTemplate": 'stdToolNumViewTemplate',
                 "editCellTemplate": 'stdToolNumEditTemplate',
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    'required',
+                        "type": 'required',
                         "message": lang.ENTER_VALID_SUB_TOOL_NUMBER
                     }
                 ]
             },
             {
-                "alignment":    'center',
-                "dataField":    'toolNumDesc',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'gtype',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.TOOL_TYPE
+                "caption": lang.TOOL_TYPE
             },
             {
-                "alignment":    'center',
-                "dataField":    'stockRoom',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.STOCK_ROOM
+                "caption": lang.STOCK_ROOM
             },
             {
-                "alignment":    'center',
-                "dataField":    'location',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'location',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.STOCK_ROOM_LOCATION
+                "caption": lang.STOCK_ROOM_LOCATION
             },
             {
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.ASSET_NUMBER
+                "caption": lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCalibration',
-                "caption":   lang.APPLIES_TO_CALIBRATION,
+                "caption": lang.APPLIES_TO_CALIBRATION,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -86,14 +86,14 @@ export class GtMasterStandardToolNumberRelationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'value',
+                    "valueExpr": 'value',
                     "displayExpr": 'key'
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToPm',
-                "caption":   lang.APPLIES_TO_PM,
+                "caption": lang.APPLIES_TO_PM,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -101,195 +101,195 @@ export class GtMasterStandardToolNumberRelationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'value',
+                    "valueExpr": 'value',
                     "displayExpr": 'key'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'calDueDate',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'calDueDate',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "dataType":     'date',
-                "caption":      lang.DATE_NEXT_CALIBRATION_DUE
+                "dataType": 'date',
+                "caption": lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
-                "alignment":    'center',
-                "dataField":    'gtStatusCode',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'gtStatusCode',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.TOOL_STATUS
+                "caption": lang.TOOL_STATUS
             },
             {
-                "alignment":    'center',
-                "dataField":    'manufacturerSn',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'manufacturerSn',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.MANUFACTURER_SERIAL_NUMBER
+                "caption": lang.MANUFACTURER_SERIAL_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'manufacturer',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.MANUFACTURER
+                "caption": lang.MANUFACTURER
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-                "alignment":    'center',
-                "dataField":    'statusCodeDate',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'statusCodeDate',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "dataType":     'date',
-                "caption":      lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
-                "alignment":    'center',
-                "dataField":    'locationCode',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'custodian',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'custodian',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.CUSTODIAN
+                "caption": lang.CUSTODIAN
             },
             {
-                "alignment":    'center',
-                "dataField":    'owningOrganization',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'owningOrganization',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.CUSTOMER
+                "caption": lang.CUSTOMER
             },
             {
-                "alignment":    'center',
-                "dataField":    'owningDepartment',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'owningDepartment',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.OWNING_DEPARTMENT
+                "caption": lang.OWNING_DEPARTMENT
             },
             {
-                "alignment":    'center',
-                "dataField":    'owningContract',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'owningContract',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.OWINING_CONTRACT
+                "caption": lang.OWINING_CONTRACT
             },
             {
-                "alignment":    'center',
-                "dataField":    'locationCmnts',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'locationCmnts',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.LOCATION_COMMENTS
+                "caption": lang.LOCATION_COMMENTS
             },
             {
-                "alignment":    'center',
-                "dataField":    'modelNum',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'modelNum',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.MODEL_NUMBER
+                "caption": lang.MODEL_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'rangeNum',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'rangeNum',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.RANGE
+                "caption": lang.RANGE
             },
             {
-                "alignment":    'center',
-                "dataField":    'category',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'category',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.CATEGORY
+                "caption": lang.CATEGORY
             },
             {
-                "alignment":    'center',
-                "dataField":    'calUses',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'calUses',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.CALIBRATION_USES
+                "caption": lang.CALIBRATION_USES
             },
             {
-                "alignment":    'center',
-                "dataField":    'calIntOrExt',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'calIntOrExt',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.INTERNAL_OR_EXTERNAL
+                "caption": lang.INTERNAL_OR_EXTERNAL
             },
             {
-                "alignment":    'center',
-                "dataField":    'recalcCalStatusDate',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'recalcCalStatusDate',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "dataType":     'date',
-                "caption":      lang.DATE_STATUS_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_STATUS_REVISED
             },
             {
-                "alignment":    'center',
-                "dataField":    'fixedAssetNumber',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'fixedAssetNumber',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.FIXED_ASSET_NUMBER
+                "caption": lang.FIXED_ASSET_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'calStatus',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'calStatus',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.CALIBRATION_STATUS
+                "caption": lang.CALIBRATION_STATUS
             },
             {
-                "alignment":    'center',
-                "dataField":    'useAsTstStation',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'useAsTstStation',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.USE_AS_TEST_STATION
+                "caption": lang.USE_AS_TEST_STATION
             },
             {
-                "alignment":    'center',
-                "dataField":    'toolFamily',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'toolFamily',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.TOOL_FAMILY
+                "caption": lang.TOOL_FAMILY
             },
             {
-                "alignment":    'center',
-                "dataField":    'skillLevel',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.GT_MASTER_SKILL_LEVEL
+                "caption": lang.GT_MASTER_SKILL_LEVEL
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastCalDate',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'lastCalDate',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "dataType":     'date',
-                "caption":      lang.DATE_LAST_CALIBRATED
+                "dataType": 'date',
+                "caption": lang.DATE_LAST_CALIBRATED
             },
             {
-                "alignment":    'center',
-                "dataField":    'partRevision',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.PART_REVISION
+                "caption": lang.PART_REVISION
             }
         ];
         return columns;
@@ -299,7 +299,7 @@ export class GtMasterStandardToolNumberRelationService {
         let dropdownDataSource: TipGridDropdownDTO[] =[
             { "key": 'T', "value": 'T' },
             { "key": 'F', "value": 'F' },
-            { "key": '', "value": '' } ]
+            { "key": '', "value": '' } ],
             return dropdownDataSource;
     }
 }

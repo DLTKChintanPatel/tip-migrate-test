@@ -24,7 +24,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
   }
 ]),
         IpCommonCriteriaReview
-    ],
+    ]
 })
 class IpCommonCriteriaReviewModule { }
 

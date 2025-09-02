@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ChangePriorityListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changePriorityListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChangePriorityQueryService {

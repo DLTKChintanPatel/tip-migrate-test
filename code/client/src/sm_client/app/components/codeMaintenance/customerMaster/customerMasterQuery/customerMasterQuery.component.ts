@@ -55,18 +55,18 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
             this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customerNumber);
         }
         let params : CustomerMasterQueryRequestDTO = {
-            "customerNumber":       this.domain.userData.customerNumber,
-            "customerName":         this.domain.userData.customerName,
-            "city":                 this.domain.userData.city,
-            "state":                this.domain.userData.state,
-            "country":              this.domain.userData.country,
-            "hostAddressId":        this.domain.userData.hostAddressId,
-            "appliesToFracas":      this.domain.userData.appliesToFracas === false ? 'F' : this.domain.userData.appliesToFracas === true ? "T" : null,
-            "issuingAgencyCode":    this.domain.userData.issuingAgencyCode,
+            "customerNumber": this.domain.userData.customerNumber,
+            "customerName": this.domain.userData.customerName,
+            "city": this.domain.userData.city,
+            "state": this.domain.userData.state,
+            "country": this.domain.userData.country,
+            "hostAddressId": this.domain.userData.hostAddressId,
+            "appliesToFracas":      this.domain.userData.appliesToFracas === false ? 'F' : this.domain.userData.appliesToFracas === true ? "T" !: null;
+            "issuingAgencyCode": this.domain.userData.issuingAgencyCode,
             "enterpriseIdentifier": this.domain.userData.enterpriseIdentifier,
-            "RStatus":              this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "RStatus":              this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
 
         this.customerMasterQueryService.getCustomerMasterQueryResult( params ).subscribe( data => {

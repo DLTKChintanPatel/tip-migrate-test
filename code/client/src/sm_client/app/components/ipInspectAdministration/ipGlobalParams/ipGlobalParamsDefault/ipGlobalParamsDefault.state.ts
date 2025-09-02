@@ -8,7 +8,7 @@ import { IpGlobalParamsDefault } from "./ipGlobalParamsDefault.component";
 
     name: "app.ipglobalparams.ipglobalparamsdefault",
     url: "/ipglobalparamsdefault",
-    component: IpGlobalParamsDefault,
+    component: IpGlobalParamsDefault
   };*/
 
 // Angular Router equivalent configured in routing modules

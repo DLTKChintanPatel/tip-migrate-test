@@ -6,7 +6,7 @@ import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RepairOrderFormViewService {
     angularDataService: AngularDataService;

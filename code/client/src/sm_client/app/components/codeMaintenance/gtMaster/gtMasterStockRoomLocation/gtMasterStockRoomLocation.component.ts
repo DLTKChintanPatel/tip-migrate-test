@@ -143,7 +143,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     createMapSource() {
         this.firstLoad = true;
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
         this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)._array.slice();
@@ -185,10 +185,10 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (!this.domain.newRecord &&
             this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             let params: GtAssetToStockRoomDTO = {
-                "toolNum":      this.domain.currentSelectedRecord.toolNum,
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
-                "businessUnit": this.userData.businessUnit,
+                "toolNum": this.domain.currentSelectedRecord.toolNum,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit
             };
             this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
@@ -371,7 +371,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             this.isNewRecord = true;
             this.dataModified();
             let params = {
-                "isNew":        true,
+                "isNew": true,
                 "businessUnit": this.userData.businessUnit
             };
             this.originalGridData.push(params);
@@ -426,12 +426,12 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     saveChangesInDb(relationRecords: GtAssetToStockRoomDTO[]) {
         let params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO = {
-            "gtype":                        this.userData.gtData.gtype,
-            "stockRoom":                    this.userData.gtData.stockRoom,
-            "toolNum":                      this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":                 this.userData.businessUnit,
-            "creating":                     this.isNewRecord,
-            "deleting":                     this.isDeleting,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit,
+            "creating": this.isNewRecord,
+            "deleting": this.isDeleting,
             "assetToStockRoomLocationList": relationRecords
         };
         this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params).subscribe(data => {
@@ -547,9 +547,9 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (!this.gtLocationList || this.gtLocationList.length == 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "gtype":        this.userData.gtData.gtype,
-                "status":       "A",
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "gtype": this.userData.gtData.gtype,
+                "status": "A",
+                "stockRoom": this.userData.gtData.stockRoom
             };
             this.gtMasterStockRoomLocationService.listStockRoomLocation(params).subscribe(data => {
                 if (data.message) {

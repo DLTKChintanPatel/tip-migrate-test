@@ -7,10 +7,10 @@ import { ApqTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ApqTypeService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

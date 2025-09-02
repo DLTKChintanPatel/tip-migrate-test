@@ -14,7 +14,7 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OutByEmployeeService {
     constructor(private angularDataService: AngularDataService) {
@@ -24,97 +24,97 @@ export class OutByEmployeeService {
         let columns: TipTreeListColumn[] = [ {
             "alignment": 'left',
             "dataField": 'toolNum',
-            "caption":   lang['ASSET_NUMBER']
+            "caption": lang['ASSET_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'toolNumDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'testStationNum',
-            "caption":   lang['PARENT_TOOLNUMBER']
+            "caption": lang['PARENT_TOOLNUMBER']
         },
         {
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'calDueDate',
-            "caption":   lang['DATE_NEXT_CALIBRATION_DUE']
+            "caption": lang['DATE_NEXT_CALIBRATION_DUE']
         },
         {
             "alignment": 'center',
             "dataField": 'location',
-            "caption":   lang['STOCK_ROOM_LOCATION']
+            "caption": lang['STOCK_ROOM_LOCATION']
         },
         {
             "alignment": 'center',
             "dataField": 'unitOfMeasure',
-            "caption":   lang['UNIT_OF_MEASURE']
+            "caption": lang['UNIT_OF_MEASURE']
         },
         {
             "alignment": 'center',
             "dataField": 'transOutDisplayMessage',
-            "caption":   lang['TRANS_OUT_DISPLAY_MESSAGE']
+            "caption": lang['TRANS_OUT_DISPLAY_MESSAGE']
         },
         {
             "alignment": 'center',
             "dataField": 'gtStatusCode',
-            "caption":   lang['TOOL_STATUS']
+            "caption": lang['TOOL_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'skillLevel',
-            "caption":   lang['SKILL_LEVEL']
+            "caption": lang['SKILL_LEVEL']
         },
         {
             "alignment": 'center',
             "dataField": 'recalcCalDue',
-            "caption":   lang['RECALCULATE_CALIBRATION_DUE_DATE'],
-            "dataType":  'boolean'
+            "caption": lang['RECALCULATE_CALIBRATION_DUE_DATE'],
+            "dataType": 'boolean'
         },
         {
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'lastCalDate',
-            "caption":   lang['LAST_CAL_DATE']
+            "caption": lang['LAST_CAL_DATE']
         },
         {
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'recalcCalStatusDate',
-            "caption":   lang['RECALCULATE_CALIBRATION_STATUS_DATE']
+            "caption": lang['RECALCULATE_CALIBRATION_STATUS_DATE']
         },
         {
             "alignment": 'center',
             "dataField": 'locationCode',
-            "caption":   lang['LAST_ISSUED_TO_LOCATION_CODE']
+            "caption": lang['LAST_ISSUED_TO_LOCATION_CODE']
         },
         {
             "alignment": 'center',
-            "dataType":  'string',
+            "dataType": 'string',
             "dataField": 'locationCmnts',
-            "caption":   lang['LOCATION_COMMENTS']
+            "caption": lang['LOCATION_COMMENTS']
         },
         {
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang['PART_NUMBER']
+            "caption": lang['PART_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'partRevision',
-            "caption":   lang['PART_REVISION']
+            "caption": lang['PART_REVISION']
         },
         {
             "alignment": 'center',
             "dataField": 'partDesc',
-            "caption":   lang['PART_DESCRIPTION']
+            "caption": lang['PART_DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": '1',
-            "caption":   lang['IN_QUANTITY']
+            "caption": lang['IN_QUANTITY']
         }
         ];
         return columns;
@@ -140,17 +140,17 @@ export class OutByEmployeeService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang['TOOL_NUMBER']
+                "caption": lang['TOOL_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
-                "caption":   lang['DATE_LAST_CALIBRATED']
+                "caption": lang['DATE_LAST_CALIBRATED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
-                "caption":   lang['DATE_NEXT_CALIBRATION_DUE']
+                "caption": lang['DATE_NEXT_CALIBRATION_DUE']
             }
         ];
         return columns;

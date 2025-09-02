@@ -170,10 +170,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         }
 
         this.taskDescriptionComment = {
-            "id":            "taTask",
-            "isReadOnly":    this.isSelectedTaskViewOnly(),
-            "dataSource":    this,
-            "bindValue":     "taskDescText",
+            "id": "taTask",
+            "isReadOnly": this.isSelectedTaskViewOnly(),
+            "dataSource": this,
+            "bindValue": "taskDescText",
             "ngChangeEvent": this.updateTaskDescriptionText
         };
 
@@ -193,7 +193,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit,
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.sorting =  {
             "mode": 'none'
@@ -378,14 +378,14 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     validateAndSetLoginIdData(loginId: string, rowIndex: number, cellElement: HTMLElement, field: string): void {
         if (!isNullOrEmpty(loginId)) {
             let params: NcBaseDTO = {
-                "loginId":      loginId,
+                "loginId": loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.rskTaskPlanService.validateAssignToData(params).subscribe(data =>{
                 if (data.message) {
                     if (data.message.includes("INVALID")) {
                         let msgKey: string = field == "assignTo" ?
-                            "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
+                            "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :;
                             "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
                         this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.focusCellByTaskPlan(field, null, rowIndex, cellElement);
@@ -418,9 +418,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanForCaGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0], this);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": false,
-            "allowAdding":   false,
+            "allowAdding": false,
             "allowDeleting": false
         };
         gridConfig.selection = {
@@ -444,15 +444,15 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         let rskType: RskTypeHist = this.domain.getRskType();
         if (rskType) {
             switch (severity) {
-                case 'Acceptable':
+                case 'Acceptable':;
                     return rskType.riskEvalAcceptable;
-                case 'Tolerable':
+                case 'Tolerable':;
                     return rskType.riskEvalTolerable;
-                case 'Undesirable':
+                case 'Undesirable':;
                     return rskType.riskEvalUndesirable;
-                case 'Intolerable':
+                case 'Intolerable':;
                     return rskType.riskEvalIntolerable;
-                default:
+                default:;
                     return null;
             }
         } else {
@@ -464,15 +464,15 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         let rskType: RskTypeHist = this.domain.getRskType();
         if (rskType) {
             switch (likelihood) {
-                case 'Rare':
+                case 'Rare':;
                     return rskType.riskEvalRare;
-                case 'Improbable':
+                case 'Improbable':;
                     return rskType.riskEvalImprobable;
-                case 'Possible':
+                case 'Possible':;
                     return rskType.riskEvalPossible;
-                case 'Probable':
+                case 'Probable':;
                     return rskType.riskEvalProbable;
-                default:
+                default:;
                     return null;
             }
         } else {
@@ -589,20 +589,20 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         copiedRecord.rskTaskPlanForCaList = this.rskTaskPlanForCaList;
         Promise.all(list).then(lines => {
             let params: LinkedCaCreationParams = {
-                "parentRecord":        copiedRecord,    //Object from where you want to copy data to CA identification
-                "parentLines":         lines,           //Object(s) from where you want to copy data to CA Discrepancy
-                "propertyMap":         propertyMap,     //Map which map properties of two module
-                "currentModule":       'RSK',           //Module in which you are currently in
-                "letterFieldName":     'taskSequence',  //Filed name of letter eg: ncLetter, chLetter
-                "allowLetterSelect":   true,            //If you want to create CA using multiple letter then true, else false
-                "defaultLine":         null,            //allowLetterSelect is false than set the current line as default line
-                "caDataField":         'rsknumber',     //casn or caNumber in defaultLine/parentLines
-                "moduleFk":            this.domain.getRskType().rskTypePk,
-                "moduleRev":           this.domain.getRskType().typeRev,
-                "moduleName":          "RSK",
-                "moduleSn":            this.rskRecord.rsksn,
-                "screenName":          "rskProcessing",
-                "skipLetterSelection": true,
+                "parentRecord": copiedRecord,    //Object from where you want to copy data to CA identification,
+                "parentLines": lines,           //Object(s) from where you want to copy data to CA Discrepancy,
+                "propertyMap": propertyMap,     //Map which map properties of two module,
+                "currentModule": 'RSK',           //Module in which you are currently in,
+                "letterFieldName": 'taskSequence',  //Filed name of letter eg: ncLetter, chLetter,
+                "allowLetterSelect": true,            //If you want to create CA using multiple letter then true, else false,
+                "defaultLine": null,            //allowLetterSelect is false than set the current line as default line,
+                "caDataField": 'rsknumber',     //casn or caNumber in defaultLine/parentLines,
+                "moduleFk": this.domain.getRskType().rskTypePk,
+                "moduleRev": this.domain.getRskType().typeRev,
+                "moduleName": "RSK",
+                "moduleSn": this.rskRecord.rsksn,
+                "screenName": "rskProcessing",
+                "skipLetterSelection": true
             };
 
             if (lines.length == 1) {
@@ -626,27 +626,27 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     convertRowIntoLetter(row: RskTaskPlanDTO): Promise<any> {
         let lines: string[] = [
             `<b>${this.getVariMessage('RISK')}</b>`,
-            row.risk && row.risk.trim() ? row.risk : this.getVariMessage('NO_DATA'),
+            row.risk && row.risk.trim() ? row.risk !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('POTENTIAL_AREA_OF_IMPACT')}</b>`,
-            row.ptAreasOfImp && row.ptAreasOfImp.trim() ? row.ptAreasOfImp : this.getVariMessage('NO_DATA'),
+            row.ptAreasOfImp && row.ptAreasOfImp.trim() ? row.ptAreasOfImp !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('SEVERITY')}</b>`,
-            row.severity && row.severity.trim() ? row.severity : this.getVariMessage('NO_DATA'),
+            row.severity && row.severity.trim() ? row.severity !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('LIKELIHOOD')}</b>`,
             row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA');
     ];
         let text: string = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
-            "module":       'RSK',
+            "module": 'RSK',
             "businessUnit": row.businessUnit,
-            "memoText":     text
+            "memoText": text
         };
         return firstValueFrom(this.rskTaskPlanService.fmeSaveMemo(params)).then(data => {
             return {
-                "taskSequence":         row.taskSequence,
-                "nclineMtsn":           data.mtsn,
-                "businessUnit":         row.businessUnit,
+                "taskSequence": row.taskSequence,
+                "nclineMtsn": data.mtsn,
+                "businessUnit": row.businessUnit,
                 "defaultAttachmentGrp": 0
-            },
+            }
         });
     }
 
@@ -865,19 +865,19 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         let fieldMap: any[] = [
             {
                 "fieldName": "risk",
-                "msgKey":    "ENTER_RISK_VALUE"
+                "msgKey": "ENTER_RISK_VALUE"
             },
             {
                 "fieldName": "ptAreasOfImp",
-                "msgKey":    "ENTER_POTENTIAL_AREA_OF_IMPACT"
+                "msgKey": "ENTER_POTENTIAL_AREA_OF_IMPACT"
             },
             {
                 "fieldName": "severity",
-                "msgKey":    "ENTER_SEVERITY_VALUE"
+                "msgKey": "ENTER_SEVERITY_VALUE"
             },
             {
                 "fieldName": "likelihood",
-                "msgKey":    "ENTER_LIKELIHOOD_VALUE"
+                "msgKey": "ENTER_LIKELIHOOD_VALUE"
             }
     ];
 
@@ -918,7 +918,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     dateExtendedValidation(): Promise<boolean> {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0, i < this.rskTaskPlanGridData.length; i++) {
+        for (let i = 0; i < this.rskTaskPlanGridData.length; i++) {
             if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].dateActionDue) {
                 let dateExtended = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateExtended));
                 let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
@@ -978,11 +978,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 return this.dateExtendedValidation().then(res => {
                     if (res) {
                         let request: RskTaskPlanSaveRequestDTO = {
-                            "rsksn":              this.rskRecord.rsksn,
-                            "loginId":            this.userData.loginId,
-                            "businessUnit":       this.userData.businessUnit,
+                            "rsksn": this.rskRecord.rsksn,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
                             "recordBusinessUnit": this.rskRecord.businessUnit,
-                            "rskTaskPlans":       this.rskTaskPlanGridData,
+                            "rskTaskPlans": this.rskTaskPlanGridData
                         };
         
                         return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
@@ -1057,27 +1057,27 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         ];
 
         let taskObject: RskTaskPlanDTO = {
-            "rsksn":                 this.rskRecord.rsksn,
-            "businessUnit":          this.userData.businessUnit,
-            "riskRatio":             null,
-            "reEvalRiskRatio":       null,
-            "whoModified":           this.userData.loginId,
-            "taskSequence":          this.getLastSequence() + 1,
-            "taskComplete":          "F",
-            "existInDb":             "F",
-            "caRequired":            "F",
-            "reEvalRequired":        "F",
-            "tpsn":                  0,
-            "revision":              0,
-            "escsn":                 1,
-            "taskPlanMtsn":          null,
-            "taskPlanText":          null,
+            "rsksn": this.rskRecord.rsksn,
+            "businessUnit": this.userData.businessUnit,
+            "riskRatio": null,
+            "reEvalRiskRatio": null,
+            "whoModified": this.userData.loginId,
+            "taskSequence": this.getLastSequence() + 1,
+            "taskComplete": "F",
+            "existInDb": "F",
+            "caRequired": "F",
+            "reEvalRequired": "F",
+            "tpsn": 0,
+            "revision": 0,
+            "escsn": 1,
+            "taskPlanMtsn": null,
+            "taskPlanText": null,
             "isTaskPlanTextRevised": "F",
-            "taskPlanMtsnToDelete":  null
+            "taskPlanMtsnToDelete": null
         };
 
         nullFields.forEach(field => {
-            taskObject[field] = null,
+            taskObject[field] = null
         });
 
         if(this.rskTaskPlanGridData.length == 0 || this.selectedRskTaskPlanRowIndex < 0 || this.selectedRskTaskPlanRowIndex >= this.rskTaskPlanGridData.length) {
@@ -1129,7 +1129,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     loadRskTaskPlanGrid(): Promise<any> {
         let params: RskTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rsksn":        this.rskRecord.rsksn
+            "rsksn": this.rskRecord.rsksn
         };
         return firstValueFrom(this.rskTaskPlanService.getRskTaskPlanList(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -1268,14 +1268,14 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     getMemo(mtsn: number): void {
         let resultTextReqDto: MemoRequestDTO = {
-            "moduleType":   "RSK",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "RSK",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
             this.rskTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
-                this.taskDescText = data?.text,
+                this.taskDescText = data?.text
             });
         }
     }
@@ -1283,7 +1283,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
@@ -1291,8 +1291,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

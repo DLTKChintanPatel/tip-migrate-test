@@ -88,10 +88,10 @@ export class SerialNumberModuleComponent {
             data = {};
         }
         this.checkBoxesDefaultFalse.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'T' ? true : false,
+            data[checkBox] = data[checkBox] == 'T' ? true !: false;
         });
         this.checkBoxesDefaultTrue.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'F' ? false : true,
+            data[checkBox] = data[checkBox] == 'F' ? false !: true;
         });
         return data;
     }
@@ -99,7 +99,7 @@ export class SerialNumberModuleComponent {
     processRequestForSave(data): any {
         let checkBoxes = this.checkBoxesDefaultTrue.concat(this.checkBoxesDefaultFalse);
         checkBoxes.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == true ? 'T' : 'F',
+            data[checkBox] = data[checkBox] == true ? 'T' !: 'F';
         });
         return data;
     }

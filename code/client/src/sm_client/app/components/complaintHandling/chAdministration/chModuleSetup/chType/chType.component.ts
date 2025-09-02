@@ -28,7 +28,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService,
@@ -193,7 +193,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 "chType": this.domain.currentSelectedRecord,
                 "businessUnit": this.userData.businessUnit,
                 "memoText": this.domain.currentSelectedRecord.memoText,
-                "memoTextEdited": this.domain.memoTextEdited,
+                "memoTextEdited": this.domain.memoTextEdited
             };
             if (params.chType.chType && params.chType.chType != '') {
                 if ((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
@@ -439,7 +439,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 "useEmailForCh": 'T',
                 "notiTempltWarnUser": 'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
-                "notiTempltReassigned": 'Default CH Notification Template',
+                "notiTempltReassigned": 'Default CH Notification Template'
             }
         };
     }
@@ -522,7 +522,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 {
                     super.cleanup();
                     // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
@@ -547,10 +547,10 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                     }
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

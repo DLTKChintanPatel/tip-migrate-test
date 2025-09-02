@@ -46,8 +46,8 @@ export interface ExtdAddMaterialAllocationToGridResponseDTO extends Omit<AddMate
 })
 export class MaterialAllocationDomain implements DomainInterface {
     metarialAllocationEdited: boolean,
-    upperGridData: ExtdMaterialAllocationWorkOrderDTO[] = [],
-    lowerGridData: ExtdMaterialAllocationDTO[] = [],
+    upperGridData: ExtdMaterialAllocationWorkOrderDTO[] = [];
+    lowerGridData: ExtdMaterialAllocationDTO[] = [];
     currentUpperSelectedRecord: ExtdMaterialAllocationWorkOrderDTO = {};
     currentLowerSelectedRecord: ExtdMaterialAllocationDTO = {};
     unassignedMap: any,

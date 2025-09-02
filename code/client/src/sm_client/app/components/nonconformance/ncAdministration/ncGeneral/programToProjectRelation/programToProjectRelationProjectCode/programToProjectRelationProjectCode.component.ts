@@ -33,7 +33,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     ProjectFindFormComponent
-  ],
+  ]
     
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
@@ -114,7 +114,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -123,8 +123,8 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -139,9 +139,9 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
     loadProgramToProjectData() {
         let params : ProgramListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "queryLbu": this.domain.usingChildren
         };
         this.programToProjectRelationProjectCodeService.getProgramProjectData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programProjectData: ', data);
@@ -165,8 +165,8 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "origBusinessUnit":     this.userData.businessUnit,
-            "businessUnit":         this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gprogramProjectRelPk": 0
         };
         this.programToProjectRelationGridData.push(params);
@@ -188,9 +188,9 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     deleteRelation() {
         let params : ProgramProjectRelDeleteRequestDTO  = {
             "gprogramProjectRelPk": this.selectedRelation.gprogramProjectRelPk,
-            "programCode":          this.domain.currentSelectedRecord.programCode,
-            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":             this.domain.usingChildren,
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.usingChildren
         };
         this.programToProjectRelationProjectCodeService.deleteProgramToProjectCode(params).subscribe(data => {
             if (data.message) {
@@ -222,8 +222,8 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         let data = [];
         let param : any = {
             "gprogramProjectRelPk": this.selectedRelation.gprogramProjectRelPk,
-            "project":              this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
-            "businessUnit":         this.selectedRelation.businessUnit
+            "project": this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -255,8 +255,8 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -366,13 +366,13 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
         let params : ProgramProjectRelSaveRequestDTO = {
             "gProgramProjectRel": [],
-            "programCode":        null
+            "programCode": null
         };
 
         let exists = this.checkDuplicateFactoryCodeExists(data,params);
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.usingChildren;
             this.programToProjectRelationProjectCodeService.saveProgramToProjectCode(params).subscribe(result => {
                 if (result.message) {
@@ -397,10 +397,10 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     }
     checkDuplicateFactoryCodeExists(data: any, params: ProgramProjectRelSaveRequestDTO) {
         let exists : boolean = false;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].project) {
                 exists = false;
-                for (var j = 0, j < this.programToProjectRelationGridData.length; j++) {
+                for (var j = 0; j < this.programToProjectRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {
@@ -414,12 +414,12 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                 if (!exists) {
                     var ContractLocationRel = {
                         "gprogramProjectRelPk": data[i].gprogramProjectRelPk ? data[i].gprogramProjectRelPk : 0,
-                        "programCode":          this.domain.currentSelectedRecord.programCode,
-                        "project":              data[i].project,
-                        "whoModified":          this.userData.loginId,
-                        "dateModified":         null,
-                        "businessUnit":         this.userData.businessUnit,
-                        "origBusinessUnit":     data[i].businessUnit,
+                        "programCode": this.domain.currentSelectedRecord.programCode,
+                        "project": data[i].project,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": data[i].businessUnit
                     };
                     params.gProgramProjectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprogramProjectRelPk ? this.oldRecord.gprogramProjectRelPk : 0;

@@ -147,389 +147,389 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":         this.domain.userData,
-                "bindValue":        "partNumber",
-                "ngClickEvent":     this.openPartNumberFindForm.bind(this),
-                "helpdoc_key":      "PART_NUMBER"
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "partNumber",
+                "ngClickEvent": this.openPartNumberFindForm.bind(this),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "partRevision",
-                "elementType":    "input",
+                "id": "partRevision",
+                "elementType": "input",
                 "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "maxlength":      20,
-                "bindValue":      "partRevision",
-                "helpdoc_key":    "PART_REVISION"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "maxlength": 20,
+                "bindValue": "partRevision",
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":               "workOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":         this.domain.userData,
-                "bindValue":        "workOrder",
-                "ngClickEvent":     this.openWorkOrderFindForm.bind(this),
-                "helpdoc_key":      "WORK_ORDER"
+                "id": "workOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "workOrder",
+                "ngClickEvent": this.openWorkOrderFindForm.bind(this),
+                "helpdoc_key": "WORK_ORDER"
             },
             {
-                "id":               "operationCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "OPERATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":         this.domain.userData,
-                "bindValue":        "operationCode",
-                "ngClickEvent":     this.openOperationFind.bind(this),
-                "helpdoc_key":      "OPERATION_CODE"
+                "id": "operationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "operationCode",
+                "ngClickEvent": this.openOperationFind.bind(this),
+                "helpdoc_key": "OPERATION_CODE"
             },
             {
-                "id":               "factoryCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "FACTORY_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":         this.domain.userData,
-                "bindValue":        "factoryCode",
-                "ngClickEvent":     this.openFactoryFind.bind(this),
-                "helpdoc_key":      "FACTORY_CODE"
+                "id": "factoryCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "factoryCode",
+                "ngClickEvent": this.openFactoryFind.bind(this),
+                "helpdoc_key": "FACTORY_CODE"
             },
             {
-                "id":             "firstDate",
-                "elementType":    "date",
+                "id": "firstDate",
+                "elementType": "date",
                 "displayLabelID": "DATE_FAI",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "firstDate",
-                "max":            "9999-12-31",
-                "helpdoc_key":    "DATE_FIRST_ARTICLE"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "firstDate",
+                "max": "9999-12-31",
+                "helpdoc_key": "DATE_FIRST_ARTICLE"
             },
             {
-                "id":                "partType",
-                "elementType":       "dropdownOper",
-                "displayLabelID":    "PART_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "partType",
+                "id": "partType",
+                "elementType": "dropdownOper",
+                "displayLabelID": "PART_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "partType",
                 "dropdownselection": "partTypeChoice",
-                "helpdoc_key":       "PART_TYPE"
+                "helpdoc_key": "PART_TYPE"
             },
             {
-                "id":             "reviewDate",
-                "elementType":    "date",
+                "id": "reviewDate",
+                "elementType": "date",
                 "displayLabelID": "DATE_REVIEW",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "reviewDate",
-                "max":            "9999-12-31",
-                "helpdoc_key":    "REVIEW_DATE"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "reviewDate",
+                "max": "9999-12-31",
+                "helpdoc_key": "REVIEW_DATE"
             },
             {
-                "id":               "reviewedBy",
-                "elementType":      "mixedcasesearchableinput",
-                "displayLabelID":   "REVIEWED_BY",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":         this.domain.userData,
-                "bindValue":        "reviewedBy",
-                "ngClickEvent":     this.openLoginIdFindForm.bind(this),
-                "helpdoc_key":      "REVISED_BY_OR_REVIEWED_BY"
+                "id": "reviewedBy",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "REVIEWED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "reviewedBy",
+                "ngClickEvent": this.openLoginIdFindForm.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                "faiType",
-                "elementType":       "dropdownOper",
-                "displayLabelID":    "FAI_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "faiType",
+                "id": "faiType",
+                "elementType": "dropdownOper",
+                "displayLabelID": "FAI_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "faiType",
                 "dropdownselection": "faiTypeChoice",
-                "helpdoc_key":       "FAI_TYPE"
+                "helpdoc_key": "FAI_TYPE"
             },
             {
-                "id":                "faiComplete",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "FIRST_ARTICLE_INSPECTION_COMPLETE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "faiComplete",
-                "helpdoc_key":       "FAI_COMPLETE"
+                "id": "faiComplete",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "FIRST_ARTICLE_INSPECTION_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "faiComplete",
+                "helpdoc_key": "FAI_COMPLETE"
             },
             {
-                "id":                "hardCopy",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "HARD_COPY_PRINTOUT_ON_FILE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "hardCopy",
-                "helpdoc_key":       "HARD_COPY_ON_FILE"
+                "id": "hardCopy",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "HARD_COPY_PRINTOUT_ON_FILE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "hardCopy",
+                "helpdoc_key": "HARD_COPY_ON_FILE"
             }
         ];
 
         this.eventView = [
             {
-                "id":                "designChange",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "DESIGN_CHANGE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "designChange",
-                "helpdoc_key":       "DESIGN_CHANGE"
+                "id": "designChange",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "DESIGN_CHANGE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "designChange",
+                "helpdoc_key": "DESIGN_CHANGE"
             },
             {
-                "id":             "configEffectiveDate",
-                "elementType":    "date",
+                "id": "configEffectiveDate",
+                "elementType": "date",
                 "displayLabelID": "CONF_EFFECTIVE_DATE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "configEffectiveDate",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "configEffectiveDate"
             },
             {
-                "id":                "productionLapse",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "PRODUCTION_LAPSE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "productionLapse",
-                "helpdoc_key":       "PRODUCTION_LAPSE"
+                "id": "productionLapse",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "PRODUCTION_LAPSE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "productionLapse",
+                "helpdoc_key": "PRODUCTION_LAPSE"
             },
             {
-                "id":                "naturalManMadeEvent",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "NATURAL_MAN_MADE_EVENT",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "naturalManMadeEvent",
-                "helpdoc_key":       "NATURAL_MAN_MADE_EVENT"
+                "id": "naturalManMadeEvent",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "NATURAL_MAN_MADE_EVENT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "naturalManMadeEvent",
+                "helpdoc_key": "NATURAL_MAN_MADE_EVENT"
             },
             {
-                "id":                "toolingMaterials",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "TOOLING_MATERIALS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "toolingMaterials",
-                "helpdoc_key":       'TOOLING_MATERIALS'
+                "id": "toolingMaterials",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "TOOLING_MATERIALS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "toolingMaterials",
+                "helpdoc_key": 'TOOLING_MATERIALS'
             },
             {
-                "id":             "faiOther",
-                "elementType":    "mixedcaseinput",
+                "id": "faiOther",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "OTHER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "faiOther",
-                "max":            "255",
-                "helpdoc_key":    "OTHER"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "faiOther",
+                "max": "255",
+                "helpdoc_key": "OTHER"
             }
         ];
 
         this.mfgView = [
             {
-                "id":                "mfgSources",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "MANUFACTURING_SOURCES",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "mfgSources",
-                "helpdoc_key":       "MANUFACTURING_SOURCES"
+                "id": "mfgSources",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_SOURCES",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "mfgSources",
+                "helpdoc_key": "MANUFACTURING_SOURCES"
             },
             {
-                "id":                "mfgProcesses",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "MANUFACTURING_PROCESSES",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "mfgProcesses",
-                "helpdoc_key":       "MANUFACTURING_PROCESSES"
+                "id": "mfgProcesses",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_PROCESSES",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "mfgProcesses",
+                "helpdoc_key": "MANUFACTURING_PROCESSES"
             },
             {
-                "id":                "mfgInspMethods",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "MANUFACTURING_INSPECTION_METHODS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "mfgInspMethods",
-                "helpdoc_key":       "MANUFACTURING_INSPECTION_METHODS"
+                "id": "mfgInspMethods",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_INSPECTION_METHODS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "mfgInspMethods",
+                "helpdoc_key": "MANUFACTURING_INSPECTION_METHODS"
             },
             {
-                "id":                "mfgLocation",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "MANUFACTURING_LOCATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "mfgLocation",
-                "helpdoc_key":       "MANUFACTURING_LOCATION"
+                "id": "mfgLocation",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_LOCATION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "mfgLocation",
+                "helpdoc_key": "MANUFACTURING_LOCATION"
             }
         ];
 
         this.customerView = [
             {
-                "id":                "customerApprovalReq",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "CUSTOMER_APPROVAL_REQUIRED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "customerApprovalReq",
-                "helpdoc_key":       "CUSTOMER_APPROVAL_REQUIRED"
+                "id": "customerApprovalReq",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_APPROVAL_REQUIRED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "customerApprovalReq",
+                "helpdoc_key": "CUSTOMER_APPROVAL_REQUIRED"
             },
             {
-                "id":                "customerEngEval",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "CUSTOMER_ENGINEERING_EVALUATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "customerEngEval",
-                "helpdoc_key":       "CUSTOMER_ENGINEERING_EVALUATION"
+                "id": "customerEngEval",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_ENGINEERING_EVALUATION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "customerEngEval",
+                "helpdoc_key": "CUSTOMER_ENGINEERING_EVALUATION"
             },
             {
-                "id":                "customerOversightReq",
-                "elementType":       "uiquerycheckbox",
-                "displayLabelID":    "CUSTOMER_OVERSIGHT_REQUIRED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":         this.domain.userData,
-                "bindValue":         "customerOversightReq",
-                "helpdoc_key":       "CUSTOMER_OVERSIGHT_REQUIRED"
+                "id": "customerOversightReq",
+                "elementType": "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_OVERSIGHT_REQUIRED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "customerOversightReq",
+                "helpdoc_key": "CUSTOMER_OVERSIGHT_REQUIRED"
             }
         ];
 
         this.standardView = [
             {
-                "id":             "faiOrgCode",
-                "elementType":    "input",
+                "id": "faiOrgCode",
+                "elementType": "input",
                 "displayLabelID": "FAI_SUPPLIER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "faiOrgCode",
-                "helpdoc_key":    "FAI_SUPPLIER_CODE"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "faiOrgCode",
+                "helpdoc_key": "FAI_SUPPLIER_CODE"
             },
             {
-                "id":             "poNumber",
-                "elementType":    "input",
+                "id": "poNumber",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "poNumber",
-                "helpdoc_key":    "PO_NUMBER"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "poNumber",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "ipsn",
-                "elementType":    "input",
+                "id": "ipsn",
+                "elementType": "input",
                 "displayLabelID": "FAI_IDENTIFIER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "ipsn",
-                "helpdoc_key":    "FAI_IDENTIFIER",
-                "title":          "INSPECTION_SEQUENCE_NUMBER"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "ipsn",
+                "helpdoc_key": "FAI_IDENTIFIER",
+                "title": "INSPECTION_SEQUENCE_NUMBER"
             },
             {
-                "id":               "completedBy",
-                "elementType":      "mixedcasesearchableinput",
-                "displayLabelID":   "COMPLETED_BY",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
-                "bindValue":        "completedBy",
-                "ngClickEvent":     this.openLoginIdFindForm2.bind(this),
-                "helpdoc_key":      "COMPLETED_BY"
+                "id": "completedBy",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "COMPLETED_BY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "completedBy",
+                "ngClickEvent": this.openLoginIdFindForm2.bind(this),
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
-                "id":             "dateCompleted",
-                "elementType":    "date",
+                "id": "dateCompleted",
+                "elementType": "date",
                 "displayLabelID": "DATE_COMPLETED",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
-                "bindValue":      "dateCompleted",
-                "max":            "9999-12-31",
-                "helpdoc_key":    "DATE_COMPLETED"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.userData,
+                "bindValue": "dateCompleted",
+                "max": "9999-12-31",
+                "helpdoc_key": "DATE_COMPLETED"
             }
         ];
     }
@@ -540,36 +540,36 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     runFaiQuery () {
         let params: FaiDTO = {
-            "partNumber"            : this.domain.userData.partNumber,
-            "partRevision"          : this.domain.userData.partRevision,
-            "workOrder"             : this.domain.userData.workOrder,
-            "operationCode"         : this.domain.userData.operationCode,
-            "factoryCode"           : this.domain.userData.factoryCode,
-            "firstDate"             : dateToFrmtDateDetailed(this.domain.userData.firstDate),
-            "reviewDate"            : dateToFrmtDate(this.domain.userData.reviewDate),
-            "reviewedBy"            : this.domain.userData.reviewedBy,
-            "partType"              : this.domain.userData.partType,
-            "faiType"               : this.domain.userData.faiType,
-            "faiComplete"           : this.selectTForAny(this.domain.userData.faiComplete),
-            "hardCopy"              : this.selectTForAny(this.domain.userData.hardCopy),
-            "designChange"          : this.selectTForAny(this.domain.userData.designChange),
-            "configEffectiveDate"   : dateToFrmtDateDetailed(this.domain.userData.configEffectiveDate),
-            "productionLapse"       : this.selectTForAny(this.domain.userData.productionLapse),
-            "naturalManMadeEvent"   : this.selectTForAny(this.domain.userData.naturalManMadeEvent),
-            "toolingMaterials"      : this.selectTForAny(this.domain.userData.toolingMaterials),
-            "mfgSources"            : this.selectTForAny(this.domain.userData.mfgSources),
-            "mfgInspMethods"        : this.selectTForAny(this.domain.userData.mfgInspMethods),
-            "mfgProcesses"          : this.selectTForAny(this.domain.userData.mfgProcesses),
-            "mfgLocation"           : this.selectTForAny(this.domain.userData.mfgLocation),
-            "customerApprovalReq"   : this.selectTForAny(this.domain.userData.customerApprovalReq),
-            "customerEngEval"       : this.selectTForAny(this.domain.userData.customerEngEval),
-            "customerOversightReq"  : this.selectTForAny(this.domain.userData.customerOversightReq),
-            "faiOrgCode"            : this.domain.userData.faiOrgCode,
-            "faiOther"              : this.domain.userData.faiOther,
-            "poNumber"              : this.domain.userData.poNumber,
-            "ipsn"                  : this.domain.userData.ipsn,
-            "completedBy"           : this.domain.userData.completedBy,
-            "dateCompleted"         : dateToFrmtDate(this.domain.userData.dateCompleted)
+            "partNumber"            !: this.domain.userData.partNumber;
+            "partRevision"          !: this.domain.userData.partRevision;
+            "workOrder"             !: this.domain.userData.workOrder;
+            "operationCode"         !: this.domain.userData.operationCode;
+            "factoryCode"           !: this.domain.userData.factoryCode;
+            "firstDate"             !: dateToFrmtDateDetailed(this.domain.userData.firstDate);
+            "reviewDate"            !: dateToFrmtDate(this.domain.userData.reviewDate);
+            "reviewedBy"            !: this.domain.userData.reviewedBy;
+            "partType"              !: this.domain.userData.partType;
+            "faiType"               !: this.domain.userData.faiType;
+            "faiComplete"           !: this.selectTForAny(this.domain.userData.faiComplete);
+            "hardCopy"              !: this.selectTForAny(this.domain.userData.hardCopy);
+            "designChange"          !: this.selectTForAny(this.domain.userData.designChange);
+            "configEffectiveDate"   !: dateToFrmtDateDetailed(this.domain.userData.configEffectiveDate);
+            "productionLapse"       !: this.selectTForAny(this.domain.userData.productionLapse);
+            "naturalManMadeEvent"   !: this.selectTForAny(this.domain.userData.naturalManMadeEvent);
+            "toolingMaterials"      !: this.selectTForAny(this.domain.userData.toolingMaterials);
+            "mfgSources"            !: this.selectTForAny(this.domain.userData.mfgSources);
+            "mfgInspMethods"        !: this.selectTForAny(this.domain.userData.mfgInspMethods);
+            "mfgProcesses"          !: this.selectTForAny(this.domain.userData.mfgProcesses);
+            "mfgLocation"           !: this.selectTForAny(this.domain.userData.mfgLocation);
+            "customerApprovalReq"   !: this.selectTForAny(this.domain.userData.customerApprovalReq);
+            "customerEngEval"       !: this.selectTForAny(this.domain.userData.customerEngEval);
+            "customerOversightReq"  !: this.selectTForAny(this.domain.userData.customerOversightReq);
+            "faiOrgCode"            !: this.domain.userData.faiOrgCode;
+            "faiOther"              !: this.domain.userData.faiOther;
+            "poNumber"              !: this.domain.userData.poNumber;
+            "ipsn"                  !: this.domain.userData.ipsn;
+            "completedBy"           !: this.domain.userData.completedBy;
+            "dateCompleted"         !: dateToFrmtDate(this.domain.userData.dateCompleted);
         }
 
         // execute/store/goto list
@@ -592,7 +592,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     initQueryData () {
         this.domain.userData = {
             "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
-            "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
+            "faiTypeChoice": [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
         };
     }
 

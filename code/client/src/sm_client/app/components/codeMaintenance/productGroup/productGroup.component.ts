@@ -95,10 +95,10 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
     deleteSegment() {
         let params = {
-            "isNew":              false,
+            "isNew": false,
             "productGroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":       this.userData.businessUnit,
-            "isReactivating":     false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
         params.productGroupRecord.rstatus = "I";
 
@@ -121,10 +121,10 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":              false,
+                        "isNew": false,
                         "productGroupRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":       this.userData.businessUnit,
-                        "isReactivating":     true
+                        "businessUnit": this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.productGroupRecord.rstatus = "A";
 

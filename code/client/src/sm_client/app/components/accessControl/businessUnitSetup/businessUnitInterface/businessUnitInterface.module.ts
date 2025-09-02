@@ -33,6 +33,6 @@ import { BusinessUnitOutboundInterfaceModule } from './businessUnitOutboundInter
   }
 ]),
         BusinessUnitInterfaceComponent
-    ],
+    ]
 })
 export class BusinessUnitInterfaceModule {};

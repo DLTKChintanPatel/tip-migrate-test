@@ -51,7 +51,7 @@ export class CaClosureService {
                 "casn": data.casn,
                 "typeRev": data.typeRev,
                 "caType": data.caType,
-                "loginId": data.loginId,
+                "loginId": data.loginId
             };
             return this.angularDataService.getCaRecord(request, false).pipe(map(result => result.body));
         } else {

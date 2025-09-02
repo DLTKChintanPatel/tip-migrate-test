@@ -80,16 +80,16 @@ export class RiMasterRelationCommonController extends BaseComponentController {
         let recordCopy: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);
         this.convertDataForServer(recordCopy);
         let params: RiMasterSaveUpdateDeleteRequestDTO = {
-            "riMaster":                 recordCopy,
-            "businessUnit":             this.userData.businessUnit,
-            "isCreating":               this.domain.isNewRecord(),
-            "isUpdating":               recordCopy.riMasterPk > 0,
-            "isDeleting":               false,
-            "isReactivating":           false,
-            "manufacturerDisabled":     this.domain.manufacturerDisabled,
-            "partFamilyDisabled":       this.domain.partFamilyDisabled,
+            "riMaster": recordCopy,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating": this.domain.isNewRecord(),
+            "isUpdating": recordCopy.riMasterPk > 0,
+            "isDeleting": false,
+            "isReactivating": false,
+            "manufacturerDisabled": this.domain.manufacturerDisabled,
+            "partFamilyDisabled": this.domain.partFamilyDisabled,
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
-            "partNumberDisabled":       this.domain.partNumberDisabled
+            "partNumberDisabled": this.domain.partNumberDisabled
         };
         if (params.isCreating && !this.validateData()) {
             return;
@@ -150,7 +150,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.isNewRecord() && transitionInfo.goingToState != this.domain.newRecordNavigationState)
@@ -160,8 +160,8 @@ export class RiMasterRelationCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

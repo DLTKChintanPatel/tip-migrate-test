@@ -9,7 +9,7 @@ import { RecordLock } from './recordLock.component';
     name: 'app.codemaintenance.recordlock',
     url: '/recordlock',
     component: RecordLock,
-    abstract: true,
+    abstract: true
 };*/
 
 // Angular Router equivalent configured in routing modules

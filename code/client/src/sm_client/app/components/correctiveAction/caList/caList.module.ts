@@ -34,6 +34,6 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         CaListComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CaListModule {}

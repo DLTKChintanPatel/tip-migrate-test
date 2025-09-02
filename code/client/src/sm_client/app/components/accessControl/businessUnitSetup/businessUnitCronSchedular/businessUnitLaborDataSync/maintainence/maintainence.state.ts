@@ -8,7 +8,7 @@ import { MaintainenceComponent } from "./maintainence.component";
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync.maintainence',
     url: '/maintainence',
-    component: MaintainenceComponent,
+    component: MaintainenceComponent
 }
 
 */

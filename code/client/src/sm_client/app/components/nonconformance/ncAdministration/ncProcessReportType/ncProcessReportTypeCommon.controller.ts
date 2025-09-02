@@ -62,9 +62,9 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
 
     loadNcProcessReportTypeMemoText(memoType, mtsn) {
         let ncProcessReportTypeIntroRequestDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (ncProcessReportTypeIntroRequestDto.mtsn != null && ncProcessReportTypeIntroRequestDto.mtsn != 0) {
@@ -84,23 +84,23 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introductionMemoText":
+            case "introductionMemoText":;
                 this.domain.record.introductionEdited = false;
                 this.domain.record.introductionMemoText = memoText;
                 break;
-            case "headerText":
+            case "headerText":;
                 this.domain.record.headerEdited = false;
                 this.domain.record.reportMemoText = memoText;
                 break;
-            case "closingMemoText":
+            case "closingMemoText":;
                 this.domain.record.closingEdited = false;
                 this.domain.record.closingMemoText = memoText;
                 break;
-            case "footerText":
+            case "footerText":;
                 this.domain.record.footerEdited = false;
                 this.domain.record.reportFooterMemoText = memoText;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -112,7 +112,7 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
@@ -121,8 +121,8 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

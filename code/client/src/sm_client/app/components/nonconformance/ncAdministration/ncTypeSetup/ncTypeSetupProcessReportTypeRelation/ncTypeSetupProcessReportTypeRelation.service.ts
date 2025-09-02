@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTypeSetupProcessReportTypeRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -31,11 +31,11 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupProcessReportTypeRelationGrid1',
-                "alignment":    'center',
-                "dataField":    'ncRptType',
+				"id": 'ncTypeSetupProcessReportTypeRelationGrid1',
+                "alignment": 'center',
+                "dataField": 'ncRptType',
                 "allowEditing": true,
-                "caption":      lang.REPORT_SETUP_TYPE,
+                "caption": lang.REPORT_SETUP_TYPE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -43,153 +43,153 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'ncRptType',
+                    "valueExpr": 'ncRptType',
                     "displayExpr": 'ncRptType'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncRptIntExt',
+                "alignment": 'center',
+                "dataField": 'ncRptIntExt',
                 "allowEditing": false,
-                "caption":      lang.NC_RPT_INT_EXT,
-                "cssClass":     'readonly'
+                "caption": lang.NC_RPT_INT_EXT,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportNew',
-                "allowEditing":       false,
-                "caption":            lang.APPLY_TO_NEW,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportNew',
+                "allowEditing": false,
+                "caption": lang.APPLY_TO_NEW,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportNew == "T" || data.allowReportNew == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportSpr',
-                "caption":            lang.APPLY_TO_SPR,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportSpr',
+                "caption": lang.APPLY_TO_SPR,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportSpr == "T" || data.allowReportSpr == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportWpd',
-                "caption":            lang.APPLY_TO_WPD,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportWpd',
+                "caption": lang.APPLY_TO_WPD,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportWpd == "T" || data.allowReportWpd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportWca',
-                "caption":            lang.APPLY_TO_WCA,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportWca',
+                "caption": lang.APPLY_TO_WCA,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportWca == "T" || data.allowReportWca == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportWd',
-                "caption":            lang.APPLY_TO_WD,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportWd',
+                "caption": lang.APPLY_TO_WD,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportWd == "T" || data.allowReportWd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportWa',
-                "caption":            lang.APPLY_TO_WA,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportWa',
+                "caption": lang.APPLY_TO_WA,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportWa == "T" || data.allowReportWa == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportWcl',
-                "caption":            lang.APPLY_TO_WCL,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportWcl',
+                "caption": lang.APPLY_TO_WCL,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportWcl == "T" || data.allowReportWcl == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportCls',
-                "caption":            lang.APPLY_TO_CLS,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportCls',
+                "caption": lang.APPLY_TO_CLS,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportCls == "T" || data.allowReportCls == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowReportVd',
-                "caption":            lang.APPLY_TO_VD,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowReportVd',
+                "caption": lang.APPLY_TO_VD,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.allowReportVd == "T" || data.allowReportVd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang.DATE_MODIFIED,
-                "dataType":     "date",
-                "cssClass":     'readonly'
+                "caption": lang.DATE_MODIFIED,
+                "dataType": "date",
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly'
+                "caption": lang.WHO_MODIFIED,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

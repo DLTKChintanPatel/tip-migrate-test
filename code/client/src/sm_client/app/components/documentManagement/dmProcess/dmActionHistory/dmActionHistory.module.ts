@@ -31,6 +31,6 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         DmActionHistory
     ],
     exports: [
-        ],
+        ]
 })
 export class DmActionHistoryModule {}

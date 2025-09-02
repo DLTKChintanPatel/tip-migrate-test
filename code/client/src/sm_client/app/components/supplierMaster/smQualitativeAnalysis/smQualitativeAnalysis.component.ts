@@ -32,7 +32,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -183,26 +183,26 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0,
-            "moduleType":          "SR",
+            "isViewOnly": this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0,
+            "moduleType": "SR",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.auditAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SR",
+            "isViewOnly": true,
+            "moduleType": "SR",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         super.setupAttachBars(this.commentAttachSettings);
         super.setupAttachBars(this.auditAttachmentSettings);
@@ -220,10 +220,10 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             this.siteCode = this.userData.businessUnitObj.defaultSiteCode;
         }
         let params: SrQICRanksRequestDTO = {
-            "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.siteCode,
-            "businessUnit":             this.domain.supplierBusinessUnit,
-            "srCategory":               this.domain.getCurrentSupplier().srCategory,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode": this.siteCode,
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "srCategory": this.domain.getCurrentSupplier().srCategory,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         this.smQAService.getQualitativeAnalysisData(params).subscribe(data => {
@@ -267,7 +267,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.isGridEditable.bind(this);
         };
         let superOnContentReady: any = gridConfig.onContentReady;
@@ -368,10 +368,10 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
             let params: SrQICRanksSaveRequestDTO = {
                 "srQicRanksList": this.smQAGridData,
-                "businessUnit":   this.userData.businessUnit,
-                "srCategory":     this.domain.getCurrentSupplier().srCategory,
+                "businessUnit": this.userData.businessUnit,
+                "srCategory": this.domain.getCurrentSupplier().srCategory,
                 "supplierNumber": this.domain.currentSupplierNumber,
-                "siteCode":       this.siteCode
+                "siteCode": this.siteCode
             };
 
             this.smQAService.saveSmQICRanks(params).subscribe(data => {
@@ -491,9 +491,9 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    moduleType: this.commentAttachment.settings.moduleType,
+                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    ...additionalDmWhereUsedData
                 });
             }
         }
@@ -503,7 +503,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.dataEdited || this.recordEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -520,8 +520,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

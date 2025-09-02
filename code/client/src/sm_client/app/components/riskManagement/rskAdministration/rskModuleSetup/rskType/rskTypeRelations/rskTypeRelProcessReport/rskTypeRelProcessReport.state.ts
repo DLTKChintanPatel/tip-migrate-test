@@ -8,7 +8,7 @@ import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 
   name: "app.rsktype.rsktyperelations.rsktyperelprocessreport",
   url: "/rsktyperelprocessreport",
-  component: RskTypeRelProcessReport,
+  component: RskTypeRelProcessReport
 };*/
 
 // Angular Router equivalent configured in routing modules

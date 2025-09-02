@@ -203,14 +203,14 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     initAttachmentBars(): void {
         this.commentAttachSettings = {
             "isViewOnly":          this.readOnlyDmDocument() || this.domain.selectedListRow.dmStatus === 'VD',
-            "moduleType":          "DM",
+            "moduleType": "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         super.setupAttachBars(this.commentAttachSettings);
         this.domain.allAttachmentBarComponents = [ this.dmReleaseAttachmentComponent ];
@@ -221,9 +221,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.commentAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpRel ? this.domain.dmData.dmRecord.attachGrpRel : dmType.attachGrpRel;
             if (dmType && dmType.relMtsn > 0) {
                 let memoRequestDto: MemoRequestDTO = {
-                    "moduleType":   "DM",
-                    "rStatus":      "A",
-                    "mtsn":         dmType.relMtsn,
+                    "moduleType": "DM",
+                    "rStatus": "A",
+                    "mtsn": dmType.relMtsn,
                     "businessUnit": dmType.businessUnit
                 };
                 if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -280,9 +280,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     process(): void {
         let params: DmDocumentRequestDTO = {
-            'dmsn':         this.domain.dmData.dmRecord.dmsn,
-            'businessUnit': this.domain.dmData.dmRecord.businessUnit,
-            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
+            'dmsn'!: this.domain.dmData.dmRecord.dmsn;
+            'businessUnit'!: this.domain.dmData.dmRecord.businessUnit;
+            'dmStatus'!: this.domain.dmData.dmRecord.dmStatus;
         };
         this.dmReleaseService.documentProcessToNextStatus(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -327,11 +327,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-			pageSize: 10,
+			pageSize: 10
 		}
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.readOnlyDmDocument() && isEditable,
+            "mode": 'cell',
+            "allowUpdating": !this.readOnlyDmDocument() && isEditable
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -511,15 +511,15 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     addNotification(): void {
         let params: DmNotifications = {
                 "dmNotificationsPk": 0,
-                "dmsn":              this.domain.dmData.dmRecord.dmsn,
-                "approvalGroup":     null,
-                "businessUnit":      this.userData.businessUnit,
-                "revision":          1,
-                "lastEscLoginid":    '',
-                "docRev":            this.domain.dmData.dmRecord.docRev,
-                "Status":            '',
-                "isVerified":        'F',
-                "docReviewDate":     null
+                "dmsn": this.domain.dmData.dmRecord.dmsn,
+                "approvalGroup": null,
+                "businessUnit": this.userData.businessUnit,
+                "revision": 1,
+                "lastEscLoginid": '',
+                "docRev": this.domain.dmData.dmRecord.docRev,
+                "Status": '',
+                "isVerified": 'F',
+                "docReviewDate": null
             };
         this.dmReleaseGridData.push(params);
         this.notificationSelectedIndex = this.dmReleaseGridData.length - 1;
@@ -533,9 +533,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         let notificationList: DmNotifications[] = [];
         notificationList.push(this.notificationSelectedData);
         let params: DmNotificationsRequestDTO = {
-            "dmsn":                this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":        this.userData.businessUnit,
-            "dmNotificationsList": notificationList,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
+            "dmNotificationsList": notificationList
         };
         this.dmReleaseService.saveOrUpdateDmNotifications(params).subscribe(data => {
             if (data.message) {
@@ -558,10 +558,10 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         let notificationList: DmNotifications[] = [];
         notificationList.push(this.notificationSelectedData);
         let params: DmNotificationsRequestDTO = {
-            "dmsn":                this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":        this.userData.businessUnit,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit,
             "dmNotificationsList": notificationList,
-            "isDelete":            true
+            "isDelete": true
         };
         this.dmReleaseService.saveOrUpdateDmNotifications(params).subscribe(data => {
             if (data.message) {
@@ -693,7 +693,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 if (eventType) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
@@ -722,7 +722,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 this.unlockDocument(true);
                 break;

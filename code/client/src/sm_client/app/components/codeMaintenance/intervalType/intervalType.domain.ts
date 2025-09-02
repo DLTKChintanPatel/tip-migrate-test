@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IntervalTypeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIntervalResponseDTO, IntervalTypeDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
     currentSelectedRecord: GtIntervalResponseDTO,
     originalGridData: (GtIntervalResponseDTO) [],
     newRecord: boolean,
-    queryData: IntervalTypeQuery; //Add properties, or create a separate type for queryData
+    queryData: IntervalTypeQuery; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -162,7 +162,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
         };
     }
 

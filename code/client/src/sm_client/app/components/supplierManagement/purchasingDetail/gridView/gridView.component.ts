@@ -38,7 +38,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     vari: any[],
     purchasingDetailService: PurchasingDetailService,
     fromName: string,
-    selectMode : 'single' | 'multiple' | 'none',
+    selectMode !: 'single' | 'multiple' | 'none';
     routeCode: string,
     inspectionRequired: any,
     gridContainer: string,
@@ -124,7 +124,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.purchasingDetailService.poLineList.slice(),
+            "store": this.purchasingDetailService.poLineList.slice(),
             "paginate": false
         });
     }
@@ -139,7 +139,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             "mode": "virtual"
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.selection.mode = this.selectMode;
@@ -260,18 +260,18 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             var dataGrid = this.dataGrid.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
-                for (var dataIndex = 0, dataIndex < keys.length; dataIndex++) {
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                     var massUpdateRecord =
                     {
-                        "poNumber":         keys[dataIndex].poNumber,
-                        "poLine":           keys[dataIndex].poLine,
-                        "releaseNumber":    keys[dataIndex].releaseNumber,
-                        "businessUnit":     keys[dataIndex].businessUnit,
-                        "routeCode":        keys[dataIndex].routeCode,
-                        "inspRequired":     keys[dataIndex].inspRequired,
-                        "poLineStatus":     keys[dataIndex].poLineStatus,
+                        "poNumber": keys[dataIndex].poNumber,
+                        "poLine": keys[dataIndex].poLine,
+                        "releaseNumber": keys[dataIndex].releaseNumber,
+                        "businessUnit": keys[dataIndex].businessUnit,
+                        "routeCode": keys[dataIndex].routeCode,
+                        "inspRequired": keys[dataIndex].inspRequired,
+                        "poLineStatus": keys[dataIndex].poLineStatus,
                         "hostOrganization": keys[dataIndex].hostOrganization,
-                        "revision":         keys[dataIndex].revision
+                        "revision": keys[dataIndex].revision
                     };
                     this.massUpdateRecords.push(massUpdateRecord);
                 }
@@ -288,14 +288,14 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 var params =
                 {
                     "purchasingDetailRecords": this.massUpdateRecords,
-                    "businessUnit":            this.userData.businessUnit,
-                    "masterBusinessUnit":      this.userData.masterBusinessUnit,
+                    "businessUnit": this.userData.businessUnit,
+                    "masterBusinessUnit": this.userData.masterBusinessUnit,
                     "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                    "newRouteCode":            this.routeCode,
-                    "newPlanningStatus":       this.planningStatus, 
-                    "newInspRequired":         inspectionRequiredString,
-                    "loginId":                 this.userData.loginId,
-                    "queryBuilderRequest":     queryBuilderParams
+                    "newRouteCode": this.routeCode,
+                    "newPlanningStatus": this.planningStatus,
+                    "newInspRequired": inspectionRequiredString,
+                    "loginId": this.userData.loginId,
+                    "queryBuilderRequest": queryBuilderParams
                 };
                 this.purchasingDetailService.processMassUpdate(params).subscribe(data => {
                     dataGrid.refresh();

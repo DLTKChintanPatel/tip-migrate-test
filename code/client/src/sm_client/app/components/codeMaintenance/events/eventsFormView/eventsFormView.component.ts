@@ -124,26 +124,26 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
     createRecord () : void {
         this.record = {
-            "eventType":                 null,
-            "description":               null,
-            "RStatus":                   'A',
-            "businessUnit":              this.userData.businessUnit,
-            "cascadeEvent":              'F',
-            "incrIntervalItems":         'F',
-            "incrIntItemHours":          'F',
-            "incrIntItemUse":            'F',
-            "resetIntervalItems":        'F',
-            "resetIntItemHours":         'F',
-            "resetIntItemUse":           'F',
-            "incrUseSegAdvInterval":     'F',
-            "incrUseSegResetInterval":   'F',
-            "incrHoursSegAdvInterval":   'F',
+            "eventType": null,
+            "description": null,
+            "RStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "cascadeEvent": 'F',
+            "incrIntervalItems": 'F',
+            "incrIntItemHours": 'F',
+            "incrIntItemUse": 'F',
+            "resetIntervalItems": 'F',
+            "resetIntItemHours": 'F',
+            "resetIntItemUse": 'F',
+            "incrUseSegAdvInterval": 'F',
+            "incrUseSegResetInterval": 'F',
+            "incrHoursSegAdvInterval": 'F',
             "incrHoursSegResetInterval": 'F',
-            "uiConfigWidth":             null,
-            "uiConfigHeight":            null,
-            "whoModified":               null,
-            "dateModified":              null,
-            "revision":                  0
+            "uiConfigWidth": null,
+            "uiConfigHeight": null,
+            "whoModified": null,
+            "dateModified": null,
+            "revision": 0
         };
     }
 
@@ -169,7 +169,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
     auditTrail () : void {
         let params : EventListRequestDTO = {
-            "eventType":    this.record.eventType,
+            "eventType": this.record.eventType,
             "businessUnit": this.record.businessUnit
         };
         this.eventsFormViewService.getEventAudit(params).subscribe(data => {
@@ -215,7 +215,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -224,8 +224,8 @@ export class EventsFormViewComponent extends EventsCommonController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

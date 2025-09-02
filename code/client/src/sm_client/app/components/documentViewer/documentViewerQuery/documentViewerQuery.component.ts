@@ -77,7 +77,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     LanguageOptionsComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent
-  ],
+  ]
     
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -87,7 +87,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     domain: DocumentViewerDomain,
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService,
-    currentSelectedBusinessUnits: any[] = [],
+    currentSelectedBusinessUnits: any[] = [];
     dmViewerBusinessUnitListGridContainer: string,
     partNumberMRUValues: string[],
     dmNumberMRUValues: string[],
@@ -378,16 +378,16 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent): void {
         switch (this.idSwitch) {
-            case 'author':
+            case 'author':;
                 this.domain.queryData.author = rowData[0].loginId;
                 break;
-            case 'owner':
+            case 'owner':;
                 this.domain.queryData.owner = rowData[0].loginId;
                 break;
-            case 'assignedTo':
+            case 'assignedTo':;
                 this.domain.queryData.assignedTo = rowData[0].loginId;
                 break;
-            default:
+            default:;
         }
     }
 
@@ -415,7 +415,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     getPwadmin(): void {
         if (this.userData) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -464,45 +464,45 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         dateReleasedFrom = dateToFrmtDateDetailedWithoutAmPm(dateReleasedFrom);
         docReviewDateFrom = dateToFrmtDateDetailedWithoutAmPm(docReviewDateFrom);
         return {
-            "loginId":             this.userData ? this.userData.loginId : null,
-            "businessUnit":        this.userData ? this.userData.businessUnit : null,
-            "dmsn":                this.domain.queryData.dmDocumentNumber ? this.domain.queryData.dmDocumentNumber : null,
-            "documentIdentifier":  this.domain.queryData.identifier ? this.domain.queryData.identifier : null,
-            "docTitle":            this.domain.queryData.title ? this.domain.queryData.title : null,
-            "dmReferenceDoc":      this.domain.queryData.referenceDocument ? this.domain.queryData.referenceDocument : null,
-            "dmTypeCode":          this.domain.queryData.dmType,
-            "dmCategory":          this.domain.queryData.dmCategoryCode ? this.domain.queryData.dmCategoryCode : null,
-            "deptNumber":          this.domain.queryData.departmentNumber ? this.domain.queryData.departmentNumber : null,
-            "customerNumber":      this.domain.queryData.customer ? this.domain.queryData.customer : null,
-            "docAuthor":           this.domain.queryData.author ? this.domain.queryData.author : null,
-            "owner":               this.domain.queryData.owner ? this.domain.queryData.owner : null,
-            "dateCreateTo":        dateCreateTo || null,
-            "dateCreateFrom":      dateCreateFrom || null,
-            "dateReleasedTo":      dateReleasedTo || null,
-            "dateReleasedFrom":    dateReleasedFrom || null,
-            "docReviewDateTo":     docReviewDateTo || null,
-            "docReviewDateFrom":   docReviewDateFrom || null,
-            "factoryCode":         this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode : null,
-            "location":            this.domain.queryData.locationCode ? this.domain.queryData.locationCode : null,
-            "programCode":         this.domain.queryData.programCode ? this.domain.queryData.programCode : null,
-            "keyword":             this.domain.queryData.keyword ? this.domain.queryData.keyword : null,
-            "contract":            this.domain.queryData.contract ? this.domain.queryData.contract : null,
-            "project":             this.domain.queryData.project ? this.domain.queryData.project : null,
-            "priorityRating":      this.domain.queryData.priorityRating ? this.domain.queryData.priorityRating : null,
-            "isDocSuperseded":     this.domain.queryData.docSuperseded == true ? 'T' : 'F',
-            "isObsoleteDocument":  this.domain.queryData.showObsoleteDoc == true ? 'T' : 'F',
-            "isFillInTemplate":    this.domain.queryData.docUsedAsTemplates == true ? 'T' : (this.domain.queryData.docUsedAsTemplates == false ? 'F' : this.domain.queryData.docUsedAsTemplates),
-            "partNumber":          this.domain.queryData.partNumber ? this.domain.queryData.partNumber : null,
-            "supplier":            this.domain.queryData.supplier ? this.domain.queryData.supplier : null,
-            "siteCode":            this.domain.queryData.siteCode ? this.domain.queryData.siteCode : null,
+            "loginId": this.userData ? this.userData.loginId : null,
+            "businessUnit": this.userData ? this.userData.businessUnit : null,
+            "dmsn": this.domain.queryData.dmDocumentNumber ? this.domain.queryData.dmDocumentNumber : null,
+            "documentIdentifier": this.domain.queryData.identifier ? this.domain.queryData.identifier : null,
+            "docTitle": this.domain.queryData.title ? this.domain.queryData.title : null,
+            "dmReferenceDoc": this.domain.queryData.referenceDocument ? this.domain.queryData.referenceDocument : null,
+            "dmTypeCode": this.domain.queryData.dmType,
+            "dmCategory": this.domain.queryData.dmCategoryCode ? this.domain.queryData.dmCategoryCode : null,
+            "deptNumber": this.domain.queryData.departmentNumber ? this.domain.queryData.departmentNumber : null,
+            "customerNumber": this.domain.queryData.customer ? this.domain.queryData.customer : null,
+            "docAuthor": this.domain.queryData.author ? this.domain.queryData.author : null,
+            "owner": this.domain.queryData.owner ? this.domain.queryData.owner : null,
+            "dateCreateTo": dateCreateTo || null,
+            "dateCreateFrom": dateCreateFrom || null,
+            "dateReleasedTo": dateReleasedTo || null,
+            "dateReleasedFrom": dateReleasedFrom || null,
+            "docReviewDateTo": docReviewDateTo || null,
+            "docReviewDateFrom": docReviewDateFrom || null,
+            "factoryCode": this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode : null,
+            "location": this.domain.queryData.locationCode ? this.domain.queryData.locationCode : null,
+            "programCode": this.domain.queryData.programCode ? this.domain.queryData.programCode : null,
+            "keyword": this.domain.queryData.keyword ? this.domain.queryData.keyword : null,
+            "contract": this.domain.queryData.contract ? this.domain.queryData.contract : null,
+            "project": this.domain.queryData.project ? this.domain.queryData.project : null,
+            "priorityRating": this.domain.queryData.priorityRating ? this.domain.queryData.priorityRating : null,
+            "isDocSuperseded":     this.domain.queryData.docSuperseded == true ? 'T' !: 'F';
+            "isObsoleteDocument":  this.domain.queryData.showObsoleteDoc == true ? 'T' !: 'F';
+            "isFillInTemplate":    this.domain.queryData.docUsedAsTemplates == true ? 'T' : (this.domain.queryData.docUsedAsTemplates == false ? 'F' !: this.domain.queryData.docUsedAsTemplates);
+            "partNumber": this.domain.queryData.partNumber ? this.domain.queryData.partNumber : null,
+            "supplier": this.domain.queryData.supplier ? this.domain.queryData.supplier : null,
+            "siteCode": this.domain.queryData.siteCode ? this.domain.queryData.siteCode : null,
             // "showWhereUsed":       this.domain.queryData.showWhereUsed == true ? 'T' : 'F', // Commented as could not find usage in server side
-            "isParentDocument":    this.domain.queryData.parentDoc == true ? 'T' : (this.domain.queryData.parentDoc == false ? 'F' : this.domain.queryData.parentDoc),
-            "isOwnedByParent":     this.domain.queryData.isOwnedByparent == true ? 'T' : (this.domain.queryData.isOwnedByparent == false ? 'F' : this.domain.queryData.isOwnedByparent),
-            "assignedTo":          this.domain.queryData.assignedTo ? this.domain.queryData.assignedTo : null,
-            "authenticated":       !!this.userData,
-            "businessUnits":       this.currentSelectedBusinessUnits,
+            "isParentDocument":    this.domain.queryData.parentDoc == true ? 'T' : (this.domain.queryData.parentDoc == false ? 'F' !: this.domain.queryData.parentDoc);
+            "isOwnedByParent":     this.domain.queryData.isOwnedByparent == true ? 'T' : (this.domain.queryData.isOwnedByparent == false ? 'F' !: this.domain.queryData.isOwnedByparent);
+            "assignedTo": this.domain.queryData.assignedTo ? this.domain.queryData.assignedTo : null,
+            "authenticated": !!this.userData,
+            "businessUnits": this.currentSelectedBusinessUnits,
             "supplierSiteCodeMap": this.userData ? this.userData.supplierSiteCodeMap : null,
-            "fromDmViewer":        true
+            "fromDmViewer": true
         };
     }
 
@@ -580,7 +580,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.dmTypes = lodash.map(data.dmTypeList, (row) => {
                         return {
                             "id": {
-                                "code":         row.dmTypeCode,
+                                "code": row.dmTypeCode,
                                 "businessUnit": row.businessUnit
                             },
                             "name": row.dmTypeCode + " - " + row.businessUnit
@@ -604,7 +604,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 "rStatus": "A",
                 "businessUnit": "",
                 "includeChild": false,
-                "fromDmViewer" : true
+                "fromDmViewer" !: true;
             };
             this.documentViewerQueryService.getDepartmentNumberList(params).subscribe(data => {
                 if(data.message){
@@ -616,7 +616,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     if(this.domain.departmentNumbers){
                         this.domain.departmentNumbersBu = lodash.map(this.domain.departmentNumbers, (row) => {
                             return {
-                                "deptNumber" : row.deptNumber,
+                                "deptNumber" !: row.deptNumber;
                                 "name": row.deptNumber + " - " + row.businessUnit
                             };
                         });

@@ -62,11 +62,11 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
         this.active = true;
         this.queryData = {};
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.recordEdited = false;
@@ -78,7 +78,7 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

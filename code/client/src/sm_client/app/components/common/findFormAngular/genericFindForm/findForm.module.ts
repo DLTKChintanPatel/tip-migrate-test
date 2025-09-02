@@ -13,7 +13,7 @@ import { FindFormButtonRowModule } from './findFormButtonRow/findFormButtonRow.m
     ],
     exports: [
         FindFormComponent
-    ],
+    ]
 })
 class FindFormModule { }
 

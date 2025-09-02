@@ -21,7 +21,7 @@ import { ContractToProgramRelationService } from '../contractToProgramRelation.s
 	selector: 'contract-to-program-relation-list',
 	templateUrl: './contractToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

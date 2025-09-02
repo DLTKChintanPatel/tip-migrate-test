@@ -73,7 +73,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     inspectorRemarks: string,
     initialInspectorRemarks: string,
     inspectorRemarksAttachSettings: TipAttachmentSettings,
-    standardTextAttachSettings:TipAttachmentSettings,
+    standardTextAttachSettings: TipAttachmentSettings,
     ncAttachSettings: TipAttachmentSettings,
     defectCodes: GDefectCodes[],
     operationStatus: GOperationStatus[],
@@ -85,7 +85,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     siConfigData: RiSetup,
     sourceResultsGridConfig: TipGridConfig<any>,
     gridLayout: any,
-    siCriteriaDTO: any[];  //SourceInspectionCriteriaDTO
+    siCriteriaDTO: any[];  //SourceInspectionCriteriaDTO;
     entryStateParameters: any,
     data: any,
     changedRow: any = {};
@@ -114,7 +114,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     StopNav: boolean,
     serialList: SiSerialDTO[],
     serialDisplayList: {serialNum: string}[];
-    siCritGridData: SourceInspectionCriteriaDTO[] = [],
+    siCritGridData: SourceInspectionCriteriaDTO[] = [];
     originalSiCritGridData: SourceInspectionCriteriaDTO [],
     inpsectionImage: string,
     isRecordToolsHidden: boolean,
@@ -283,133 +283,133 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.validations = {
             "resultRemarks": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "inspectorRemarks": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             }
         };
     }
 
     setZoomElement(): void {
         this.remElement = {
-            "id":            "taremark",
-            "isReadOnly":    this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
-            "dataSource":    this,
-            "bindValue":     "resultRemarks",
+            "id": "taremark",
+            "isReadOnly": this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
+            "dataSource": this,
+            "bindValue": "resultRemarks",
             "ngChangeEvent": this.resultsRemarksChanged.bind(this);
         };
 
         this.instElement = {
-            "id":         "tainstruct",
+            "id": "tainstruct",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue":  "instructions"
+            "bindValue": "instructions"
         };
 
         this.inspRemElement = {
-            "id":            "tainspremark",
-            "isReadOnly":    this.recordIsViewOnly,
-            "dataSource":    this,
-            "bindValue":     "inspectorRemarks",
+            "id": "tainspremark",
+            "isReadOnly": this.recordIsViewOnly,
+            "dataSource": this,
+            "bindValue": "inspectorRemarks",
             "ngChangeEvent":  this.inspectorRemarksChanged.bind(this);
         };
     }
 
     initAttachmentSettings(): void {
         this.instructionAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         
         this.resultAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         
         this.inspectorRemarksAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         
         this.standardTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         
         this.ncAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
     getSaveRequestDTO() {
         return {
-            "risn":                                0,
-            "businessUnit":                        "",
-            "isCompleting":                        false,
-            "isSaving":                            false,
-            "isCriteriaRowSaving":                 false,
-            "inspStatus":                          "S",
-            "qtyAccepted":                         0,
-            "qtyRejected":                         0,
-            "whoModified":                         "",
-            "dateModified":                        null,
-            "hostOrderNumber":                     0,
-            "riCrit":                              [],
-            "serialNumbers":                       [],
-            "inspBy":                              "",
-            "supplier":                            "",
-            "isInspectorRemarksRevised":           "F",
-            "inspectorRemarks":                    "",
+            "risn": 0,
+            "businessUnit": "",
+            "isCompleting": false,
+            "isSaving": false,
+            "isCriteriaRowSaving": false,
+            "inspStatus": "S",
+            "qtyAccepted": 0,
+            "qtyRejected": 0,
+            "whoModified": "",
+            "dateModified": null,
+            "hostOrderNumber": 0,
+            "riCrit": [],
+            "serialNumbers": [],
+            "inspBy": "",
+            "supplier": "",
+            "isInspectorRemarksRevised": "F",
+            "inspectorRemarks": "",
             "isInspectorRemarksAttachmentRevised": "F",
-            "inspectorRemarksAttachmentGrp":       0
+            "inspectorRemarksAttachmentGrp": 0
         }
     }
 
     unlockInspection(isCleanup: boolean): void {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "whoModified":  this.userData.loginId,
-            "risn":         this.siResultsData.risn
+            "whoModified": this.userData.loginId,
+            "risn": this.siResultsData.risn
         };
         // TODO: Fix hlog usage - $log.info('params: ' + params);
         this.sourceResultsService.unlockSourceInspection(params, isCleanup).subscribe();
@@ -418,8 +418,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     lockInspection(): void {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "whoModified":  this.userData.loginId,
-            "risn":         this.siResultsData.risn
+            "whoModified": this.userData.loginId,
+            "risn": this.siResultsData.risn
         };
 
         if (!this.readOnly) {
@@ -456,7 +456,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
         });
         critList.forEach(row => {
-            row.resultAttachmentGrp = attachmentGrp,
+            row.resultAttachmentGrp = attachmentGrp
         });
         // }
     }
@@ -484,7 +484,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
         });
         critList.forEach(row => {
-            row.ncDiscrepancyAttachmentGrp = attachmentGrp,
+            row.ncDiscrepancyAttachmentGrp = attachmentGrp
         });
         // }
     }
@@ -587,7 +587,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //$("#gridContainer").dxDataGrid('instance').clearFilter();
         dataGrid.clearFilter();
         this.siCriteriaDTO.forEach(row => {
-            row.failed = false,
+            row.failed = false
         });
 
         // -	check that all criteria have been given a attribute or measurement
@@ -937,7 +937,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 //if the serial number doesn't have a rincsn then the criteria can be used for nc generation.
                 let riNcsn = 0;
                 let found = false;
-                for (let i = 0, i < this.serialList.length && !found; i++) {
+                for (let i = 0; i < this.serialList.length && !found; i++) {
                     if (this.serialList[i].serialNum === c.serialNumber) {
                         riNcsn = this.serialList[i].riNcsn;
                         found = true;
@@ -1109,7 +1109,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             //get a unique list of criteria, from the first criteria to previous of selected. Can't count each measurement row.
             let critList = [];
             let prevCrit = {};
-            for (let i = 0, i < currCritRow; i++) {
+            for (let i = 0; i < currCritRow; i++) {
                 var crit = { "critCode": this.siCriteriaDTO[i].critCode, "critSN": this.siCriteriaDTO[i].critSN, "critType": this.siCriteriaDTO[i].critType };
                 var diff = !lodash.isEqual(crit, prevCrit);
                 if (diff && rowData.critCode != crit.critCode) { // Don't include the selected criteria.
@@ -1252,7 +1252,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
             });
             critList.forEach(e => {
-                e.result = this.resultRemarks,
+                e.result = this.resultRemarks
             });
         }
     }
@@ -1612,7 +1612,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 if (row.piece != currentPiece) { //If we are on a new piece  or the last one.
                     //             //Get all measurements for this piece
                     let pieceCritList = critList.filter(c => {
-                        return c.piece === row.piece,
+                        return c.piece === row.piece
                     });
                     //             //are all the measurements recorded for this piece?
                     const allMeasurementsTaken = pieceCritList.every(r => {
@@ -1768,7 +1768,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
             if (!lodash.isUndefined(e.newData.defectCode)) {
                 critList.forEach(row => {
-                    row.defectCode = e.newData.defectCode,
+                    row.defectCode = e.newData.defectCode
                 });
             }
         }
@@ -2080,7 +2080,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             if (rowData.skillLevel) {
                 if (rowData.skillLevel != "") {
                     var hasSkill = this.employeeSkills.some(skill => {
-                        return skill.skillLevel === rowData.skillLevel,
+                        return skill.skillLevel === rowData.skillLevel
                     });
                     if (!hasSkill) {
                         this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
@@ -2213,7 +2213,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     ((e.data.measurementType === 'A' && e.data.attribute) || (e.data.measurementType === 'V' && lodash.isNumber(e.data.measure))) && (e.data.measureFailQty > 0)) {
                     let found = false;
                     let tooltip = "";
-                    for (let i = 0, i < (e.column.lookup.dataSource as any).length && !found; i++) {
+                    for (let i = 0; i < (e.column.lookup.dataSource as any).length && !found; i++) {
                         found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
                         if (found) {
                             tooltip = e.column.lookup.dataSource[i].defLongDesc;
@@ -2625,7 +2625,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 "risn":           this.siResultsData.risn,
                 "supplierNumber": this.siResultsData.supplier,
                 "newSiWhoResp":   record.newWhoResp,
-                "businessUnit":   this.siResultsData.businessUnit,
+                "businessUnit":   this.siResultsData.businessUnit
             };
             this.sourceResultsService.reassignSi(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("reassignSi: " + data);
@@ -2659,7 +2659,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "poLine":       siRecord.lineNumber,
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,
-            "inspStatus":   siRecord.inspStatus,
+            "inspStatus":   siRecord.inspStatus
         };
         let defer = this.getSiIdentification(reqParams, true);
         defer.subscribe(data => {
@@ -2712,7 +2712,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
             this.sourceResultsService.getMemoText(standardTextMemoReqDto).subscribe(data => {
-                    this.standardTextModalValue = data.text,
+                    this.standardTextModalValue = data.text
                 });
         } else {
             this.standardTextModalValue = '';
@@ -2726,7 +2726,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         let params = {
             "businessUnit":        this.userData.businessUnit,
-            "appliesToRiCriteria": "T",
+            "appliesToRiCriteria": "T"
         };
         this.sourceResultsService.getSiStandardText(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -2913,7 +2913,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                    attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
                    moduleType:    this.resultsAttachment.settings.moduleType,
-                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+                   businessUnit:  this.resultsAttachment.settings.businessUnit
                });
            }
        }

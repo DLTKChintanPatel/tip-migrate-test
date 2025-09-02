@@ -46,7 +46,7 @@ interface RskApprovalsData extends RskData {
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskData: RskApprovalsData,
@@ -173,26 +173,26 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
 
     initializeAttachmentBars(): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RSK",
+            "isViewOnly": true,
+            "moduleType": "RSK",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.updateCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RSK",
+            "isViewOnly": false,
+            "moduleType": "RSK",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updateCommentsAttachSettings);
@@ -212,9 +212,9 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     loadCommentMemoText(): void {
         if (this.rskRecord.approvalMtsn > 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   "RSK",
-                "rStatus":      "A",
-                "mtsn":         this.rskRecord.approvalMtsn,
+                "moduleType": "RSK",
+                "rStatus": "A",
+                "mtsn": this.rskRecord.approvalMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.rskApprovalsService.getMemo(params).subscribe(data => {
@@ -229,8 +229,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
 
     loadRskApprovalsGrid(): void {
         let params: RskApprovalsListRequestDTO = {
-            "rsksn":        this.rskRecord.rsksn,
-            "businessUnit": this.userData.businessUnit,
+            "rsksn": this.rskRecord.rsksn,
+            "businessUnit": this.userData.businessUnit
         };
         this.rskApprovalsService.getRskApprovalsList(params).subscribe(data => {
             if (data.message) {
@@ -256,11 +256,11 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     createRskApprovalGroup(newApprovalGroupOrLoginId: string): void {
         let params: RskApprovalsCreateOrUpdateRequestDTO = {
             "rskAppr": {
-                "rskApprPk":    0,
-                "rsksn":        this.rskRecord.rsksn,
+                "rskApprPk": 0,
+                "rsksn": this.rskRecord.rsksn,
                 "businessUnit": this.userData.businessUnit,
-                "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   1
+                "presp": newApprovalGroupOrLoginId,
+                "asmntOrder": 1
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -291,11 +291,11 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachment ]).then(() => {
             if (this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp || this.rskData.descriptionText != this.previousDescriptionText) {
                 let params: RskApprovalCommentsAttachRequestDTO = {
-                    "rsksn":        this.rskRecord.rsksn,
-                    "commentsText": this.rskData.descriptionText != this.previousDescriptionText ? this.rskData.descriptionText : null,
+                    "rsksn": this.rskRecord.rsksn,
+                    "commentsText": this.rskData.descriptionText != this.previousDescriptionText ? this.rskData.descriptionText !: null;
                     "commentsMtsn": this.rskRecord.approvalMtsn,
-                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                    "businessUnit": this.rskRecord.businessUnit,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp !: null;
+                    "businessUnit": this.rskRecord.businessUnit
                 };
                 this.rskApprovalsService.updateRskApprovalCommentsAndAttach(params).subscribe(data => {
                     this.unlockRsk(this.rskRecord.rsksn);
@@ -333,12 +333,12 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             this.showMessageBox("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "RSK"
+                "userChanged": true,
+                "moduleName": "RSK"
             };
             this.rskApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -401,9 +401,9 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         } else {
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
-                "rskAppr":      this.selectedRowData,
+                "rskAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.rskAppr.approvalStatus = "N/A";
             this.rskApprovalsService.createOrUpdateRskApproval(params).subscribe(data => {
@@ -440,10 +440,10 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             });
         } else if (!userConfirmed) {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "moduleName":         "RSK"
+                "moduleName": "RSK"
             };
             this.rskApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -469,9 +469,9 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         } else {
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
-                "rskAppr":      this.selectedRowData,
+                "rskAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.rskAppr.approvalStatus = "ACC";
             this.rskApprovalsService.createOrUpdateRskApproval(params).subscribe(data => {
@@ -514,7 +514,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             });
         } else {
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
-                "rskAppr":      this.selectedRowData,
+                "rskAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit
             };
             params.rskAppr.approvalStatus = "REJ";
@@ -603,8 +603,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
 
     saveSortedApprovals(): void {
         let params: RskApprovalListSaveRequestDTO = {
-            "rsksn":        this.rskRecord.rsksn,
-            "rskApprList":  this.rskApprovalsGridData,
+            "rsksn": this.rskRecord.rsksn,
+            "rskApprList": this.rskApprovalsGridData,
             "businessUnit": this.userData.businessUnit
         };
         this.rskApprovalsService.saveRskApprovalList(params).subscribe(data => {

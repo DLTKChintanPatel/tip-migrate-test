@@ -8,7 +8,7 @@ import { ApqClosureComponent } from 'src/sm_client/app/components/advProductQual
 
   name: "app.apqtype.apqtypeuiconfig.apqclosure",
   url: "/apqclosure",
-  component: ApqClosureComponent,
+  component: ApqClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

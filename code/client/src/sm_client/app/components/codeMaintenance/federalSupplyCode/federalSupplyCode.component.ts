@@ -64,11 +64,11 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":             false,
-            "fedSupplyCode":     this.domain.currentSelectedRecord.fedSupplyCode,
+            "isNew": false,
+            "fedSupplyCode": this.domain.currentSelectedRecord.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.currentSelectedRecord.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
-            "status":            isReactivating ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "status": isReactivating ? "A" : "I"
         };
         this.federalSupplyCodeService.deleteFederalSupplyCode(params).subscribe(data => {
                 if (data.message) {

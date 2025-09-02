@@ -71,7 +71,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         OperationFindFormComponent,
         CustomerFindFormComponent,
         SupplierFindFormComponent
-    ],    
+    ]    
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsParetoService: NcReportsParetoService,
@@ -277,12 +277,12 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
 
     prepParamsForReport () {
         let status = [];
-        for (let i = 0, i < this.record.ncStatus.length; i++) {
+        for (let i = 0; i < this.record.ncStatus.length; i++) {
             status.push(this.record.ncStatus[i]);
         }
 
         let type = [];
-        for (let i = 0, i < this.record.ncType.length; i++) {
+        for (let i = 0; i < this.record.ncType.length; i++) {
             type.push(this.record.ncType[i]);
         }
 
@@ -312,44 +312,44 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         }
 
         let params = {
-            "ncType":              type,
-            "dateCreatedFrom":     this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "dateCreatedTo":       this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn : "",
-            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            "whoModified":         this.record.whoModified != undefined ? this.record.whoModified : "",
-            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            "ncRecNum":            this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
-            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo : "",
-            "ncLn":                this.record.ncLn != undefined ? this.record.ncLn : null,
-            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "operationCode":       this.record.operationCode != undefined ? this.record.operationCode : "",
-            "minPareto":           this.record.minPareto,
-            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract : "",
-            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject : "",
-            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder : "",
-            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
-            "processCode":         this.record.processCode != undefined ? this.record.processCode : "",
-            "ncStatus":            status,
-            "lineDefectCode":      this.record.lineDefectCode != undefined ? this.record.lineDefectCode : "",
-            "lineDefectLocation":  this.record.lineDefectLocation != undefined ? this.record.lineDefectLocation : "",
-            "lineDispositionCode": this.record.lineDispositionCode != undefined ? this.record.lineDispositionCode : "",
-            "lineCauseCode":       this.record.lineCauseCode != undefined ? this.record.lineCauseCode : "",
-            "lineComplaintCode":   this.record.lineComplaintCode != undefined ? this.record.lineComplaintCode : "",
-            "lineProcessCode":     this.record.lineProcessCode != undefined ? this.record.lineProcessCode : "",
-            "lineSubassy":         this.record.lineSubassy != undefined ? this.record.lineSubassy : "",
-            "reportOption":        this.record.reportOption,
-            "reportStyle":         this.record.reportStyle,
-            "paretoOption":        this.record.paretoOption,
-            "groupBy":             this.record.groupBy,
-            "showBlank":           this.record.showBlank,
-            "businessUnit":        this.userData.businessUnit,
+            "ncType": type,
+            "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber !: "";
+            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn !: "";
+            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity !: "";
+            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation !: "";
+            "whoModified":         this.record.whoModified != undefined ? this.record.whoModified !: "";
+            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp !: "";
+            "ncRecNum":            this.record.ncRecNum != undefined ? this.record.ncRecNum !: "";
+            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo !: "";
+            "ncLn":                this.record.ncLn != undefined ? this.record.ncLn !: null;
+            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier !: "";
+            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode !: "";
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "operationCode":       this.record.operationCode != undefined ? this.record.operationCode !: "";
+            "minPareto": this.record.minPareto,
+            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract !: "";
+            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject !: "";
+            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority !: "";
+            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode !: "";
+            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder !: "";
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "processCode":         this.record.processCode != undefined ? this.record.processCode !: "";
+            "ncStatus": status,
+            "lineDefectCode":      this.record.lineDefectCode != undefined ? this.record.lineDefectCode !: "";
+            "lineDefectLocation":  this.record.lineDefectLocation != undefined ? this.record.lineDefectLocation !: "";
+            "lineDispositionCode": this.record.lineDispositionCode != undefined ? this.record.lineDispositionCode !: "";
+            "lineCauseCode":       this.record.lineCauseCode != undefined ? this.record.lineCauseCode !: "";
+            "lineComplaintCode":   this.record.lineComplaintCode != undefined ? this.record.lineComplaintCode !: "";
+            "lineProcessCode":     this.record.lineProcessCode != undefined ? this.record.lineProcessCode !: "";
+            "lineSubassy":         this.record.lineSubassy != undefined ? this.record.lineSubassy !: "";
+            "reportOption": this.record.reportOption,
+            "reportStyle": this.record.reportStyle,
+            "paretoOption": this.record.paretoOption,
+            "groupBy": this.record.groupBy,
+            "showBlank": this.record.showBlank,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 

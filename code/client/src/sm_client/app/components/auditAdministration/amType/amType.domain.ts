@@ -112,7 +112,7 @@ export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> 
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.amTypeGridData,
+            "store": this.amTypeGridData,
             "paginate": false
         });
     }

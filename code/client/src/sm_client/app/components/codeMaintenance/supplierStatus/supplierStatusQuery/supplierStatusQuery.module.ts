@@ -34,7 +34,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         SupplierStatusQuery
-    ],
+    ]
 })
 class SupplierStatusQueryModule { }
 

@@ -63,7 +63,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     dataLoading: boolean,
     gridCanEdit: boolean,
     focusId: string,
-    oppertunityCountGridSetting: any
+    oppertunityCountGridSetting: any,
 
     locationCodeParams = {
         appliesTo: [],
@@ -200,7 +200,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit,
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -367,7 +367,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     saveData(): void {
         let error = false;
-        for (let i = 0, i < this.opportunityCountList.length; i++) {
+        for (let i = 0; i < this.opportunityCountList.length; i++) {
             if (!this.opportunityCountList[i].operationCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                 this.showWarningMessage(this.warningMessage);
@@ -376,8 +376,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         }
         if (!error) {
-            for (let i = 0, i < this.opportunityCountList.length && !error; i++) {
-                for (let j = 0, j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error; j++) {
+            for (let i = 0; i < this.opportunityCountList.length && !error; i++) {
+                for (let j = 0; j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error; j++) {
                     if (this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
                         this.showWarningMessage(this.warningMessage);
@@ -426,7 +426,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 "partNumber": this.itemMasterRecord.partNumber,
                 "operationCode": row.operationCode,
                 "processCode": row.processCode,
-                "businessUnit": row.businessUnit,
+                "businessUnit": row.businessUnit
             };
             this.itemMasterOpportunityCountService.deleteOpportunityCount(params).subscribe(data => {
                 if (data.message) {
@@ -506,7 +506,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -515,8 +515,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

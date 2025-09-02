@@ -69,9 +69,9 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smGeneralData: SupplierListResultDTOExt,
-    criticalView: TipQaUiElement[] = [],
-    standardView: TipQaUiElement[] = [],
-    quantityView: TipQaUiElement[] = [],
+    criticalView: TipQaUiElement[] = [];
+    standardView: TipQaUiElement[] = [];
+    quantityView: TipQaUiElement[] = [];
     sortableOptionsCriticalView: TipUiSortableOptions,
     sortableOptionsQuantityView: TipUiSortableOptions,
     sortableOptionsStandardView: TipUiSortableOptions,
@@ -299,16 +299,16 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsQuantityView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsStandardView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -353,9 +353,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
             let uiLayout: Record<string, TipQaUiElement[]> = {
-                "criticalView":    criticalView,
-                "quantityView":    quantityView,
-                "standardView":    standardView,
+                "criticalView": criticalView,
+                "quantityView": quantityView,
+                "standardView": standardView,
                 "adminDrawerView": adminDrawerView
             };
             let uiLayoutString: string = JSON.stringify(uiLayout);
@@ -378,26 +378,26 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     initAttachmentBars(): void {
         // TODO: Fix hlog usage - $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isFromSupplierCategoryUIConfig,
-            "moduleType":          "SR",
+            "isViewOnly": this.isFromSupplierCategoryUIConfig,
+            "moduleType": "SR",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.standardTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SR",
+            "isViewOnly": true,
+            "moduleType": "SR",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.standardTextAttachSettings);
@@ -419,152 +419,152 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         ];
         this.criticalView = [
             {
-                "id":             "supplier",
-                "elementType":    "input",
+                "id": "supplier",
+                "elementType": "input",
                 "displayLabelID": "SM_SUPPLIER",
-                "isVisible":      true,
-                "isReadOnly":     this.domain.isCreating ? false : true,
-                "isRequired":     true,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "supplier",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "SUPPLIER",
-                "maxlength":      30
+                "isVisible": true,
+                "isReadOnly": this.domain.isCreating ? false : true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "supplier",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "SUPPLIER",
+                "maxlength": 30
             },
             {
-                "id":                  "parentSupplierID",
-                "elementType":         "mixedcasesearchableinput",
-                "displayLabelID":      "SM_PARENT_SUPPLIER_ID",
-                "isVisible":           true,
-                "isReadOnly":          false,
-                "isRequired":          false,
-                "drawRedBorder":       false,
-                "dataSource":          this.smRecord,
-                "bindValue":           "parentSupplierID",
-                "ngChangeEvent":       this.dataModified.bind(this),
-                "ngClickEvent":        this.openSupplierFindFormForParentSupplier.bind(this),
-                "isLockIconVisible":   this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "id": "parentSupplierID",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "SM_PARENT_SUPPLIER_ID",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "parentSupplierID",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openSupplierFindFormForParentSupplier.bind(this),
+                "isLockIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
                 "isLookupIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
-                "isNullIconVisible":   this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
-                "isDrilldown":         true,
+                "isNullIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isDrilldown": true,
                 "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
-                "helpdoc_key":         "PARENT_SUPPLIER_ID"
+                "helpdoc_key": "PARENT_SUPPLIER_ID"
             },
             {
-                "id":             "poYearToDate",
-                "elementType":    "number",
+                "id": "poYearToDate",
+                "elementType": "number",
                 "displayLabelID": "SM_PO_YEAR_TO_DATE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "poYearToDate",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "PO_YEAR_TO_DATE",
-                "integerLen":     11,
-                "floatLen":       4
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "poYearToDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PO_YEAR_TO_DATE",
+                "integerLen": 11,
+                "floatLen": 4
             },
             {
-                "id":             "supplierName",
-                "elementType":    "mixedcaseinput",
+                "id": "supplierName",
+                "elementType": "mixedcaseinput",
                 "displayLabelID": "SM_SUPPLIER_NAME",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "supplierName",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "SUPPLIER_NAME",
-                "maxlength":      80
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "supplierName",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "SUPPLIER_NAME",
+                "maxlength": 80
             },
             {
-                "id":                "subtierType",
-                "elementType":       "dropdown",
-                "displayLabelID":    "SM_SUBTIER_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":        this.smLineItem,
-                "bindValue":         "subtierType",
+                "id": "subtierType",
+                "elementType": "dropdown",
+                "displayLabelID": "SM_SUBTIER_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.smLineItem,
+                "bindValue": "subtierType",
                 "dropdownselection": "abc",
-                "ngChangeEvent":     this.onSubtierTypeChange.bind(this),
-                "helpdoc_key":       "SUB_TIER_TYPE"
+                "ngChangeEvent": this.onSubtierTypeChange.bind(this),
+                "helpdoc_key": "SUB_TIER_TYPE"
             },
             {
-                "id":             "paymentYearToDate",
-                "elementType":    "number",
+                "id": "paymentYearToDate",
+                "elementType": "number",
                 "displayLabelID": "SM_PAYMENT_YEAR_TO_DATE",
-                "isVisible":       true,
-                "isReadOnly":      false,
-                "isRequired":      false,
-                "drawRedBorder":   false,
-                "dataSource":      this.smRecord,
-                "bindValue":       "paymentYearToDate",
-                "ngChangeEvent":   this.dataModified.bind(this),
-                "helpdoc_key":     "PAYMENT_YEAR_TO_DATE",
-                "integerLen":      11,
-                "floatLen":        4
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "paymentYearToDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PAYMENT_YEAR_TO_DATE",
+                "integerLen": 11,
+                "floatLen": 4
             },
             {
-                "id":                "srCategory",
-                "elementType":       "dropdown",
-                "displayLabelID":    "SM_SR_CATEGORY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":        this.smLineItem,
-                "bindValue":         "srCategory",
+                "id": "srCategory",
+                "elementType": "dropdown",
+                "displayLabelID": "SM_SR_CATEGORY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.smLineItem,
+                "bindValue": "srCategory",
                 "dropdownselection": "src",
-                "ngChangeEvent":     this.onSrCategoryChange.bind(this),
-                "helpdoc_key":       "SR_CATEGORY"
+                "ngChangeEvent": this.onSrCategoryChange.bind(this),
+                "helpdoc_key": "SR_CATEGORY"
             },
             {
-                "id":             "appliesToFracas",
-                "elementType":    "checkbox",
+                "id": "appliesToFracas",
+                "elementType": "checkbox",
                 "displayLabelID": "SM_APPLIES_TO_FRACAS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "appliesToFracas",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "APPLIES_TO_FRACAS"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "appliesToFracas",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "APPLIES_TO_FRACAS"
             },
             {
-                "id":             "previousYearPOTotal",
-                "elementType":    "number",
+                "id": "previousYearPOTotal",
+                "elementType": "number",
                 "displayLabelID": "SM_PREVIOUS_YEAR_PO_TOTAL",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "previousYearPOTotal",
-                "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "PREVIOUS_YEAR_PO_TOTAL"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "previousYearPOTotal",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PREVIOUS_YEAR_PO_TOTAL"
             },
             {
-                "id":                      "vtype",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SM_SUPPLIER_TYPE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.smLineItem,
-                "bindValue":               "vtype",
-                "dropdownselection":       "smSupplierType",
-                "ngChangeEvent":           this.onSupplierTypeChange.bind(this),
-                "isLookupIconVisible":     (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
-                "isNullIconVisible":       (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "id": "vtype",
+                "elementType": "dropdown",
+                "displayLabelID": "SM_SUPPLIER_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smLineItem,
+                "bindValue": "vtype",
+                "dropdownselection": "smSupplierType",
+                "ngChangeEvent": this.onSupplierTypeChange.bind(this),
+                "isLookupIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "isNullIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
                 "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
-                "helpdoc_key":             "SUPPLIER_TYPE"
+                "helpdoc_key": "SUPPLIER_TYPE"
             },
         
             {
@@ -573,86 +573,86 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "displayLabelID": "ASSET_MANAGEMENT",
                 "isVisible": true,
                 "dataSource": this.smRecord,
-               "checkBoxGroupOptions": this.assetManagementArray,
+               "checkBoxGroupOptions": this.assetManagementArray
             },
             {
-                "id":             "mrp_Status",
-                "elementType":    "input",
+                "id": "mrp_Status",
+                "elementType": "input",
                 "displayLabelID": "SM_MRP_STATUS",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "mrp_Status",
-                "helpdoc_key":    "MRP_STATUS"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "mrp_Status",
+                "helpdoc_key": "MRP_STATUS"
             },
             {
-                "id":             "supplierStatus",
-                "elementType":    "input",
+                "id": "supplierStatus",
+                "elementType": "input",
                 "displayLabelID": "SM_SUPPLIER_STATUS",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "supplierStatus",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "supplierStatus"
             },
             {
-                "id":             "hostLastImportDate",
-                "elementType":    "date",
+                "id": "hostLastImportDate",
+                "elementType": "date",
                 "displayLabelID": "HOST_LAST_IMPORT_DATE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "hostLastImportDate",
-                "helpdoc_key":    "DATE_LAST_LOGGED_IN "
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "hostLastImportDate",
+                "helpdoc_key": "DATE_LAST_LOGGED_IN "
             }
     ];
         this.quantityView = [
             {
-                "id":             "lastReceipt",
-                "elementType":    "date",
+                "id": "lastReceipt",
+                "elementType": "date",
                 "displayLabelID": "SM_LAST_RECEIPT",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "lastReceipt",
-                "helpdoc_key":    "LAST_RECEIPT"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "lastReceipt",
+                "helpdoc_key": "LAST_RECEIPT"
             },
             {
-                "id":             "dateLastLogin",
-                "elementType":    "date",
+                "id": "dateLastLogin",
+                "elementType": "date",
                 "displayLabelID": "SM_DATE_SUPPLIER_LAST_LOGGED_IN",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.smRecord,
-                "bindValue":      "dateLastLogin",
-                "helpdoc_key":    "DATE_LAST_LOGGED_IN "
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "dateLastLogin",
+                "helpdoc_key": "DATE_LAST_LOGGED_IN "
             },
             {
-                "id":                  "comments",
-                "elementType":         "attachmentbarWithTextarea",
-                "displayLabelID":      "SM_COMMENTS",
-                "isVisible":           true,
-                "isReadOnly":          false,
-                "isRequired":          false,
-                "drawRedBorder":       false,
-                "dataSource":          this.smRecord,
-                "dataSourceName":      "smRecord",
-                "bindValue":           "comments",
-                "width":               "col-xs-12 col-sm-12 col-md-12",
-                "attachmentSettings":  this.commentsAttachSettings,
+                "id": "comments",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "SM_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "dataSourceName": "smRecord",
+                "bindValue": "comments",
+                "width": "col-xs-12 col-sm-12 col-md-12",
+                "attachmentSettings": this.commentsAttachSettings,
                 "attachmentSaveEvent": this.saveCommentsAttachments.bind(this),
-                "ngChangeEvent":       this.updateCommentsText.bind(this),
-                "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-                "helpdoc_key":         "COMMENTS_GLOBAL"
+                "ngChangeEvent": this.updateCommentsText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
@@ -672,27 +672,27 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         return [
             {
                 "id": "calibrationSupplier",
-                "displayLabelID":'CALIBRATION_SUPPLIER',
+                "displayLabelID": 'CALIBRATION_SUPPLIER',
                 "bindValue": 'calibrationSupplier',
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
-                "ngChangeEvent": this.changeCalibrationSupplier.bind(this),
+                "ngChangeEvent": this.changeCalibrationSupplier.bind(this)
             },
             {
                 "id": "suppressEscalationEmail",
-                "displayLabelID":'SUPPRESS_ESCALATION_EMAIL',
+                "displayLabelID": 'SUPPRESS_ESCALATION_EMAIL',
                 "bindValue": 'suppressEscalationEmail',
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
                 "drawRedBorder": false,
-                "ngChangeEvent": this.dataModified.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this)
             },
             {
                 "id": "supplierLimitedToToolManufacturing",
-                "displayLabelID":'ASSET_MANUFACTURER',
+                "displayLabelID": 'ASSET_MANUFACTURER',
                 "bindValue": 'supplierLimitedToToolManufacturing',
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
-                "ngChangeEvent": this.dataModified.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this)
             }
     ];
     }
@@ -702,7 +702,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
+    /** bindDataToScreen binds the SM information to the UI!: Fields, grids and the SM Objective attachment bar. */;
     bindDataToScreen(): void {
         this.smRecord = this.smGeneralData.smResults ? this.smGeneralData.smResults : this.smRecord;
         if (this.smGeneralData.smResults) {
@@ -748,10 +748,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     wipeOutDataOfHiddenFields(data: SrSetup): Promise<void> {
         let params: LoadLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   'smGeneral',
-            "typeCode":     data.srCategory,
-            "typeRev":      data.srCategoryRev,
+            "loginId": this.userData.loginId,
+            "screenName": 'smGeneral',
+            "typeCode": data.srCategory,
+            "typeRev": data.srCategoryRev,
             "businessUnit": this.userData.businessUnit
         };
         return this.getNewUILayout(params);
@@ -780,7 +780,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.domain.isCreating = false;
             } else if (res == MESSAGE_DIALOG_BOX.WIPE) {
                 let params: any = {
-                    "srCategory":   this.smLineItem.srCategory,
+                    "srCategory": this.smLineItem.srCategory,
                     "businessUnit": this.smRecord.businessUnit
                 };
                 this.getSrSetupRecord(params).then(data => {
@@ -802,34 +802,34 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.formatDate();
                 this.generalTransform();
                 let smRecordParms: SmCreateOrUpdateRequestDTO = {
-                    "srCategory":               this.smRecord.srCategory,
-                    "vnumber":                  this.smRecord.vnumber,
-                    "vname":                    this.smRecord.vname,
-                    "vstatus":                  this.smRecord.vstatus,
-                    "mrp_Status":               this.smRecord.mrp_Status,
-                    "parentVNumber":            this.smRecord.parentVNumber,
-                    "poYrToDateAmt":            this.smRecord.poYrToDateAmt,
-                    "prevsYrPoTotalAmt":        this.smRecord.prevsYrPoTotalAmt,
-                    "subtierType":              this.smRecord.subtierType,
-                    "appliesToFracas":          this.smRecord.appliesToFracas,
-                    "toolMfgOnly":              this.smRecord.toolMfgOnly,
-                    "suppressEscalationEmail":  this.smRecord.suppressEscalationEmail,
-                    "calibrationSupplier":      this.smRecord.calibrationSupplier,
-                    "isSmUpdating":             this.domain.isCreating ? "F" : "T",
-                    "isSmCreating":             this.domain.isCreating ? "T" : "F",
-                    "isCommentsRevised":        this.smRecord.isCommentsRevised,
-                    "supplierMtsn":             this.smRecord.supplierMtsn ? this.smRecord.supplierMtsn : 0,
-                    "attachmentGrp":            this.smRecord.attachmentGrp ? this.smRecord.attachmentGrp : 0,
-                    "vtype":                    this.smRecord.vtype,
-                    "pymntYrToDateAmt":         this.smRecord.paymentYearToDate,
-                    "businessUnit":             this.smRecord.businessUnit,
-                    "fromHost":                 this.smRecord.fromHost,
-                    "rstatus":                  this.smRecord.rStatus,
-                    "supplierStatus":           this.smRecord.supplierStatus,
-                    "comments":                 this.smRecord.comments,
-                    "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
-                    "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
-                    "acceptWarning":            acceptWarning
+                    "srCategory": this.smRecord.srCategory,
+                    "vnumber": this.smRecord.vnumber,
+                    "vname": this.smRecord.vname,
+                    "vstatus": this.smRecord.vstatus,
+                    "mrp_Status": this.smRecord.mrp_Status,
+                    "parentVNumber": this.smRecord.parentVNumber,
+                    "poYrToDateAmt": this.smRecord.poYrToDateAmt,
+                    "prevsYrPoTotalAmt": this.smRecord.prevsYrPoTotalAmt,
+                    "subtierType": this.smRecord.subtierType,
+                    "appliesToFracas": this.smRecord.appliesToFracas,
+                    "toolMfgOnly": this.smRecord.toolMfgOnly,
+                    "suppressEscalationEmail": this.smRecord.suppressEscalationEmail,
+                    "calibrationSupplier": this.smRecord.calibrationSupplier,
+                    "isSmUpdating": this.domain.isCreating ? "F" : "T",
+                    "isSmCreating": this.domain.isCreating ? "T" : "F",
+                    "isCommentsRevised": this.smRecord.isCommentsRevised,
+                    "supplierMtsn": this.smRecord.supplierMtsn ? this.smRecord.supplierMtsn : 0,
+                    "attachmentGrp": this.smRecord.attachmentGrp ? this.smRecord.attachmentGrp : 0,
+                    "vtype": this.smRecord.vtype,
+                    "pymntYrToDateAmt": this.smRecord.paymentYearToDate,
+                    "businessUnit": this.smRecord.businessUnit,
+                    "fromHost": this.smRecord.fromHost,
+                    "rstatus": this.smRecord.rStatus,
+                    "supplierStatus": this.smRecord.supplierStatus,
+                    "comments": this.smRecord.comments,
+                    "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true !: false;
+                    "defaultSiteCode": this.userData.businessUnitObj.defaultSiteCode,
+                    "acceptWarning": acceptWarning
                 };
 
                 if (this.orignalSmRecord) {
@@ -1019,10 +1019,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.defaultUiFields();
         return this.loadCustomElements().then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   'smGeneral',
-                "typeCode":     srCategory,
-                "typeRev":      typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": 'smGeneral',
+                "typeCode": srCategory,
+                "typeRev": typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
@@ -1122,7 +1122,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0, i < this.adminDrawerView.length; i++) {
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1174,10 +1174,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         let uiLayoutString: string = JSON.stringify(uiLayout);  // Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     srCategory,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": srCategory,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1216,7 +1216,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     getSupplierTypeList(): Promise<SupplierTypeListingResponseDTO> {
         let request: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         let res: Promise<SupplierTypeListingResponseDTO> = firstValueFrom(this.smGeneralService.getSupplierType(request)).then(result => result);
@@ -1225,9 +1225,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     getSupplierSubtiers(): Promise<SubtierSupplierResponseDTO> {
         let request: SupplierListRequestDTO = {
-            "siteCode":       this.smRecord.siteCode,
+            "siteCode": this.smRecord.siteCode,
             "supplierNumber": this.smRecord.supplier,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         let res: Promise<SubtierSupplierResponseDTO> = firstValueFrom(this.smGeneralService.getSupplierSubtiers(request)).then(result => result);
         return res;
@@ -1250,8 +1250,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     loadCategoryPreview(category: any): void {
         let request: SrQICRanksPreviewRequestDTO = {
             "supplierNumber": this.domain.currentSupplierNumber,
-            "srCategory":     category,
-            "businessUnit":   this.domain.supplierBusinessUnit
+            "srCategory": category,
+            "businessUnit": this.domain.supplierBusinessUnit
         };
         this.smGeneralService.previewSrQICRanks(request).subscribe(data => {
             if (data.message) {
@@ -1371,9 +1371,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     loadMemoText(): void {
         // TODO: Fix hlog usage - $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto: MemoRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         this.smRecord.supplierMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": this.smRecord.supplierMtsn,
             "businessUnit": this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -1432,7 +1432,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             return;
         }
         let gVendorRequestDto: GVendorRequestDTO = {
-            "vnumber":      this.domain.currentSupplierNumber,
+            "vnumber": this.domain.currentSupplierNumber,
             "businessUnit": this.domain.supplierBusinessUnit
         };
         this.initAttachmentBars();
@@ -1604,7 +1604,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
@@ -1620,8 +1620,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

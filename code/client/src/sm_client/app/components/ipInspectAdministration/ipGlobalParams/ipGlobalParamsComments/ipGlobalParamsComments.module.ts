@@ -26,7 +26,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
   }
 ]),
         IpGlobalParamsComments
-    ],
+    ]
 })
 class IpGlobalParamsCommentsModule {};
 

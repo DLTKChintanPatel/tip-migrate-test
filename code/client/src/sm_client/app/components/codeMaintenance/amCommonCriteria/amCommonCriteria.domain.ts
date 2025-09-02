@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AmCommonCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmCommCrit, AmCommonCriteriaDomainEventTypes> {
     currentRecordIndex: number,
@@ -151,7 +151,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
             "amCommCritPk": 0,
             "critSn": 0,
             "critCode": '',
-            "passFailRequired": 'F',
+            "passFailRequired": 'F'
         };
        
     }
@@ -191,11 +191,11 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

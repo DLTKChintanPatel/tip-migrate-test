@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CapabilityCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrPCodeStatus, CapabilityCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -165,13 +165,13 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             statusCode: "",
             statusDesc: ""
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             statusCode: "",
             statusDesc: ""
         };

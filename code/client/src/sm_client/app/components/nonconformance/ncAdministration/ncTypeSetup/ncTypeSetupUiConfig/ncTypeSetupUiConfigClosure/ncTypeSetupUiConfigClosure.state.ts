@@ -8,7 +8,7 @@ import { NcClosureComponent } from 'src/sm_client/app/components/nonconformance/
 
   name: "app.nctypesetup.nctypesetupuiconfig.closure",
   url: "/closure",
-  component: NcClosureComponent,
+  component: NcClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

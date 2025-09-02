@@ -56,7 +56,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     isFromGtMasterUIConfig: boolean,
     hasCustomElement: boolean,
     isCustomElementUpdated: boolean,
-    GTDrawerView: TipQaUiElement[] = [],
+    GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     recordLockIsProcessing: boolean = false;
@@ -83,7 +83,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     getGtType() {
         let params: GtTypeGetRequestDTO = {
-            "gtType":       this.userData.gtData.gtype,
+            "gtType": this.userData.gtData.gtype,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.gtMasterService.getGtType(params)).then(data => {
@@ -329,12 +329,12 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     validateLookupElementbyId () {
         let elementDisplayId = {
-            "fedSupplyCode":  this.vari[0].FEDERAL_SUPPLY_CODE,
+            "fedSupplyCode": this.vari[0].FEDERAL_SUPPLY_CODE,
             "fedSupplyClass": this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
-            "commRefNum":     this.vari[0].PROCEDURE_CODE,
-            "partNumber":     this.vari[0].PART_NUMBER,
-            "toolClass":      this.vari[0].ASSET_CLASSIFICATION,
-            "poNumber":       this.vari[0].PO_NUMBER_PO_LINE_NUMBER_COMBINATION,
+            "commRefNum": this.vari[0].PROCEDURE_CODE,
+            "partNumber": this.vari[0].PART_NUMBER,
+            "toolClass": this.vari[0].ASSET_CLASSIFICATION,
+            "poNumber": this.vari[0].PO_NUMBER_PO_LINE_NUMBER_COMBINATION
         };
         return elementDisplayId;
     }
@@ -395,8 +395,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (toolNum) {
             if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
                 let params: RecordLockingRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "lockValue":    toolNum,
+                    "loginId": this.userData.loginId,
+                    "lockValue": toolNum,
                     "businessUnit": this.userData.businessUnit
                 };
                 return firstValueFrom(this.gtMasterService.lockGtMaster(params)).then( result => {
@@ -429,8 +429,8 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     unlockGtMaster(toolNum: string) {
         let params: RecordLockingRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "lockValue":    toolNum,
+            "loginId": this.userData.loginId,
+            "lockValue": toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterService.unlockGtMaster(params).subscribe();
@@ -456,7 +456,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0, i < selectedElements.length; i++) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     let warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
@@ -535,15 +535,15 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -553,9 +553,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     getMemoTextByMtsn( mtsn: number ) {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'GT',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'GT',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.gtMasterService.getMemoText( params )).then( data => {
             if ( data.text ) {
@@ -585,10 +585,10 @@ export class GtMasterCommonController extends BaseComponentController  {
             if (this.domain.gtMaster.toolNum && dataToSave && dataToSave.length > 0) {
                 let params: GtCustomDataSaveRequestDTO = {
                     "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "toolNum":            this.domain.gtMaster.toolNum,
-                    "screenName":         this.currentScreenName
+                    "loginId": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
+                    "toolNum": this.domain.gtMaster.toolNum,
+                    "screenName": this.currentScreenName
                 };
                 this.gtMasterService.saveCustomElementDataForGt(params).subscribe(data => {
                     let message = data.message,
@@ -644,16 +644,16 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -667,11 +667,11 @@ export class GtMasterCommonController extends BaseComponentController  {
     loadCustomElements() {
         let gtType = this.isFromGtMasterUIConfig ? this.gtTypeDomain.gtType : this.domain.gtType;
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     gtType.gtTypePk,
-            "moduleRev":    gtType.typeRev,
+            "moduleFk": gtType.gtTypePk,
+            "moduleRev": gtType.typeRev,
             "businessUnit": gtType.businessUnit,
-            "moduleName":   "GT",
-            "screenName":   this.currentScreenName
+            "moduleName": "GT",
+            "screenName": this.currentScreenName
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -684,7 +684,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0, i < data.elements.length; i++) {
+                        for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.GTDrawerView.push(data.elements[i]);
@@ -717,9 +717,9 @@ export class GtMasterCommonController extends BaseComponentController  {
         //No need to call if there are no custom elements in screen
         if (this.domain.gtMaster.toolNum && elementIdList.length > 0 && !this.domain.newRecord) {
             let params: GtCustomDataGetRequestDTO = {
-                "elementId":    elementIdList,
-                "toolNum":      this.domain.gtMaster.toolNum,
-                "screenName":   this.currentScreenName,
+                "elementId": elementIdList,
+                "toolNum": this.domain.gtMaster.toolNum,
+                "screenName": this.currentScreenName,
                 "businessUnit": businessUnit
             };
             return this.gtMasterService.getSavedCustomElementDataForGt(params).subscribe(data => {
@@ -737,36 +737,36 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) {
-        for (let i = 0, i < elementIdList.length; i++) {
+        for (let i = 0; i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             this.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.customElementData[elementIdList[i]] = "";
                             if (this.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
+                        case 'date':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.customElementData[elementIdList[i]] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -777,18 +777,18 @@ export class GtMasterCommonController extends BaseComponentController  {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb: GtCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0, i < dataFromDb.length; i++ ) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.lookUpUIElementById.get(key).elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data,
@@ -801,19 +801,19 @@ export class GtMasterCommonController extends BaseComponentController  {
                                     this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
                                 this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -836,13 +836,13 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.gtTypeDomain.gtType.gtTypePk,
-                "moduleRev":         this.gtTypeDomain.gtType.typeRev,
-                "moduleName":        "GT",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.currentScreenName,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": this.gtTypeDomain.gtType.gtTypePk,
+                "moduleRev": this.gtTypeDomain.gtType.typeRev,
+                "moduleName": "GT",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.currentScreenName,
+                "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message,
@@ -887,7 +887,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     gtStatusCodeUpdated() {
         this.domain.gtMaster.gtStatusCodeUpdated = true;
         let result = this.domain.gtMaster.assetStatusList.filter(obj => {
-            return obj.gtStatusCode === this.domain.gtMaster.gtStatusCode,
+            return obj.gtStatusCode === this.domain.gtMaster.gtStatusCode
         });
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         if (result.length > 0 && (result[0].recalcCalDueChkOutEmp === "T" || result[0].recalcCalDueChkOutSup === "T" || result[0].recalcCalDueTransOut === "T")) {
@@ -922,9 +922,9 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockValue":    toolNum,
-            "moduleCode":   "GT"
+            "loginId": this.userData.loginId,
+            "lockValue": toolNum,
+            "moduleCode": "GT"
         };
         return firstValueFrom(this.gtMasterService.recordLockStatusWithValue(params)).then( data => {
             if (data) {
@@ -962,9 +962,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     updateRecordLockWithNewSession(moduleCode, lockSn) {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockValue":    lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockValue": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.gtMasterService.updateRecordLockWithNewSession(params)).then(data => {
@@ -990,9 +990,9 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rstatus":       "A",
-                "stockRoom":    this.domain.gtMaster.stockRoom,
-                "gtype":        this.domain.gtMaster.gtype
+                "rstatus": "A",
+                "stockRoom": this.domain.gtMaster.stockRoom,
+                "gtype": this.domain.gtMaster.gtype
             };
             this.gtMasterService.listStockRoomLocation(params).subscribe(data => {
                 if (data.message) {
@@ -1021,10 +1021,10 @@ export class GtMasterCommonController extends BaseComponentController  {
     filterStockRoomLocation() {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
             let params: GtAssetToStockRoomDTO = {
-                "toolNum":      this.domain.gtMaster.toolNum,
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
-                "businessUnit": this.userData.businessUnit,
+                "toolNum": this.domain.gtMaster.toolNum,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
@@ -1047,7 +1047,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getAssetClassificationList() {
         if (!this.domain.assetClassificationList) {
             let params: GtToolClassRequestDTO = {
-                "status":       "A",
+                "status": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listAssetClassification( params )
@@ -1069,7 +1069,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getAssetStatusList() {
         if (!this.domain.assetStatusList) {
             let params: GetAssetStatusListRequestDTO = {
-                "rStatus":       "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.getAssetStatusList( params ).subscribe( data => {
@@ -1098,7 +1098,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getFedSupplyCodeList() {
         if (!this.domain.fedSupplyCodeList) {
             let params: GtFedSupplyCodeRequestDTO = {
-                "status":       "A",
+                "status": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listFederalSupplyCode( params ).subscribe( data => {
@@ -1120,7 +1120,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getFedSupplyClassificationList() {
         if (!this.domain.fedSupplyClassificationList) {
             let params: GtFedSupplyClassRequestDTO = {
-                "status":       "A",
+                "status": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listFederalSupplyClassification( params )
@@ -1143,7 +1143,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getSecurityClassificationList() {
         if (!this.domain.securityClassificationList) {
             let params: GtIndustrialSecClassRequestDTO = {
-                "status":       "A",
+                "status": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listIndustrialSecurityClassification( params )
@@ -1213,9 +1213,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     fetchRecordLockStatusWithValue(sn: string, moduleCode: string) {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockValue":    sn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockValue": sn,
+            "moduleCode": moduleCode
         };
         return firstValueFrom(this.gtMasterService.recordLockStatusWithValue(params));
     }
@@ -1298,7 +1298,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.isRecordRefreshing = true;
 
         let request: GtMasterRequestDTO = {
-            "toolNum":      this.domain.gtMaster.toolNum,
+            "toolNum": this.domain.gtMaster.toolNum,
             "businessUnit": this.userData.businessUnit
         };
 

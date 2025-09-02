@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
@@ -112,7 +112,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     cleanup(eventType, transitionInfo?) {
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -120,8 +120,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

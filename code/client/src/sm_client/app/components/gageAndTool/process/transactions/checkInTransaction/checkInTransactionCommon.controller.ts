@@ -18,7 +18,7 @@ import { CheckInTransactionService } from "./checkInTransaction.service";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckInTransactionCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService,
@@ -173,7 +173,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode": 'multiple',
+            "mode": 'multiple'
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
@@ -241,9 +241,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.commentsOutMemoText = "";
         if (record && record.outMtsn) {
             let getOutMtsnParams: MemoRequestDTO = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         record.outMtsn,
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": record.outMtsn,
                 "businessUnit": record.businessUnit
             };
 

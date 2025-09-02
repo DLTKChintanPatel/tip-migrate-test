@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
 
 @Injectable({
-    providedIn: "root",
+    providedIn: "root"
 })
 export class AmCommonCriteriaService {
     angularDataService: AngularDataService;

@@ -17,7 +17,7 @@ import {
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain,

@@ -44,6 +44,6 @@ import { SmRatingHistoryComponent } from "./smRatingHistory.components";
 ]),
         SmRatingHistoryComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmRatingHistoryModule {}

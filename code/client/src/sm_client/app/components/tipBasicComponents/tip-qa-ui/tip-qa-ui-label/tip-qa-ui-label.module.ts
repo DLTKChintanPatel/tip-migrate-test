@@ -13,7 +13,7 @@ import { TipQaUiLabelComponent  } from './tip-qa-ui-label.component';
     ],
     exports: [
         TipQaUiLabelComponent
-    ],
+    ]
 })
 class TipQaUiLabelModule { }
 

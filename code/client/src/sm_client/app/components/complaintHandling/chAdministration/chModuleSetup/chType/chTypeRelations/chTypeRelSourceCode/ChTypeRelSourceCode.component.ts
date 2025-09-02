@@ -34,7 +34,7 @@ import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.m
         GridComponent,
         FormsModule,
         SourceCodeFindFormComponent
-    ],    
+    ]    
 })
 export class ChTypeRelSourceCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToSourceDTO, ChTypeDomain, ChTypeRelSourceCodeService> {

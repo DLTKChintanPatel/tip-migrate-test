@@ -8,7 +8,7 @@ import { NcTypeSetupApprovalGroup } from './ncTypeSetupApprovalGroup.component';
 
   name: "app.nctypesetup.nctypesetupapprovalgroup",
   url: "/approvalgroup",
-  component: NcTypeSetupApprovalGroup,
+  component: NcTypeSetupApprovalGroup
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { UpdateSnSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SnParamsService {
 

@@ -61,7 +61,7 @@ export type ObjectKeyOfElement = {
 export enum ModelTypes {
     CmType,
     ExtendedCmRecord,
-    ExtendedCaRecord,
+    ExtendedCaRecord
 }
 
 export enum TraceableElements {

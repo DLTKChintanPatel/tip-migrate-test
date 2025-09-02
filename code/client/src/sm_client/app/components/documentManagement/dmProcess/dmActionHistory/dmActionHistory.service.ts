@@ -25,39 +25,39 @@ export class DmActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
-                "dataType":  'string',
-                "caption":   lang.STATUS_BEFORE
+                "dataType": 'string',
+                "caption": lang.STATUS_BEFORE
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
-                "dataType":  'string',
-                "caption":   lang.STATUS_AFTER
+                "dataType": 'string',
+                "caption": lang.STATUS_AFTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
-                "dataType":  'string',
-                "caption":   lang.AFTER_RESP,
+                "dataType": 'string',
+                "caption": lang.AFTER_RESP,
                 "cellTemplate": "afterRespViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
-                "dataType":  'string',
-                "caption":   lang.AFTER_DEPT,
-                "cellTemplate": "departmentViewTemplate",
+                "dataType": 'string',
+                "caption": lang.AFTER_DEPT,
+                "cellTemplate": "departmentViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                "caption":   lang.DATE_OF_ACTION
+                "caption": lang.DATE_OF_ACTION
             },
             {
-                "alignment":          'center',
-                "dataField":          'delayMin',
-                "caption":            lang.ACTION_DELAY_TIME,
-                "dataType":           'string',
+                "alignment": 'center',
+                "dataField": 'delayMin',
+                "caption": lang.ACTION_DELAY_TIME,
+                "dataType": 'string',
                 "calculateCellValue":  (data) => {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
@@ -66,30 +66,30 @@ export class DmActionHistoryService {
                     let hrsMins = hrs + ' hrs, ' + mins + ' min';
                     let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
                     return cellVal;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionBy',
-                "dataType":  'string',
-                "caption":   lang.ACTION_BY,
+                "dataType": 'string',
+                "caption": lang.ACTION_BY,
                 "cellTemplate": "actionByViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'docRev',
-                "dataType":  'string',
-                "caption":   lang.DM_REVISION
+                "dataType": 'string',
+                "caption": lang.DM_REVISION
             },
             {
-                "alignment":          'center',
-                "dataField":          'agingMtsn',
-                "dataType":           'string',
-                "caption":            lang.HAS_COMMENTS,
+                "alignment": 'center',
+                "dataField": 'agingMtsn',
+                "dataType": 'string',
+                "caption": lang.HAS_COMMENTS,
                 "calculateCellValue": (data) => {
                     let cellvalue = data.agingMtsn ? 'X' : '';
                     return cellvalue;
-                },
+                }
             }
         ];
         return columns;

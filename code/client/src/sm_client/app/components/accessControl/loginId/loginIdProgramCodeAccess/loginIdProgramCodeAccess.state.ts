@@ -9,7 +9,7 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
 
   name: "app.accesscontrol.loginid.loginidprogramcodeaccess",
   url: "/loginidprogramcodeaccess",
-  component: LoginIdProgramCodeAccessComponent,
+  component: LoginIdProgramCodeAccessComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

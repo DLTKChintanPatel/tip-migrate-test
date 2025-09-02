@@ -9,7 +9,7 @@ import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAcc
 
   name: "app.approvalgroup.approvalgroupsupplieraccess",
   url: "/approvalgroupsupplieraccess",
-  component: ApprovalGroupSupplierAccessComponent,
+  component: ApprovalGroupSupplierAccessComponent
 
 };*/
 

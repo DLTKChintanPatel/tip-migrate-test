@@ -85,7 +85,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     async changeRecordTo(record: GSamplePlans) {
         this.gridcanedit = !this.domain.screenReadOnly && (record && record.tipDefault && record.tipDefault != 'T');
         let params: GetSampleMethodToSampleSizeListRequestDTO = {
-            "planCode":     record.planCode,
+            "planCode": record.planCode,
             "businessUnit": record.businessUnit
         };
         await firstValueFrom(this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params)).then(response => {
@@ -310,9 +310,9 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     deleteSelectedRecordSize(): void {
         let params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO = {
-            "aqlSample":    this.domain.currentSampleSizeRecord,
-            "planCode":     this.domain.currentSelectedRecord.planCode,
-            "isNew":        false,
+            "aqlSample": this.domain.currentSampleSizeRecord,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit
         };
         params.aqlSample.rStatus = 'I';
@@ -335,17 +335,17 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     createNewSampleMethodToSampleSize(): void {
         let newRecord: GAqlSampleDTO = {
-            "planCode":       this.domain.currentSelectedRecord.planCode,
-            "aql":            null,
-            "sampleCode":     null,
-            "sampleSize":     null,
-            "rejectQty":      null,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "aql": null,
+            "sampleCode": null,
+            "sampleSize": null,
+            "rejectQty": null,
             "samplePlanType": 'A',
-            "revisedBy":      null,
-            "dateRevised":    null,
-            "tipDefault":     'F',
-            "rStatus":        'A',
-            "businessUnit":   this.userData.businessUnit
+            "revisedBy": null,
+            "dateRevised": null,
+            "tipDefault": 'F',
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
@@ -369,9 +369,9 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     saveData(): void {
         let params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO = {
-            "aqlSample":    this.domain.currentSampleSizeRecord,
-            "planCode":     this.domain.currentSelectedRecord.planCode,
-            "isNew":        this.domain.newRecord,
+            "aqlSample": this.domain.currentSampleSizeRecord,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "isNew": this.domain.newRecord,
             "businessUnit": this.userData.businessUnit
         };
 

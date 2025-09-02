@@ -66,7 +66,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         // TipZoomMemoFormModule removed - not exported from component
         // MIGRATION: Angular Router will be configured separately
         WorkInstructionRoutingModule
-    ],
+    ]
 })
 
 class WorkInstructionModule { }

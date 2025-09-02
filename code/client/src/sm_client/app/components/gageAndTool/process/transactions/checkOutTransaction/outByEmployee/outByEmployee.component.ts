@@ -58,7 +58,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     ProgramFindFormComponent,
     WorkCenterFindFormComponent,
     TipDownloadFileComponent
-  ],
+  ]
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -241,7 +241,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             && this.domain.outByEmployeeInfo.project) {
             lookupParams = {
                 "useProjectToProgram": "T",
-                "project":             this.domain.outByEmployeeInfo.project,
+                "project": this.domain.outByEmployeeInfo.project
             };
         }
         this.programFindFormComponent.loadComponent().then(element => {
@@ -274,10 +274,10 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         if (lodash.size(this.domain.toolListForLabelPrinting) > 0) {
             let params: GetToolsForLabelRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "toolNums":     this.domain.toolListForLabelPrinting,
+                "toolNums": this.domain.toolListForLabelPrinting
             };
             this.outByEmployeeService.getToolForLabelPrinting(params).subscribe(data => {
-                this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList : [],
+                this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList !: [];
                 for (let i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
                     if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
                         this.domain.employeeCheckedOutTempList[i].lastCalDate = this.domain.employeeCheckedOutTempList[i].lastCalDate;
@@ -374,7 +374,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     saveLabelData(selectedRows: any): void {
         let gtTransactionCSVData: GtTransactionOutCvsDTO = this.prepParamsForReportCvs(selectedRows);
         let params: SaveLabelDataRequestDTO = {
-            "businessUnit":         this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gtTransactionCSVData": gtTransactionCSVData
         };
 
@@ -393,10 +393,10 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             "labelType": "v7",
             "cvsList": rows.map( entry => {
                 return {
-                    "toolNum":      entry.toolNum,
-                    "calDueDate":   entry.calDueDate,
+                    "toolNum": entry.toolNum,
+                    "calDueDate": entry.calDueDate,
                     "locationCode": entry.locationCode
-                },
+                }
             } )
         };
     }
@@ -422,7 +422,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         }
 
         let params: WorkOrderRequestDTO = {
-            "workOrder":    this.domain.outByEmployeeInfo.workOrder,
+            "workOrder": this.domain.outByEmployeeInfo.workOrder,
             "businessUnit": this.userData.businessUnit
         };
         this.outByEmployeeService.getWorkOrder(params).subscribe(data => {

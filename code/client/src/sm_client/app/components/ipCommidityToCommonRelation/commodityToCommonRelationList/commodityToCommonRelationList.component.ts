@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'commodity-to-common-relation-list',
 	templateUrl: './commodityToCommonRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
@@ -30,7 +30,7 @@ export class CommodityToCommonList extends IpCommodityToCommonRelationController
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(commodityToCommonListService: CommodityToCommonListService, angularDataService: AngularDataService,
-        commodityToCommonDomain: IpCommodityToCommonRelationDomain, 
+        commodityToCommonDomain: IpCommodityToCommonRelationDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("commodityToCommonList", null, angularDataService, navigationService, commodityToCommonDomain, tipSharedService);
 

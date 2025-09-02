@@ -5,7 +5,7 @@ import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "src/sm_client/app/comm
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class PotentialAreasOfImpactFormViewService {

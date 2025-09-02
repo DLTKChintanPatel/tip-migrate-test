@@ -74,13 +74,13 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : SourceCodeUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "source": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus" : isReactivating ? "A" : "I"
+                "rstatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":        this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         this.sourceCodeService.deleteReactiveSourceCode( params ).subscribe( data => {
                 if ( data.message ) {

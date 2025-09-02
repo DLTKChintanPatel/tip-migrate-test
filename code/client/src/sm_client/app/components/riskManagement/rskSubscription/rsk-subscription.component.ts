@@ -18,7 +18,7 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
         CommonModule,
         FormsModule,
         TipProcessSubscriptionComponent
-    ],
+    ]
     
 })
 export class RskSubscriptionComponent {

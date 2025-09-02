@@ -157,7 +157,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     getRiSampleLevelList(): Promise<boolean> {
         if (this.domain.record?.riMasterPk) {
             let params = {
-                "riMasterPk":   this.domain.record.riMasterPk,
+                "riMasterPk": this.domain.record.riMasterPk,
                 "businessUnit": this.domain.record.businessUnit
             };
             return firstValueFrom(this.riMasterRelationSamplingService.getRiSampleLevelListForRiMaster(params)).then(data =>{
@@ -214,7 +214,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.isGridEditable.bind(this);
         };
         gridConfig.onContentReady = (e) => {
@@ -241,20 +241,20 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             $.each( columns, (( index, col ) => {
                 if ( col.dataField === 'planCode' ) {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'AUTO', "value": 'AUTO' },
                             { "key": 'Z14', "value": 'Z14' },
                             { "key": '1916', "value": '1916' } ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                 }
                 if ( col.dataField === 'useAsSamp' ) {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'T', "value": 'T' },
                             { "key": 'F', "value": 'F' } ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -262,20 +262,20 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                     col.lookup = {
                         "dataSource": (options => {
                             let dataSourceConfiguration = {
-                                "store": this.gAutoLevelList,
+                                "store": this.gAutoLevelList
                             };
                             return dataSourceConfiguration;
                         }),
-                        "valueExpr":   'autoLevel',
+                        "valueExpr": 'autoLevel',
                         "displayExpr": 'autoLevel'
                     };
                 }
                 if ( col.dataField === 'discontinue' ) {
                     col.lookup = {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": 'T', "value": 'T' },
                             { "key": 'F', "value": 'F' } ],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -297,7 +297,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 }
                 if ( e.dataField == 'currLevel' ) {
                     e.editorOptions.dataSource = {
-                        "store":  this.gAutoLevelList,
+                        "store": this.gAutoLevelList,
                         "filter": filterValue
                     };
                 }
@@ -376,21 +376,21 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: RiSampLevel = {
-            "riMasterPk":   0,
-            "planCode":     "",
-            "currLevel":    "",
-            "prevLevel":    "",
-            "changeId":     this.userData.loginId,
-            "changeDate":   null,
+            "riMasterPk": 0,
+            "planCode": "",
+            "currLevel": "",
+            "prevLevel": "",
+            "changeId": this.userData.loginId,
+            "changeDate": null,
             "changeSource": "",
             "changeReason": "",
-            "currLvlRev":   1,
-            "useAsSamp":    "T",
-            "rStatus":      "A",
+            "currLvlRev": 1,
+            "useAsSamp": "T",
+            "rStatus": "A",
             "businessUnit": this.domain.record.businessUnit,
-            "discontinue":  "T",
-            "changeEvent":  null,
-            "isEdited":     "F",
+            "discontinue": "T",
+            "changeEvent": null,
+            "isEdited": "F",
             // "isNew":        "T"
         };
         this.currentRiMasterRelationRelationGridData.push(params);
@@ -415,10 +415,10 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         this.convertDataForServer(recordCopy);
         this.convertDataForServer(relationCopy);
         let params: RiSampleLevelSaveUpdateRequestDTO = {
-            riMaster:           recordCopy,
+            riMaster: recordCopy,
             isCreatingRiMaster: false,
-            riSampleLevelList:  [ relationCopy ],
-            businessUnit:       this.domain.record.businessUnit
+            riSampleLevelList: [ relationCopy ],
+            businessUnit: this.domain.record.businessUnit
         };
         params.riSampleLevelList[0].rStatus = "I";
         this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).subscribe(data => {
@@ -458,7 +458,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
 
     validateRelationData(recordsToSave: RiSampLevel[]) {
         let error = false;
-        for (let i=0, i<recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             let currentRecord = recordsToSave[i];
             if (isNullOrEmpty(currentRecord.planCode)) {
                 let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_PLAN_CODE);
@@ -471,7 +471,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 error = true;
                 break;
             }
-            for(let j=0, j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
+            for (let j = 0; j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
                 if (this.domain.riMasterRelationSamplingList[j].planCode == currentRecord.planCode) {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PLAN_CODE_EXIST);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -488,10 +488,10 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             this.convertDataForServer(recordsToSave);
             this.convertDataForServer(recordCopy);
             let params: RiSampleLevelSaveUpdateRequestDTO = {
-                "riMaster":           recordCopy,
+                "riMaster": recordCopy,
                 "isCreatingRiMaster": this.domain.isNewRecord(),
-                "riSampleLevelList":  recordsToSave,
-                "businessUnit":       this.domain.record.businessUnit
+                "riSampleLevelList": recordsToSave,
+                "businessUnit": this.domain.record.businessUnit
             };            
             this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).subscribe(data => {
                 if (data.message) {
@@ -554,7 +554,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     getSamplingHistory() {
         if (this.domain.record?.riMasterPk) {
             let params: RiFirstRcptSkipLotSampleListRequestDTO = {
-                "riMasterPk":   this.domain.record.riMasterPk,
+                "riMasterPk": this.domain.record.riMasterPk,
                 "businessUnit": this.domain.record.businessUnit
             };
             this.riMasterRelationSamplingService.getRiSampleLevelHistoryList(params).subscribe(data =>{

@@ -13,16 +13,16 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CommodityToCommonCritDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface< GCommCode, CommodityToCommonCritDomainEventTypes> {
     currentRecordIndex: number,
     currentGridResults: ( GCommCode) [],
     recordEdited: boolean,
-    currentSelectedRecord:  GCommCode,
+    currentSelectedRecord: GCommCode,
     originalGridData: ( GCommCode) [],
     newRecord: boolean,
-    queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData
+    queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData;
     userData: RiCommodityQuery,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -54,19 +54,19 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.ricommoditytocommonrelation.ricommodityquery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "app.ricommoditytocommonrelation.ricommodityquery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.ricommoditytocommonrelation.ricommoditycodelist",
-                "title":    "COMMODITY_CODE_LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "app.ricommoditytocommonrelation.ricommoditycodelist",
+                "title": "COMMODITY_CODE_LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.ricommoditytocommonrelation.ricommoditytocommoncrit",
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": "app.ricommoditytocommonrelation.ricommoditytocommoncrit",
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }
@@ -187,13 +187,13 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             commodityCode: null,
             description: null
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             commodityCode: null,
             description: null
         };
@@ -205,5 +205,5 @@ type RiCommodityQuery = {
     commodityCode?: string,
     description?: string,
     active?:  boolean,
-    usingChildren?: boolean,
+    usingChildren?: boolean
 }

@@ -57,7 +57,7 @@ export class IpLotCertificationLetter extends BaseComponentController implements
         }
         let params: IpRecordRequestDTO = {
             "sequenceNumber": this.sequenceNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.ipLotCertificationLetterService.getIpRecord(params).subscribe(data => {
             if (!data || (data && !data.ipRecord)) {
@@ -79,12 +79,12 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     downloadReport() {
         let params = {
             "sequenceNumber": this.sequenceNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.tipDownloadReportComponent.downloadFileFromServer( 
             {
-              method: "PUT", 
-              name: 'ip/getIpLotCertificationLetterReport', 
+              method: "PUT",
+              name: 'ip/getIpLotCertificationLetterReport',
               fields: params
             });
     }

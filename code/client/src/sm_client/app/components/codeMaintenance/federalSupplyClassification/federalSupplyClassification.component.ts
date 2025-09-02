@@ -69,11 +69,11 @@ export class FederalSupplyClassification extends BaseComponentController impleme
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":              this.domain.newRecord,
-            "fedSupplyClass":     this.domain.currentSelectedRecord.fedSupplyClass,
+            "isNew": this.domain.newRecord,
+            "fedSupplyClass": this.domain.currentSelectedRecord.fedSupplyClass,
             "fedSupplyClassDesc": this.domain.currentSelectedRecord.fedSupplyClassDesc,
-            "businessUnit":       this.userData.businessUnit,
-            "rstatus":             isReactivating ? "A" : "I"
+            "businessUnit": this.userData.businessUnit,
+            "rstatus": isReactivating ? "A" : "I"
         };
 
         this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {

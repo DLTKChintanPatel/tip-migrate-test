@@ -19,16 +19,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-     angularDataService : AngularDataService,
+     angularDataService !: AngularDataService;
      domain: AcSecurityGroupDomain,
     acSecurityGroupSecurityViewService: AcSecurityGroupSecurityViewService,
     gSetup: GSetupDTO,
     messageDialogBoxService: MessageDialogBoxService,
     acSecurityGroupComponent: AcSecurityGroupComponent,
-    navigationService: NavigationService
+    navigationService: NavigationService,
 
     constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupSecurityView", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
@@ -75,44 +75,44 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     createRecord() {
         this.domain.currentSelectedRecord = {};
         this.domain.currentSelectedRecord = {
-            "securityGroup":               "",
-            "securityDesc":                "",
-            "itarAllowFindPartForm":       "T",
-            "itarAllowFindProcessForm":    "T",
-            "allowDashboardConfig":        "F",
+            "securityGroup": "",
+            "securityDesc": "",
+            "itarAllowFindPartForm": "T",
+            "itarAllowFindProcessForm": "T",
+            "allowDashboardConfig": "F",
             "allowProprietaryAttachments": "F",
-            "allowEnterpriseIdChange":     "F",
-            "allowToReprintSerialnum":     "F",
-            "enablePartControl":           "F",
-            "allowPartHoldRelease":        "F",
-            "allowCombAccessToTooltypes":  "F",
-            "allowWoCloseVerification":    "T",
-            "allowAmUseCriteriaStatus":    "F",
-            "allowGtUseCriteriaStatus":    "F",
-            "allowIpUseCriteriaStatus":    "F",
-            "allowRiUseCriteriaStatus":    "F",
-            "allowViewArchive":            "F",
-            "allowQueryLbuCodeMaint":      "F",
-            "allowModifyAltOperation":     "T",
-            "limitUserToCurrOp":           "T",
-            "allowDenyCaType":             "D",
-            "allowDenyChType":             "D",
-            "allowDenyDmType":             "D",
-            "allowDenyNcType":             "D",
-            "allowDenyAmType":             "D",
-            "allowDenySprType":            "D",
-            "RStatus":                     "A",
-            "performSkillOverride":        "F",
-            "allowAcAuditTrail":           "T",
-            "allowAcLabelPrint":           "T",
-            "viewOnlySecurityGroup":       "F",
-            "businessUnit":                this.userData.businessUnit,
-            "allowFreeformToUser":         "F",
-            "allowDenyApqType":            "D",
-            "allowDenyCmType":             "D",
-            "denyAppAccess":               "F",
-            "allowShowSqlForReport":       "F",
-            "allowDenyRskType":            "D"
+            "allowEnterpriseIdChange": "F",
+            "allowToReprintSerialnum": "F",
+            "enablePartControl": "F",
+            "allowPartHoldRelease": "F",
+            "allowCombAccessToTooltypes": "F",
+            "allowWoCloseVerification": "T",
+            "allowAmUseCriteriaStatus": "F",
+            "allowGtUseCriteriaStatus": "F",
+            "allowIpUseCriteriaStatus": "F",
+            "allowRiUseCriteriaStatus": "F",
+            "allowViewArchive": "F",
+            "allowQueryLbuCodeMaint": "F",
+            "allowModifyAltOperation": "T",
+            "limitUserToCurrOp": "T",
+            "allowDenyCaType": "D",
+            "allowDenyChType": "D",
+            "allowDenyDmType": "D",
+            "allowDenyNcType": "D",
+            "allowDenyAmType": "D",
+            "allowDenySprType": "D",
+            "RStatus": "A",
+            "performSkillOverride": "F",
+            "allowAcAuditTrail": "T",
+            "allowAcLabelPrint": "T",
+            "viewOnlySecurityGroup": "F",
+            "businessUnit": this.userData.businessUnit,
+            "allowFreeformToUser": "F",
+            "allowDenyApqType": "D",
+            "allowDenyCmType": "D",
+            "denyAppAccess": "F",
+            "allowShowSqlForReport": "F",
+            "allowDenyRskType": "D"
         };
     }
 

@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'consumable-item-list',
 	templateUrl: './consumableItemList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,7 +31,7 @@ export class ConsumableItemList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(consumableItemListService: ConsumableItemListService, angularDataService: AngularDataService,
-        consumableItemDomain: ConsumableItemDomain, 
+        consumableItemDomain: ConsumableItemDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableItemList", angularDataService, navigationService, consumableItemDomain, tipSharedService);
 

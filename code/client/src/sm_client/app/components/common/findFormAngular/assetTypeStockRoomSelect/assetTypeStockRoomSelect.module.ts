@@ -15,7 +15,7 @@ import { AssetTypeStockRoomSelectComponent  } from './assetTypeStockRoomSelect.c
     ],
     exports: [
         AssetTypeStockRoomSelectComponent
-    ],
+    ]
 })
 class AssetTypeStockRoomSelectModule { }
 

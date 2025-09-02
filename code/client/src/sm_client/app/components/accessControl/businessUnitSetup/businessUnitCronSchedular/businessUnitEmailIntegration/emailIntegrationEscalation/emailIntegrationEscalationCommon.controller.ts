@@ -28,7 +28,7 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
         public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         public domain: BusinessUnitEmailIntegrationDomain,
         public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
     ) {
         super(name, domain , businessSetupDomain, tipSharedService);
 
@@ -41,8 +41,8 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
 
     getAgentDetailForEscalation() {
         let params: AgentsInfoRequestDTO = {
-            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit,
-            "agentType":     "ESCALATION",
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "agentType": "ESCALATION",
             "interfaceType": "CRONS"
         };
 
@@ -91,13 +91,13 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
         const suffix = (hours > 11) ? 'PM' : 'AM';
         hours = (hours % 12) ? hours % 12 : 12;
         return '' +
-            (hours < 10 ? '0' : '') +
+            (hours < 10 ? '0' !: '') +;
             hours +
-            ':' +
-            (minutes < 10 ? '0' : '') +
+            '!: ' +;
+            (minutes < 10 ? '0' !: '') +;
             minutes +
-            ':' +
-            (seconds < 10 ? '0' : '') +
+            '!: ' +;
+            (seconds < 10 ? '0' !: '') +;
             seconds +
             '' +
             suffix;
@@ -165,7 +165,7 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -174,8 +174,8 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

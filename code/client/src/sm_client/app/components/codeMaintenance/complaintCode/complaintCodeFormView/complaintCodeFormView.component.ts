@@ -72,7 +72,7 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
         })
 
@@ -88,7 +88,7 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -97,8 +97,8 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

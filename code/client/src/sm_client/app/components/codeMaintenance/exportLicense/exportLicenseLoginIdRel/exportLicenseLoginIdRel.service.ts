@@ -7,7 +7,7 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ExportLicenseLoginIdRelService {
@@ -30,36 +30,36 @@ export class ExportLicenseLoginIdRelService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseLoginIdRelGrid1',
-                "alignment":        'center',
-                "dataField":        'loginid',
-                "caption":          lang['LOGIN_ID'],
-                "allowEditing":     false,
-                "cellTemplate":     "loginIdViewTemplate",
-                "editCellTemplate": "loginIdEditTemplate",
-            },
-            {
-				"id":	'exportLicenseLoginIdRelGrid2',
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang['FIRST_NAME'],
+				"id": 'exportLicenseLoginIdRelGrid1',
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang['LOGIN_ID'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cellTemplate": "loginIdViewTemplate",
+                "editCellTemplate": "loginIdEditTemplate"
             },
             {
-				"id":	'exportLicenseLoginIdRelGrid3',
-                "alignment":    'center',
-                "dataField":    'lastname',
-                "caption":      lang['LAST_NAME'],
+				"id": 'exportLicenseLoginIdRelGrid2',
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang['FIRST_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseLoginIdRelGrid4',
-                "alignment":          'center',
-                "dataField":          'permission',
-                "dataType":           'boolean',
-                "caption":            lang['PERMISSION'],
+				"id": 'exportLicenseLoginIdRelGrid3',
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption": lang['LAST_NAME'],
+                "allowEditing": false,
+                "cssClass": 'readonly'
+            },
+            {
+				"id": 'exportLicenseLoginIdRelGrid4',
+                "alignment": 'center',
+                "dataField": 'permission',
+                "dataType": 'boolean',
+                "caption": lang['PERMISSION'],
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.permission == 'T' || data.permission == true) ? true : false;
                     return cellvalue;
@@ -71,26 +71,26 @@ export class ExportLicenseLoginIdRelService {
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang['REVISION'],
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption": lang['REVISION'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "dataType":           'date',
-                "caption":            lang['DATE_REVISED'],
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
+                "allowEditing": false,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
         ];
         return columns;

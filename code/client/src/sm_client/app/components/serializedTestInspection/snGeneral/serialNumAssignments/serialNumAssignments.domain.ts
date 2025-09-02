@@ -13,7 +13,7 @@ import { DomainInterface } from "../../../../interfaces/domain.interface";
 export type SerialNumAssignmentsDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SerialNumAssignmentsDomain extends EventQueueService<SerialNumAssignmentsDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,

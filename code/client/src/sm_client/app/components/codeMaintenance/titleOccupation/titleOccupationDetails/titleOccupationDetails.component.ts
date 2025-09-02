@@ -157,10 +157,10 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
         if (this.titleOccupationRecord.personnelTitle) {
             let params: SaveOrUpdateTitleOccupationRequestDTO = {
                 "acPersonnelTitlePk": this.titleOccupationRecord.acPersonnelTitlePk,
-                "personnelTitle":     this.titleOccupationRecord.personnelTitle,
+                "personnelTitle": this.titleOccupationRecord.personnelTitle,
                 "personnelTitleDesc": this.titleOccupationRecord.personnelTitleDesc,
-                "rStatus":            this.titleOccupationRecord.rstatus,
-                "reactivate":         false
+                "rStatus": this.titleOccupationRecord.rstatus,
+                "reactivate": false
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).subscribe(data => {
                 if (data.message) {
@@ -218,7 +218,7 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -227,8 +227,8 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

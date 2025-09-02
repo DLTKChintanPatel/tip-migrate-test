@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],     
+    ]     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -51,7 +51,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         // CLEAR UNSAVED CHANGES ON PAGE CHANGE
         this.domain.currentInputField = {
             "parentWorkOrder": "",
-            "childWorkOrder":  ""
+            "childWorkOrder": ""
         };
         this.domain.currentBuffer = [];
     }
@@ -88,8 +88,8 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
     loadData() {
         let params: TCMWORelationsRequestDTO = {
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
             "parentIdentifier": this.domain.currentInputField.parentWorkOrder
         };
         this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params).subscribe(data => {
@@ -127,7 +127,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     reLoadData() {
         this.tcmWorkOrderGridData = this.domain.originalGridData;
         this.mapSource = new DataSource({
-            "store":    this.domain.originalGridData,
+            "store": this.domain.originalGridData,
             "paginate": false
         });
         if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
@@ -174,7 +174,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
                 if (!this.mapSource) {
                     this.mapSource = new DataSource({
-                        "store":    this.domain.originalGridData,
+                        "store": this.domain.originalGridData,
                         "paginate": false
                     });
                 }

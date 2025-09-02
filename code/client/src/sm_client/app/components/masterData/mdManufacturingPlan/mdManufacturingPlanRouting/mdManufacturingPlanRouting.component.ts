@@ -51,7 +51,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     planAccessType: string,
     isBUOracleERPIntegrated: any,
     angularDataservice: AngularDataService,
-    tipSharedService : TipSharedService,
+    tipSharedService !: TipSharedService;
     messageDialogBoxService: MessageDialogBoxService,
     selectFirstRouteHistory: boolean,
     historyRouteCodeGridData: GRouteCode[],
@@ -130,7 +130,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         }
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.isBUOracleERPIntegrated = data,
+            this.isBUOracleERPIntegrated = data
         });
         //marker
         if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
@@ -183,7 +183,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getManufacturingPlanRouteCodeData(isRefreshingData: boolean = false) {
         let params = {
-            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planNumber": this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
@@ -218,16 +218,16 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getRouteCodeData(routeData, limitOpMethods?) {
         let params : RoutingDataRequestDTO = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "alternate":         routeData.alternate,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": routeData.routeCode,
+            "alternate": routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
-            "routeNumber":       routeData.routeNumber,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
-            "rStatus":           "A"
+            "routeRev": routeData.routeRev,
+            "routeNumber": routeData.routeNumber,
+            "planNumber": routeData.planNumber,
+            "planRevision": routeData.planRevision,
+            "mrpRouteRev": routeData.mrpRouteRev,
+            "rStatus": "A"
         };
         if (limitOpMethods) {
             params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : [];
@@ -249,8 +249,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getSfeSetup() {
         let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         return this.angularDataservice.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
                 if (this.isNullOrEmptyString(data.message)) {
@@ -278,17 +278,17 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.newRouteRecord = true;
         this.domain.displayDetail = true;
         this.domain.routingData.gRouteCode = {
-            "routeRev":           1,
-            "whoModified":        this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "workOrder":          "N/A",
-            "supersedePrev":      "F",
-            "routingSequenceId":  0,
-            "routeType":          "S",
-            "routeReleased":      "T",
-            "routeNumber":        1,
-            "planNumber":         this.domain.currentSelectedRecord.planNumber,
-            "planRevision":       this.domain.currentSelectedRecord.planRevision,
+            "routeRev": 1,
+            "whoModified": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": "N/A",
+            "supersedePrev": "F",
+            "routingSequenceId": 0,
+            "routeType": "S",
+            "routeReleased": "T",
+            "routeNumber": 1,
+            "planNumber": this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
             "planApprovalStatus": "NEW"
         };
 
@@ -778,10 +778,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (routeSteps.length) {
             let hasDup = false;
             let res;
-            for (let i = 0, i < routeSteps.length; i++) {
+            for (let i = 0; i < routeSteps.length; i++) {
                 let step = routeSteps[i];
                  res = this.domain?.routingData?.operationSteps?.find( item => {
-                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub,
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub
                 });
                 if ( res ) {
                     hasDup = true;

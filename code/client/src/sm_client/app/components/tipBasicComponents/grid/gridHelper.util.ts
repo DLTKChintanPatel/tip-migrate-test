@@ -70,7 +70,7 @@ export class GridHelper extends TipDxListHelper{
 
         let state = dataGrid.state();
 
-        for (let i = 0, i < addon.length; i++) {
+        for (let i = 0; i < addon.length; i++) {
             if (fieldsToIgnore.includes(addon[i].displayName)) {
                 continue;
             }
@@ -86,11 +86,11 @@ export class GridHelper extends TipDxListHelper{
                 type = "number";
             }
             let column: TipGridColumn = {
-                "name":      name,
+                "name": name,
                 "alignment": 'center',
                 "dataField": field,
-                "dataType":  type,
-                "caption":   display
+                "dataType": type,
+                "caption": display
             };
             gridColumns.push(column);
             ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});             
@@ -99,7 +99,7 @@ export class GridHelper extends TipDxListHelper{
         dataGrid.option("columns", gridColumns as Column[]);
         dataGrid.state(state);
 
-        for (let i = 0, i < addon.length; i++) {
+        for (let i = 0; i < addon.length; i++) {
             if (fieldsToIgnore.includes(addon[i].displayName)) {
                 continue;
             }
@@ -132,10 +132,10 @@ export class GridHelper extends TipDxListHelper{
     static activatePivotGrid(lang: Map<string, string>, component?: TipPivotGridComponent, onClickCallBackFunc?: Function): ToolbarItem {
         return {
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":    lang["PIVOT_GRID"],
-                "icon":    "toolbox",
+                "hint": lang["PIVOT_GRID"],
+                "icon": "toolbox",
                 "onClick": () => {
                     if (onClickCallBackFunc) {
 						onClickCallBackFunc();
@@ -149,11 +149,11 @@ export class GridHelper extends TipDxListHelper{
     static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function, initializeConditionFormat?: Function): ToolbarItem {
         return {
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":     lang["CONDITIONAL_FORMATTING"],
+                "hint": lang["CONDITIONAL_FORMATTING"],
                 "disabled": false,
-                "icon":     "fa fa-dashboard",
+                "icon": "fa fa-dashboard",
                 "onClick":  () => {
                     openConditionFormat();
                 },
@@ -161,7 +161,7 @@ export class GridHelper extends TipDxListHelper{
                     if(initializeConditionFormat) {
                         initializeConditionFormat(e);
                     }
-                },
+                }
             }
         };
     }
@@ -169,10 +169,10 @@ export class GridHelper extends TipDxListHelper{
     static getRefreshConfig(lang: Map<string, string>, refreshData?: Function): ToolbarItem {
         return {
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":    lang["REFRESH"],
-                "icon":    "refresh",
+                "hint": lang["REFRESH"],
+                "icon": "refresh",
                 "onClick": () => {
                     refreshData();
                 }
@@ -183,17 +183,17 @@ export class GridHelper extends TipDxListHelper{
     static getSfeQueryBuilderConfig(lang: Map<string, string>, openQueryPopup: Function): ToolbarItem {
         return {
             "location": "before",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":        lang["QUERY_BUILDER"],
+                "hint": lang["QUERY_BUILDER"],
                 "stylingMode": "contained",
-                "text":        lang["QUERY_BUILDER"],
-                "type":        "default",
-                "width":       120,
+                "text": lang["QUERY_BUILDER"],
+                "type": "default",
+                "width": 120,
                 "onClick":     () => {
                     openQueryPopup();
-                },
-            },
+                }
+            }
            
         };
     }
@@ -201,11 +201,11 @@ export class GridHelper extends TipDxListHelper{
     static getSfeShowRouteOperationCheckboxConfig(lang: Map<string, string>, showRouteOperations: boolean, onValueChangedFunction: Function): ToolbarItem {
         return {
             "location": "after",
-            "widget":   "dxCheckBox",
+            "widget": "dxCheckBox",
             "options":  {
-                "value":          showRouteOperations,
-                "text":           lang["SHOW_ROUTING_STEPS"],// Previously it was named Show Route Opearations
-                "checkOnClick":   true,
+                "value": showRouteOperations,
+                "text": lang["SHOW_ROUTING_STEPS"],// Previously it was named Show Route Opearations,
+                "checkOnClick": true,
                 "onValueChanged":  (data) => {
                     onValueChangedFunction(data);
                 }
@@ -242,7 +242,7 @@ export class GridHelper extends TipDxListHelper{
         exportDataGrid({
             component: e.component,
             worksheet,
-            autoFilterEnabled: true,
+            autoFilterEnabled: true
         }).then(
             () => {
                 if (shouldCancelExporting?.()) {
@@ -310,7 +310,7 @@ export class GridHelper extends TipDxListHelper{
 				}
 			} else {
                 // Recursively process nested filters
-                for (let i = 0, i < filterArray.length; i++) {
+                for (let i = 0; i < filterArray.length; i++) {
                     filterArray[i] = GridHelper.replaceFilterSelectors(filterArray[i]);
                 }
             }
@@ -327,7 +327,7 @@ export class GridHelper extends TipDxListHelper{
             if (isNullOrUndefined(item)) {
                 return;
             }
-            for (let i = 0, i < item.length; i++) {
+            for (let i = 0; i < item.length; i++) {
                 if (Array.isArray(item[i])) {
                     applyNegation(item[i]);
                 } else if (typeof item[i] === "string") {
@@ -336,7 +336,7 @@ export class GridHelper extends TipDxListHelper{
             }
         };
 
-        for (let i = 0, i < filter.length; i++) {
+        for (let i = 0; i < filter.length; i++) {
             let item = filter[i];
             if (isNotEqualOperator(item)) {
                 if (Array.isArray(item)) {
@@ -358,7 +358,7 @@ export class GridHelper extends TipDxListHelper{
 
         let result = [];
 
-        for (let i = 0, i < filter.length; i++) {
+        for (let i = 0; i < filter.length; i++) {
             const item = filter[i];
             if (Array.isArray(item)) {
                 // Recursively add missing "and" Operator
@@ -393,9 +393,9 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleMutualExclusiveSelection<T>(
-        e: any, 
-        typeChecker: (item: T) => boolean, 
-        islastSelectedTypeA: boolean
+        e: any,
+        typeChecker: (item: T) => boolean;
+        islastSelectedTypeA: boolean,
     ): boolean {
         if (e.selectedRowsData.length > 1) {
             let typeA = e.selectedRowsData.filter(row => typeChecker(row));

@@ -8,7 +8,7 @@ import { NcDiscrepancyComponent } from 'src/sm_client/app/components/nonconforma
 
   name: "app.nctypesetup.nctypesetupuiconfig.discrepancy",
   url: "/discrepancy",
-  component: NcDiscrepancyComponent,
+  component: NcDiscrepancyComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

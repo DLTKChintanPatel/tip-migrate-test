@@ -13,7 +13,7 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterRelatedSegmentsService {
@@ -125,7 +125,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['INTERVAL_HOURS'],
                 "cellTemplate": "intervalHoursViewTemplate",
-                "editCellTemplate": "intervalHoursEditTemplate",
+                "editCellTemplate": "intervalHoursEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -133,7 +133,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['INTERVAL_HOURS_WARN'],
                 "cellTemplate": "intervalHoursWarnViewTemplate",
-                "editCellTemplate": "intervalHoursWarnEditTemplate",
+                "editCellTemplate": "intervalHoursWarnEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -141,7 +141,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_HOURS'],
                 "cellTemplate": "lifeLimitHoursViewTemplate",
-                "editCellTemplate": "lifeLimitHoursEditTemplate",
+                "editCellTemplate": "lifeLimitHoursEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -149,7 +149,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['LIFE_HOURS_WARN'],
                 "cellTemplate": "lifeHoursWarnViewTemplate",
-                "editCellTemplate": "lifeHoursWarnEditTemplate",
+                "editCellTemplate": "lifeHoursWarnEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -157,7 +157,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['INTERVAL_USE'],
                 "cellTemplate": "intervalUseViewTemplate",
-                "editCellTemplate": "intervalUseEditTemplate",
+                "editCellTemplate": "intervalUseEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -165,7 +165,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['INTERVAL_USE_WARN'],
                 "cellTemplate": "intervalUseWarnViewTemplate",
-                "editCellTemplate": "intervalUseWarnEditTemplate",
+                "editCellTemplate": "intervalUseWarnEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -173,7 +173,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_USE'],
                 "cellTemplate": "lifeLimitUseViewTemplate",
-                "editCellTemplate": "lifeLimitUseEditTemplate",
+                "editCellTemplate": "lifeLimitUseEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -181,7 +181,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'number',
                 "caption": lang['LIFE_USE_WARN'],
                 "cellTemplate": "lifeUseWarnViewTemplate",
-                "editCellTemplate": "lifeUseWarnEditTemplate",
+                "editCellTemplate": "lifeUseWarnEditTemplate"
             },
             {
                 "alignment": 'center',
@@ -208,7 +208,7 @@ export class ItemMasterRelatedSegmentsService {
             {
                 "alignment": 'center',
                 "dataField": 'itemMasterRevision',
-                "caption":   lang['ITEM_MASTER_REVISION'],
+                "caption": lang['ITEM_MASTER_REVISION'],
                 "allowEditing": false
             }
         ];

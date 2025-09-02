@@ -8,7 +8,7 @@ import { CmIdentificationComponent } from "src/sm_client/app/components/changeMa
 
   name: "app.cmtype.cmtypeuiconfig.cmidentification",
   url: "/cmidentification",
-  component: CmIdentificationComponent,
+  component: CmIdentificationComponent
 };
 */
 

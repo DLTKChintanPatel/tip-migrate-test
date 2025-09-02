@@ -95,9 +95,9 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
         if (!this.objectIsEmpty(this.domain.operationStati)) {
             this.dfltCritStatusOptions = this.domain.operationStati.map(status => {
                 return {
-                    "label":  status.statusCode + ' - ' + status.statusCodeDesc,
+                    "label": status.statusCode + ' - ' + status.statusCodeDesc,
                     "status": status.statusCode
-                },
+                }
             });
             this.dfltCritStatusOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         }

@@ -150,7 +150,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isAllocateSerialModalOpenFromAddButton: boolean,
     isFromSfeInstruction: boolean,
     minStepSnMap: any,
-    customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void,
+    customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void;
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any,
     userHasSkill: boolean,
@@ -175,7 +175,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     witness: {loginId: string};
     disableReverseFunction: boolean,
     showCurrentStepOrderOnlySelected: boolean,
-    sfeOperationQuickGridConfig: any
+    sfeOperationQuickGridConfig: any,
     opQuickGridDoNotSelectRow: boolean,
     sfeClockWarningShownOnStateChange: boolean,
     completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
@@ -469,29 +469,29 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.tcmSetup = {};
 
         this.infoTI = {
-            "queryType":      'SFE_TI',
-            "query":          'getSFETraceableItemList',
-            "recordIndex":    0,
+            "queryType": 'SFE_TI',
+            "query": 'getSFETraceableItemList',
+            "recordIndex": 0,
             "gridController": "sfeListGridContainerTI",
-            "gridConfig":     {},
-            "gridData":       [],
-            "gridContainer":  'gridContainerTI',
-            "gridResults":    [],
-            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
+            "gridConfig": {},
+            "gridData": [],
+            "gridContainer": 'gridContainerTI',
+            "gridResults": [],
+            "genericName": GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
         };
 
         this.clearInfoWo();
 
         this.infoWORoute = {
-            "queryType":      'SFE_WO_ROUTE',
-            "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
+            "queryType": 'SFE_WO_ROUTE',
+            "query": 'getSFEWorkOrderList',
+            "recordIndex": 0,
             "gridController": "sfeListGridContainerWORoute",
-            "gridConfig":     {},
-            "gridData":       [],
-            "gridContainer":  'gridContainerWORoute',
-            "gridResults":    [],
-            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
+            "gridConfig": {},
+            "gridData": [],
+            "gridContainer": 'gridContainerWORoute',
+            "gridResults": [],
+            "genericName": GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
         };
 
         this.snSetup = {};
@@ -730,7 +730,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.revisionChangeWarningInitializationInProgress = inProgress;
     }
 
-    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials: number = lodash.size(this.workOrderSerialNumbers),
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials: number = lodash.size(this.workOrderSerialNumbers);
             workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty", 0)): string {
         let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials.toString());
         message = message.replace("%2%", workOrderQty.toString());
@@ -759,15 +759,15 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
 
     clearInfoWo(): void {
         this.infoWO = {
-            "queryType":      'SFE_WO',
-            "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
+            "queryType": 'SFE_WO',
+            "query": 'getSFEWorkOrderList',
+            "recordIndex": 0,
             "gridController": "sfeListGridContainerWO",
-            "gridConfig":     {},
-            "gridData":       [],
-            "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
-            "gridResults":    [],
-            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
+            "gridConfig": {},
+            "gridData": [],
+            "gridContainer": GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
+            "gridResults": [],
+            "genericName": GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO
         };
     }
 

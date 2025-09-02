@@ -32,7 +32,7 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -86,7 +86,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
                 dataGrid.clearSelection();
             }
             let params: RskActionHistoryListRequestDTO = {
-                "rsksn":        this.rskRecord.rsksn,
+                "rsksn": this.rskRecord.rsksn,
                 "businessUnit": this.userData.businessUnit
             };
             this.rskActionHistoryService.getRskActionHistoryList(params).subscribe(data => {
@@ -150,9 +150,9 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
-                "mtsn":         mtsn,
-                "moduleType":   "RSK",
-                "rStatus":      "A",
+                "mtsn": mtsn,
+                "moduleType": "RSK",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.rskActionHistoryService.getMemo(params).subscribe(data => {
@@ -167,15 +167,15 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
 
     setActionHistoryAttachmentSetting(attachmentGrp: number): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RSK",
+            "isViewOnly": true,
+            "moduleType": "RSK",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       attachmentGrp ? attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": attachmentGrp ? attachmentGrp : 0,
+            "viewingDoc": false
         };
     }
 

@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ProjectFormView
-    ],
+    ]
 })
 class ProjectFormViewModule { }
 

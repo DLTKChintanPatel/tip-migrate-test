@@ -28,16 +28,16 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 
     loginIdSupplierAccessGridContainer: string,
     loginIdSupplierAccessGenericName: string,
     supplierHistoryGridContainer: string,
-    supplierHistoryGenericName : string,
+    supplierHistoryGenericName !: string;
     supplierHistoryData: LoginIdSupplierAccessHistoryDTO[],
-    allBusinessUnitsGridContainer: string
+    allBusinessUnitsGridContainer: string,
     allBusinessUnitsGenericName: string,
     allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[],
     activateBySiteCode: boolean,
@@ -119,7 +119,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         this.loadData();
         this.loginIdSupplierAccessGridCanEdit = !(this.domain.isScreenReadOnly);
         this.mapSource = new DataSource({
-            "store":    this.loginIdSupplierAccessGridData.slice(),
+            "store": this.loginIdSupplierAccessGridData.slice(),
             "paginate": false
         });
 
@@ -156,9 +156,9 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             if (this.activateBySiteCode) {
                 if (!dataGrid.columnOption('siteCode')) {
                     dataGrid.addColumn({
-                        "alignment":    'center',
-                        "dataField":    'siteCode',
-                        "caption":      this.vari[0].SITE_CODE,
+                        "alignment": 'center',
+                        "dataField": 'siteCode',
+                        "caption": this.vari[0].SITE_CODE,
                         "visibleIndex": 3,
                         "allowEditing": false
                     });
@@ -230,7 +230,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
-                    row.isDefault = 'F',
+                    row.isDefault = 'F'
                 });
                 e.data.isDefault = 'T';
 
@@ -238,8 +238,8 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 this.domain.defaultSupplier.current = e.data;
                 this.domain.defaultSupplier.requestData = {
                     "acIdSupplierRelPk": e.data.acIdSupplierRelPk,
-                    "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
-                    "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
                 this.dataModified();
 
@@ -262,7 +262,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     loadLoginIdSupplierAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
@@ -350,14 +350,14 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             } else {
                 if (data && data.supplierNumber) {
                     const newSupplierAccess: any = {
-                        "isDefault":    isFirst ? 'F' : 'T',
-                        "supplier":     data.supplierNumber,
+                        "isDefault": isFirst ? 'F' : 'T',
+                        "supplier": data.supplierNumber,
                         "supplierName": data.vName,
-                        "whoModified":  this.loginIdService.getUser().getUserData().loginId,
+                        "whoModified": this.loginIdService.getUser().getUserData().loginId,
                         "dateModified": result.currentDate,
-                        "siteCode":     data.siteCode,
-                        "new":          true,
-                        "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                        "siteCode": data.siteCode,
+                        "new": true,
+                        "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                         "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
 
@@ -395,9 +395,9 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
                 dataGrid.addColumn({
-                    "alignment":    'center',
-                    "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
+                    "alignment": 'center',
+                    "dataField": 'siteCode',
+                    "caption": this.vari[0].SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -409,7 +409,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     openAuditTrailModal() {
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.supplierHistoryData = [];
@@ -440,9 +440,9 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
                 dataGrid.addColumn({
-                    "alignment":    'center',
-                    "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
+                    "alignment": 'center',
+                    "dataField": 'siteCode',
+                    "caption": this.vari[0].SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -489,7 +489,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
                     .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid).then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
-                            return item.isDefault !== 'T',
+                            return item.isDefault !== 'T'
                         }), this.domain.currentSelectedLoginIdDetail.loginid))
                     .catch(error => {
                         // TODO: Fix hlog usage - $log.info(error);

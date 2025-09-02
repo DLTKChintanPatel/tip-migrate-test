@@ -27,6 +27,6 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         TmTrainingMethod
-    ],
+    ]
 })
 export class TmTrainingMethodModule {}

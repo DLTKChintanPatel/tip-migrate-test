@@ -29,7 +29,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amAuditTypeListService: AmAuditTypeListService, angularDataService: AngularDataService,
-        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, 
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amAuditTypeList", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 

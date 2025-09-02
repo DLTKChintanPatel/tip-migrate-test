@@ -7,6 +7,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         TransactionInAndOutWarningComponent
     ],
-    exports: [TransactionInAndOutWarningComponent],
+    exports: [TransactionInAndOutWarningComponent]
 })
 export class TransactionInAndOutWarningModule {};

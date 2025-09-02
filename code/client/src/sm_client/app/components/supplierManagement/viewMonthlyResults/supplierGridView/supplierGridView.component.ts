@@ -37,7 +37,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     supplierViewMonthListGenericName: string,
     mapSource: any,
     gridConfig: TipGridConfig<SupplierMonthlyResult>,
-    viewMonthlyResultsService: ViewMonthlyResultsService
+    viewMonthlyResultsService: ViewMonthlyResultsService,
     fromName: string;
 
     constructor(supplierGridViewService: SupplierGridViewService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, private router: Router) {
@@ -61,7 +61,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         // TODO: Fix hlog usage - $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
 
         this.mapSource = new DataSource({
-            "store":    this.viewMonthlyResultsService.monthlyResultList,
+            "store": this.viewMonthlyResultsService.monthlyResultList,
             "paginate": false
         });
 
@@ -107,7 +107,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.onSelectionChanged = (e) => {

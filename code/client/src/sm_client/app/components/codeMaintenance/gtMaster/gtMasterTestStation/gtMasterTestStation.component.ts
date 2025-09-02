@@ -54,7 +54,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     gridCanEdit: boolean,
     gtMasterTestStationListGridData: GtTstStationResponseDTO[],
     useAsTestStation: boolean,
-    testStationNewRecord: boolean = false,
+    testStationNewRecord: boolean = false;
     currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType,
     multiSelectProgramFindForm: boolean,
     disableDeleteButton: boolean,
@@ -167,7 +167,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     getMasterTestStation() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             let params: GtTstStationRequestDTO = {
-                "toolNum":      this.domain.currentSelectedRecord.toolNum,
+                "toolNum": this.domain.currentSelectedRecord.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterTestStationService.getgtMasterTestStation(params).subscribe(data=>{
@@ -230,7 +230,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.testStationNewRecord = true;
             this.dataModified();
             let params = {
-                "isNew":        true,
+                "isNew": true,
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterTestStationListGridData.push(params);
@@ -254,14 +254,14 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     deleteTestStation() {
         let params: GtTstStationRequestListDTO = {
             "gtTstStationRequestList": [],
-            "toolNum":                 this.domain.currentSelectedRecord.toolNum
+            "toolNum": this.domain.currentSelectedRecord.toolNum
         };
         let gtTstStationRequest = {
-            "gtMasterPk":   this.currentTestStationSelectedRecord.gtMasterPk,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
-            "subToolNum":   this.currentTestStationSelectedRecord.subToolNum,
+            "gtMasterPk": this.currentTestStationSelectedRecord.gtMasterPk,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "subToolNum": this.currentTestStationSelectedRecord.subToolNum,
             "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
-            "isDeleted":    true
+            "isDeleted": true
         };
         params.gtTstStationRequestList.push(gtTstStationRequest);
         this.gtMasterTestStationService.saveAndUpdateGtTstStation(params).subscribe(data => {
@@ -288,12 +288,12 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     saveTestStation() {
         let data = [];
         let param = {
-            "gtMasterPk":     0,
-            "subToolNum":     this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
-            "businessUnit":   this.currentTestStationSelectedRecord.businessUnit,
-            "isNew":          this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false,
+            "gtMasterPk": 0,
+            "subToolNum": this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
+            "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
+            "isNew": this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false,
             "gtTstStationPk": this.currentTestStationSelectedRecord.gtTstStationPk ? this.currentTestStationSelectedRecord.gtTstStationPk : 0,
-            "location":       this.currentTestStationSelectedRecord.location
+            "location": this.currentTestStationSelectedRecord.location
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -304,11 +304,11 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     saveUpdateTestStation(data) {
         let params: GtTstStationRequestListDTO = {
             "gtTstStationRequestList": [],
-            "toolNum":                 this.domain.currentSelectedRecord.toolNum,
-            "singleSelection":         !this.multiSelectProgramFindForm
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "singleSelection": !this.multiSelectProgramFindForm
         };
         let exists: boolean;
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (this.multiSelectProgramFindForm) {
                 data[i].subToolNum = lodash.cloneDeep(data[i].toolNum);
                 data[i].isNew = true;
@@ -316,7 +316,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             if (!isNullOrEmpty(data[i].subToolNum)) {
                 exists = false;
                 let duplicateCnt = 0;
-                for (let j = 0, j < this.gtMasterTestStationListGridData.length; j++) {
+                for (let j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectProgramFindForm && data[i].isNew && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
@@ -334,15 +334,15 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 }
                 if (!exists) {
                     let gtTstStationRequest: GtTstStationRequestDTO = {
-                        "gtMasterPk":     data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "toolNumDesc":    data[i].toolNumDesc,
-                        "stockRoom":      data[i].stockRoom,
-                        "locationCode":   data[i].locationCode,
-                        "subToolNum":     data[i].subToolNum,
-                        "whoModified":    this.userData.loginId,
-                        "businessUnit":   data[i].businessUnit,
-                        "isNew":          data[i].isNew ? data[i].isNew : false,
-                        "location":       data[i].location,
+                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
+                        "toolNumDesc": data[i].toolNumDesc,
+                        "stockRoom": data[i].stockRoom,
+                        "locationCode": data[i].locationCode,
+                        "subToolNum": data[i].subToolNum,
+                        "whoModified": this.userData.loginId,
+                        "businessUnit": data[i].businessUnit,
+                        "isNew": data[i].isNew ? data[i].isNew : false,
+                        "location": data[i].location,
                         "gtTstStationPk": data[i].gtTstStationPk ? data[i].gtTstStationPk : 0
                     };
                     params.gtTstStationRequestList.push(gtTstStationRequest);
@@ -613,7 +613,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.testStationAuditTrailData = [];
             let params: GtTestStationAuditRequestDTO = {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "toolNum":      this.domain.currentSelectedRecord.toolNum
+                "toolNum": this.domain.currentSelectedRecord.toolNum
             };
 
             this.gtMasterTestStationService.getTestStationAuditTrail(params).subscribe(data =>{
@@ -646,7 +646,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -662,14 +662,14 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {

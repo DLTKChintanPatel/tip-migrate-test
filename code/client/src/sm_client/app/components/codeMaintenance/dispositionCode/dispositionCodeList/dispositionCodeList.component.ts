@@ -27,7 +27,7 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(dispositionCodeListService: DispositionCodeListService, angularDataService: AngularDataService,
-        dispositionCodeDomain: DispositionCodeDomain, 
+        dispositionCodeDomain: DispositionCodeDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
 

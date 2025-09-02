@@ -22,7 +22,7 @@ import { TmSkillRelationListModule } from './tmSkillRelationList/tmSkillRelation
         TmPersonnelToSkillRelationListModule,
         TmSkillRelationListModule,
         TmPersonnelToSkillRelationComponent
-    ],
+    ]
 })
 
 class TmPersonnelToSkillRelationModule {};

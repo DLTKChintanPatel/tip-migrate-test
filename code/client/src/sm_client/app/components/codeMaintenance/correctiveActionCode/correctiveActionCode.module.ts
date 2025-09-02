@@ -22,7 +22,7 @@ import { CorrectiveActionCodeFormViewModule } from './correctiveActionCodeFormVi
         CorrectiveActionCodeQueryModule, CorrectiveActionCodeListModule,
         CorrectiveActionCodeFormViewModule,
         CorrectiveActionCode
-    ],
+    ]
 })
 class CorrectiveActionCodeModule { }
  

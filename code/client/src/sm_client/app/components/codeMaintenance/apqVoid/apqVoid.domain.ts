@@ -13,12 +13,12 @@ export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean,
-    userData:  Query,
+    userData: Query,
     originalGridData: (ApqVoidDTO) array,
     currentGridResults: (ApqVoidDTO) array,
     booleanFields: (string)array,
@@ -103,7 +103,7 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     }
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -116,5 +116,5 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
 }
 interface Query {
     jobCode?: string, 
-    jobCodeDesc?: string, 
+    jobCodeDesc?: string 
 }

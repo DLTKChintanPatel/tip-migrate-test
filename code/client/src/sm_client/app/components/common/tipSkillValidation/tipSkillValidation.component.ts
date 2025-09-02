@@ -153,10 +153,10 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                             this.skillLevelOverrideListData = [];
                             // SAML USER - check skill already override for current user 
                             let params: SkillLevelOverrideDTO = {
-                                "modLinkFrom":  this.lookupParams.modLinkFrom,
-                                "modLinkPk":  this.lookupParams.valueSn,
+                                "modLinkFrom": this.lookupParams.modLinkFrom,
+                                "modLinkPk": this.lookupParams.valueSn,
                                 "overriddenFor": this.userData.loginId,
-                                "businessUnit": this.userData.businessUnit,
+                                "businessUnit": this.userData.businessUnit
                             }
                             this.angularDataService.checkSkillOverride(params).subscribe(data => {
                                 if (data?.message) {
@@ -173,7 +173,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                                             "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                         };
                                         this.angularDataService.getMemoText(params).pipe(map(res => res.body)).subscribe(data => {
-                                            overrideCommentsText = data.text,
+                                            overrideCommentsText = data.text
                                         });
                                         let skillLevelValidationResponse: SkillLevelValidationResponse = {
                                             "validation": true,
@@ -386,14 +386,14 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
     carriageReturnPressed(id) {
         switch (id) {
-            case "loginIdInput":
+            case "loginIdInput":;
                 $("#passwordInput").trigger("focus");
                 break;
-            case "passwordInput":
-            case "authenticateSupervisor":
+            case "passwordInput":;
+            case "authenticateSupervisor":;
                 this.validateSupervisor();
                 break;
-            default:
+            default:;
                 $("#loginIdInput").trigger("focus");
                 break;
         }
@@ -401,12 +401,12 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
     tabPressed(id) {
         switch (id) {
-            case "passwordInput":
+            case "passwordInput":;
                 break;
-            case "authenticateSupervisor":
+            case "authenticateSupervisor":;
                 this.validateSupervisor();
                 break;
-            default:
+            default:;
                 break;
         }
     }

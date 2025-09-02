@@ -8,7 +8,7 @@ import { ChLoginIdRelationComponent } from './chLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.chloginidrelation",
   url: "/chloginidrelation",
-  component: ChLoginIdRelationComponent,
+  component: ChLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

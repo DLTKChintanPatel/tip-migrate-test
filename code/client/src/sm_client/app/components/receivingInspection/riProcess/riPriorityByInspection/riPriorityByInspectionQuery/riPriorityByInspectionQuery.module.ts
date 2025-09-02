@@ -38,7 +38,7 @@ import { PoNumberFindFormModule } from 'src/sm_client/app/components/common/find
   }
 ]),
         RiPriorityByInspectionQuery
-    ],
+    ]
 })
 class RiPriorityByInspectionQueryModule { }
 

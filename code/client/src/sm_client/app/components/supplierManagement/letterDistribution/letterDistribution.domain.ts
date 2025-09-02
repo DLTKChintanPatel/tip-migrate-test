@@ -21,7 +21,7 @@ export interface LetterDistributionGridDataType extends SrLetterDistribution {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LetterDistributionDomain extends EventQueueService<LetterDistributionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LetterDistributionGridDataType, LetterDistributionDomainEventTypes> {
     businessUnit: string,
@@ -96,28 +96,28 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
 
     clearQueryData() {
         this.queryData = {
-            "active":               true,
-            "distributionName":     "",
-            "description":          "",
-            "supplier":             "",
-            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
-            "srCategory":           {},
-            "printGroup":           "",
-            "mrpStatus":            "",
+            "active": true,
+            "distributionName": "",
+            "description": "",
+            "supplier": "",
+            "supplierType": this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
+            "srCategory": {},
+            "printGroup": "",
+            "mrpStatus": "",
             "automateDistribution": undefined,
-            "usingChildren":        false
+            "usingChildren": false
         };
         this.userData = {
-            "active":               true,
-            "distributionName":     "",
-            "description":          "",
-            "supplier":             "",
-            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
-            "srCategory":           {},
-            "printGroup":           "",
-            "mrpStatus":            "",
+            "active": true,
+            "distributionName": "",
+            "description": "",
+            "supplier": "",
+            "supplierType": this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
+            "srCategory": {},
+            "printGroup": "",
+            "mrpStatus": "",
             "automateDistribution": undefined,
-            "usingChildren":        false
+            "usingChildren": false
         };
     }
 
@@ -180,36 +180,36 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
 
     getNewRecord(userData: any) {
         return {
-            "distributionDesc":     "",
-            "businessUnit":         userData.businessUnit,
-            "month":                (new Date()).getMonth() == 0 ? ((new Date()).getMonth() + 1).toString(): ((new Date()).getMonth()).toString(),
-            "year":                 new Date().getFullYear().toString(),
-            "limitRating":          "F",
-            "includeMonth":         "F",
-            "useSupplier":          "F",
-            "setupTypeObj":         this.letterSetupTypeList && this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : {},
-            "siteCode":             "<ALL>",
-            "reportOption":         "supplier",
+            "distributionDesc": "",
+            "businessUnit": userData.businessUnit,
+            "month":                (new Date()).getMonth() == 0 ? ((new Date()).getMonth() + 1).toString()!: ((new Date()).getMonth()).toString();
+            "year": new Date().getFullYear().toString(),
+            "limitRating": "F",
+            "includeMonth": "F",
+            "useSupplier": "F",
+            "setupTypeObj": this.letterSetupTypeList && this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : {},
+            "siteCode": "<ALL>",
+            "reportOption": "supplier",
             "automateDistribution": "F",
-            "revisedBy":            userData.loginId,
-            "dateRevised":          new Date(),
-            "supplier":             "",
-            "supplierType":         "",
-            "printGroup":           "",
-            "mrpStatus":            "",
-            "srCategory":           "",
-            "qualOneMonth":         "",
-            "delOneMonth":          "",
-            "overallOneMonth":      "",
-            "qualThreeMonth":       "",
-            "delThreeMonth":        "",
-            "overallThreeMonth":    "",
-            "qualSixMonth":         "",
-            "delSixMonth":          "",
-            "overallSixMonth":      "",
-            "qualTwelveMonth":      "",
-            "delTwelveMonth":       "",
-            "overallTwelveMonth":   "",
+            "revisedBy": userData.loginId,
+            "dateRevised": new Date(),
+            "supplier": "",
+            "supplierType": "",
+            "printGroup": "",
+            "mrpStatus": "",
+            "srCategory": "",
+            "qualOneMonth": "",
+            "delOneMonth": "",
+            "overallOneMonth": "",
+            "qualThreeMonth": "",
+            "delThreeMonth": "",
+            "overallThreeMonth": "",
+            "qualSixMonth": "",
+            "delSixMonth": "",
+            "overallSixMonth": "",
+            "qualTwelveMonth": "",
+            "delTwelveMonth": "",
+            "overallTwelveMonth": ""
         };
     }
 

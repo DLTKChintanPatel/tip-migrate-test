@@ -30,7 +30,7 @@ export class RiPriorityByProjectList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riPriorityByProjectListService: RiPriorityByProjectListService, angularDataService: AngularDataService,
-        riPriorityByProjectDomain: RiPriorityByProjectDomain, 
+        riPriorityByProjectDomain: RiPriorityByProjectDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByProjectList", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
 

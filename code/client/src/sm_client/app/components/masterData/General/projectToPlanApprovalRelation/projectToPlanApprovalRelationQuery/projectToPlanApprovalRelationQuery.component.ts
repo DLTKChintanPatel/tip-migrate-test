@@ -99,12 +99,12 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     queryData(){
         let params: GetContractRequestDTO = {
-            "project":        this.domain.userData.project,
-            "contract":       this.domain.userData.contract,
+            "project": this.domain.userData.project,
+            "contract": this.domain.userData.contract,
             "priorityRating": this.domain.userData.priorityRating,
-            "loginId":        this.domain.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "loginId": this.domain.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToPlanApprovalRelationQueryService.getContractProjectList(params).subscribe(data => {
                 if (data.message) {

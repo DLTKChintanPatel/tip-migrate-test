@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCESS_CODE_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     currentSelectedRecord: NcGeneralProcessDataDTO,
     originalGridData: (NcGeneralProcessDataDTO) [],
     newRecord: boolean,
-    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -54,13 +54,13 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
             active: true,
             usingChildren: false,
             processCode: null,
-            processDesc: null,
+            processDesc: null
         };
         this.userData = {
             active: true,
             usingChildren: false,
             processCode: null,
-            processDesc: null,
+            processDesc: null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,13 +168,13 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             processCode: null,
             processDesc: null
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             processCode: null,
             processDesc: null
         };
@@ -185,19 +185,19 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "defectcode",
+                "title": formViewTitle
             }
         ];
     }

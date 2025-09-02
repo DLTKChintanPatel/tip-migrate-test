@@ -19,8 +19,8 @@ type eventType = "SI_RECORD_CHANGED" | "CANCEL_CHANGES" | "SAVE_SI_RECORD" | "PR
 export class SourceInspectionDomain extends EventQueueService<eventType,any> implements DomainInterface {
 
     siResults: RiRecordListDTO[],
-    siAuth:  RiPwadmin,
-    vendorDetail: any; // to be remove
+    siAuth: RiPwadmin,
+    vendorDetail: any; // to be remove;
     shipmentList: RiPoLineShipment[],
     siPoRecord: RiPoLineItem,
     siPartRecord: GItemMaster,
@@ -32,17 +32,17 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
     ncType: any,
     currentSiRecordIndex: number,
     ncSerailMasterList: any,
-    isNcNonTraceble : boolean,
-    isNcLotControlled : boolean,
-    isNcSerialized : boolean,
+    isNcNonTraceble !: boolean;
+    isNcLotControlled !: boolean;
+    isNcSerialized !: boolean;
     highestLetter: any,
     currentGridResults: any,
-    selectedListRow : any,
-    enablePurchaseDetail : boolean,
-    createFlag : boolean,
-    deleteFlag : boolean,
-    saveFlag : boolean,
-    cancelFlag : boolean,
+    selectedListRow !: any;
+    enablePurchaseDetail !: boolean;
+    createFlag !: boolean;
+    deleteFlag !: boolean;
+    saveFlag !: boolean;
+    cancelFlag !: boolean;
     ncData: any,
     screenIsViewOnly: boolean,
     qfQuery: any,

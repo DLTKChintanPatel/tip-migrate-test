@@ -74,7 +74,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
 
     getMasterToolUsageData() {
         let params: GtMasterUsageRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterToolUsageService.getGtMasterToolUsage(params).subscribe(data=>{

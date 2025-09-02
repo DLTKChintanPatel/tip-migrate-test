@@ -267,8 +267,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.changed = false;
         this.userAcceptedAllWarnings = false;
         this.pheight = {
-            'height': '500px',
-            'overflow': 'auto'
+            'height'!: '500px';
+            'overflow'!: 'auto';
         };
         this.ncDateCreat = null;
         this.dueDate = null;
@@ -301,7 +301,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                             showModal(this.copyMultiNcWarningMess.nativeElement);
                         } else {
                             data.ncTypeList = data.ncTypeList.filter(ncType => {
-                                return ncType.appliesToMultipleNc === "T",
+                                return ncType.appliesToMultipleNc === "T"
                             });
                             this.domain.typeCodeList = data.ncTypeList;
                             this.typeCodeList = data.ncTypeList;
@@ -331,12 +331,12 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             }
 
             this.partCriticalityList = [ {
-                "id":   '',
+                "id": '',
                 "name": ''
             } ];
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "rstatus":      'A'
+                "rstatus": 'A'
             };
             let promise3 = new Promise<void>(resolve => {
                 let partCriticalityPromise: Promise<any> = firstValueFrom(this.angularDataService.listPartCriticalities(params).pipe(map(response => response.body)));
@@ -344,7 +344,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     if (data.partCriticalityList) {
                         data.partCriticalityList.forEach(code => {
                             let item = {
-                                "id":   code.partCriticalityCode,
+                                "id": code.partCriticalityCode,
                                 "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
                             },
                             this.partCriticalityList.push(item);
@@ -358,8 +358,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
             let h = Math.round((this.wh - 180) * .75) + 'px';
             this.pheight = {
-                'height': h,
-                'overflow': 'auto'
+                'height'!: h;
+                'overflow'!: 'auto';
             };
             // TODO: Fix hlog usage - $log.info("pheight", this.pheight);
             return Promise.all(promises);
@@ -441,7 +441,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.newNc.ncWhoResp = this.userData.loginId;
         }
         this.newNc.ncInspector = this.userData.loginId;
-        for (let i = 0, i < this.newNcLines.length; i++) {
+        for (let i = 0; i < this.newNcLines.length; i++) {
             this.newNcLines[i].ncsn = this.newNc.ncsn;
         }
         if (!this.newNcLines[0].ncLetter) {
@@ -525,7 +525,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     params.processCode = this.newNc.processCode;
                     this.defRes = this.angularDataService.getDefectCodesBasedOnProcCodeForNc(params);
                     break;
-                case "useDefToTypRel": // flows into default
+                case "useDefToTypRel": // flows into default,
                 default:
                     let request: SimpleCodeRequestDTO = {};
                     request.loginid = this.userData.loginId;
@@ -586,11 +586,11 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNc && this.newNc.ncSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.newNc.ncSupplier
+                "supplier": this.newNc.ncSupplier
             };
             let tempSiteCode = this.newNc.siteCode;
             this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.newNc.siteCode = tempSiteCode;
                 if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
                     this.newNc.siteCode = "";
@@ -812,7 +812,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         params.ncline = [];
         params.releaseNum = row.releaseNum;
         params.siteCode = row.siteCode;
-        for (let i = 0, i < lineArr.length; i++) {
+        for (let i = 0; i < lineArr.length; i++) {
             let line = lodash.cloneDeep(lineArr[i]);
             line.ncsn = 0;
             line.loginId = this.userData.loginId;
@@ -923,10 +923,10 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     softWarningMessageClickYes() {
         switch (this.yesnoChoice) {
-            case 'delete':
+            case 'delete':;
                 this.deleteNC();
                 break;
-            case 'cancel':
+            case 'cancel':;
                 this.cancelChanges();
                 break;
             case 'message': {
@@ -937,17 +937,17 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 this.showNextWarningMessage();
                 break;
             }
-            case 'endSession':
+            case 'endSession':;
                 //TODO export report to
                 this.readyToExit = true;
                 if (this.cmnfMainGrid) {
                     this.cmnfMainGrid.exportToExcel(false);
                 }
                 break;
-            case 'cancelSession':
+            case 'cancelSession':;
                 this.allDone();
                 break;
-            default:
+            default:;
                 break;
         }
         this.yesnoChoice = "";
@@ -955,13 +955,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     softWarningMessageClickNo() {
         switch (this.yesnoChoice) {
-            case 'message':
+            case 'message':;
                 this.doFocus();
                 break;
-            case 'endSession':
+            case 'endSession':;
                 this.allDone();
                 break;
-            default:
+            default:;
                 break;
         }
         this.yesnoChoice = "";
@@ -1070,7 +1070,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     newLinesFromOld(ncsn) {
         let oldLines = this.newNcListLines.get(ncsn);
-        for (let i = 0, i < oldLines.length; i++) {
+        for (let i = 0; i < oldLines.length; i++) {
             let newLine = lodash.cloneDeep(oldLines[i]);
             this.newNcLines.push(newLine);
         }
@@ -1113,7 +1113,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         } 
         
         requiredFields.forEach(key => {
-            this.redBorder[key] = true,
+            this.redBorder[key] = true
         });
     }
 
@@ -1238,7 +1238,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.userAcceptedAllWarnings = true;
         let createArr: NonconformanceDTO[] = [];
         // build list
-        for (let i = 0, i < this.newNcList.length; i++) {
+        for (let i = 0; i < this.newNcList.length; i++) {
             let row = this.newNcList[i];
             let lineArr = this.newNcListLines.get(row.ncsn);
             createArr.push(this.buildNonconformanceDTO(row, lineArr));
@@ -1260,7 +1260,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 let ncList = data.ncList;
                 this.newNcList = [];
                 this.newNcListLines = new Map();
-                for (let i = 0, i < ncList.length; i++) {
+                for (let i = 0; i < ncList.length; i++) {
                     this.newNc = {};
                     this.loadNewNcFromDb(ncList[i]);
                     this.newNcLines = ncList[i].ncline;
@@ -1648,9 +1648,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding': false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1700,9 +1700,9 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding': false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         }
         return gridConfig;
     }
@@ -2023,83 +2023,83 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption": lang.RECEIVER_NUMBER,
+                "caption": lang.RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption": lang.PO_NUMBER,
+                "caption": lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption": lang.PO_LINE,
+                "caption": lang.PO_LINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
                 "dataType": 'date',
-                "caption": lang.DATE_RECEIVED,
+                "caption": lang.DATE_RECEIVED
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionType',
-                "caption": lang.TRANSACTION_TYPE,
+                "caption": lang.TRANSACTION_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption": lang.PROJECT,
+                "caption": lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'poDistributionId',
-                "caption": lang.PO_DISTRIBUTION_ID,
+                "caption": lang.PO_DISTRIBUTION_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectId',
-                "caption": lang.PROJECT_ID,
+                "caption": lang.PROJECT_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskId',
-                "caption": lang.TASK_ID,
+                "caption": lang.TASK_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption": lang.LOT_QUANTITY,
+                "caption": lang.LOT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOrdered',
-                "caption": lang.QUANTITY_ORDERED,
+                "caption": lang.QUANTITY_ORDERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDelivered',
-                "caption": lang.QUANTITY_DELIVERED,
+                "caption": lang.QUANTITY_DELIVERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
-                "caption": lang.QUANTITY_CANCELED,
+                "caption": lang.QUANTITY_CANCELED
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostMrpType',
-                "caption": lang.HOST_MRP_TYPE,
+                "caption": lang.HOST_MRP_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostLastImportDate',
-                "caption": lang.HOST_LAST_IMP_DATE,
+                "caption": lang.HOST_LAST_IMP_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption": lang.HOST_ORGANIZATION,
+                "caption": lang.HOST_ORGANIZATION
             }
         ];
         return columns;
@@ -2190,7 +2190,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         });
        
         requiredFields.forEach(key => {
-            this.redBorder[key] = true,
+            this.redBorder[key] = true
         });
     }
 }

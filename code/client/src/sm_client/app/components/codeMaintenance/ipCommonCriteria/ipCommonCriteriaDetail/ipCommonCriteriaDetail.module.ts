@@ -38,7 +38,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         IpCommonCriteriaDetail
-    ],
+    ]
 })
 class IpCommonCriteriaDetailModule { }
 

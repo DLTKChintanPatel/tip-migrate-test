@@ -28,7 +28,7 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 export class ProcedureCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProcedureCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class ProcedureCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'procedureCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,22 +65,22 @@ export class ProcedureCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   'Procedure Code'
+                "caption": 'Procedure Code'
             },
             {
                 "alignment": 'center',
                 "dataField": 'commDesc',
-                "caption":   'Description'
+                "caption": 'Description'
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCalibration',
-                "caption":   'Applies To Calibration'
+                "caption": 'Applies To Calibration'
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToPm',
-                "caption":   'Applies To Premetives'
+                "caption": 'Applies To Premetives'
             }
         ];
 
@@ -93,9 +93,9 @@ export class ProcedureCodeFindFormComponent implements OnInit {
      
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "status":       'A',
-            "commRefNum":   this.findFormData.commRefNum,
-            "commDesc":     this.findFormData.commDesc,
+            "status": 'A',
+            "commRefNum": this.findFormData.commRefNum,
+            "commDesc": this.findFormData.commDesc
         };
         this.angularDataService.listProcedureCode(params).subscribe(data =>{
             if (data.message) {

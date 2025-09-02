@@ -168,7 +168,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
     screenName: string): void {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    for (let i=0, i < customElements.length; i++) {
+    for (let i = 0; i < customElements.length; i++) {
         let element = customElements[i];
         if (!objectIsEmpty(element)) {
             let spanId: string = element.elementId.toString();
@@ -189,7 +189,7 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
     screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[], tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    for (let i=0, i < dividedHtmlStrings.length; i++) {
+    for (let i = 0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
         while (tempDiv.childNodes.length != 0) {
@@ -304,7 +304,7 @@ export function divideHtmlStringIntoSegmentsBySpan(html: string): { instructionS
     let spanStack: number[] = [];
     let isCustomElement : boolean = false;
 
-    for (let idx = 0, idx < html.length; idx++) {
+    for (let idx = 0; idx < html.length; idx++) {
         if (html[idx] == '<' && (idx+1) < html.length) {
             if (html[idx+1] == '/') {
                 if ((idx+2) < html.length && checkForSpanTag(html,idx+2)) {

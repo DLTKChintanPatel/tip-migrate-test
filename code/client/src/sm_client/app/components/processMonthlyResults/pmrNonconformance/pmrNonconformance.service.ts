@@ -3,7 +3,7 @@ import {Injectable} from "@angular/core";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PmrNonconformanceService {
@@ -13,18 +13,18 @@ export class PmrNonconformanceService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'pmrNonconformanceGrid1',
+				"id": 'pmrNonconformanceGrid1',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncDisposition',
-                "caption":      lang['NC_DISPOSITION'],
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncDisposition',
+                "caption": lang['NC_DISPOSITION']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'scaleFactor',
-                "caption":      lang['SCALE_FACTOR'],
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'scaleFactor',
+                "caption": lang['SCALE_FACTOR']
             }
         ];
         return columns;
@@ -33,139 +33,139 @@ export class PmrNonconformanceService {
     getPODeliveryGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'pmrNonconformanceGrid2',
+				"id": 'pmrNonconformanceGrid2',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncSupplier',
-                "caption":      lang['SUPPLIER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncSupplier',
+                "caption": lang['SUPPLIER']
             },
             {
-				"id":	'pmrNonconformanceGrid3',
+				"id": 'pmrNonconformanceGrid3',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SITE_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SITE_CODE']
             },
             {
-				"id":	'pmrNonconformanceGrid4',
+				"id": 'pmrNonconformanceGrid4',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'typeSrClass',
-                "caption":      lang['RATING_TYPE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'typeSrClass',
+                "caption": lang['RATING_TYPE']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncNumber',
-                "caption":      lang['NC_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncNumber',
+                "caption": lang['NC_NUMBER']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncStatus',
-                "caption":      lang['STATUS']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption": lang['STATUS']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncPn',
-                "caption":      lang['PART_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncPn',
+                "caption": lang['PART_NUMBER']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'lotsRated',
-                "caption":      lang['LOTS_RATED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'lotsRated',
+                "caption": lang['LOTS_RATED']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'piecesRated',
-                "caption":      lang['PIECES_RATED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'piecesRated',
+                "caption": lang['PIECES_RATED']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncQtyNc',
-                "caption":      lang['QUANTITY_NONCONFORMING']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncQtyNc',
+                "caption": lang['QUANTITY_NONCONFORMING']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncLotQty',
-                "caption":      lang['LOT_QUANTITY']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncLotQty',
+                "caption": lang['LOT_QUANTITY']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncDateDisp',
-                "dataType":     'date',
-                "caption":      lang['DATE_DISPOSITIONED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncDateDisp',
+                "dataType": 'date',
+                "caption": lang['DATE_DISPOSITIONED']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncDateCLS',
-                "dataType":     'date',
-                "caption":      lang['NC_DATE_CLOSED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncDateCLS',
+                "dataType": 'date',
+                "caption": lang['NC_DATE_CLOSED']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncDateAppr',
-                "dataType":     'date',
-                "caption":      lang['DATE_APPROVED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncDateAppr',
+                "dataType": 'date',
+                "caption": lang['DATE_APPROVED']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncType',
-                "caption":      lang['TYPE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncType',
+                "caption": lang['TYPE']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncTypeRev',
-                "caption":      lang['TYPE_REVISION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncTypeRev',
+                "caption": lang['TYPE_REVISION']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'ncLetter',
-                "caption":      lang['LETTER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption": lang['LETTER']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'lineNumber',
-                "caption":      lang['LINE_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption": lang['LINE_NUMBER']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'causeCode',
-                "caption":      lang['CAUSE_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption": lang['CAUSE_CODE']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'disposition',
-                "caption":      lang['DISPOSITION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption": lang['DISPOSITION']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'lineQty',
-                "caption":      lang['LINE_QUANTITY']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption": lang['LINE_QUANTITY']
             }, {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

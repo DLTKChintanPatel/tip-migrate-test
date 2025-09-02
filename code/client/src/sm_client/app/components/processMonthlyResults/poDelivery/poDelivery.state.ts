@@ -8,7 +8,7 @@ import {PoDelivery} from "./poDelivery.component";
 
     name: "app.processmonthlyresults.podelivery",
     url: "/podelivery",
-    component: PoDelivery,
+    component: PoDelivery
 };
 */
 

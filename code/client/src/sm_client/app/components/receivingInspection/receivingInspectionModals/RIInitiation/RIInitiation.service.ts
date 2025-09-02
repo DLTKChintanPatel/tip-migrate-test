@@ -16,7 +16,7 @@ import { SupplierListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RIInitiationService {
    

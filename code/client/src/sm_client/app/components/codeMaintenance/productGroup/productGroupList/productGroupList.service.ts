@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProductGroupListService {
     angularDataService: AngularDataService;
@@ -18,29 +18,29 @@ export class ProductGroupListService {
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
-                "caption":   lang.PRODUCT_GROUP
+                "caption": lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productGroupDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang.DATE_REVISED
             }
         ];
         return columns;

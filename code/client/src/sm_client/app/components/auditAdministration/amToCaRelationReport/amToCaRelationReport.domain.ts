@@ -7,7 +7,7 @@ export type AmToCaRelationReportDomainEventTypes = "";
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AmToCaRelationReportDomain extends EventQueueService<AmToCaRelationReportDomainEventTypes, any> implements DomainInterface{

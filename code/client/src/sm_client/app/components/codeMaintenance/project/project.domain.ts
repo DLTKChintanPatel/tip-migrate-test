@@ -13,12 +13,12 @@ export type ProjectDomainEventTypes = 'CREATE_PROJECT_RECORD' |
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean,
-    queryData:  Query,
+    queryData: Query,
     userData: Query,
     originalGridData: (GProject) [],
     currentProjectGridResults: (GProject) [],
@@ -89,7 +89,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
         AP.set(this, {});
         this.active = true;
         this.queryData = {
-            "contractType":  '',
+            "contractType": '',
             "usingChildren": false,
             "project": '',
             "projectDesc": '',
@@ -98,7 +98,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
 
         };
         this.userData = {
-            "contractType":  '',
+            "contractType": '',
             "usingChildren": false,
             "project": '',
             "projectDesc": '',
@@ -139,5 +139,5 @@ interface Query {
     projectDesc?: string,
     priorityRating?: any,
     contract?: any,
-    appliesToFracas?: any,
+    appliesToFracas?: any
 }

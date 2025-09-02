@@ -37,7 +37,7 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
 	findFormService: FindFormService,
-	selectFirstRow: boolean = true,
+	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 
 	constructor(findFormService: FindFormService) {
@@ -56,7 +56,7 @@ export class FindFormComponent implements AfterViewInit {
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
 	}

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProgramToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProgramToPlanApprovalRelationDomain extends EventQueueService<ProgramToPlanApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProgramCode, ProgramToPlanApprovalRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     currentSelectedRecord: GProgramCode,
     originalGridData: (GProgramCode) [],
     newRecord: boolean,
-    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
+    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData;
     userData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -159,13 +159,13 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
             usingChildren: false,
             programCode: '',
             programDesc: '',
-            loginId: '',
+            loginId: ''
         };
         this.userData = {
             usingChildren: false,
             programCode: '',
             programDesc: '',
-            loginId: '',
+            loginId: ''
         };
     }
 }

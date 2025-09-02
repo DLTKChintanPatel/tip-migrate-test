@@ -43,7 +43,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
     constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, angularDataService: AngularDataService, 
-        programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super("programToPlanApprovalRelationQuery", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
@@ -63,12 +63,12 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
 
     getQueryData() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.userData.programCode,
-            "programDesc":  this.domain.userData.programDesc,
-            "rStatus":      'A',
+            "programCode": this.domain.userData.programCode,
+            "programDesc": this.domain.userData.programDesc,
+            "rStatus": 'A',
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.domain.userData.loginId,
-            "queryLbu":     this.domain.userData.usingChildren
+            "loginId": this.domain.userData.loginId,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToPlanApprovalRelationQueryService.getProgramCodeList(params).subscribe(data => {
                 if (data.message) {

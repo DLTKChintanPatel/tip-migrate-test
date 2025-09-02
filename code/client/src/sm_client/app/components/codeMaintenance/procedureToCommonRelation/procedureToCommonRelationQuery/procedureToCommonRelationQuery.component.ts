@@ -59,7 +59,7 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
     queryProcedureCode() {
         let params: GtCommCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "commRefNum":  this.domain.userData.commRefNum,
+            "commRefNum": this.domain.userData.commRefNum
         };
         this.procedureToCommonRelationQueryService.listProcedureCode(params).subscribe(data => {
                 if (data.message) {

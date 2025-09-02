@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiPriorityByPartNumberDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityByPartNumberDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByPartNumberDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
     currentSelectedRecord: RiPriorityWithNamesDTO,
     originalGridData: (RiPriorityWithNamesDTO) [],
     newRecord: boolean,
-    queryData:  QueryType,
+    queryData: QueryType,
     userData: QueryType,
     businessUnit: string,
     dataGrid: GridComponent,

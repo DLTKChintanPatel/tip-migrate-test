@@ -11,7 +11,7 @@ import { FactoryToDispositionRelationModule } from './factoryToDispositionRelati
         DayOfWeekModule,
         FactoryToOperationRelationModule,
         FactoryToDispositionRelationModule],
-    declarations: [],
+    declarations: []
 })
 
 export class NcGeneralModule {};

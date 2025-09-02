@@ -109,7 +109,7 @@ export type TransactionInResponseDTO =
 export type FailsAndAdvisoryList = 
 {
     failsList?: Map<String, Map<String, String>>,
-    advisoryList?: Map<String, Map<String, String>>,
+    advisoryList?: Map<String, Map<String, String>>
 };
 
 export type GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt = 
@@ -123,17 +123,17 @@ export interface FieldLabels
     calDueDate: string,
     certificateNum: string,
     customerNumber: string,
-    owningContract: string,
+    owningContract: string
 }
 
 export interface MapObject 
 {
-    [index: string]: Map<string, string>,
+    [index: string]: Map<string, string>
 };
 
 export interface ArrayObject 
 {
-    [index: string]: Array<string>,
+    [index: string]: Array<string>
 };
 
 export type cureenttype = 
@@ -143,11 +143,11 @@ export type cureenttype =
 ;
 
 export interface finalInterface extends cureenttype {
-    inDateCompleted?: Date,
+    inDateCompleted?: Date
 };
 
 export interface CurrentSelectedRecordType extends GtType, GtMaster, GtLocationResponseListDTO {
-    inDateCompleted?: Date,
+    inDateCompleted?: Date
 };
 
 export interface GridRecordInterface extends SelectedRowsInterface, CurrentSelectedRecordType {};
@@ -181,7 +181,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     commentsOutMemoText: string,
     commentsInMemoText: string,
     treeListComponent: TipTreeListComponent,
-    selectAll: boolean
+    selectAll: boolean,
     treeNodesByToolNum: Map<string, GridRecordInterface>;
     childList: Map<string, GridRecordInterface[]>;
     parentIdExpr: string,

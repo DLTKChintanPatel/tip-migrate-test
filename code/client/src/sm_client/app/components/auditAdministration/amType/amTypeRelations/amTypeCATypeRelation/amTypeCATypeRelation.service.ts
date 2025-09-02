@@ -8,7 +8,7 @@ import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTyp
 import { UpdateAmTypeToCaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmTypeCATypeRelationService {
     constructor(private angularDataService: AngularDataService) {
@@ -36,10 +36,10 @@ export class AmTypeCATypeRelationService {
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'amTypeCATypeRelationGrid1',
+				"id": 'amTypeCATypeRelationGrid1',
                 alignment: 'center',
                 dataField: 'caType',
-                caption:   lang["CA_TYPE"],
+                caption: lang["CA_TYPE"],
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -47,27 +47,27 @@ export class AmTypeCATypeRelationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'type',
+                    "valueExpr": 'type',
                     "displayExpr": 'type'
                 }
             },
             {
-                alignment:    'center',
-                dataField:    'description',
+                alignment: 'center',
+                dataField: 'description',
                 allowEditing: false,
-                caption:      lang["DESCRIPTION"]
+                caption: lang["DESCRIPTION"]
             },
             {
-                alignment:    'center',
-                dataField:    'businessUnit',
+                alignment: 'center',
+                dataField: 'businessUnit',
                 allowEditing: false,
-                caption:      lang["BUSINESS_UNIT"]
+                caption: lang["BUSINESS_UNIT"]
             },
             {
-                alignment:    'center',
-                dataField:    'origBusinessUnit',
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
                 allowEditing: false,
-                caption:      lang["ORIGINATING_BUSINESS_UNIT"]
+                caption: lang["ORIGINATING_BUSINESS_UNIT"]
             }
         ];
         return columns;

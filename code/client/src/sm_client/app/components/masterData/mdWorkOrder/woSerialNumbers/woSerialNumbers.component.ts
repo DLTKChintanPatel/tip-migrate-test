@@ -123,7 +123,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
     getWoSerialNumbers(): void {
         if (this.domain.selectedListRow) {
             let request: WoSerialNumbersRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 

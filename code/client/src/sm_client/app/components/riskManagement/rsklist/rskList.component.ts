@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
     templateUrl: './rskList.html',
     standalone: true,
     imports: [CommonModule, TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'rsk-list',
+    selector: 'rsk-list'
     
 })
 export class RskListComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -59,16 +59,16 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
-                    "val":     this.domain.showDetail
+                    "label": 'SHOW_DETAIL',
+                    "val": this.domain.showDetail
                 }
             };
         this.queryArg = {
-            "queryType":    'RSK',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'RSK',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
         this.firstLoad = true;
         this.rskMapSource = null;
@@ -142,7 +142,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
             "mode": 'multiple'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -321,7 +321,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     createMapSource(): void {
         this.rskMapSource = new DataSource( {
-            "store":    this.domain.originalRskGridData,
+            "store": this.domain.originalRskGridData,
             "paginate": false,
             "pageSize": 8
         } );

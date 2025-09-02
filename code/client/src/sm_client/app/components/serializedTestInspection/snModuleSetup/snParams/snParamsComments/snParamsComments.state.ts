@@ -8,7 +8,7 @@ import { SnParamsComments } from "./snParamsComments.component";
 
   name: "app.snparams.snparamscomments",
   url: "/snparamscomments",
-  component: SnParamsComments,
+  component: SnParamsComments
 };*/
 
 // Angular Router equivalent configured in routing modules

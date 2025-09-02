@@ -8,7 +8,7 @@ export type MdManufacturingPlanRoutingDomainEventType = 'SET_SCREEN_VIEW_ONLY' |
     'RECORD_REFRESHED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdManufacturingPlanRoutingDomain extends EventQueueService<MdManufacturingPlanRoutingDomainEventType, any> implements RecordLock{
     lockedSn: number,

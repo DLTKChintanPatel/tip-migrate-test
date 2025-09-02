@@ -21,7 +21,7 @@ import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.
   }
 ]),
         AmEscalationList
-    ],
+    ]
 })
 class AmEscalationListModule { }
 

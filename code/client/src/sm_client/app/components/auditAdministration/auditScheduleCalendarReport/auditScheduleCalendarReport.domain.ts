@@ -7,7 +7,7 @@ export type AuditScheduleCalendarReportDomainEventTypes = "";
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AuditScheduleCalendarReportDomain extends EventQueueService<AuditScheduleCalendarReportDomainEventTypes, any> implements DomainInterface{

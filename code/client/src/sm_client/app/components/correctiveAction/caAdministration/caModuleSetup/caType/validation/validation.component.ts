@@ -19,7 +19,7 @@ import { CaTypeValidationService } from './validation.service';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
   })
 export class CaTypeValidation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeValidationService: CaTypeValidationService,
@@ -36,13 +36,13 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
 		this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         

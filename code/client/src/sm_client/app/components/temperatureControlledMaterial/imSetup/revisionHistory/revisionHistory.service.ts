@@ -6,7 +6,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RevisionHistoryService {
@@ -22,27 +22,27 @@ export class RevisionHistoryService {
     getRevisionHistoryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'revisionHistoryGrid1',
+				"id": 'revisionHistoryGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
                 "caption": lang['REVISION']
             },
             {
-				"id":	'revisionHistoryGrid2',
+				"id": 'revisionHistoryGrid2',
                 "alignment": 'center',
                 "dataField": 'revisionDate',
                 "caption": lang['DATE_REVISED'],
-                "dataType": 'datetime',
+                "dataType": 'datetime'
 
             },
             {
-				"id":	'revisionHistoryGrid3',
+				"id": 'revisionHistoryGrid3',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption": lang['REVISED_BY']
             },
             {
-				"id":	'revisionHistoryGrid4',
+				"id": 'revisionHistoryGrid4',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang['BUSINESS_UNIT']

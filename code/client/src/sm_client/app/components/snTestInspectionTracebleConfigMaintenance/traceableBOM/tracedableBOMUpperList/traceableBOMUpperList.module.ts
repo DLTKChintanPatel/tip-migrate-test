@@ -26,7 +26,7 @@ import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.componen
   }
 ]),
         TraceableBOMUpperListComponent
-    ],
+    ]
 })
 
 class TraceableBOMUpperListModule {};

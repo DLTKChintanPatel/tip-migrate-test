@@ -65,7 +65,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     currentPopupHistData: any,
     currentPopupInfo: TipPopupUiElement,
     currentPopupHistInfo: TipPopupUiElement,
-    screenIsViewOnly: boolean = false,
+    screenIsViewOnly: boolean = false;
     popupId: number,
     record: any,
     lineItem: any,
@@ -74,11 +74,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     isPreview: boolean,
     isRequired: boolean,
     dataEdited: boolean,
-    lineNumber: number = 0,
+    lineNumber: number = 0;
     activeTabTitle: HTMLElement,
-    tabTitlePrefix: string = 'tabTitle',
-    activeClassName: string = 'active',
-    activeTabIndex: number = 0,
+    tabTitlePrefix: string = 'tabTitle';
+    activeClassName: string = 'active';
+    activeTabIndex: number = 0;
     auditModalButtonText: string;
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
@@ -149,7 +149,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "popupTitle": "",
             "model": "",
             "moduleType": "",
-            "auditTrail": false,
+            "auditTrail": false
         };
         this.currentPopupHistInfo = lodash.cloneDeep(this.currentPopupInfo);
         this.currentPopupData = {};
@@ -200,7 +200,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     prepareParamsForOkFunction() {
         let popupParams: TipPopupRequestResponseDTO = {
             popupId: this.popupId,
-            moduleType: this.moduleType,
+            moduleType: this.moduleType
         };
         let params = lodash.cloneDeep(this.currentPopupData);
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
@@ -291,9 +291,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {
         let mtsn = fromAuditTrail ? this.currentPopupHistData[mtsnField] : this.currentPopupData[mtsnField];
         let memoTextRequestObj: MemoRequestDTO = {
-            "moduleType":   moduleType,
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": moduleType,
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -457,7 +457,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     openLocationFindForm(): void {
         this.locationFindForm.loadComponent().then(element => {
             let findFormParams = {
-                "moduleType":               "NC"
+                "moduleType": "NC"
             },
             element.showFindForm(findFormParams);
         });
@@ -692,7 +692,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return Promise.resolve(true);
         } else {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      optionLoginId,
+                "loginId": optionLoginId,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
@@ -767,9 +767,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
         else {
             let params : FindFormWorkCenterRequestDTO = {
-                "workCenter" : workCenterResp, 
-                "rStatus" : 'A', 
-                "businessUnit" : this.userData.businessUnit
+                "workCenter" !: workCenterResp;
+                "rStatus" !: 'A';
+                "businessUnit" !: this.userData.businessUnit;
             };
             return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
                 data = data.body,
@@ -867,10 +867,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(!isNullOrUndefinedOrOnlySpaces(fieldData) && type != null) {
             this.infoDrillDownComponent.loadComponent().then(element => {
                 let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
+                    "drilldownValue": fieldData,
                     "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
+                    "businessUnit": this.userData.businessUnit,
+                    "drilldownType": type
                 },
                 element.showInfoDrilldown(caption, params);
             })

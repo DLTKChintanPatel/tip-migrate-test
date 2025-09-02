@@ -152,7 +152,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                 RStatus: reactivate ? 'A' : 'I'
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false
+            isNew: false
         };
 
         this.manufacturerService.saveOrUpdateRecord(params).subscribe(data => {
@@ -223,7 +223,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -232,13 +232,13 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

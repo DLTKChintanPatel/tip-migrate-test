@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FailureModeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FailureModeDomain extends EventQueueService<FailureModeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeFailureMode, FailureModeDomainEventTypes> {
     currentRecordIndex: number,
@@ -133,7 +133,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

@@ -6,7 +6,7 @@ import { NcListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcEscalationQueryService {
   angularDataService: AngularDataService;

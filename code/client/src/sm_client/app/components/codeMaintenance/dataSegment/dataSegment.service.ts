@@ -8,7 +8,7 @@ import { CustomElementGetByPkDTO } from 'src/sm_client/app/common/dataservice/dt
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DataSegmentService {
     angularDataService: AngularDataService;
@@ -48,7 +48,7 @@ export class DataSegmentService {
             { "id": 'input', "name": lang['TEXT_FIELD'] },
             { "id": 'number', "name": lang['NUMERIC_FIELD'] },
             { "id": 'dropdown', "name": lang['DROPDOWN_SELECT'] }
-        ] : [
+        ] !: [;
             { "id": 'checkbox', "name": lang['CHECK_BOX'] },
             { "id": 'date', "name": lang['DATE'] },
             { "id": 'datetimewithstamp', "name": lang['DATE_AND_TIME'] },

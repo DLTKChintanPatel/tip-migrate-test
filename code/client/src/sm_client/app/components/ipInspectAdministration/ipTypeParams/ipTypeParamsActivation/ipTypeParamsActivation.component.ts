@@ -22,7 +22,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain,

@@ -76,7 +76,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
@@ -100,11 +100,11 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

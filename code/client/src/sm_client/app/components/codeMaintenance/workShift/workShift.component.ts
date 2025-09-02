@@ -117,7 +117,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
                             ...this.domain.currentSelectedRecord,
                             "rstatus": 'A'
                         },
-                        "isNew":      false,
+                        "isNew": false,
                         "reactivate": true
                     };
 
@@ -142,7 +142,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
                 ...this.domain.currentSelectedRecord,
                 "rstatus": 'I'
             },
-            "isNew":      false,
+            "isNew": false,
             "reactivate": false
         };
 

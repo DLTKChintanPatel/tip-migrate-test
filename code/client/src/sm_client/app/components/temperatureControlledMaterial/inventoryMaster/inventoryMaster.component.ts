@@ -60,7 +60,7 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
         FormsModule,
         TipAuditTrailComponent,
         LoginIdFindFormComponent
-    ],    
+    ]    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     requalificationCommentText: string,
@@ -161,7 +161,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             let selectedInventoryList = this.prepParamsForReport();
             let params: TCMInventoryReportRequestDTO =  {
                 "inventoryList": selectedInventoryList,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.tipDownloadFileComponent.downloadFileFromServer({method: 'PUT', name: 'tcm/get' + reportType, fields: params});
         }
@@ -185,31 +185,31 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList: TcmLabelDTO[] = [];
-        for (let inventoryItem = 0, inventoryItem < selectedInventorySize; inventoryItem++) {
+        for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
             let params: TcmLabelDTO = {
-                "inventoryItemNumber":          this.selectedInventoryData[inventoryItem].inventoryItemNumber,
-                "description":                  this.selectedInventoryData[inventoryItem].partDesc ?? '',
-                "supplier":                     this.selectedInventoryData[inventoryItem].supplier ?? '',
-                "supplierName":                 this.selectedInventoryData[inventoryItem].supplierName ?? '',
-                "siteCode":                     this.selectedInventoryData[inventoryItem].siteCode ?? '',
-                "partNumber":                   this.selectedInventoryData[inventoryItem].partNumber ?? '',
-                "dateOfInventory":              this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '',
-                "supplierLotCode":              this.selectedInventoryData[inventoryItem].lotCode ?? '',
-                "container":                    this.selectedInventoryData[inventoryItem].container ?? '',
-                "materialExpirationDate":       this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
-                "businessUnit":                 this.userData.businessUnit,
-                "remainingRoomMinutes":         this.selectedInventoryData[inventoryItem].remainingRoomMinutes ? this.selectedInventoryData[inventoryItem].remainingRoomMinutes.toString() : '',
-                "workOrder":                    this.selectedInventoryData[inventoryItem].workOrder ?? '',
-                "poLineNumber":                 this.selectedInventoryData[inventoryItem].poLine ? this.selectedInventoryData[inventoryItem].poLine.toString() : null,
-                "poNumber":                     this.selectedInventoryData[inventoryItem].poNumber,
-                "receiverNumber":               this.selectedInventoryData[inventoryItem].receiverNumber ?? '',
-                "requalificationLimit":         this.selectedInventoryData[inventoryItem].requalificationLimit ? this.selectedInventoryData[inventoryItem].requalificationLimit.toString() : null,
-                "requalificationPerformed":     this.selectedInventoryData[inventoryItem].reqLimitByPerformed ? this.selectedInventoryData[inventoryItem].reqLimitByPerformed.toString() : '0',
-                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
+                "inventoryItemNumber": this.selectedInventoryData[inventoryItem].inventoryItemNumber,
+                "description": this.selectedInventoryData[inventoryItem].partDesc ?? '',
+                "supplier": this.selectedInventoryData[inventoryItem].supplier ?? '',
+                "supplierName": this.selectedInventoryData[inventoryItem].supplierName ?? '',
+                "siteCode": this.selectedInventoryData[inventoryItem].siteCode ?? '',
+                "partNumber": this.selectedInventoryData[inventoryItem].partNumber ?? '',
+                "dateOfInventory": this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '',
+                "supplierLotCode": this.selectedInventoryData[inventoryItem].lotCode ?? '',
+                "container": this.selectedInventoryData[inventoryItem].container ?? '',
+                "materialExpirationDate": this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
+                "businessUnit": this.userData.businessUnit,
+                "remainingRoomMinutes": this.selectedInventoryData[inventoryItem].remainingRoomMinutes ? this.selectedInventoryData[inventoryItem].remainingRoomMinutes.toString() : '',
+                "workOrder": this.selectedInventoryData[inventoryItem].workOrder ?? '',
+                "poLineNumber": this.selectedInventoryData[inventoryItem].poLine ? this.selectedInventoryData[inventoryItem].poLine.toString() : null,
+                "poNumber": this.selectedInventoryData[inventoryItem].poNumber,
+                "receiverNumber": this.selectedInventoryData[inventoryItem].receiverNumber ?? '',
+                "requalificationLimit": this.selectedInventoryData[inventoryItem].requalificationLimit ? this.selectedInventoryData[inventoryItem].requalificationLimit.toString() : null,
+                "requalificationPerformed": this.selectedInventoryData[inventoryItem].reqLimitByPerformed ? this.selectedInventoryData[inventoryItem].reqLimitByPerformed.toString() : '0',
+                "storageLifeExpirationDate": this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
                 "remainingHandlingLifeMinutes": this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes.toString() : '',
-                "remainingContainerQty":        this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
-                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '', 
-                "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
+                "remainingContainerQty": this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
+                "handlingLifeMinutes": this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '',
+                "shelfLifeCalcDateType": this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : '',
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);
@@ -218,9 +218,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     getActiveStatuses() {
-        this.inventoryMasterService.getInvAndInInventoryStatuses({ "businessUnit": this.userData.businessUnit })
+        this.inventoryMasterService.getInvAndInInventoryStatuses({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
-                this.domain.defaultForNewStatus = data.defaultStatus,
+                this.domain.defaultForNewStatus = data.defaultStatus
             });
 
         let params = {
@@ -267,7 +267,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         if (!this.domain.pwAdmin || Object.keys(this.domain.pwAdmin).length == 0) {
             let params: ModuleSetupRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "moduleType":   'TCM'
+                "moduleType": 'TCM'
             };
 
             this.inventoryMasterService.getModuleSetupData(params).subscribe(data => {
@@ -291,14 +291,14 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     setRequalificationAttachmentConfig() {
         this.requalificationAttachSettings = {
             'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
-            'moduleType':          'TCM',
-            'canInsertAttachment': true,
-            'maxAttachmentSize':   2,
-            'allowProprietary':    false,
-            'canShowProprietary':  true,
-            'businessUnit':        '',
-            'attachmentGrp':       0,
-            'viewingDoc':          false
+            'moduleType'!: 'TCM';
+            'canInsertAttachment'!: true;
+            'maxAttachmentSize'!: 2;
+            'allowProprietary'!: false;
+            'canShowProprietary'!: true;
+            'businessUnit'!: '';
+            'attachmentGrp'!: 0;
+            'viewingDoc'!: false;
         };
         if (this.domain.requalificationAttachmentGrp) {
             this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
@@ -313,14 +313,14 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     setChangeStatusAttachmentConfig() {
         this.changeStatusAttachmentSettings = {
             'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
-            'moduleType':          'TCM',
-            'canInsertAttachment': true,
-            'maxAttachmentSize':   2,
-            'allowProprietary':    false,
-            'canShowProprietary':  true,
-            'businessUnit':        '',
-            'attachmentGrp':       0,
-            'viewingDoc':          false
+            'moduleType'!: 'TCM';
+            'canInsertAttachment'!: true;
+            'maxAttachmentSize'!: 2;
+            'allowProprietary'!: false;
+            'canShowProprietary'!: true;
+            'businessUnit'!: '';
+            'attachmentGrp'!: 0;
+            'viewingDoc'!: false;
         };
         this.changeStatusAttachmentSettings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
         this.setupAttachBars(this.changeStatusAttachmentSettings);
@@ -353,12 +353,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "dateRevised": null,
                     "revision": null,
                     "revisedBy": null,
-                    "inventoryStatus": null,
+                    "inventoryStatus": null
                 },
-                "businessUnit":   this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "commentUpdated": true,
-                "commentText":    this.domain.changeStatusComment,
-                "isNew":          false
+                "commentText": this.domain.changeStatusComment,
+                "isNew": false
             };
 
             Object.assign(params.inventory, this.domain.currentSelectedIM);
@@ -390,9 +390,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     getMemo() {
         if (this.domain.currentSelectedIM.commentMtsn && this.domain.currentSelectedIM.commentMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      'A',
-                "mtsn":         this.domain.currentSelectedIM.commentMtsn,
-                "moduleType":   'TCM',
+                "rStatus": 'A',
+                "mtsn": this.domain.currentSelectedIM.commentMtsn,
+                "moduleType": 'TCM',
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryMasterService.getMemo(params).subscribe(data => {
@@ -519,9 +519,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.memoEdited = false;
         if (commentMtsn && commentMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      'A',
-                "mtsn":         commentMtsn,
-                "moduleType":   'TCM',
+                "rStatus": 'A',
+                "mtsn": commentMtsn,
+                "moduleType": 'TCM',
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryMasterService.getMemo(params).subscribe(data => {
@@ -556,29 +556,29 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         TipAttachmentBarComponent.saveAttachmentBars([ this.requalificationAttachComponent ]).then(() => {
             const params = {
                 "requalificationRecord": {
-                    "tcmInventoryPk":                 this.domain.currentSelectedIM.tcmInventoryPk,
-                    "requalifiedBy":                  this.domain.requalifiedBy,
-                    "dateOfRequalification":          this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : "",
-                    "authorizingDocument":            this.domain.authorizingDocument,
+                    "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
+                    "requalifiedBy": this.domain.requalifiedBy,
+                    "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : "",
+                    "authorizingDocument": this.domain.authorizingDocument,
                     "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM.shelfLifeExpirationDate),
-                    "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM.remaininingRoomMinutes,
-                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDate),
-                    "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDate,
-                    "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutes,
-                    "newLifeLimitExpDate":            dateToFrmtDate(this.domain.newLifeLimitExpDate),
-                    "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM.lifeLimitExpDate),
-                    "commentsMtsn":                   0,
-                    "rStatus":                        'A',
-                    "businessUnit":                   this.userData.businessUnit,
-                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp
+                    "currrentRemainingRoomMinutes": this.domain.currentSelectedIM.remaininingRoomMinutes,
+                    "newShelfLifeExpirationDate": dateToFrmtDate(this.domain.newShelfLifeExpirationDate),
+                    "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate,
+                    "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes,
+                    "newLifeLimitExpDate": dateToFrmtDate(this.domain.newLifeLimitExpDate),
+                    "currentLifeLimitExpDate": dateToFrmtDate(this.domain.currentSelectedIM.lifeLimitExpDate),
+                    "commentsMtsn": 0,
+                    "rStatus": 'A',
+                    "businessUnit": this.userData.businessUnit,
+                    "attachmentGrp": this.domain.requalificationAttachmentGrp
                 },
                 "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate),
-                "commentText":                   this.requalificationCommentText,
-                "commentUpdated":                true,
-                "businessUnit":                  this.userData.businessUnit,
-                "rStatus":                       'A',
-                "checkCured":                    checkCured,
-                "updateCured":                   updateCured
+                "commentText": this.requalificationCommentText,
+                "commentUpdated": true,
+                "businessUnit": this.userData.businessUnit,
+                "rStatus": 'A',
+                "checkCured": checkCured,
+                "updateCured": updateCured
             };
 
             this.formatRequalificationRecord(params.requalificationRecord);
@@ -769,12 +769,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     deleteOrReactivateSelectedRecord(skipReceiverValidation: boolean = false) {
         let params: TCMInventoryDeleteOrReactivateRequestDTO = {
-            "tcmInventoryPk":         this.domain.currentSelectedIM.tcmInventoryPk,
-            "businessUnit":           this.userData.businessUnit,
-            "risn":                   this.domain.currentSelectedIM.risn,
-            "inventoryItemNumber":    this.domain.currentSelectedIM.inventoryItemNumber,
+            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit": this.userData.businessUnit,
+            "risn": this.domain.currentSelectedIM.risn,
+            "inventoryItemNumber": this.domain.currentSelectedIM.inventoryItemNumber,
             "skipReceiverValidation": skipReceiverValidation,
-            "rStatus":                this.domain.currentSelectedIM.rStatus,
+            "rStatus": this.domain.currentSelectedIM.rStatus
         };
 
         this.inventoryMasterService.deleteOrReactivateInventory(params).subscribe(data => {
@@ -840,13 +840,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     getAssociatedrecordNumbers() {
         let result = {
             "associatedContainerQty": 0,
-            "associatedRecordQty":    0
+            "associatedRecordQty": 0
         };
         if (this.domain.currentSelectedIM.receiverNumber) {
             if (this.domain.currentSelectedIM.risn) {
                 let params: RIIdentificationRequestDTO = {
                     "businessUnit": this.userData.businessUnit,
-                    "risn":         this.domain.currentSelectedIM.risn
+                    "risn": this.domain.currentSelectedIM.risn
                 };
                 return firstValueFrom(this.inventoryMasterService.getRIIdent(params)).then(data => {
                     if (data.message) {
@@ -891,12 +891,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     getWorkOrderBasedInventoryRecordListQueryParams() {
         let params = {
-            "queryType":           "TCM",
-            "businessUnit":        this.userData.businessUnit,
-            "rStatus":             "A",
-            "containerOpened":     this.domain.containerOpened,
+            "queryType": "TCM",
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": "A",
+            "containerOpened": this.domain.containerOpened,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
-            "conditions":          null
+            "conditions": null
         };
 
         // Prepare conditions for query builder
@@ -951,7 +951,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     validateNumberOfCopies() {
         let minNumber = 1, maxNumber = 999;
         let validateResult = {
-            "validation":     true,
+            "validation": true,
             "warningMessage": "",
             "duplicateIndex": -1
         };
@@ -972,11 +972,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     let duplicateIndex = -1;
                     let containerListSize = containerList.length;
 
-                    for (let index1 = 0, index1 < containerListSize; index1++) {
+                    for (let index1 = 0; index1 < containerListSize; index1++) {
                         if (containerList[index1] == this.domain.currentSelectedIM.container) {
                             duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : lodash.min([ duplicateIndex, index1 ]);
                         }
-                        for (let index2 = index1 + 1, index2 < containerListSize; index2++) {
+                        for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
                                 duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : lodash.min([ duplicateIndex, index1 ]);
                             }
@@ -1029,9 +1029,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
                 let nextRecord:any = {
-                    "recordNumber":        noOfRecord,
+                    "recordNumber": noOfRecord,
                     "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
-                    "container":           container
+                    "container": container
                 };
                 this.domain.copyRecordGenerateList.push(nextRecord);
                 this.updateCopyModalCalculation(0, nextRecord.initialContainerQty);
@@ -1063,7 +1063,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            "enabled":                 false,
+            "enabled": false,
             "allowExportSelectedData": false
         };
         gridConfig.columnChooser = {
@@ -1081,8 +1081,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "mode": 'single'
         },
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
 
         gridConfig.onEditorPreparing = (e) => {

@@ -64,11 +64,11 @@ export class AssetClassification extends BaseComponentController implements OnIn
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":         false,
-            "toolClass":     this.domain.currentSelectedRecord.toolClass,
+            "isNew": false,
+            "toolClass": this.domain.currentSelectedRecord.toolClass,
             "toolClassDesc": this.domain.currentSelectedRecord.toolClassDesc,
-            "businessUnit":  this.userData.businessUnit,
-            "status":        isReactivating ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "status": isReactivating ? "A" : "I"
         };
         this.assetClassificationService.deleteAssetClassification(params)
             .subscribe(data => {

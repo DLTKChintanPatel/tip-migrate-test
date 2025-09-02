@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GageRRDetailsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GageRRAppraiserService {

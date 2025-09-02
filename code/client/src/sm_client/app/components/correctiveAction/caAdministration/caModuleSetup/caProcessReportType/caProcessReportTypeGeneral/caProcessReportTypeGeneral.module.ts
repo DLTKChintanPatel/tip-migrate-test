@@ -23,6 +23,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         CaProcessReportTypeGeneral
-    ],
+    ]
 })
 export class CaProcessReportTypeGeneralModule { }

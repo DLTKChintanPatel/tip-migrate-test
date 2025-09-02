@@ -42,9 +42,9 @@ export class ProjectToProgramRelationCommonController extends BaseComponentContr
             return Promise.resolve(false);
         } else {
             let params: ProjectListRequestDTO = {
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
-                "project":      projectData.project,
-                "queryLbu":     this.domain.userData.usingChildren
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit !: this.userData.businessUnit;
+                "project": projectData.project,
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params)).then(data => {
                     // TODO: Fix hlog usage - $log.info('ProjectProgramData: ', data);

@@ -66,7 +66,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chDataCopy: ComplaintHandlingDTO,
     currentNumber: number,
     sortableOptionsCHDrawer: TipUiSortableOptions,
-    CHDrawerView: TipQaUiElement[] = [],
+    CHDrawerView: TipQaUiElement[] = [];
     receiving: boolean,
     updating: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -153,7 +153,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getPwadmin(): void {
         if (lodash.isEmpty(this.domain.getPwadmin())) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -171,7 +171,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getCaPwadmin(): void {
         if (lodash.isEmpty(this.domain.caPwadmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getCaPwAdmin(params).subscribe(data => {
@@ -188,7 +188,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getNcPwadmin(): void {
         if (lodash.isEmpty(this.domain.ncPwadmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getNcPwAdmin(params).subscribe(data => {
@@ -209,12 +209,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
         this.setReassignButton();
         const request: ChRecordGetRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   record.businessUnit,
-            "chsn":           record.chsn,
-            "chnumber":       record.chNumber,
+            "loginId": this.userData.loginId,
+            "businessUnit": record.businessUnit,
+            "chsn": record.chsn,
+            "chnumber": record.chNumber,
             "securityGroups": this.userData.securityGroups,
-            "isChViewOnly":   record.isChViewOnly
+            "isChViewOnly": record.isChViewOnly
         };
         const data = await firstValueFrom(this.complainthandlingservice.getChRecord(request));
         if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -353,7 +353,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true !: false &&;
                 this.domain.relatedChTypeAllowsEdit);
     }
 
@@ -405,7 +405,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getCHLine(lines: ChCca[], currentLetter: string): ChCca {
         if (currentLetter != '') {
             if (lines && lines.length > 0) {
-                for (let i = 0, i < lines.length; i++) {
+                for (let i = 0; i < lines.length; i++) {
                     if (lines[i].chLetter === currentLetter) {
                         return lines[i];
                     }
@@ -441,7 +441,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getHighestCHLine(lines: ChCca[]): ChCca {
         if (lines && lines.length > 0) {
             let largestCHLineIndex: number = 0;
-            for (let i = 0, i < lines.length; i++) {
+            for (let i = 0; i < lines.length; i++) {
                 if (this.getNumberFromLetter(lines[i].chLetter) > this.getNumberFromLetter(lines[largestCHLineIndex].chLetter)) {
                     largestCHLineIndex = i;
                 }
@@ -468,8 +468,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (chsn != 0 && !this.domain.lockedByOther ) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "chsn":         chsn,
+                "loginId": this.userData.loginId,
+                "chsn": chsn
             };
 
             this.complainthandlingservice.unlockCh(params, cleanup).subscribe(() => {});
@@ -493,8 +493,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (chsn) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "chsn":         chsn,
+                "loginId": this.userData.loginId,
+                "chsn": chsn
             };
             let self = this;
             return firstValueFrom(this.complainthandlingservice.complaintHandlingLock(params)).then( result => {
@@ -535,9 +535,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
      getMemoTextByMtsnFromOtheModule(mtsn: number, moduleName: string): Promise<MemoResponseDTO> {
         let ncParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   moduleName,
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": moduleName,
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.complainthandlingservice.getMemoText(ncParams)).then(data => {
             if (data) {
@@ -550,12 +550,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let ncParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'CH',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'CH',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.complainthandlingservice.getMemoText(ncParams)).then(data => {
-            return data ? data : null,
+            return data ? data !: null;
         });
     }
 
@@ -565,9 +565,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       chsn,
-            "moduleCode":   "CH"
+            "loginId": this.userData.loginId,
+            "lockSN": chsn,
+            "moduleCode": "CH"
         };
         return firstValueFrom(this.complainthandlingservice.recordLockStatus(params)).then( result => {
             if (result) {
@@ -619,7 +619,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
+                "messageDialogBoxService": this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
@@ -640,9 +640,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<any> {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.complainthandlingservice.updateRecordLockWithNewSession(params)).then(data => {
@@ -712,15 +712,15 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     getAttachmentSettings(isFieldReadOnly: boolean): TipAttachmentSettings {
         let attachmentSetting: TipAttachmentSettings = {
-            "isViewOnly":          isFieldReadOnly,
-            "moduleType":          "CH",
+            "isViewOnly": isFieldReadOnly,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -841,7 +841,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
         let selectedElements = lodash.size(selectedRows) > 0 ? selectedRows: null;
         if (selectedElements) {
-            for (let i = 0, i < selectedElements.length; i++) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");)
@@ -950,12 +950,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     // /**Load custom element in screen */
     loadCustomElements(): Promise<void> {
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     this.chTypeObject.chTypeKey,
-            "moduleRev":    this.chTypeObject.typeRev,
-            "moduleSn":     this.chRecord ? this.chRecord.chsn : 0,
+            "moduleFk": this.chTypeObject.chTypeKey,
+            "moduleRev": this.chTypeObject.typeRev,
+            "moduleSn": this.chRecord ? this.chRecord.chsn : 0,
             "businessUnit": this.chRecord ? this.chRecord.businessUnit : "",
-            "moduleName":   "CH",
-            "screenName":   this.name
+            "moduleName": "CH",
+            "screenName": this.name
         };
         // this.customDataCaptureView = [];
         this.customElementData = {};
@@ -969,7 +969,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                         if (lodash.size(data.elements) > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0, i < data.elements.length; i++) {
+                            for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement: TipQaUiElement = this.prepareElementToDisplay(data.elements[i]);
                                 this.CHDrawerView.push(newElement);
@@ -994,9 +994,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
         if (this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params: ChCustomDataGetRequestDTO = {
-                "elementId":    elementIdList,
-                "chsn":         this.chRecord.chsn,
-                "screenName":   this.name,
+                "elementId": elementIdList,
+                "chsn": this.chRecord.chsn,
+                "screenName": this.name,
                 "chLetter":     chLetter;
                 "businessUnit": this.chRecord.businessUnit
             };
@@ -1017,18 +1017,18 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     // /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: ChCustomData[], moduleName?: string, isFromOtherModule?: boolean): any {
         if (lodash.size(dataFromDb) > 0) {
-            for (let i = 0, i < dataFromDb.length; i++) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId as number) {
                         switch (value.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     if (isFromOtherModule) {
                                         this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
@@ -1050,27 +1050,27 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                                     if (isFromOtherModule) {
                                         this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "CH", this.userData.businessUnit).then(data => {
-                                            value.attachmentSettings.attachmentGrp = data,
+                                            value.attachmentSettings.attachmentGrp = data
                                         });
                                     } else {
                                         value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                     }
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
+                            case 'date':;
+                            case 'datetime':;
+                            case 'datetimewithstamp':;
                                 this.customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -1086,11 +1086,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.chRecord && this.chRecord.chsn) {
             let params: ChCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.chRecord.chsn,
-                "screenName":         this.name,
-                "chLetter":           chLetter
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "chsn": this.chRecord.chsn,
+                "screenName": this.name,
+                "chLetter": chLetter
             };
             this.complainthandlingservice.saveCustomElementDataForCh(params).subscribe(data => {
                 let message = data.message,
@@ -1140,20 +1140,20 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                                 data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled'://TODO
+                        case 'timeControlled'!: //TODO;
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                             // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                             // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -1197,13 +1197,13 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.chTypeObject.chTypeKey,
-                "moduleRev":         this.chTypeObject.typeRev,
-                "moduleName":        "CH",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": this.chTypeObject.chTypeKey,
+                "moduleRev": this.chTypeObject.typeRev,
+                "moduleName": "CH",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message,
@@ -1241,40 +1241,40 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMapObj: any = {
-            "caPn":                 "partNumber",
-            "workOrder":            "workOrder",
-            "caContract":           "contract",
-            "caModelNumber":        "productModelNum",
-            "caProject":            "project",
-            "caLocation":           "locationCode",
-            "caProgramCode":        "programCode",
-            "caSupPn":              "supplierPartNumber",
-            "mfgPartNumber":        "mfgPartNumber",
-            "lotNumber":            "lotNumber",
-            "modLinkSn":            "chsn",
-            "productGroup":         "productGroup",
-            "productSubgroup":      "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "orgSalesOrderNumber",
+            "caPn": "partNumber",
+            "workOrder": "workOrder",
+            "caContract": "contract",
+            "caModelNumber": "productModelNum",
+            "caProject": "project",
+            "caLocation": "locationCode",
+            "caProgramCode": "programCode",
+            "caSupPn": "supplierPartNumber",
+            "mfgPartNumber": "mfgPartNumber",
+            "lotNumber": "lotNumber",
+            "modLinkSn": "chsn",
+            "productGroup": "productGroup",
+            "productSubgroup": "productSubgroup",
+            "customerNumber": "customerNumber",
+            "salesOrderNumber": "orgSalesOrderNumber",
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
-            "workSupervisor":       "workSupervisor",
-            "caLotQty":             "chQtyCh",
-            "caSummary":            "chSummary"
+            "workSupervisor": "workSupervisor",
+            "caLotQty": "chQtyCh",
+            "caSummary": "chSummary"
         };
         let params: LinkedCaCreationParams = {
-            "parentRecord":      chRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
-            "currentModule":     'CH',           //Module in which you are currently in
-            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'casn',       //casn or canumber in defaultLine/parentLines
-            "moduleFk":          this.domain.chData.chTypeObject.chTypeKey,
-            "moduleRev":         this.domain.chData.chTypeObject.typeRev,
-            "moduleName":        "CH",
-            "moduleSn":          this.domain.chData.chRecord.chsn,
-            "screenName":        "chIdentification"
+            "parentRecord": chRecord,     //Object from where you want to copy data to CA identification,
+            "parentLines": chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy,
+            "propertyMap": new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module,
+            "currentModule": 'CH',           //Module in which you are currently in,
+            "letterFieldName": 'chLetter',    //Filled name of letter eg: ncLetter, chLetter,
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false,
+            "defaultLine": currentChEvaluation,     //allowLetterSelect is false than set the current line as default line,
+            "caDataField": 'casn',       //casn or canumber in defaultLine/parentLines,
+            "moduleFk": this.domain.chData.chTypeObject.chTypeKey,
+            "moduleRev": this.domain.chData.chTypeObject.typeRev,
+            "moduleName": "CH",
+            "moduleSn": this.domain.chData.chRecord.chsn,
+            "screenName": "chIdentification"
         };
 
         this.domain.linkedCaCreationPrompt.loadComponent().then(prompt => {
@@ -1296,45 +1296,45 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMapObject: any = {
-            "ncPn":                 "partNumber",
-            "workOrder":            "workOrder",
-            "ncContract":           "contract",
-            "ncModelNumber":        "productModelNum",
-            "ncProject":            "project",
-            "ncLocation":           "locationCode",
-            "ncProgramCode":        "programCode",
-            "ncSupPn":              "supplierPartNumber",
-            "mfgPartNumber":        "mfgPartNumber",
-            "lotNumber":            "lotNumber",
-            "modLinkSn":            "chsn",
-            "productGroup":         "productGroup",
-            "productSubgroup":      "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "orgSalesOrderNumber",
+            "ncPn": "partNumber",
+            "workOrder": "workOrder",
+            "ncContract": "contract",
+            "ncModelNumber": "productModelNum",
+            "ncProject": "project",
+            "ncLocation": "locationCode",
+            "ncProgramCode": "programCode",
+            "ncSupPn": "supplierPartNumber",
+            "mfgPartNumber": "mfgPartNumber",
+            "lotNumber": "lotNumber",
+            "modLinkSn": "chsn",
+            "productGroup": "productGroup",
+            "productSubgroup": "productSubgroup",
+            "customerNumber": "customerNumber",
+            "salesOrderNumber": "orgSalesOrderNumber",
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
-            "workSupervisor":       "workSupervisor",
-            "ncLotQty":             "chQtyCh",
-            "ncQtyNc":              "lineQty"
+            "workSupervisor": "workSupervisor",
+            "ncLotQty": "chQtyCh",
+            "ncQtyNc": "lineQty"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         Promise.all(promiseList).then( () => {
             let params: LinkedNcCreationParams = {
-                "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
-                "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-                "propertyMap":             new Map<string, string>(Object.entries(propertyMapObject)),      //Map which map properties of two module
-                "currentModule":           'CH',           //Module in which you are currently in
-                "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+                "parentRecord": chRecord,     //Object from where you want to copy data to NC identification,
+                "parentLines": chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy,
+                "propertyMap": new Map<string, string>(Object.entries(propertyMapObject)),      //Map which map properties of two module,
+                "currentModule": 'CH',           //Module in which you are currently in,
+                "letterFieldName": 'chLetter',    //Filled name of letter eg: ncLetter, chLetter,
                 "allowLetterSelect":       self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
-                "defaultLine":             currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-                "serialList":              self.serialToCreateNc,
-                "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+                "defaultLine": currentChEvaluation,     //allowLetterSelect is false than set the current line as default line,
+                "serialList": self.serialToCreateNc,
+                "ncDataField": 'ncsn',       //ncsn or ncnumber in defaultLine/serialList,
                 "isSerialized":            self.chRecord.chSerials == "T",
-                "moduleFk":                self.domain.chData.chTypeObject.chTypeKey,
-                "moduleRev":               self.domain.chData.chTypeObject.typeRev,
-                "moduleName":              "CH",
-                "moduleSn":                self.domain.chData.chRecord.chsn,
+                "moduleFk": self.domain.chData.chTypeObject.chTypeKey,
+                "moduleRev": self.domain.chData.chTypeObject.typeRev,
+                "moduleName": "CH",
+                "moduleSn": self.domain.chData.chRecord.chsn,
                 "screenNameforCustomData": "chIdentification",
-                "ncType":                self.chTypeObject.ncType
+                "ncType": self.chTypeObject.ncType
             };
             self.domain.linkedNcCreationPrompt.loadComponent().then(linkedNcCreationPrompt => {
                 linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
@@ -1345,9 +1345,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     getSerialsForNc(chLetter: string): Promise<void> {
         let params: ChSerialProductDTO = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "chLetter":     chLetter
+            "chLetter": chLetter
         };
         return firstValueFrom(this.complainthandlingservice.getAllocatedBasedOnLetterForEvaluation(params)).then(data => {
                 if (data.message) {
@@ -1369,11 +1369,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.unlockCh(this.chRecord.chsn, false);
         } else if (chsn) {
             let params: ReassignChRequestDTO = {
-                "businessUnit":      this.userData.businessUnit,
-                "chsn":              this.chRecord.chsn,
+                "businessUnit": this.userData.businessUnit,
+                "chsn": this.chRecord.chsn,
                 "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
-                "newChWhoResp":      event.newWhoResp,
-                "ccLoginId":         event.ccLoginId
+                "newChWhoResp": event.newWhoResp,
+                "ccLoginId": event.ccLoginId
             };
             this.complainthandlingservice.reassignCh(params).subscribe(data => {
                 if (data.message) {
@@ -1403,11 +1403,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     openPopup83(isScreenViewOnly: boolean, chRecord, isRequired, letter) {
         this.domain.popup5WhyComponent.loadComponent().then((element) => {
             let params = {
-                screenIsViewOnly : isScreenViewOnly,
-                moduleSn : chRecord.chsn,
-                letter : letter,
-                record : chRecord,
-                isRequired : isRequired 
+                screenIsViewOnly !: isScreenViewOnly;
+                moduleSn !: chRecord.chsn;
+                letter !: letter;
+                record !: chRecord;
+                isRequired !: isRequired ;
             };
             this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
             element.openPopup5Why(params);
@@ -1421,12 +1421,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.isRecordRefreshing = true;
 
         let request: ChRecordGetRequestDTO = {
-            "loginId":        self.userData.loginId,
-            "businessUnit":   self.userData.businessUnit,
-            "chsn":           this.domain.chData.chRecord.chsn,
-            "chnumber":       this.domain.chData.chRecord.chNumber,
+            "loginId": self.userData.loginId,
+            "businessUnit": self.userData.businessUnit,
+            "chsn": this.domain.chData.chRecord.chsn,
+            "chnumber": this.domain.chData.chRecord.chNumber,
             "securityGroups": self.userData.securityGroups,
-            "isChViewOnly":   this.domain.chData.chRecord.isChViewOnly
+            "isChViewOnly": this.domain.chData.chRecord.isChViewOnly
         };
         this.complainthandlingservice.getChRecord(request).subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {

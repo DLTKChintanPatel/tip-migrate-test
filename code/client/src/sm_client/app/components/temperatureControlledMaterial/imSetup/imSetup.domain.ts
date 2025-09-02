@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ImSetupDomainEventTypes = 'IM_REVISION_HISTORY_RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,

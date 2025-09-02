@@ -29,9 +29,9 @@ export class CriticalityCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CriticalityCodeFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
-    findFormData:  CriticalityCodeFindFormData,
-    customerNumberMRUValues: string[] = [],
+    multiSelect: boolean = false;
+    findFormData: CriticalityCodeFindFormData,
+    customerNumberMRUValues: string[] = [];
     angularDataService: AngularDataService,
     userData: any,
     messageDialogBoxService: MessageDialogBoxService,
@@ -54,10 +54,10 @@ export class CriticalityCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'CriticalityCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCriticalityCodeOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,23 +67,23 @@ export class CriticalityCodeFindFormComponent implements OnInit {
 			{
                 "alignment": 'center',
                 "dataField": 'criticalityCode',
-                "caption":   'Login Id',
+                "caption": 'Login Id'
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
-                "caption":   this.lang.ASSET_CRITICALITY_CODE
+                "caption": this.lang.ASSET_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
 
             }
         ];
@@ -96,7 +96,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
         let params = {
             "toolCriticalityCode": this.findFormData.toolCriticalityCode,
             "toolCriticalityDesc": this.findFormData.toolCriticalityDesc,
-            "businessUnit":        this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.listAssetCriticality(params).subscribe(data => {

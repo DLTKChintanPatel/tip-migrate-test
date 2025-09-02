@@ -191,7 +191,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     deleteDataFromDb (self = this) {
         if ( !self.ipCommonCriteriaDomain.deleteDisable && !self.ipCommonCriteriaDomain.recordCreationInProcess && self.ipCommonCriteriaDomain.selectedListRow ) {
             let params = {
-                "critCode":     self.ipCommonCriteriaDomain.selectedListRow.critCode,
+                "critCode": self.ipCommonCriteriaDomain.selectedListRow.critCode,
                 "businessUnit": self.ipCommonCriteriaDomain.selectedListRow.businessUnit
             };
             self.ipCommonCriteriaService.deleteIpCommonCriteria( params ).subscribe( data => {
@@ -331,9 +331,9 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         if (record.toleranceType == "C") {
             if (!this.ipCommonCriteriaDomain.customDataEdited) {
                 let params = {
-                    "moduleFk":   record.ipCommCritPk,
-                    "moduleRev":  record.critRev,
-                    "moduleName": "IPC",
+                    "moduleFk": record.ipCommCritPk,
+                    "moduleRev": record.critRev,
+                    "moduleName": "IPC"
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.ipCommonCriteriaService.getAllCustomElements(params).subscribe(data => {
@@ -405,9 +405,9 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     getRequiredToolsGridList(record) {
         let params = {
-            "critSn":       0,
-            "critCode":     record.critCode,
-            "critRev":      record.critRev,
+            "critSn": 0,
+            "critCode": record.critCode,
+            "critRev": record.critRev,
             "businessUnit": record.businessUnit
         };
         this.ipCommonCriteriaService.getRequiredToolsGridList(params).subscribe(res => {
@@ -422,14 +422,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     saveDataToDb () {
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         let params : SaveIpCommonCriteriaRequestDTO = {
-            "critRecord":           this.ipCommonCriteriaDomain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk != 0 && this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
+            "critRecord": this.ipCommonCriteriaDomain.modifiedCritRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating":           ( this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk != 0 && this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ) ? false !: true;
+            "isUpdating": this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.ipCommonCriteriaDomain.userAcceptedWarnings,
-            "requiredToolsList":    this.ipCommonCriteriaDomain.requiredToolsList,
-            "customElement":        this.ipCommonCriteriaDomain.customDataEdited ? this.ipCommonCriteriaDomain.segmentRecord : null,
-            "isReactivating":       this.ipCommonCriteriaDomain.isReactivating
+            "requiredToolsList": this.ipCommonCriteriaDomain.requiredToolsList,
+            "customElement": this.ipCommonCriteriaDomain.customDataEdited ? this.ipCommonCriteriaDomain.segmentRecord : null,
+            "isReactivating": this.ipCommonCriteriaDomain.isReactivating
         };
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).subscribe( data =>{
             // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
@@ -473,22 +473,22 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     preventWarningMessageClickOk (warningMessage: string) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:;
                 setTimeout(() => this.doFocus("#critCode"), 10 );
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 setTimeout(() => this.doFocus("#numberRowsPerPiece"), 10);
                 break;
-            default:
+            default:;
                 break;
         }
     }
    
     softWarningMessageClickNo (self = this) {
         switch ( self.warningMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 break;
-            default:
+            default:;
                 this.doFocus(this.focusId);
                 break;
         }
@@ -591,13 +591,13 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     softWarningMessageClickYes (self = this) {
         switch ( self.warningYesNoMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 self.saveDataToDb();
                 break;
-            case self.vari[0].DELETE_RECORD_CONFIRM:
+            case self.vari[0].DELETE_RECORD_CONFIRM:;
                 self.deleteDataFromDb(self);
                 break;
-            default:
+            default:;
                 let scope = self;
                 let index = self.ipCommonCriteriaDomain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == scope.ipCommonCriteriaDomain.focusId;
@@ -629,9 +629,9 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {
         let self = this;
         let validateDeleteParams = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         moduleName,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": moduleName,
             "validApprovalGroup": validApprovalGroup
         };
         this.ipCommonCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
@@ -659,7 +659,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     updateDmWhereUsedList(): void {
         if (lodash.size(this.ipCommonCriteriaDomain.allAttachmentBarComponents)) {
             this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp,
+                att.settings.prevAttachGrp = att.settings.attachmentGrp
             });
             this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
             this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null);
@@ -693,36 +693,36 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     getQueryParams(): QueryIpCommonCriteriaRequestDTO {
         return {
-            "businessUnit":          this.userData.businessUnit,
-            "critCode":              this.ipCommonCriteriaDomain.query.critCode,
-            "skillLevel":            this.ipCommonCriteriaDomain.query.skillLevel,
-            "accountabilityType":    this.ipCommonCriteriaDomain.query.accountabilityType,
-            "defectLocation":        this.ipCommonCriteriaDomain.query.defectLocation,
-            "referenceLocation":     this.ipCommonCriteriaDomain.query.referenceLocation,
-            "critDate":              this.ipCommonCriteriaDomain.query.critDate ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.critDate ) : null,
-            "whoModified":           this.ipCommonCriteriaDomain.query.whoModified,
-            "critStatus":            this.ipCommonCriteriaDomain.query.critStatus,
-            "requireRevision":       this.ipCommonCriteriaDomain.query.revisionRequired,
-            "approvedBy":            this.ipCommonCriteriaDomain.query.approvedBy,
-            "completedBy":           this.ipCommonCriteriaDomain.query.completedBy,
-            "critDesc":              this.ipCommonCriteriaDomain.query.critDesc,
-            "classification":        this.ipCommonCriteriaDomain.query.classification,
-            "prvntIfPriorCritIncmp": this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == false ? 'F' : this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp),
-            "approved":              this.ipCommonCriteriaDomain.query.approved == true ? "T" : (this.ipCommonCriteriaDomain.query.approved == false ? 'F' : this.ipCommonCriteriaDomain.query.approved),
-            "completed":             this.ipCommonCriteriaDomain.query.completed == true ? "T" : (this.ipCommonCriteriaDomain.query.completed == false ? 'F' : this.ipCommonCriteriaDomain.query.completed),
-            "dateApproved":          this.ipCommonCriteriaDomain.query.dateApproved ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateApproved ) : this.ipCommonCriteriaDomain.query.dateApproved,
-            "dateCompleted":         this.ipCommonCriteriaDomain.query.dateCompleted ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateCompleted ) : this.ipCommonCriteriaDomain.query.dateCompleted,
-            "machineDataDeviceId":   this.ipCommonCriteriaDomain.query.deviceId,
-            "queryLbu":              this.ipCommonCriteriaDomain.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "critCode": this.ipCommonCriteriaDomain.query.critCode,
+            "skillLevel": this.ipCommonCriteriaDomain.query.skillLevel,
+            "accountabilityType": this.ipCommonCriteriaDomain.query.accountabilityType,
+            "defectLocation": this.ipCommonCriteriaDomain.query.defectLocation,
+            "referenceLocation": this.ipCommonCriteriaDomain.query.referenceLocation,
+            "critDate": this.ipCommonCriteriaDomain.query.critDate ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.critDate ) : null,
+            "whoModified": this.ipCommonCriteriaDomain.query.whoModified,
+            "critStatus": this.ipCommonCriteriaDomain.query.critStatus,
+            "requireRevision": this.ipCommonCriteriaDomain.query.revisionRequired,
+            "approvedBy": this.ipCommonCriteriaDomain.query.approvedBy,
+            "completedBy": this.ipCommonCriteriaDomain.query.completedBy,
+            "critDesc": this.ipCommonCriteriaDomain.query.critDesc,
+            "classification": this.ipCommonCriteriaDomain.query.classification,
+            "prvntIfPriorCritIncmp": this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == false ? 'F' !: this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp);
+            "approved":              this.ipCommonCriteriaDomain.query.approved == true ? "T" : (this.ipCommonCriteriaDomain.query.approved == false ? 'F' !: this.ipCommonCriteriaDomain.query.approved);
+            "completed":             this.ipCommonCriteriaDomain.query.completed == true ? "T" : (this.ipCommonCriteriaDomain.query.completed == false ? 'F' !: this.ipCommonCriteriaDomain.query.completed);
+            "dateApproved": this.ipCommonCriteriaDomain.query.dateApproved ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateApproved ) : this.ipCommonCriteriaDomain.query.dateApproved,
+            "dateCompleted": this.ipCommonCriteriaDomain.query.dateCompleted ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateCompleted ) : this.ipCommonCriteriaDomain.query.dateCompleted,
+            "machineDataDeviceId": this.ipCommonCriteriaDomain.query.deviceId,
+            "queryLbu": this.ipCommonCriteriaDomain.usingChildren
         };
     }
 
     getValidationQueryParams(critCode): QueryIpCommonCriteriaRequestDTO {
         return {
-            "businessUnit":         this.userData.businessUnit,
-            "critCode":             critCode,
-            "getInactiveRecord":    "T",
-            "queryLbu":             this.ipCommonCriteriaDomain.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "critCode": critCode,
+            "getInactiveRecord": "T",
+            "queryLbu": this.ipCommonCriteriaDomain.usingChildren
 
         }
     }

@@ -28,7 +28,7 @@ export class AssetCriticalityCodeList extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetCriticalityCodeListService: AssetCriticalityCodeListService, angularDataService: AngularDataService,
-        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, 
+        assetCriticalityCodeDomain: AssetCriticalityCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetCriticalityCodeList", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
 

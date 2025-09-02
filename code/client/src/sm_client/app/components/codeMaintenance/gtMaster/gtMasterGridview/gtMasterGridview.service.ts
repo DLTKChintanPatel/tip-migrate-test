@@ -46,473 +46,473 @@ export class GtMasterGridViewService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.ASSET_NUMBER
+                "caption": lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumRev',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY_NAME
+                "caption": lang.REVISED_BY_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   lang.STOCK_ROOM
+                "caption": lang.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang.TOOL_TYPE
+                "caption": lang.TOOL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   lang.CATEGORY_CODE
+                "caption": lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gaugeIdentity',
-                "caption":   lang.TOOL_IDENTITY
+                "caption": lang.TOOL_IDENTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'certificateNum',
-                "caption":   lang.CERTIFICATE_NO
+                "caption": lang.CERTIFICATE_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastActivityDate',
-                "caption":   lang.DATE_LAST_ACTIVE,
-                "dataType":  'date'
+                "caption": lang.DATE_LAST_ACTIVE,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   lang.STOCK_ROOM_LOCATION
+                "caption": lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   lang.MANUFACTURER
+                "caption": lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturerSn',
-                "caption":   lang.MANUFACTURER_SERIAL_NO
+                "caption": lang.MANUFACTURER_SERIAL_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'frequency',
-                "caption":   lang.CURRENT_FREQUENCY
+                "caption": lang.CURRENT_FREQUENCY
             },
             {
                 "alignment": 'center',
                 "dataField": 'frequencyType',
-                "caption":   lang.FREQUENCY_TYPE
+                "caption": lang.FREQUENCY_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang.PROCEDURE_CODE
+                "caption": lang.PROCEDURE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
-                "caption":   lang.DATE_LAST_CALIBRATION,
-                "dataType":  'date'
+                "caption": lang.DATE_LAST_CALIBRATION,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
-                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
-                "dataType":  'date'
+                "caption": lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'totalNumUses',
-                "caption":   lang.TOTAL_USES_TO_DATE
+                "caption": lang.TOTAL_USES_TO_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'calUses',
-                "caption":   lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
+                "caption": lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
-                "caption":   lang.CALIBRATE_INTERNAL_EXTERNAL
+                "caption": lang.CALIBRATE_INTERNAL_EXTERNAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   lang.TOOL_STATUS
+                "caption": lang.TOOL_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   lang.STATUS_REVISED_BY
+                "caption": lang.STATUS_REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   lang.STATUS_REVISED_BY_NAME
+                "caption": lang.STATUS_REVISED_BY_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusCodeDate',
-                "caption":   lang.DATE_STATUS_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_STATUS_REVISED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'cmsNumber',
-                "caption":   lang.CMS_NUMBER
+                "caption": lang.CMS_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   lang.LOCATION_COMMENTS
+                "caption": lang.LOCATION_COMMENTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'environmentNum',
-                "caption":   lang.ENVIRONMENT_NO
+                "caption": lang.ENVIRONMENT_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumCost',
-                "caption":   lang.TOOL_NUMBER_COST
+                "caption": lang.TOOL_NUMBER_COST
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalBy',
-                "caption":   lang.LAST_CALIBRATED_BY
+                "caption": lang.LAST_CALIBRATED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'delinqNoticeSent',
-                "caption":   lang.DELINQUENCY_NOTICE_SENT
+                "caption": lang.DELINQUENCY_NOTICE_SENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'delinqNoticeDate',
-                "caption":   lang.DATE_DELINQUENCY_NOTICE_SENT,
-                "dataType":  'date'
+                "caption": lang.DATE_DELINQUENCY_NOTICE_SENT,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'purchaseDate',
-                "caption":   lang.DATE_PURCHASED,
-                "dataType":  'date'
+                "caption": lang.DATE_PURCHASED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNum',
-                "caption":   lang.MODEL_NO
+                "caption": lang.MODEL_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'rangeNum',
-                "caption":   lang.RANGE
+                "caption": lang.RANGE
             },
             {
                 "alignment": 'center',
                 "dataField": 'accuracy',
-                "caption":   lang.ACCURACY
+                "caption": lang.ACCURACY
             },
             {
                 "alignment": 'center',
                 "dataField": 'subdivided',
-                "caption":   lang.SUB_DIVIDED
+                "caption": lang.SUB_DIVIDED
             },
             {
                 "alignment": 'center',
                 "dataField": 'wearTolerrance',
-                "caption":   lang.WEAR_TOLERANCE
+                "caption": lang.WEAR_TOLERANCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'fixedAssetNumber',
-                "caption":   lang.FIXED_ASSET_NUMBER
+                "caption": lang.FIXED_ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
+                "caption": lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang.PO_LINE_NUMBER
+                "caption": lang.PO_LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCode',
-                "caption":   lang.FEDERAL_SUPPLY_CODE
+                "caption": lang.FEDERAL_SUPPLY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyClass',
-                "caption":   lang.FEDERAL_SUPPLY_CLASSIFICATION
+                "caption": lang.FEDERAL_SUPPLY_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": '"natoStockroomNumber": ',
-                "caption":   lang.N_STOCK_NUMBER
+                "caption": lang.N_STOCK_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   lang.OWINING_CONTRACT
+                "caption": lang.OWINING_CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDoc',
-                "caption":   lang.CONTRACT_AUTHORIZING_DOCUMENT_NUMBER
+                "caption": lang.CONTRACT_AUTHORIZING_DOCUMENT_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDate',
-                "caption":   lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
-                "dataType":  'date'
+                "caption": lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractPostDate',
-                "caption":   lang.DATE_CONTRACT_POSTED,
-                "dataType":  'date'
+                "caption": lang.DATE_CONTRACT_POSTED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'invDate',
-                "caption":   lang.DATE_OF_INVENTORY,
-                "dataType":  'date'
+                "caption": lang.DATE_OF_INVENTORY,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'invRefDoc',
-                "caption":   lang.INVENTORY_AUTHORIZING_DOCUMENT_NUMBER
+                "caption": lang.INVENTORY_AUTHORIZING_DOCUMENT_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'invRefDocDate',
-                "caption":   lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
-                "dataType":  'date'
+                "caption": lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'invPostDate',
-                "caption":   lang.DATE_INVENTORY_POSTED,
-                "dataType":  'date'
+                "caption": lang.DATE_INVENTORY_POSTED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption":   lang.TOOL_CLASSIFICATION
+                "caption": lang.TOOL_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "caption":   lang.UNIT_OF_MEASURE
+                "caption": lang.UNIT_OF_MEASURE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolQuantity',
-                "caption":   lang.QUANTITY
+                "caption": lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'loantype',
-                "caption":   lang.UK_MD_LOAN_TYPE
+                "caption": lang.UK_MD_LOAN_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolLimitationCode',
-                "caption":   lang.TOOL_LIMITATION_CODE
+                "caption": lang.TOOL_LIMITATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningDepartment',
-                "caption":   lang.OWNING_DEPARTMENT
+                "caption": lang.OWNING_DEPARTMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateService',
-                "caption":   lang.PLACED_IN_SERVICE
+                "caption": lang.PLACED_IN_SERVICE
             },
             {
                 "alignment": 'center',
                 "dataField": 'vnumber',
-                "caption":   lang.CALIBRATION_SUPPLIER
+                "caption": lang.CALIBRATION_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption": lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   lang.CUSTODIAN
+                "caption": lang.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'calibrationCost',
-                "caption":   lang.CALIBRATION_COST
+                "caption": lang.CALIBRATION_COST
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAsTstStation',
-                "caption":   lang.USE_AS_TEST_STATION
+                "caption": lang.USE_AS_TEST_STATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'testStationNum',
-                "caption":   lang.TEST_STATION_NO
+                "caption": lang.TEST_STATION_NO
             },
             {
                 "alignment": 'center',
                 "dataField": 'invPostDate',
-                "caption":   lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
+                "caption": lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "caption":   lang.DATE_OF_EXPECTED_RETURN,
-                "dataType":  'date'
+                "caption": lang.DATE_OF_EXPECTED_RETURN,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang.SKILL_LEVEL
+                "caption": lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'freqChangeDate',
-                "caption":   lang.DATE_FREQUENCY_CHANGED,
-                "dataType":  'date'
+                "caption": lang.DATE_FREQUENCY_CHANGED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   lang.TOOL_FAMILY
+                "caption": lang.TOOL_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang.ASSET_NUMBER_DESC
+                "caption": lang.ASSET_NUMBER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'recalcCalDue',
-                "caption":   lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
+                "caption": lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'recalcCalStatusDate',
-                "caption":   lang.RECALCULATED_CALIBRATION_STATUS_DATE,
-                "dataType":  'date'
+                "caption": lang.RECALCULATED_CALIBRATION_STATUS_DATE,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'passFail',
-                "caption":   lang.PASS_OR_FAIL
+                "caption": lang.PASS_OR_FAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'primaryLocationContact',
-                "caption":   lang.PRIMARY_LOCATION_CONTACT
+                "caption": lang.PRIMARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'secondaryLocationContact',
-                "caption":   lang.SECONDARY_LOCATION_CONTACT
+                "caption": lang.SECONDARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternateLocationContact',
-                "caption":   lang.ALTERNATE_LOCATION_CONTACT
+                "caption": lang.ALTERNATE_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtPrimaryLocationContact',
-                "caption":   lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
+                "caption": lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtSecondaryLocationContact',
-                "caption":   lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
+                "caption": lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'otherStockroomNumber',
-                "caption":   lang.ALTER_STOCKROOM_LOCATION_CONTACT
+                "caption": lang.ALTER_STOCKROOM_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
-                "caption":   lang.TOOL_CRITICALITY_CODE
+                "caption": lang.TOOL_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "caption": lang.PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'associatedTo',
-                "caption":   lang.USED_ON
+                "caption": lang.USED_ON
             },
             {
                 "alignment": 'center',
                 "dataField": 'storageType',
-                "caption":   lang.STORAGE_TYPE
+                "caption": lang.STORAGE_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "caption":   lang.PM_DUE_DATE,
-                "dataType":  'date'
+                "caption": lang.PM_DUE_DATE,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

@@ -39,7 +39,7 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, angularDataService: AngularDataService,
-        contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
         super("contractToProgramRelationQuery", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
 
@@ -62,8 +62,8 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     queryData(){
         let params: ContractListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "contract":     this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "contract": this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.contractToProgramRelationQueryService.getContractList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ContractList: ', data);

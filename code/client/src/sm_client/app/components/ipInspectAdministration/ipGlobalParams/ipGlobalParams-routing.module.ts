@@ -39,13 +39,13 @@ const routes: Routes = [
           breadcrumb: 'History'
         }
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: []
 })
 export class IpGlobalParamsRoutingModule {
   

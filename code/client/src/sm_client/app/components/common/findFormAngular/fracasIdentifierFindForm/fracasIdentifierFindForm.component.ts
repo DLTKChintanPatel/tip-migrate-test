@@ -29,7 +29,7 @@ import {GFracasIdentifier} from "src/sm_client/app/common/dataservice/domain/gFr
 export class FracasIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<fracasIdentifierFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -53,10 +53,10 @@ export class FracasIdentifierFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'fracasIdentifierFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,12 +65,12 @@ export class FracasIdentifierFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "caption":   this.lang.FRACAS_IDENTIFIER,
+                "caption": this.lang.FRACAS_IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             }
     ];
 
@@ -82,10 +82,10 @@ export class FracasIdentifierFindFormComponent implements OnInit {
 
         let params : FracasIdentifierListRequestDTO = {
             "fracasIdentifier": this.findFormData.fracasIdentifier,
-            "description":      this.findFormData.description,
-            "businessUnit":     this.userData.businessUnit,
-            "rStatus":          "A",
-            "queryLbu":         false
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": "A",
+            "queryLbu": false
         };
 
         this.angularDataService.getgFracasIdentifierFindFormList(params).subscribe(data => {

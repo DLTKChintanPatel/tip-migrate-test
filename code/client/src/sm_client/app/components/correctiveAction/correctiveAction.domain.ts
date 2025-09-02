@@ -108,7 +108,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     userHasViewAccessCaType: boolean;
     
     caProcessTypeList: CaTypeRptTypeRel[],
-    caTypeToCaProcessReportList:  CaTypeRptTypeRel[],
+    caTypeToCaProcessReportList: CaTypeRptTypeRel[],
     allAttachmentBarSettings: any[],
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
     supplierRestrictionObj: any,
@@ -127,7 +127,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     qfQuery: QueryBuilderQueryType,
     query: CaProcessQueryParams,
     startMs: number,
-    updateCaType: () => void,
+    updateCaType: () => void;
 	caReturnStateCasn: any,
 	factoryListCache: any,
 	locationCodeList: string[],
@@ -138,13 +138,13 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
 	firstLetterAdded: boolean,
 	addedNewLine: boolean,
-    topicSubscribers: any[] = [],
+    topicSubscribers: any[] = [];
     popupCodeSetupData: PopupSetupResponseDTO;
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType,
-    isRecordRefreshing: boolean = false,
-    previousLock: boolean = false,
-    nextRowIndex: number = -1,
+    isRecordRefreshing: boolean = false;
+    previousLock: boolean = false;
+    nextRowIndex: number = -1;
     reverseComments: string,
     stateToReturnFromParent: string = null;
 

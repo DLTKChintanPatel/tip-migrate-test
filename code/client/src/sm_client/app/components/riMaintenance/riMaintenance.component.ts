@@ -48,12 +48,12 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
     riMaintenanceService: ReceivingMaintenanceService,
-    findFormLoaded:any,
-    createInspOrigin:string,
-    canCreateSiModule:boolean,
-    userAcceptedWarnings:string[],
-    validData:boolean,
-    confirmMessage:string,
+    findFormLoaded: any,
+    createInspOrigin: string,
+    canCreateSiModule: boolean,
+    userAcceptedWarnings: string[],
+    validData: boolean,
+    confirmMessage: string,
     thisContext: any,
     documentReversalWarning: string,
     documentReversalCommentModel: string,
@@ -264,7 +264,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
     getPwAdmin() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -301,7 +301,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
                     doLogout = false;
@@ -309,14 +309,14 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                     this.openSaveCancelWarningModal();
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;

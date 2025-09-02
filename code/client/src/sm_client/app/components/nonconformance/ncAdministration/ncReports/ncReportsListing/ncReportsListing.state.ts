@@ -8,7 +8,7 @@ import {NcReportsListing} from './ncReportsListing.component';
 
   name: "app.ncreports.ncreportslisting",
   url: "/ncreportslisting",
-  component: NcReportsListing,
+  component: NcReportsListing
 };*/
 
 // Angular Router equivalent configured in routing modules

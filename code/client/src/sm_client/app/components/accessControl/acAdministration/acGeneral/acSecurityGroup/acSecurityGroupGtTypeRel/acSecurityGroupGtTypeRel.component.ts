@@ -32,7 +32,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: AcSecurityGroupDomain,
@@ -120,8 +120,8 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToGtTypeRelationGridData() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "securityGroup":     this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
             "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
         this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
@@ -147,9 +147,9 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         this.relationNewRecord = true;
         let params:AcGtAccess = {
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "acGtAccessPk":  0,
-            "acGtsn":        0
+            "businessUnit": this.userData.businessUnit,
+            "acGtAccessPk": 0,
+            "acGtsn": 0
         };
         this.secGrpToGtTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToGtTypeRelationGridData.length - 1;
@@ -174,10 +174,10 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params:SecGrpToGtTypeRelSaveRequestDTO = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ],
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ],
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToGtTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -244,8 +244,8 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -353,7 +353,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'gtype',
+                        "valueExpr": 'gtype',
                         "displayExpr": 'gtype'
                     };
                 }
@@ -365,7 +365,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'stockRoom',
+                        "valueExpr": 'stockRoom',
                         "displayExpr": 'stockRoom'
                     };
                 }
@@ -388,15 +388,15 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     saveSecGrpToGtTypeRel(data) {
         let params: SecGrpToGtTypeRelSaveRequestDTO = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit,
-            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ]
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit,
+            "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
         var exists;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].gtype && data[i].stockRoom) {
                  exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].gtype && (this.gridDataCopyBeforeInserting[j].gtype == data[i].gtype) && this.gridDataCopyBeforeInserting[j].stockRoom && (this.gridDataCopyBeforeInserting[j].stockRoom == data[i].stockRoom) && this.relationNewRecord) {

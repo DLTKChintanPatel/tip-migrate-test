@@ -102,10 +102,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: !this.readOnly,
+            allowUpdating: !this.readOnly
         };
         gridConfig.scrolling = {
-            "mode": 'standard',
+            "mode": 'standard'
         };
         gridConfig.height = 400;
         gridConfig.paging = {
@@ -169,7 +169,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     loadGtPreventiveMaintenanceGridData () {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.record.toolNum,
+            "toolNum": this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params ).subscribe( data => {
@@ -188,7 +188,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if ((this.domain.isRecordEdited() || fromGrid) && loginId) {
                 let params: NcBaseDTO = {
-                    "loginId":      loginId,
+                    "loginId": loginId,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.gtEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
@@ -214,16 +214,16 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     saveData() {
         this.prepareDateFieldsForServer();
         let params: SaveGtEscalationDataRequestDTO = {
-            "gtype":                 this.userData.gtData.gtype,
-            "stockRoom":             this.userData.gtData.stockRoom,
-            "toolNum":               this.record.toolNum ? this.record.toolNum : null,
-            "businessUnit":          this.userData.businessUnit,
-            "escCalibLoginid":       this.record.escCalibLoginid,
-            "escCalibDate":          this.record.escCalibDate ? dateToFrmtDate( this.record.escCalibDate) : null,
-            "escTransLoginid":       this.record.escTransLoginid,
-            "escTransDate":          this.record.escTransDate ? dateToFrmtDate( this.record.escTransDate) : null,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "toolNum": this.record.toolNum ? this.record.toolNum : null,
+            "businessUnit": this.userData.businessUnit,
+            "escCalibLoginid": this.record.escCalibLoginid,
+            "escCalibDate": this.record.escCalibDate ? dateToFrmtDate( this.record.escCalibDate) : null,
+            "escTransLoginid": this.record.escTransLoginid,
+            "escTransDate": this.record.escTransDate ? dateToFrmtDate( this.record.escTransDate) : null,
             "gtPreventMaintenances": this.gtPreventiveMaintenanceGridData,
-            "escalationModified":    this.domain.isRecordEdited(),
+            "escalationModified": this.domain.isRecordEdited()
         };
         this.gtEscalationFormViewService.saveGtEscalationData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
@@ -252,7 +252,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -261,8 +261,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

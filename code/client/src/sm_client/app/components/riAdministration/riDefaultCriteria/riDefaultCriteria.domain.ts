@@ -11,7 +11,7 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiDefaultCriteriaDomain implements DomainInterface {
    

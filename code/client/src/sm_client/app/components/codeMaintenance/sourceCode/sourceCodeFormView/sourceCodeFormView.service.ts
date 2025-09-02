@@ -5,7 +5,7 @@ import {SourceCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/d
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class SourceCodeFormViewService {

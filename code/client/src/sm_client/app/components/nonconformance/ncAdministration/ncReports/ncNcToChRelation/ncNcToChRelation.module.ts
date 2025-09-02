@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule,
         LocationFindFormModule,
         NcNcToChRelation
-    ],
+    ]
 })
 class NcNcToChRelationModule { }
 

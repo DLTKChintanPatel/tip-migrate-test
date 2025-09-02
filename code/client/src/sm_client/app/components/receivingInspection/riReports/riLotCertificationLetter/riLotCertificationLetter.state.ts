@@ -8,7 +8,7 @@ import {RiLotCertificationLetter} from './riLotCertificationLetter.component';
 
   name: "app.rilotcertificationletter",
   url: "/rilotcertificationletter",
-  component: RiLotCertificationLetter,
+  component: RiLotCertificationLetter
 };*/
 
 // Angular Router equivalent configured in routing modules

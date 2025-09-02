@@ -59,8 +59,8 @@ export class NonconformanceService {
         let userData = this.angularDataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
-            "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",
-            "typeSrClass":  typeSrClass ? typeSrClass : "",
+            "modLinkFrom": modLinkFrom ? modLinkFrom : "NC",
+            "typeSrClass": typeSrClass ? typeSrClass : ""
         };
         return this.angularDataService.getNcTypeList(request).pipe(map(result => result.body));
     }
@@ -251,83 +251,83 @@ export class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   lang.LOGIN_ID
+                "caption": lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENTIFIER
+                "caption": lang.SUBSCRIPTION_IDENTIFIER
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptNum',
-                "caption":      lang.DEPARTMENT_NUMBER,
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption": lang.DEPARTMENT_NUMBER,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptName',
-                "caption":      lang.DEPARTMENT_NAME,
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption": lang.DEPARTMENT_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang.PHONE,
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption": lang.PHONE,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phoneExtension',
-                "caption":      lang.PHONE_EXTENSION,
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption": lang.PHONE_EXTENSION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang.EMAIL,
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption": lang.EMAIL,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang.TITLE_OCCUPATION,
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption": lang.TITLE_OCCUPATION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":     'center',
-                "dataField":     'dateModified',
-                "dataType":      'date',
-                "caption":       lang.DATE_REVISED,
-                "allowEditing":  false,
-                "cssClass":      'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -338,22 +338,22 @@ export class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'serialNum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "caption": lang.HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "caption": lang.DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "caption": lang.LOT_CODE
             }
         ];
         return columns;
@@ -364,22 +364,22 @@ export class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   lang.NC_LETTER
+                "caption": lang.NC_LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "caption":   lang.QTY
+                "caption": lang.QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'canumber',
-                "caption":   lang.CA
+                "caption": lang.CA
             },
             {
                 "alignment": 'center',
                 "dataField": '',
-                "caption":   lang.STATUS
+                "caption": lang.STATUS
             }
         ];
         return columns;
@@ -390,38 +390,38 @@ export class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'date',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

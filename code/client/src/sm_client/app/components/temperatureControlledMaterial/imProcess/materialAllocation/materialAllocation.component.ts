@@ -68,7 +68,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTwoPaneFormComponent,
         TipInfoDrilldownComponent,
         TipAttributeDirectivesModule
-    ],    
+    ]    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     upperGridContainer: string,
@@ -191,21 +191,21 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             "businessUnit": this.userData.businessUnit
         };
         this.materialAllocationService.getTcmImSetup(params).subscribe(data => {
-            this.tcmSetup = data.imSetup || {},
+            this.tcmSetup = data.imSetup || {}
         });
     }
 
     initAttachmentBars(): void {
         this.resultsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.resultsAttachSettings);
@@ -297,8 +297,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                     }
                 } else {
                     let key = {
-                        'gworkOrdersPk': this.domain.currentUpperSelectedRecord.gworkOrdersPk,
-                        'workOrder':     this.domain.currentUpperSelectedRecord.workOrder
+                        'gworkOrdersPk'!: this.domain.currentUpperSelectedRecord.gworkOrdersPk;
+                        'workOrder'!: this.domain.currentUpperSelectedRecord.workOrder;
                     };
                     e.component.selectRows([key], false);
                 }
@@ -359,9 +359,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                                                   this.lowerGridDataByInvItemNumber.materialAllocation 
                                                 : this.domain.currentLowerSelectedRecord;
                     let key = {
-                        'imMaterialAllocationPk': newLowerSelectedRecord.imMaterialAllocationPk,
-                        'workOrder':              newLowerSelectedRecord.workOrder,
-                        'inventoryItemNumber':    newLowerSelectedRecord.inventoryItemNumber
+                        'imMaterialAllocationPk'!: newLowerSelectedRecord.imMaterialAllocationPk;
+                        'workOrder'!: newLowerSelectedRecord.workOrder;
+                        'inventoryItemNumber'!: newLowerSelectedRecord.inventoryItemNumber;
                     }
                     e.component.selectRows([key], false);
                     this.lowerGridDataByInvItemNumber = null;
@@ -407,7 +407,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     getAllocationStatusList(): void {
         let params: TCMAllocationStatusListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A"
+            "rStatus": "A"
         };
         this.materialAllocationService.getAllocationStatusList(params).subscribe(result => {
             if (result.message) {
@@ -514,7 +514,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     getUpperGridDataList(): void {
         if (this.checkWorkOrderExist(this.submitData.workOrder)) {
             let params: ActiveWorkOrderRequestDTO = {
-                "workOrder":    this.submitData.workOrder,
+                "workOrder": this.submitData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.materialAllocationService.getUpperGridDataList(params).subscribe(data => {
@@ -535,8 +535,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                     setTimeout(()=>{
                         let dataGrid = this.upperListdataGrid.getGridInstance();
                         let key = {
-                            'gworkOrdersPk': result.workOrder.gworkOrdersPk,
-                            'workOrder':     result.workOrder.workOrder
+                            'gworkOrdersPk'!: result.workOrder.gworkOrdersPk;
+                            'workOrder'!: result.workOrder.workOrder;
                         };
                         dataGrid.selectRows([key], false);
                         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
@@ -553,7 +553,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             return;
         }
         let params = {
-            "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
+            "workOrder": this.domain.currentUpperSelectedRecord.workOrder,
             "businessUnit": this.userData.businessUnit
         };
         this.materialAllocationService.getLowerGridDataList(params).subscribe(data => {
@@ -613,8 +613,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         const duplicateCheckParams: ValidateInventoryForSingleUseItemNumberRequestDTO = {
             "inventoryItemNumber": this.submitData.invItemNumber,
-            "businessUnit":        this.userData.businessUnit,
-            "partNumber":          this.submitData.partNumber
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.submitData.partNumber
         };
         const data = await firstValueFrom(this.materialAllocationService.validateMatAllocForSingleUseItemNumber(duplicateCheckParams));
         if (data.message) {
@@ -629,10 +629,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         }
 
         const params: AddMaterialAllocationToGridRequestDTO = {
-            "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
+            "workOrder": this.domain.currentUpperSelectedRecord.workOrder,
             "inventoryItemNumber": this.submitData.invItemNumber,
-            "businessUnit":        this.userData.businessUnit,
-            "partNumber":          this.submitData.partNumber
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.submitData.partNumber
         };
         const result = await firstValueFrom(this.materialAllocationService.getLowerGridDataListByInvItemNumber(params));
         if (result.message || objectIsEmpty(result.materialAllocation) ) {
@@ -699,7 +699,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             if (flag === 'byWorkOrder') {
                 params = {
                     ...params,
-                    "workOrder": this.domain.currentUpperSelectedRecord.workOrder,
+                    "workOrder": this.domain.currentUpperSelectedRecord.workOrder
                 };
             } else if (flag === 'byItemNumber') {
                 params = {
@@ -805,13 +805,13 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             }
 
             let params: SaveMaterialAllocationRequestDTO = {
-                "materialAllocationList":    newAllocList,
-                "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
-                "serialNumbers":             serialNumbers || [],
-                "businessUnit":              this.userData.businessUnit,
-                "continueClicked":           continueClicked,
-                "workingQty":                this.workingQty,
-                "reasonCode":                this.selectedReasonCode
+                "materialAllocationList": newAllocList,
+                "partNumber": this.domain.currentUpperSelectedRecord.partNumber,
+                "serialNumbers": serialNumbers || [],
+                "businessUnit": this.userData.businessUnit,
+                "continueClicked": continueClicked,
+                "workingQty": this.workingQty,
+                "reasonCode": this.selectedReasonCode
             };
 
             this.materialAllocationService.saveData(params).subscribe(result => {
@@ -839,8 +839,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                     if (this.tcmSetup.autoGenLabel == 'T') {
                         let params: any = {
                             "parentWorkOrderList": workOrders,
-                            "screenName":          "materialAllocation",
-                            "rStatus":             "A",
+                            "screenName": "materialAllocation",
+                            "rStatus": "A"
                         };
                         this.tipDownloadFileComponent
                             .downloadFileFromServer({method: "PUT", name: 'label/printViewAllocationsLabel', fields: params});
@@ -894,8 +894,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.domain.canSubmit = false;
         let dataGrid = this.upperListdataGrid.getGridInstance();
         let key = {
-            'gworkOrdersPk': record.gworkOrdersPk,
-            'workOrder':     record.workOrder
+            'gworkOrdersPk'!: record.gworkOrdersPk;
+            'workOrder'!: record.workOrder;
         };
         dataGrid.selectRows([key], false);
     }
@@ -931,7 +931,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             let codeEntries = barCodeString.split(',');
             (inventoryItemNumberInput as HTMLInputElement).value = null;
             let isCarriageReturn = barCodeString.slice(-1) === '\n';
-            for (let i = 0, i < codeEntries.length; i++) {
+            for (let i = 0; i < codeEntries.length; i++) {
                 if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                     codeEntries[i] = codeEntries[i].trim();
                     (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);
@@ -957,7 +957,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     validateSupervisor(): void {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params: SupervisorAuthenticateRequestDTO = {
-                "loginId":  this.supervisorLoginId,
+                "loginId": this.supervisorLoginId,
                 "password": this.supervisorPassword
             };
             this.materialAllocationService.supervisorAuthenticate(params).subscribe(data => {
@@ -994,7 +994,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     getPnListByInventoryNumber(inventoryNumber: string) {
         let params: TcmInventoryBaseReqDTO = {
-            "inventory":    inventoryNumber,
+            "inventory": inventoryNumber,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.materialAllocationService.getPnListByInventoryNumber(params)).then(data =>{
@@ -1049,7 +1049,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     assignSerials(): void {
         if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder && this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
             let params = {
-                "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
+                "workOrder": this.domain.currentUpperSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.materialAllocationService.getGSerialAssignRecords(params).subscribe(data => {
@@ -1092,16 +1092,16 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             }
             let params: TipTwoPaneFormParamType = {
-                "title":               this.getVariMessage("ALLOCATED_SN_FROM_WO"),
-                "itemOneTitle":        this.getVariMessage("PART_NUMBER"),
-                "itemOne":             this.domain.currentUpperSelectedRecord.partNumber,
-                "itemTwoTitle":        this.getVariMessage("WORK_ORDER"),
-                "itemTwo":             this.domain.currentUpperSelectedRecord.workOrder,
-                "leftTitle":           this.getVariMessage("UNASSIGNED"),
-                "leftItems":           this.unassigned,
-                "rightTitle":          this.getVariMessage("ASSIGNED"),
-                "rightItems":          this.assigned,
-                "minLeft":             0,
+                "title": this.getVariMessage("ALLOCATED_SN_FROM_WO"),
+                "itemOneTitle": this.getVariMessage("PART_NUMBER"),
+                "itemOne": this.domain.currentUpperSelectedRecord.partNumber,
+                "itemTwoTitle": this.getVariMessage("WORK_ORDER"),
+                "itemTwo": this.domain.currentUpperSelectedRecord.workOrder,
+                "leftTitle": this.getVariMessage("UNASSIGNED"),
+                "leftItems": this.unassigned,
+                "rightTitle": this.getVariMessage("ASSIGNED"),
+                "rightItems": this.assigned,
+                "minLeft": 0,
                 "minRight":            this.domain.currentUpperSelectedRecord.orderQty;
                 "scrapStatusBySerial": scrapStatusBySerial
             };
@@ -1146,10 +1146,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   partNumber
+                "partNumber": partNumber
             };
             this.materialAllocationService.getItemMaster( params ).subscribe( result => {
-                    this.lowerItemMaster = result.itemMaster,
+                    this.lowerItemMaster = result.itemMaster
                 });
         }
     }

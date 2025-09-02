@@ -8,7 +8,7 @@ import {MenuItemAccessDetails} from './menuItemAccessDetails.component';
 
   name: "app.accesscontrol.menuitemaccess.menuitemaccessdetails",
   url: "/menuitemaccessdetails",
-  component: MenuItemAccessDetails,
+  component: MenuItemAccessDetails
 };*/
 
 // Angular Router equivalent configured in routing modules

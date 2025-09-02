@@ -8,7 +8,7 @@ import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.ncloginidrelation",
   url: "/ncloginidrelation",
-  component: NcLoginIdRelationComponent,
+  component: NcLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

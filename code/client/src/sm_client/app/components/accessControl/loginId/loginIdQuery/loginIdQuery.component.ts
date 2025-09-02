@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
@@ -91,7 +91,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     initializeVariables() {
         this.domain.clearNonSetupAttributes();
         this.domain.loginIdQuery = {
-            "activeRecords":       true,
+            "activeRecords": true,
             "accesToBusinessUnit": this.userData.businessUnit
         };
     }
@@ -120,26 +120,26 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
 
         let params : LoginIdQueryRequestDTO  = {
-            "loginid":                  this.domain.loginIdQuery.loginid,
-            "personnelId":              this.domain.loginIdQuery.personnelId,
-            "loginidAlias":             this.domain.loginIdQuery.loginidAlias,
-            "firstname":                this.domain.loginIdQuery.firstname,
-            "lastname":                 this.domain.loginIdQuery.lastname,
-            "inspStampId":              this.domain.loginIdQuery.inspStampId,
-            "email":                    this.domain.loginIdQuery.email,
-            "dfltBusinessUnit":         this.domain.loginIdQuery.dfltBusinessUnit,
-            "lastLoggedInDateFrom":     dateToFrmtDate(lastLoggedInDateFrom),
-            "lastLoggedInDateTo":       dateToFrmtDate(lastLoggedInDateTo),
-            "failedLogins":             this.domain.loginIdQuery.failedLogins,
-            "departmentNumber":         this.domain.loginIdQuery.departmentNumber,
-            "supervisorId":             this.domain.loginIdQuery.supervisorId,
-            "securityGroupId":          this.domain.loginIdQuery.securityGroupId,
-            "countryCodeId":            this.domain.loginIdQuery.countryCodeId,
-            "accesToBusinessUnit":      this.domain.loginIdQuery.accesToBusinessUnit,
-            "supplier":                 this.domain.loginIdQuery.supplier,
-            "siteCode":                 this.domain.loginIdQuery.siteCode,
+            "loginid": this.domain.loginIdQuery.loginid,
+            "personnelId": this.domain.loginIdQuery.personnelId,
+            "loginidAlias": this.domain.loginIdQuery.loginidAlias,
+            "firstname": this.domain.loginIdQuery.firstname,
+            "lastname": this.domain.loginIdQuery.lastname,
+            "inspStampId": this.domain.loginIdQuery.inspStampId,
+            "email": this.domain.loginIdQuery.email,
+            "dfltBusinessUnit": this.domain.loginIdQuery.dfltBusinessUnit,
+            "lastLoggedInDateFrom": dateToFrmtDate(lastLoggedInDateFrom),
+            "lastLoggedInDateTo": dateToFrmtDate(lastLoggedInDateTo),
+            "failedLogins": this.domain.loginIdQuery.failedLogins,
+            "departmentNumber": this.domain.loginIdQuery.departmentNumber,
+            "supervisorId": this.domain.loginIdQuery.supervisorId,
+            "securityGroupId": this.domain.loginIdQuery.securityGroupId,
+            "countryCodeId": this.domain.loginIdQuery.countryCodeId,
+            "accesToBusinessUnit": this.domain.loginIdQuery.accesToBusinessUnit,
+            "supplier": this.domain.loginIdQuery.supplier,
+            "siteCode": this.domain.loginIdQuery.siteCode,
             "restrictAccessToCustomer": this.domain.loginIdQuery.restrictAccessToCustomer,
-            "project":                  this.domain.loginIdQuery.project,
+            "project": this.domain.loginIdQuery.project,
             "rStatus":                  this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
         };
         this.domain.savedQuery = lodash.cloneDeep(params);

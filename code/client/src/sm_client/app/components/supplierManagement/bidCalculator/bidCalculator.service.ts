@@ -10,7 +10,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class BidCalculatorService {
     angularDataService: AngularDataService;
@@ -47,8 +47,8 @@ export class BidCalculatorService {
         // return {"partNumber": params.partNumber, "partNumberDescription" : "This is a test.", "commodityCode": "some code"}
         let userData = this.angularDataService.getUser().getUserData();
         let params: GItemMasterPartInfoRequestDTO = {
-            "partNumber":         partNumber,
-            "businessUnit":       userData.businessUnit,
+            "partNumber": partNumber,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
         };
         return firstValueFrom(this.angularDataService.getPartInfo(params).pipe(map(result => result.body)));
@@ -57,20 +57,20 @@ export class BidCalculatorService {
     getGridColumns(lang: Map<string, string>, self: any) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'bidCalculatorGrid1',
-                "alignment":    'center',
-                "dataField":    'supplierId',
-                "caption":      lang['SUPPLIER'],
+				"id": 'bidCalculatorGrid1',
+                "alignment": 'center',
+                "dataField": 'supplierId',
+                "caption": lang['SUPPLIER'],
                 "allowEditing": false,
                 "cellTemplate": "supplierIdViewTemplate",
                 "editCellTemplate": "supplierIdEditTemplate"
             },
             {
-				"id":	'bidCalculatorGrid2',
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SITE_CODE'],
-                "allowEditing": self.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
+				"id": 'bidCalculatorGrid2',
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SITE_CODE'],
+                "allowEditing": self.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true !: false;
                 "cellTemplate": "siteCodeViewTemplate",
                 "lookup":       {
                     "dataSource": function (options) {
@@ -82,88 +82,88 @@ export class BidCalculatorService {
                         }
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   "siteCode",
+                    "valueExpr": "siteCode",
                     "displayExpr": "siteCode"
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierName',
-                "caption":      lang['SUPPLIER_NAME'],
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption": lang['SUPPLIER_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'certified',
-                "caption":      lang['CERTIFIED'],
+                "alignment": 'center',
+                "dataField": 'certified',
+                "caption": lang['CERTIFIED'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'boolean'
+                "cssClass": 'readonly',
+                "dataType": 'boolean'
             },
             {
-                "alignment":    'center',
-                "dataField":    'ratingType',
-                "caption":      lang['RATING_TYPE'],
+                "alignment": 'center',
+                "dataField": 'ratingType',
+                "caption": lang['RATING_TYPE'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'rating',
-                "dataType":  'number',
-                "caption":      lang['RATING'],
+                "alignment": 'center',
+                "dataField": 'rating',
+                "dataType": 'number',
+                "caption": lang['RATING'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'costFactor',
-                "dataType":  'number',
-                "caption":      lang['COST_FACTOR'],
+                "alignment": 'center',
+                "dataField": 'costFactor',
+                "dataType": 'number',
+                "caption": lang['COST_FACTOR'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'bidPrice',
-                "dataType":  'number',
-                "format":    "#,##0.##",
-                "caption":   lang['BID_PRICE']
+                "dataType": 'number',
+                "format":    "#,##0.##";
+                "caption": lang['BID_PRICE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'relativeCost',
-                "dataType":  'number',
-                "caption":      lang['RELATIVE_COST'],
+                "alignment": 'center',
+                "dataField": 'relativeCost',
+                "dataType": 'number',
+                "caption": lang['RELATIVE_COST'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'adjustedCost',
-                "dataType":  'number',
-                "caption":      lang['ADJUSTED_COST'],
+                "alignment": 'center',
+                "dataField": 'adjustedCost',
+                "dataType": 'number',
+                "caption": lang['ADJUSTED_COST'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'certCreditAmount',
-                "caption":      'certCreditAmount',
-                "dataType":  'number',
+                "alignment": 'center',
+                "dataField": 'certCreditAmount',
+                "caption": 'certCreditAmount',
+                "dataType": 'number',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "visible":      false
+                "cssClass": 'readonly',
+                "visible": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'certCreditPercent',
-                "caption":      'certCreditPercent',
-                "dataType":  'number',
+                "alignment": 'center',
+                "dataField": 'certCreditPercent',
+                "caption": 'certCreditPercent',
+                "dataType": 'number',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "visible":      false
+                "cssClass": 'readonly',
+                "visible": false
             }];
         return columns;
     }

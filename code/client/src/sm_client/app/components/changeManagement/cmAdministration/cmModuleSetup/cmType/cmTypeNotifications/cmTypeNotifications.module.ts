@@ -22,6 +22,6 @@ import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeNotificationsComponent
-    ],
+    ]
 })
 export class CmTypeNotificationsModule { }

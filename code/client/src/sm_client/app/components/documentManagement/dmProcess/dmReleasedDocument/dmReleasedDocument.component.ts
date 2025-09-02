@@ -35,11 +35,11 @@ import { Router } from '@angular/router';
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    chartWidth: string = "col-md-12",
+    chartWidth: string = "col-md-12";
     stateName: string,
-    treeViewListGridContainer: string = "treeViewListGridContainer",
-    showChartView: string = "true",
-    treeView: boolean = true,
+    treeViewListGridContainer: string = "treeViewListGridContainer";
+    showChartView: string = "true";
+    treeView: boolean = true;
     releasedRow: DocumentFamilyTreeView = {};
     dmTreeGridList: DocumentFamilyTreeView[],
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
@@ -194,7 +194,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "fileName": data.fileName,
             "businessUnit": data.businessUnit,
             "useDmDocument": true,
-            "checkForCustomerRelation":true,
+            "checkForCustomerRelation":true
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,

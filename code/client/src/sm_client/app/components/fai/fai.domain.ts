@@ -130,7 +130,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
             let typeOcnt = 0;
             let typePcnt = 0;
             let limit = this.ipTypes.length;
-            for ( let i = 0 , i < limit ; i++ ) {
+            for (let i = 0 ; i < limit ; i++) {
                 if ( this.ipTypes[i].firstReceipt == 'T' ) {
                     if ( this.ipTypes[i].firstArticleKeyRel == 'O' ) {
                         typeOcnt++;

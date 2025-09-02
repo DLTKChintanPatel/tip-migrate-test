@@ -62,7 +62,7 @@ import { ItemMasterUiConfigModule } from './itemMasterUiConfig/itemMasterUiConfi
   }
 ]),
         AcSecurityGroupComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupModule { }

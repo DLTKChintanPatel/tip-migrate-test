@@ -145,9 +145,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     itemMasterdata: GetItemMasterQueryResponseDTO,
-    isExporting: boolean = false,
+    isExporting: boolean = false;
     customStore: CustomStore,
-    isActive: boolean = true,
+    isActive: boolean = true;
     isPivotGridUpdated: boolean = false;
 
     constructor(itemMasterListService: ItemMasterListService,
@@ -345,7 +345,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							this.closeWarning();
 						);
 						return Promise.resolve({
-							"data":       [],
+							"data": [],
 							"totalCount": 0
 						});
 					} else if (!isPivotGridQuery) {
@@ -371,13 +371,13 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 						}
 					}
                     return Promise.resolve( {
-                        "data":       data.itemMasterList,
+                        "data": data.itemMasterList,
                         "totalCount": data.totalCount
                     });
 				}) .catch(err => {
 					console.log(err);
 					return Promise.resolve({
-						"data":       [],
+						"data": [],
 						"totalCount": 0
 					});
 				});
@@ -687,8 +687,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 			"gridContainer": this.gridContainer,
 			"gridHelper": this.gridHelper,
 			"isMultiSelect": this.isActive,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 		} as TipGridConfigPreparationParams;
 	}
 

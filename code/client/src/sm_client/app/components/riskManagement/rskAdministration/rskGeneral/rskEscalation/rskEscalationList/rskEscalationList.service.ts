@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RskEscalationListService {
@@ -14,48 +14,48 @@ export class RskEscalationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'rskEscalationListGrid1',
+				"id": 'rskEscalationListGrid1',
               alignment: 'center',
               dataField: 'rsknumber',
-              caption:   lang['RSK_NUMBER'],
+              caption: lang['RSK_NUMBER']
           },
           {
-				"id":	'rskEscalationListGrid2',
+				"id": 'rskEscalationListGrid2',
               alignment: 'center',
               dataField: 'rskStatus',
-              caption:   lang['STATUS'],
+              caption: lang['STATUS']
           },
           {
-				"id":	'rskEscalationListGrid3',
+				"id": 'rskEscalationListGrid3',
               alignment: 'center',
               dataField: 'nextEscDate',
-              dataType:  'date',
-              caption:   lang['DATE_NEXT_ESC_DUE'],
+              dataType: 'date',
+              caption: lang['DATE_NEXT_ESC_DUE']
           },
           {
-				"id":	'rskEscalationListGrid4',
+				"id": 'rskEscalationListGrid4',
               alignment: 'center',
               dataField: 'lastEscLoginid',
-              caption:   lang['LAST_ESC_ID'],
+              caption: lang['LAST_ESC_ID']
           },
           {
-				"id":	'rskEscalationListGrid5',
+				"id": 'rskEscalationListGrid5',
               alignment: 'center',
               dataField: 'whoModified',
-              caption:   lang['REVISED_BY'],
+              caption: lang['REVISED_BY']
           },
           {
-				"id":	'rskEscalationListGrid6',
+				"id": 'rskEscalationListGrid6',
               alignment: 'center',
               dataField: 'dateModified',
-              dataType:  'date',
-              caption:   lang['DATE_REVISED'],
+              dataType: 'date',
+              caption: lang['DATE_REVISED']
           },
           {
-				"id":	'rskEscalationListGrid7',
+				"id": 'rskEscalationListGrid7',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT'],
+              caption: lang['BUSINESS_UNIT']
           }];
         return columns;
     }

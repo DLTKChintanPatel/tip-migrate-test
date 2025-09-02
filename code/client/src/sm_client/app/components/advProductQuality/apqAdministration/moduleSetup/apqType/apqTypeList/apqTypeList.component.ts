@@ -28,7 +28,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DownloadModuleTypeSettingsComponent,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqTypeListService: ApqTypeListService,

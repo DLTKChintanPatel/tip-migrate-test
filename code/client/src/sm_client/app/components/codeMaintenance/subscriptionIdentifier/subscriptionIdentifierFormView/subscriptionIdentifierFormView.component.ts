@@ -90,12 +90,12 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         let newSubscriptionIdentifierRecord: GSubscriptionIdent = {
-            businessUnit:       this.domain.newRecord ? this.userData.businessUnit : null,
-            tipDefault:         "F",
-            subscriptionIdent:  null,
-            subscriptionDesc:   null,
-            revisedBy:          null,
-            dateRevised:        null,
+            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null,
+            tipDefault: "F",
+            subscriptionIdent: null,
+            subscriptionDesc: null,
+            revisedBy: null,
+            dateRevised: null
         };
         this.changeRecordTo(newSubscriptionIdentifierRecord);
     }
@@ -127,8 +127,8 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
             "subscriptionIdentifierRecord": {
                 ...this.record,
                 "subscriptionDesc": this.record.subscriptionDesc,
-                "tipDefault":       this.record.tipDefault,
-                "rstatus":          this.domain.newRecord ? 'A' : this.record.rstatus
+                "tipDefault": this.record.tipDefault,
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew": this.domain.newRecord
         };
@@ -136,7 +136,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
         if (this.domain.newRecord) {
             params.subscriptionIdentifierRecord = {
                 ...params.subscriptionIdentifierRecord,
-                "subscriptionIdent": this.record.subscriptionIdent,
+                "subscriptionIdent": this.record.subscriptionIdent
             };
         }
 
@@ -179,7 +179,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -188,8 +188,8 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

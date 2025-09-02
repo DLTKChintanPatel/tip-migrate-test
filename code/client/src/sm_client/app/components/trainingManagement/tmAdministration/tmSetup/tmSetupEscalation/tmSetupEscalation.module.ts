@@ -23,11 +23,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmSetupEscalation').then(m => m.Component),
+    loadComponent: () => import('./tmSetupEscalation').then(m => m.Component)
   }
 ]),
         TmSetupEscalation
-    ],
+    ]
 })
 
 export class TmSetupEscalationModule {};

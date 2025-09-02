@@ -71,9 +71,9 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
     loadApprGrpRelationOverviewGridData() {
         let params: ApprGroupsRequestDTO = {
-            "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-            "queryLbu":      this.domain.usingChildren
+            "queryLbu": this.domain.usingChildren
         };
         this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('apprGrpRelationOverviewGridData: ', data);

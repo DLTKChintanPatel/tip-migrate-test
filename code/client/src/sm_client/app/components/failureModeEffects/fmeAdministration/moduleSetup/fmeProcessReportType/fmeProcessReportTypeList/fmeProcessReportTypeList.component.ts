@@ -34,7 +34,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     domain: FmeProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,
@@ -123,7 +123,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;

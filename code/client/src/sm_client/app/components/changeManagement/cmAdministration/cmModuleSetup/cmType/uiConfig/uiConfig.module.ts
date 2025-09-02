@@ -26,7 +26,7 @@ import { CmTypeUiConfigCmProcessingModule } from './uiConfigCmProcessing/uiConfi
         CmTypeUiConfigCmProcessingModule,
         CmTypeUiConfigCmClosureModule,
         CmTypeUiConfig
-    ],
+    ]
 })
 class CmTypeUiConfigModule { }
 

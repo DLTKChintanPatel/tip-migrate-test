@@ -6,7 +6,7 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_c
 
 export type NcReportsDomainEventTypes = DomainEventTypes;
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcReportsDomain  {
     activeNcTypes: string[],

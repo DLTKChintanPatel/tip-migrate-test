@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ApqEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ApqRecord, ApqEscalationDomainEventTypes> {
     currentRecordIndex: number,
@@ -48,19 +48,19 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.RESULT,
-                "url":      baseUrl + "result",
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.RESULT,
+                "url": baseUrl + "result",
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }
@@ -75,10 +75,10 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
 
     clear () {
         this.queryData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.userData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -185,10 +185,10 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
 
     clearQueryData(){
         this.queryData = {
-            "selectedStatus": [],
+            "selectedStatus": []
         };
         this.userData = {
-            "selectedStatus": [],
+            "selectedStatus": []
         };
         this.allOpenStatusSelected = false;
     }

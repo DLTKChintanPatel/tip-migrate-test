@@ -30,7 +30,7 @@ export class IntervalTypeList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(intervalTypeListService: IntervalTypeListService, angularDataService: AngularDataService,
-        intervalTypeDomain: IntervalTypeDomain, 
+        intervalTypeDomain: IntervalTypeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("intervalTypeList", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
 

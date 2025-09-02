@@ -8,7 +8,7 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
 import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -32,75 +32,75 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
     getGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'fmeTypeRelApprovalGroupGrid1',
+				"id": 'fmeTypeRelApprovalGroupGrid1',
                 alignment: 'center',
                 dataField: 'groupId',
-                dataType:  'string',
-                caption:   lang['APPROVAL_GROUP'],
-                cellTemplate:     'groupIdViewTemplate',
+                dataType: 'string',
+                caption: lang['APPROVAL_GROUP'],
+                cellTemplate: 'groupIdViewTemplate',
                 editCellTemplate: 'groupIdEditTemplate',
-                validationRules : [
+                validationRules !: [;
                     {
-                        type:    'required',
+                        type: 'required',
                         message: lang['ENTER_VALID_APPROVAL_GROUP']
                     }
                 ]
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid2',
+				"id": 'fmeTypeRelApprovalGroupGrid2',
                 alignment: 'center',
                 dataField: 'asmntOrder',
-                caption:   lang['ASSIGNMENT_ORDER'],
-                dataType:  'number'
+                caption: lang['ASSIGNMENT_ORDER'],
+                dataType: 'number'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid3',
-                alignment:    'center',
-                dataField:    'groupDesc',
-                caption:      lang['DESCRIPTION'],
+				"id": 'fmeTypeRelApprovalGroupGrid3',
+                alignment: 'center',
+                dataField: 'groupDesc',
+                caption: lang['DESCRIPTION'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid4',
-                alignment:    'center',
-                dataField:    'locateCode',
-                caption:      lang['LOCATION_CODE'],
+				"id": 'fmeTypeRelApprovalGroupGrid4',
+                alignment: 'center',
+                dataField: 'locateCode',
+                caption: lang['LOCATION_CODE'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid5',
-                alignment:    'center',
-                dataField:    'dateModified',
-                caption:      lang['DATE_REVISED'],
-                dataType:     'date',
+				"id": 'fmeTypeRelApprovalGroupGrid5',
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang['DATE_REVISED'],
+                dataType: 'date',
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid6',
-                alignment:    'center',
-                dataField:    'whoModified',
-                caption:      lang['REVISED_BY'],
+				"id": 'fmeTypeRelApprovalGroupGrid6',
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang['REVISED_BY'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid7',
-                alignment:    'center',
-                dataField:    'origBusinessUnit',
-                caption:      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'fmeTypeRelApprovalGroupGrid7',
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'fmeTypeRelApprovalGroupGrid8',
-                alignment:    'center',
-                dataField:    'businessUnit',
-                caption:      lang['BUSINESS_UNIT'],
+				"id": 'fmeTypeRelApprovalGroupGrid8',
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

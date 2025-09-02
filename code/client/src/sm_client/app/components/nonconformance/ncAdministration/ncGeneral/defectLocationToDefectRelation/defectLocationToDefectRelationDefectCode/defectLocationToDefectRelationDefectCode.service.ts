@@ -7,7 +7,7 @@ import { DefectLocationDefectRelSaveRequestDTO } from 'src/sm_client/app/common/
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class DefectLocationToDefectRelationDefectCodeService {
@@ -32,47 +32,47 @@ export class DefectLocationToDefectRelationDefectCodeService {
     getListGridColumns(lang) {
         let columns:TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'defectCode',
-                "caption":      lang.DEFECT_CODE,
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption": lang.DEFECT_CODE,
                 "allowEditing": true,
                 "cellTemplate": "defectCodeViewTemplate",
                 "editCellTemplate": "defectCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'defLongDesc',
-                "caption":      lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'defLongDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

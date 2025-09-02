@@ -33,13 +33,13 @@ export class AmTypeIntegrationComponent extends AmTypeCommonController implement
         super.onInit();
         this.statusCodeList = [];
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.getSupplierStatusList();
@@ -51,8 +51,8 @@ export class AmTypeIntegrationComponent extends AmTypeCommonController implement
 
     getSupplierStatusList() {
         const params: CodeRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "loginId":        this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
             "statusCodeType": STATUS_CODE_TYPE.SUPPLIER
         };
 

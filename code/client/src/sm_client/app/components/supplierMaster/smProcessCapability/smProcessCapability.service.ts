@@ -15,7 +15,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmProcessCapabilityService {
     constructor(public angularDataService: AngularDataService) {}
@@ -44,101 +44,101 @@ export class SmProcessCapabilityService {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processCode',
-                "caption":      lang['PROCESS_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption": lang['PROCESS_CODE']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processDescription',
-                "caption":      lang['PROCESS_DESC']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processDescription',
+                "caption": lang['PROCESS_DESC']
             },
             {
-                "alignment":    'center',
-                "dataField":    'status',
-                "caption":      lang['CAPABILITY'],
+                "alignment": 'center',
+                "dataField": 'status',
+                "caption": lang['CAPABILITY'],
                 "cellTemplate": (container, options) => {
                     $(container)[0].innerText = options.data.status ? options.data.status : "";
                 },
                 "lookup": {
-                    "dataSource":  capabilityCodes,
-                    "valueExpr":   'statusCode',
+                    "dataSource": capabilityCodes,
+                    "valueExpr": 'statusCode',
                     "displayExpr": 'statusCode'
                 }
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'statusDescription',
-                "caption":      lang['CAPABILITY_DESCRIPTION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'statusDescription',
+                "caption": lang['CAPABILITY_DESCRIPTION']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processSpec',
-                "caption":      lang['PROCESS_SPECIFICATION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processSpec',
+                "caption": lang['PROCESS_SPECIFICATION']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processSRev',
-                "caption":      lang['PROCESS_REVISION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processSRev',
+                "caption": lang['PROCESS_REVISION']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processCategory',
-                "caption":      lang['PROCESS_CATEGORY_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processCategory',
+                "caption": lang['PROCESS_CATEGORY_CODE']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processIntS',
-                "caption":      lang['PROCESS_INTERNAL_SPECIFICATION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processIntS',
+                "caption": lang['PROCESS_INTERNAL_SPECIFICATION']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'processIntSRev',
-                "caption":      lang['PROCESS_INTERNAL_SPECIFICATION_REV']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'processIntSRev',
+                "caption": lang['PROCESS_INTERNAL_SPECIFICATION_REV']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      lang['REVISED_BY']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption": lang['REVISED_BY']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'addDate',
-                "dataType":     'date',
-                "caption":      lang['DATE_REVISED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'addDate',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang['HOST_ORGANIZATION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang['HOST_ORGANIZATION']
             }
         ];
         return columns;
@@ -149,52 +149,52 @@ export class SmProcessCapabilityService {
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang['SITE_CODE']
+                "caption": lang['SITE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   lang['PROCESS_CODE']
+                "caption": lang['PROCESS_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processDesc',
-                "caption":   lang['PROCESS_DESC']
+                "caption": lang['PROCESS_DESC']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSpec',
-                "caption":   lang['PROCESS_SPECIFICATION']
+                "caption": lang['PROCESS_SPECIFICATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processSRev',
-                "caption":   lang['PROCESS_REVISION']
+                "caption": lang['PROCESS_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCategory',
-                "caption":   lang['PROCESS_CATEGORY_CODE']
+                "caption": lang['PROCESS_CATEGORY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntS',
-                "caption":   lang['PROCESS_INTERNAL_SPECIFICATION']
+                "caption": lang['PROCESS_INTERNAL_SPECIFICATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'processIntSRev',
-                "caption":   lang['PROCESS_INTERNAL_SPECIFICATION_REV']
+                "caption": lang['PROCESS_INTERNAL_SPECIFICATION_REV']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

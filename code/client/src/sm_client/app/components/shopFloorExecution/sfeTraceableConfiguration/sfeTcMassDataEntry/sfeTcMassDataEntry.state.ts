@@ -8,7 +8,7 @@ import { TcMassDataEntry } from "../../../traceableConfiguration/tcMassDataEntry
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmassdataentry',
   url:  '/sfetcmassdataentry',
-  component: TcMassDataEntry,
+  component: TcMassDataEntry
 };*/
 
 // Angular Router equivalent configured in routing modules

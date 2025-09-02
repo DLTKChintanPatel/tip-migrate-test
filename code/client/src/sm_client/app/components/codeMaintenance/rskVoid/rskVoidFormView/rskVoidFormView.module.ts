@@ -26,7 +26,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         RskVoidFormView
-    ],
+    ]
 })
 class RskVoidFormViewModule { }
 

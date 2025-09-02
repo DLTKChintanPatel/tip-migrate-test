@@ -44,7 +44,7 @@ export class AmTypeCommonController extends BaseComponentController {
         } else {
             const params: AuditTypeHistoryRequestDTO = {
                 "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             dataPromise = firstValueFrom(this.amTypeService.getAuditTypeHistory(params));
         }
@@ -80,7 +80,7 @@ export class AmTypeCommonController extends BaseComponentController {
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message: string) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();

@@ -62,9 +62,9 @@ export class ItemMasterControlFindFormComponent implements OnInit {
 
     getMemoTextAndAttachment () {
         let param = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         this.itemMasterHoldData.reasonForHoldMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": this.itemMasterHoldData.reasonForHoldMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if ( param.mtsn != null && param.mtsn != 0 ) {
@@ -155,10 +155,10 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             holdCheckEnum = holdCheckEnums[0];
         }
         let params = {
-            "holdCheck":    holdCheckEnum,
-            "loginId":      this.userData.loginId,
+            "holdCheck": holdCheckEnum,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   passedPartNumber
+            "partNumber": passedPartNumber
         };
         return firstValueFrom(this.angularDataService.getItemMasterHold( params )).then( data => {
                 let result = [],
@@ -191,37 +191,37 @@ export class ItemMasterControlFindFormComponent implements OnInit {
 
     isHoldCheckError ( holdCheckEnum: number ): boolean {
         switch ( holdCheckEnum ) {
-            case this.enums.ITEM_MASTER_HOLD.CLOSEWORKORDER:
+            case this.enums.ITEM_MASTER_HOLD.CLOSEWORKORDER:;
                 return ( this.itemMasterHoldData.holdWoClose == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS:
+            case this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS:;
                 return ( this.itemMasterHoldData.holdSnAssign == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.COMPLETECONFIGURATION:
+            case this.enums.ITEM_MASTER_HOLD.COMPLETECONFIGURATION:;
                 return ( this.itemMasterHoldData.holdCompleteConfig == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.DEVICEAPPROVAL:
+            case this.enums.ITEM_MASTER_HOLD.DEVICEAPPROVAL:;
                 return ( this.itemMasterHoldData.holdDeviceApproval == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.ADDLOWERCONFIGURATION:
+            case this.enums.ITEM_MASTER_HOLD.ADDLOWERCONFIGURATION:;
                 return ( this.itemMasterHoldData.holdConfigLower == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.INTERNALSERIALS:
+            case this.enums.ITEM_MASTER_HOLD.INTERNALSERIALS:;
                 return ( this.itemMasterHoldData.holdInternalSn == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.SCANTOSTOCK:
+            case this.enums.ITEM_MASTER_HOLD.SCANTOSTOCK:;
                 return ( this.itemMasterHoldData.holdScanStock == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.TESTINSPECTION:
+            case this.enums.ITEM_MASTER_HOLD.TESTINSPECTION:;
                 return ( this.itemMasterHoldData.holdTestInspect == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION:
+            case this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION:;
                 return ( this.itemMasterHoldData.holdCompleteInspect == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.COMPLETERIINSPECTION:
+            case this.enums.ITEM_MASTER_HOLD.COMPLETERIINSPECTION:;
                 return ( this.itemMasterHoldData.holdRiInspect == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.GIVEWARNING:
+            case this.enums.ITEM_MASTER_HOLD.GIVEWARNING:;
                 return ( this.itemMasterHoldData.partIsOnHold == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION:
+            case this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION:;
                 return ( this.itemMasterHoldData.holdCompleteSfeOperation == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION:
+            case this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION:;
                 return ( this.itemMasterHoldData.holdBeginInspect == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.BEGINRIINSPECTION:
+            case this.enums.ITEM_MASTER_HOLD.BEGINRIINSPECTION:;
                 return ( this.itemMasterHoldData.holdBeginRiInspect == 'T' );
-            case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
+            case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:;
                 return ( this.itemMasterHoldData.holdBeginSfeOperation == 'T' );
-            default:
+            default:;
                 console.error("Invalid ITEM_MASTER_HOLD enum ");
                 return false;
         }

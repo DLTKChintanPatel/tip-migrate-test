@@ -30,7 +30,7 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
-        procedureCodeDomain: ProcedureCodeDomain, 
+        procedureCodeDomain: ProcedureCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 

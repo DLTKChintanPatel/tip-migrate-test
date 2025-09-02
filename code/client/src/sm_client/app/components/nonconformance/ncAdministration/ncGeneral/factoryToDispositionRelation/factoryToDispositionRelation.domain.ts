@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | 'RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FactoryToDispositionRelationDomain extends EventQueueService<FactoryToDispositionRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDispositionRelationDomainEventTypes> {
     businessUnit: string,
@@ -163,13 +163,13 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     clearQueryData(){
         this.queryData = {
             usingChildren: false,
-            factoryCode:   '',
-            factoryDesc:   ''
+            factoryCode: '',
+            factoryDesc: ''
         };
         this.userData = {
             usingChildren: false,
-            factoryCode:   '',
-            factoryDesc:   ''
+            factoryCode: '',
+            factoryDesc: ''
         };
     }
 }

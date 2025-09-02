@@ -10,7 +10,7 @@ import clone from 'clone';
 class UiLayoutUtils {
     setScreenViewOnly(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -28,7 +28,7 @@ class UiLayoutUtils {
     /** Restore screen readability */
     restoreScreenViewable(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -44,7 +44,7 @@ class UiLayoutUtils {
     /** Set the typeCodeSetup to true*/
     activateTypeCodeSetup(allSections: TipQaUiElement[][]): void {
         let tempLayoutArray = allSections;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -98,7 +98,7 @@ class UiLayoutUtils {
     getViewWithoutDataSources(view: TipQaUiElement[], clearAdditionalComponents: boolean = false): TipQaUiElement[] {
         let viewWithoutDataSources = [];
         if (view) {
-            for (let i = 0, i < view.length; i++) { //must maintain order
+            for (let i = 0; i < view.length; i++) { //must maintain order
                 if (view[i]) {
                     let viewElement = this.getViewElementWithoutDataSources(view[i]);
                     if (clearAdditionalComponents) {
@@ -147,7 +147,7 @@ class UiLayoutUtils {
         let savedLayoutIds = savedLayout.map(element => element.id);
         let defaultLayoutTemp = defaultLayout.map(element => element.id);
         let missingElementInSavedLayout = new Array();
-        for (let i = 0, i < defaultLayoutTemp.length; i++) {
+        for (let i = 0; i < defaultLayoutTemp.length; i++) {
             //Before adding into missing [], need to check if element is present in other sections
             if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is newly added in current section which is not available in saved layout
@@ -156,17 +156,17 @@ class UiLayoutUtils {
         }
         //Case 2 - This case is handled automaticaly
         //Case 3
-        for (let i = 0, i < savedLayoutIds.length; i++) {
+        for (let i = 0; i < savedLayoutIds.length; i++) {
             if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements.get(savedLayoutIds[i]) && allDefaultElements.get(savedLayoutIds[i])) {
                 //It means element is moved from other section to current section
                 mergedLayout.push({...lodash.clone(allDefaultElements.get(savedLayoutIds[i])), ...lodash.clone(allSavedElements.get(savedLayoutIds[i]))});
             }
         }
         //Case 4
-        for (let i = 0, i < defaultLayoutTemp.length; i++) {
+        for (let i = 0; i < defaultLayoutTemp.length; i++) {
             if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is moved to other section
-                for (let j = 0, j < mergedLayout.length; j++) {
+                for (let j = 0; j < mergedLayout.length; j++) {
                     if (defaultLayoutTemp[i] == mergedLayout[j].id) {
                         mergedLayout.splice(j, 1);
                         break;
@@ -190,7 +190,7 @@ class UiLayoutUtils {
     createAndLoadLookUpMap(allSections: TipQaUiElement[][]): Map<string|number, TipQaUiElement> {
         let lookUpMap: Map<string|number, TipQaUiElement> = new Map();
         let tempLayoutArray = allSections;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -216,14 +216,14 @@ class UiLayoutUtils {
     // disable changing the validation Icon shown in UI configuration screen
     disableValidationIcons(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isValidationIconDisabled = true,
+            element.isValidationIconDisabled = true
         });
     }
 
     // enable changing validation Icons
     enableValidationIcons(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isValidationIconDisabled = false,
+            element.isValidationIconDisabled = false
         });
     }
 
@@ -239,7 +239,7 @@ class UiLayoutUtils {
     // enable flow over icon 
     enableFlowOverIcon(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isFlowOverIconDisabled = false,
+            element.isFlowOverIconDisabled = false
         });
     }
 
@@ -266,7 +266,7 @@ class UiLayoutUtils {
     /** Set the typeCodeChage event*/
     assignTypeCodeChangeEvent(combinedArrayOfAllSection: any, typeCodeValueChangeEvent: any): void {
         let tempLayoutArray = combinedArrayOfAllSection;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -329,7 +329,7 @@ class UiLayoutUtils {
         if (referenceString) {
             let names = referenceString.split(".");
             names.forEach(name => {
-                obj = obj[name],
+                obj = obj[name]
             });
         } else {
             // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');

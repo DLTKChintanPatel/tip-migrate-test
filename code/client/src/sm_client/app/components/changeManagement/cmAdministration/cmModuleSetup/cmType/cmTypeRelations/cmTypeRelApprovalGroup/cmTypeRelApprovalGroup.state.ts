@@ -8,7 +8,7 @@ import { CmTypeRelApprovalGroupComponent } from './cmTypeRelApprovalGroup.compon
 
   name: "app.cmtype.cmtyperelations.cmtyperelapprovalgroup",
   url: "/cmtyperelapprovalgroup",
-  component: CmTypeRelApprovalGroupComponent,
+  component: CmTypeRelApprovalGroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

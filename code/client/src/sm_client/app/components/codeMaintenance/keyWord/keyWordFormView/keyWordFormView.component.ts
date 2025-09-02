@@ -69,11 +69,11 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
         let params : KeywordRequestDTO = {
             "gkeyword": {
                 ...this.record,
-                "appliesToDmViewer" :   this.record.appliesToDmViewer,
-                "appliesToDm" :         this.record.appliesToDm,
+                "appliesToDmViewer" !: this.record.appliesToDmViewer;
+                "appliesToDm" !: this.record.appliesToDm;
             },
             "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord
         }
         this.keyWordFormViewService.saveKeywodFormView(params).subscribe(data => {
                 if (data.message) {
@@ -102,7 +102,7 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -111,8 +111,8 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

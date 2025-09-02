@@ -55,7 +55,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         this.domain.userData = {
             usingChildren: false,
             workCenter: null,
-            wcDesc: null,
+            wcDesc: null
         };
         this.domain.active = true;
     }
@@ -66,11 +66,11 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
         }
         let params = {
-            "workCenter":   this.domain.userData.workCenter,
-            "description":  this.domain.userData.wcDesc,
+            "workCenter": this.domain.userData.workCenter,
+            "description": this.domain.userData.wcDesc,
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      this.domain.active == true ? "A" : "I",
-            "queryLbu":     this.domain.userData.usingChildren
+            "rStatus":      this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.workCenterQueryService.findWorkCenterList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getWorkCenterList: ', data );

@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule,
         GenericCodeMaintenanceListModule,
         LetterDistributionListComponent
-    ],
+    ]
 })
 class LetterdistributionListModule { }
 

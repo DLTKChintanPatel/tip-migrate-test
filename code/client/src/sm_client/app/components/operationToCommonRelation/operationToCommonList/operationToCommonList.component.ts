@@ -20,7 +20,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class OperationToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonListService: OperationToCommonListService,
@@ -96,7 +96,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             "mode": 'virtual'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         let superOnContentReady = gridConfig.onContentReady;

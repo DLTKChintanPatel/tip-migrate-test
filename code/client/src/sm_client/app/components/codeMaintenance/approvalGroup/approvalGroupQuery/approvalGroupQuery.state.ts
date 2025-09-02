@@ -8,7 +8,7 @@ import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 
   name: "app.approvalgroup.approvalgroupquery",
   url: "/approvalgroupquery",
-  component: ApprovalGroupQueryComponent,
+  component: ApprovalGroupQueryComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

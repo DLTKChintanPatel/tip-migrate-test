@@ -65,8 +65,8 @@ export class EventsCommonController extends BaseComponentController {
 
     saveData(record) : Promise<boolean|void> {
         let params : EventUpdateRequestDTO = {
-            "isNew":        this.domain.newRecord,
-            "event":        record,
+            "isNew": this.domain.newRecord,
+            "event": record,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.tipSharedService.angularDataService.saveUpdateEvent( params ).pipe(map(response => response.body))).then( data => {

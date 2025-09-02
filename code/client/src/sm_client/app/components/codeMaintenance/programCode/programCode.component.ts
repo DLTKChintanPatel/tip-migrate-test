@@ -60,9 +60,9 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
     saveData(record) {
         let params : ProgramCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "programRecord":  record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "programRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -124,9 +124,9 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
     deleteSegment() {
         let params : ProgramCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "programRecord":  this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "programRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.programRecord.RStatus = "I";
@@ -149,9 +149,9 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : ProgramCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "programRecord":  this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "programRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.programRecord.RStatus = "A";

@@ -8,7 +8,7 @@ import { ChTypeRelProgramCodeComponent } from './ChTypeRelProgramCode.component'
 
   name: "app.chtype.chtyperelations.chtyperelprogramcode",
   url: "/chtyperelprogramcode",
-  component: ChTypeRelProgramCodeComponent,
+  component: ChTypeRelProgramCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

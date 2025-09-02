@@ -8,7 +8,7 @@ import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
 
     name: 'app.accesscontrol.businessunitsetup',
     url: '/businessunitsetup',
-    component: BusinessUnitSetupComponent,
+    component: BusinessUnitSetupComponent
 
 }*/
 

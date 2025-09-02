@@ -11,7 +11,7 @@ import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponen
 import { GtToolCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolCriticalityRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckInTransactionByEmployeeService {
     constructor(private angularDataService: AngularDataService) {

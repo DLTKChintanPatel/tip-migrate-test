@@ -60,9 +60,9 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": '',
-            "machineDesc": '',
+            "machineDesc": ''
         };
     }
 
@@ -73,11 +73,11 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {
-            machine:      this.domain.userData.machine,
-            machineDesc:  this.domain.userData.machineDesc,
-            RStatus:      this.domain.userData.active == true ? "A" : "I",
+            machine: this.domain.userData.machine,
+            machineDesc: this.domain.userData.machineDesc,
+            RStatus:      this.domain.userData.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.userData.allowQueryLbu
+            queryLbu: this.domain.userData.allowQueryLbu
         };
         this.machineCodeQueryService.listSpcMachines( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'machineCodeList: ', data );

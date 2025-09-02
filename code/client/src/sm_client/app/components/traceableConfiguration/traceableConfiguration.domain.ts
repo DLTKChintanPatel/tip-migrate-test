@@ -73,7 +73,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     test: any,
     gtLocationList: any,
     currentRecordIndex: number,
-    tcList: SnUpperLevelDTO[] = [],
+    tcList: SnUpperLevelDTO[] = [];
     accessType: string,
     tcCompletionApprovalGridData: any[],
     traceableConfigList: any[],

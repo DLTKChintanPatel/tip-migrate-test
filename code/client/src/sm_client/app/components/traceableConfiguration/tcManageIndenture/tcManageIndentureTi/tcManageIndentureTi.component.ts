@@ -23,8 +23,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     ],})
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureTiService : TcManageIndentureTiService,
-    domain : TraceableConfigurationDomain,
+    tcManageIndentureTiService !: TcManageIndentureTiService;
+    domain !: TraceableConfigurationDomain;
     gridContainer: string,
     gridGenericName: string,
     gridConfig: TipGridConfig<TestInspectDTO>,

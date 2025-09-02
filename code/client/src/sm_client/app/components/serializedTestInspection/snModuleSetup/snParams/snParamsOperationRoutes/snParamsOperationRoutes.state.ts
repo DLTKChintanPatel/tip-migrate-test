@@ -8,7 +8,7 @@ import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 
     name: "app.snparams.snparamsoperationroutes",
     url: "/snparamsoperationroutes",
-    component: SnParamsOperationRoutes,
+    component: SnParamsOperationRoutes
 };
 */
 

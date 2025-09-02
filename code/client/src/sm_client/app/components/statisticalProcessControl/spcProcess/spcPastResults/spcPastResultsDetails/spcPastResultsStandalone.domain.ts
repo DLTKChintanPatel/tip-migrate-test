@@ -5,7 +5,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsCodeDomain implements DomainInterface{
     currentSelectedRecord: any,

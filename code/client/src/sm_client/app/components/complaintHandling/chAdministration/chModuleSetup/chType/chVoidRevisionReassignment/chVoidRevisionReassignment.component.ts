@@ -16,7 +16,7 @@ import { ChVoidRevisionReassignmentService } from './chVoidRevisionReassignment.
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChVoidRevisionReassignmentComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     constructor(public chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {

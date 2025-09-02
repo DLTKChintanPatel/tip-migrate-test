@@ -8,7 +8,7 @@ import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.c
 
   name: "app.nctypesetup.nctypesetupdefectcoderelation",
   url: "/nctypesetupdefectcoderelation",
-  component: NcTypeSetupDefectCodeRelation,
+  component: NcTypeSetupDefectCodeRelation
 };
 */
 

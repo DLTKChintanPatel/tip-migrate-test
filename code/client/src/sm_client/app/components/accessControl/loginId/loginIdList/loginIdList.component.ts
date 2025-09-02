@@ -46,7 +46,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GridComponent,
     LoginIdFindFormComponent,
     DepartmentFindFormComponent
-  ],
+  ]
     
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
@@ -141,7 +141,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
         this.mapSource = new DataSource({
-            "store":    this.domain.loginIdGridData.slice(),
+            "store": this.domain.loginIdGridData.slice(),
             "paginate": false
         });
     }
@@ -200,8 +200,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 			"gridContainer": this.loginIdListGridContainer,
 			"gridHelper": this.gridHelper,
 			"isMultiSelect": true,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 		} as TipGridConfigPreparationParams;
 	}
     listGetGridConfig() : TipGridConfig<LoginIdDTO> {
@@ -410,14 +410,14 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         let params: LoginIdMassUpdateRequestDTO = {
             "selectedLoginids": this.selectedLoginids ? this.selectedLoginids.map(logins => {
                 return {
-                    "loginid":      logins.loginid,
+                    "loginid": logins.loginid,
                     "businessUnit": logins.businessUnit
-                },
-            }) : [],
+                }
+            }) !: [];
     
-            "supervisor":         this.massUpdateSupervisor,
-            "departmentNumber":   this.massUpdateDepartmentNumber,
-            "whenViewingScreen":  this.massUpdateWhenViewingScreen ? 'T' : 'F',
+            "supervisor": this.massUpdateSupervisor,
+            "departmentNumber": this.massUpdateDepartmentNumber,
+            "whenViewingScreen": this.massUpdateWhenViewingScreen ? 'T' : 'F',
             "whenPrintingReport": this.massUpdateWhenPrintingReport ? 'T' : 'F'
         };
 

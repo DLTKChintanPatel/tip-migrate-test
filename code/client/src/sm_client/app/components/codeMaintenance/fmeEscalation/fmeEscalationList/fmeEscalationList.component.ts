@@ -30,7 +30,7 @@ export class FmeEscalationList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(fmeEscalationListService: FmeEscalationListService, angularDataService: AngularDataService,
-        fmeEscalationDomain: FmeEscalationDomain, 
+        fmeEscalationDomain: FmeEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeEscalationList", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 

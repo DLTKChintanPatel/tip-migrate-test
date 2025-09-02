@@ -23,8 +23,8 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
     ],})
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureIpService : TcManageIndentureIpService,
-    domain : TraceableConfigurationDomain,
+    tcManageIndentureIpService !: TcManageIndentureIpService;
+    domain !: TraceableConfigurationDomain;
     gridContainer: string,
     gridGenericName: string,
     gridConfig: TipGridConfig<IPInspectRecord>,

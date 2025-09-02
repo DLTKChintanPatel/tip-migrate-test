@@ -13,7 +13,7 @@ import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLoc
     selector: 'location-to-work-center-relation-list',
     templateUrl: './locationToWorkCenterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
 })
 export class LocationToWorkCenterRelationListComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

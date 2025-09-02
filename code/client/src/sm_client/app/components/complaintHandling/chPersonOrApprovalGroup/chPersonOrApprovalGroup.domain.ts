@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
 export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrApprovalGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RecordType, ChPersonOrApprovalGroupDomainEventTypes> {
     currentRecordIndex: number,

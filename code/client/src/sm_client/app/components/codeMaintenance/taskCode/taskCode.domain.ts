@@ -50,7 +50,7 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -59,11 +59,11 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
         this.active = true;
         this.queryData = {
             "active": true,
-            "usingChildren": false,
+            "usingChildren": false
         };
         this.userData = {
             "active": true,
-            "usingChildren": false,
+            "usingChildren": false
         };
         this.currentSelectedRecord = {};
         this.recordEdited = false;
@@ -142,6 +142,6 @@ interface Query {
     usingChildren?: boolean;
     taskCode?: string,
     taskDesc?: string,
-    skillLevel?: string,
+    skillLevel?: string
 }
 

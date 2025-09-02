@@ -31,7 +31,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipQaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule
-  ],
+  ]
     
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -84,9 +84,9 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     async getNcType(currentVoidRecord) {
         let params : NcTypeRequestDTO = {
-            typeCode:     currentVoidRecord.ncType,
-            typeRev:      currentVoidRecord.ncTypeRev,
-            businessUnit: currentVoidRecord.businessUnit,
+            typeCode: currentVoidRecord.ncType,
+            typeRev: currentVoidRecord.ncTypeRev,
+            businessUnit: currentVoidRecord.businessUnit
         };
 
         let result = await this.ncVoidFormViewService.getNcType(params).toPromise();
@@ -184,295 +184,295 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "ncnumber",
-                "elementType":    "input",
+                "id": "ncnumber",
+                "elementType": "input",
                 "displayLabelID": "NC_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncnumber",
-                "helpdoc_key":    "NC_NUMBER"
+                "bindValue": "ncnumber",
+                "helpdoc_key": "NC_NUMBER"
             },
             {
-                "id":             "ncRev",
-                "elementType":    "input",
+                "id": "ncRev",
+                "elementType": "input",
                 "displayLabelID": "REVISION",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncRev",
-                "helpdoc_key":    "REVISION"
+                "bindValue": "ncRev",
+                "helpdoc_key": "REVISION"
             },
             {
-                "id":             "ncStatus",
-                "elementType":    "input",
+                "id": "ncStatus",
+                "elementType": "input",
                 "displayLabelID": "NC_STATUS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncStatus",
-                "helpdoc_key":    "NC_STATUS"
+                "bindValue": "ncStatus",
+                "helpdoc_key": "NC_STATUS"
             },
             {
-                "id":             "ncQtyNc",
-                "elementType":    "input",
+                "id": "ncQtyNc",
+                "elementType": "input",
                 "displayLabelID": "QUANTITY_NONCONFORMING",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncQtyNc",
-                "helpdoc_key":    "QUANTITY_NONCONFORMING"
+                "bindValue": "ncQtyNc",
+                "helpdoc_key": "QUANTITY_NONCONFORMING"
             },
             {
-                "id":             "ncWhoResp",
-                "elementType":    "input",
+                "id": "ncWhoResp",
+                "elementType": "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncWhoResp",
-                "helpdoc_key":    "ASSIGNED_TO"
+                "bindValue": "ncWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "workOrder",
-                "elementType":    "input",
+                "id": "workOrder",
+                "elementType": "input",
                 "displayLabelID": "WORK_ORDER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "workOrder",
-                "helpdoc_key":    "WORK_ORDER"
+                "bindValue": "workOrder",
+                "helpdoc_key": "WORK_ORDER"
             },
             {
-                "id":             "ncRecNum",
-                "elementType":    "input",
+                "id": "ncRecNum",
+                "elementType": "input",
                 "displayLabelID": "RECEIVER_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncRecNum",
-                "helpdoc_key":    "RECEIVER_NUMBER"
+                "bindValue": "ncRecNum",
+                "helpdoc_key": "RECEIVER_NUMBER"
             },
             {
-                "id":             "ncPo",
-                "elementType":    "input",
+                "id": "ncPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "bindValue": "ncPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "ncLn",
-                "elementType":    "input",
+                "id": "ncLn",
+                "elementType": "input",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
+                "bindValue": "ncLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
-                "id":             "ncSupplier",
-                "elementType":    "input",
+                "id": "ncSupplier",
+                "elementType": "input",
                 "displayLabelID": "SUPPLIER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncSupplier",
-                "helpdoc_key":    "SUPPLIER"
+                "bindValue": "ncSupplier",
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":             "ncSupPn",
-                "elementType":    "input",
+                "id": "ncSupPn",
+                "elementType": "input",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncSupPn",
-                "helpdoc_key":    "SUPPLIER_PART_NUMBER"
+                "bindValue": "ncSupPn",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":             "ncInspector",
-                "elementType":    "input",
+                "id": "ncInspector",
+                "elementType": "input",
                 "displayLabelID": "AUTHOR",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncInspector",
-                "helpdoc_key":    "AUTHOR"
+                "bindValue": "ncInspector",
+                "helpdoc_key": "AUTHOR"
             },
             {
-                "id":             "ncDateCreat",
-                "elementType":    "input",
+                "id": "ncDateCreat",
+                "elementType": "input",
                 "displayLabelID": "DATE_CREATED",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncDateCreat",
-                "helpdoc_key":    "DATE_CREATED"
+                "bindValue": "ncDateCreat",
+                "helpdoc_key": "DATE_CREATED"
             },
             {
-                "id":             "ncLocation",
-                "elementType":    "input",
+                "id": "ncLocation",
+                "elementType": "input",
                 "displayLabelID": "LOCATION_CODE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncLocation",
-                "helpdoc_key":    "LOCATION_CODE"
+                "bindValue": "ncLocation",
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
-                "id":             "ncFailChain",
-                "elementType":    "input",
+                "id": "ncFailChain",
+                "elementType": "input",
                 "displayLabelID": "FAIL_CHAIN",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncFailChain",
-                "helpdoc_key":    "FAILURE_CHAIN"
+                "bindValue": "ncFailChain",
+                "helpdoc_key": "FAILURE_CHAIN"
             },
             {
-                "id":             "ncReferenceDoc",
-                "elementType":    "input",
+                "id": "ncReferenceDoc",
+                "elementType": "input",
                 "displayLabelID": "REFERENCE_DOCUMENT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "ncReferenceDoc",
-                "helpdoc_key":    "REFERENCE_DOCUMENT"
+                "bindValue": "ncReferenceDoc",
+                "helpdoc_key": "REFERENCE_DOCUMENT"
             }
         ];
 
         this.standardView = [
             {
-                "id":             "cntLine",
-                "elementType":    "number",
+                "id": "cntLine",
+                "elementType": "number",
                 "displayLabelID": "NUMBER_LINE_ITEMS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "cntLine",
-                "helpdoc_key":    "NUMBER_OF_LINE_ITEMS"
+                "bindValue": "cntLine",
+                "helpdoc_key": "NUMBER_OF_LINE_ITEMS"
             },
             {
-                "id":             "cntCause",
-                "elementType":    "number",
+                "id": "cntCause",
+                "elementType": "number",
                 "displayLabelID": "NUMBER_CAUSE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "cntCause",
-                "helpdoc_key":    "NUMBER_OF_CAUSE"
+                "bindValue": "cntCause",
+                "helpdoc_key": "NUMBER_OF_CAUSE"
             },
             {
-                "id":             "cntDisp",
-                "elementType":    "number",
+                "id": "cntDisp",
+                "elementType": "number",
                 "displayLabelID": "NUMBER_DISPOSITION",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "cntDisp",
-                "helpdoc_key":    "NUMBER_OF_DISPOSITION"
+                "bindValue": "cntDisp",
+                "helpdoc_key": "NUMBER_OF_DISPOSITION"
             },
             {
-                "id":             "cntAppr",
-                "elementType":    "number",
+                "id": "cntAppr",
+                "elementType": "number",
                 "displayLabelID": "NUMBER_APPROVAL",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "cntAppr",
-                "helpdoc_key":    "NUMBER_OF_APPROVALS"
+                "bindValue": "cntAppr",
+                "helpdoc_key": "NUMBER_OF_APPROVALS"
             },
             {
-                "id":             "cntClose",
-                "elementType":    "number",
+                "id": "cntClose",
+                "elementType": "number",
                 "displayLabelID": "NUMBER_CLOSURE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.record,
-                "bindValue":      "cntClose",
-                "helpdoc_key":    "NUMBER_OF_CLOSURES"
+                "bindValue": "cntClose",
+                "helpdoc_key": "NUMBER_OF_CLOSURES"
             }
         ];
     }
 
     setAttachmentSettings() {
         this.attachmentSettings = {
-            isViewOnly:          false,
-            moduleType:          "NC",
+            isViewOnly: false,
+            moduleType: "NC",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.attachmentSettings);
     }
@@ -497,7 +497,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -506,8 +506,8 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

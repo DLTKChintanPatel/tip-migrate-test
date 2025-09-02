@@ -79,14 +79,14 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
 
     setMassUpdateParams() {
         this.massUpdateParams = {
-            useAsSkipLot:       undefined,
-            allowSkipLotTmpl:   undefined,
-            skipFrequency:      null,
-            qualLotsReq:        null,
-            overrideDays:       null,
-            lotsSkipped:        null,
-            qualLotsCompl:      null,
-            skipChngReason:   "",
+            useAsSkipLot: undefined,
+            allowSkipLotTmpl: undefined,
+            skipFrequency: null,
+            qualLotsReq: null,
+            overrideDays: null,
+            lotsSkipped: null,
+            qualLotsCompl: null,
+            skipChngReason: ""
         }
     }
 
@@ -103,11 +103,11 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
     performMassUpdate() {
         let selectedGridRows: RiMaster[] = this.domain.getDataGrid().getGridInstance().getSelectedRowKeys();
         if (selectedGridRows && selectedGridRows.length > 0 && this.massUpdateParams.skipFrequency && this.massUpdateParams.skipChngReason) {
-            for(let i=0, i<selectedGridRows.length; i++) {
+            for (let i = 0; i < selectedGridRows.length; i++) {
                 this.convertDataForServer(selectedGridRows[i]);
             }
             let params: RiMasterMassUpdateRequestDTO = {
-                "massUpdateParams":   this.massUpdateParams,
+                "massUpdateParams": this.massUpdateParams,
                 "riMasterRecordList": selectedGridRows
             };
             params.massUpdateParams.useAsSkipLot = booleanToTf(params.massUpdateParams.useAsSkipLot);
@@ -118,7 +118,7 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
                         this.handleWarningClick(this.getVariMessage(data.message));
                     });
                 } else {
-                    for (let i = 0,i < selectedGridRows.length ;i++) {
+                    for (let i = 0; i < selectedGridRows.length ; i++) {
                         let currentIndex = this.riMasterRelationList.findIndex(riMaster => riMaster.riMasterPk == selectedGridRows[i].riMasterPk);
                         this.riMasterRelationList[currentIndex] =  data.riMasterRecordList[i];
                         currentIndex = this.domain.currentGridResults.findIndex(riMaster => riMaster.riMasterPk == selectedGridRows[i].riMasterPk);

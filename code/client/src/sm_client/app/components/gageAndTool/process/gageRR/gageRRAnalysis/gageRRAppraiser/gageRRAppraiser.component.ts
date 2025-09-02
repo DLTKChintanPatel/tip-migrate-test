@@ -25,7 +25,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{
@@ -104,7 +104,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         let cnt = 0;
         let total = 0;
         let fname = '';
-        for (let i = 1, i <= 10; i++) {
+        for (let i = 1; i < = 10; i++) {
             fname = 'test' + i;
             if (typeof trial[fname] != 'undefined' && trial[fname] != null ) {
                 cnt++;
@@ -123,7 +123,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         let suff = cname.substring(4);
         let aname = 'avg' + suff;
         let rname = 'range' + suff;
-        for (let i = 0, i < 3; i++) {
+        for (let i = 0; i < 3; i++) {
             if (typeof detail.trial[i][cname] != 'undefined' && detail.trial[i][cname] != null) {
                 val = detail.trial[i][cname];
                 cnt++;
@@ -149,7 +149,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         let cnt = 0;
         let total = 0;
         let fname = '';
-        for (let i = 1, i <= 10; i++) {
+        for (let i = 1; i < = 10; i++) {
             fname = 'avg' + i;
             if (typeof detail[fname] != 'undefined' && detail[fname] != null) {
                 cnt++;
@@ -160,7 +160,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
 
         cnt = 0;
         total = 0;
-        for (let i = 1, i <= 10; i++) {
+        for (let i = 1; i < = 10; i++) {
             fname = 'range' + i;
             if (typeof detail[fname] != 'undefined' && detail[fname] != null) {
                 cnt++;
@@ -213,7 +213,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     cleanup(eventType, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -222,8 +222,8 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

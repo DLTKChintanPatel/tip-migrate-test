@@ -39,7 +39,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         TipDateFieldModule,
         TipDownloadFileModule,
         AmToCaRelationReport
-    ],
+    ]
 })
 class AmToCaRelationReportModule { }
 

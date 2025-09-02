@@ -9,7 +9,7 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 
   name: "app.cmnotificationtemplate",
   url: "/cmnotificationtemplate",
-  component: CmNotificationTemplate,
+  component: CmNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

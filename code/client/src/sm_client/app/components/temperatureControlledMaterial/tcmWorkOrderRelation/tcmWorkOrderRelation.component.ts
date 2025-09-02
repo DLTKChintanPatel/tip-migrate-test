@@ -34,7 +34,7 @@ type currentMetaType = {
         TipDownloadFileComponent,
         WorkOrderFindFormComponent,
         GridComponent
-    ],    
+    ]    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
     isCreatingNew: boolean,
@@ -136,7 +136,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                 if (item.meta.intent === 'U') {
                     let originalChild = item.meta.childWorkOrder;
                     item.meta = {
-                        "intent":         'D',
+                        "intent": 'D',
                         "childWorkOrder": originalChild
                     };
                     itemIsUnchanged = false;
@@ -197,10 +197,10 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
             let parent = this.domain.currentInputField.parentWorkOrder;
             let changedChild = this.domain.currentInputField.childWorkOrder;
             let params: TCMWOValidateRequestDTO = {
-                "parent":       parent,
-                "child":        changedChild,
-                "rStatus":      "A",
-                "businessUnit": this.userData.businessUnit,
+                "parent": parent,
+                "child": changedChild,
+                "rStatus": "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.tcmWorkOrderRelationService.validateTcmWorkOrderRelationData(params).subscribe(data => {
                 if (data.message === null) {
@@ -208,7 +208,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                     // valid update. only uncommited change can be cancelled
                     let oldChildWorkOrder = that.domain.currentSelectedRecord.childWorkOrder;
                     let currentMeta: currentMetaType = {
-                        "intent":         'U',
+                        "intent": 'U',
                         "childWorkOrder": oldChildWorkOrder
                     };
                     let updateIndex = null;
@@ -223,12 +223,12 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         that.domain.currentSelectedRecord[prop] = updatedRecord[prop];
                     }
 
-                    for (let i = 0, i < that.domain.currentBuffer.length; i++) {
+                    for (let i = 0; i < that.domain.currentBuffer.length; i++) {
                         let item = that.domain.currentBuffer[i];
                         if (item.meta.intent === 'U' && item.childWorkOrder === oldChildWorkOrder) {
                             // This record was previously updated.
                             currentMeta = {
-                                "intent":         'U',
+                                "intent": 'U',
                                 "childWorkOrder": item.meta.childWorkOrder
                             };
                             updateIndex = i;
@@ -252,7 +252,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         let updateObject = {
                             ...updatedRecord,
                             "meta": {
-                                "intent":         'U',
+                                "intent": 'U',
                                 "childWorkOrder": oldChildWorkOrder
                             }
                         };
@@ -275,10 +275,10 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
             let parent = that.domain.currentInputField.parentWorkOrder;
             let child = that.domain.currentInputField.childWorkOrder;
             let params: TCMWOValidateRequestDTO = {
-                "parent":       parent,
-                "child":        child,
-                "rStatus":      'A',
-                "businessUnit": this.userData.businessUnit,
+                "parent": parent,
+                "child": child,
+                "rStatus": 'A',
+                "businessUnit": this.userData.businessUnit
             };
             this.tcmWorkOrderRelationService.validateTcmWorkOrderRelationData(params).subscribe(data => {
                 if (data.message === null) {
@@ -327,8 +327,8 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     submitData() {
         let that = this;
         let params: TCMWOPatchRelationsRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "tcmWoPatchList": this.domain.currentBuffer,
+            "businessUnit": this.userData.businessUnit,
+            "tcmWoPatchList": this.domain.currentBuffer
         };
         let workOrder = this.domain.currentBuffer && this.domain.currentBuffer.length ? this.domain.currentBuffer[0].parentWorkOrder : '';
         this.tcmWorkOrderRelationService.patchTcmWorkOrderRelationList(params).subscribe(data => {
@@ -423,7 +423,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         }
         let params = {
             "parentWorkOrder": workOrder ? workOrder : this.domain.currentInputField.parentWorkOrder,
-            "rStatus":         "A"
+            "rStatus": "A"
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printWorkOrderRelationsLabel', fields: params});

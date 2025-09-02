@@ -37,7 +37,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         DxCheckBoxModule,
-        RouteCodeFindFormModule, QueryBuild],
+        RouteCodeFindFormModule, QueryBuild]
 })
 
 export class QueryBuildModule {};

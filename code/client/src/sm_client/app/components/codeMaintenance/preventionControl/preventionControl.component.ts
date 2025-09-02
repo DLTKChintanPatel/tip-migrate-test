@@ -72,10 +72,10 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "preventionControl": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "reactivate":       isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         params.preventionControl.RStatus = isReactivating ? "A" : "I";
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {

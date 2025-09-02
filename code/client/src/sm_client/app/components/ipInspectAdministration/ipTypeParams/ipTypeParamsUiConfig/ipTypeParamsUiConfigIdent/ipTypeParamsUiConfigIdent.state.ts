@@ -8,7 +8,7 @@ import {IpInspectIdent} from 'src/sm_client/app/components/ipInspect/ipInspectId
 
   name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification",
   url: "/ipinspectidentuiconfigidentification",
-  component: IpInspectIdent,
+  component: IpInspectIdent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -30,7 +30,7 @@ import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/fi
   }
 ]),
         NcTypeSetupDefectCodeRelation
-    ],
+    ]
 })
 class NcTypeSetupDefectCodeRelationModule { }
 

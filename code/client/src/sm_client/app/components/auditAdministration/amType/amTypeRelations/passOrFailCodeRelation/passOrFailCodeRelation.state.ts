@@ -8,7 +8,7 @@ import { PassOrFailCodeRelationComponent } from './passOrFailCodeRelation.compon
 
   name: "app.amtype.amtyperelations.passorfailcoderelation",
   url: "/passorfailcoderelation",
-  component: PassOrFailCodeRelationComponent,
+  component: PassOrFailCodeRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

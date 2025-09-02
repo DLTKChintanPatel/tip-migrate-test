@@ -19,7 +19,7 @@ import { CaTypeRelationsService } from './caTypeRelations.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaTypeRelations extends CaTypeCommonController implements OnInit, OnDestroy {
 

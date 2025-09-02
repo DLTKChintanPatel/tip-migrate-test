@@ -75,11 +75,11 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtStockRoomRequestDTO = {
-            isNew:          false,
-            businessUnit:   this.userData.businessUnit,
-            stockRoom:      this.domain.currentSelectedRecord.stockRoom,
-            stockRoomDesc:  this.domain.currentSelectedRecord.stockRoomDesc,
-            rstatus:         "I",
+            isNew: false,
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            rstatus: "I",
             empNumScanOnly: "F"
         };
         if (isReactivating) {

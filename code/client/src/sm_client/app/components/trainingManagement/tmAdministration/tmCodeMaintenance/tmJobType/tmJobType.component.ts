@@ -22,7 +22,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeService: TmJobTypeService,
@@ -92,10 +92,10 @@ import { NavigationService } from '../../../../../services/navigation.service';
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         false,
+            "isNew": false,
             "jobTypeRecord": record,
-            "businessUnit":  this.userData.businessUnit,
-            "reactivating":  isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmJobTypeService.saveUpdateTmJobCode( params ).subscribe( data => {

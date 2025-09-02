@@ -8,7 +8,7 @@ import { CmLoginIdRelationComponent } from './cmLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.cmloginidrelation",
   url: "/cmloginidrelation",
-  component: CmLoginIdRelationComponent,
+  component: CmLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

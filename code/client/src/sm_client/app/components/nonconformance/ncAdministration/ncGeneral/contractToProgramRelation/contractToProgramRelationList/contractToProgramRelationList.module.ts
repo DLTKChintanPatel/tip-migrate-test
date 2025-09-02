@@ -22,7 +22,7 @@ import {GenericCodeMaintenanceListModule} from 'src/sm_client/app/components/cod
   }
 ]),
         ContractToProgramRelationList
-    ],
+    ]
 })
 class ContractToProgramRelationListModule { }
 

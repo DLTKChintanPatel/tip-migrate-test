@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'consumable-inventory-list',
 	templateUrl: './consumableInventoryList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class ConsumableInventoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,7 +31,7 @@ export class ConsumableInventoryList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(consumableInventoryListService: ConsumableInventoryListService, angularDataService: AngularDataService,
-        consumableInventoryDomain: ConsumableInventoryDomain, 
+        consumableInventoryDomain: ConsumableInventoryDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableInventoryList", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
 

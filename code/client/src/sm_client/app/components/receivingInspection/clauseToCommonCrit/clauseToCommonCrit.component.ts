@@ -33,7 +33,7 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(clauseToCommonCritService: ClauseToCommonCritService, 
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, 
+        clauseToCommonCritDomain: ClauseToCommonCritDomain,
         tipSharedService: TipSharedService) {
         super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
 

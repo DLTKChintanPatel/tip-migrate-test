@@ -20,7 +20,7 @@ import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservic
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
     ncProcessReportTypeService: NcProcessReportTypeService,
@@ -67,18 +67,18 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     saveData() {
         let params: NcProcessReportTypeRequestDTO = {
-            "processRecord":      this.domain.record,
-            "isNew":              this.domain.newRecord,
-            "delete":             false,
-            "headerMemo":         this.domain.record.reportMemoText,
-            "headerEdited":       this.domain.record.headerEdited,
-            "introductionMemo":   this.domain.record.introductionMemoText,
+            "processRecord": this.domain.record,
+            "isNew": this.domain.newRecord,
+            "delete": false,
+            "headerMemo": this.domain.record.reportMemoText,
+            "headerEdited": this.domain.record.headerEdited,
+            "introductionMemo": this.domain.record.introductionMemoText,
             "introductionEdited": this.domain.record.introductionEdited,
-            "closingMemo":        this.domain.record.closingMemoText,
-            "closingEdited":      this.domain.record.closingEdited,
-            "footerMemo":         this.domain.record.reportFooterMemoText,
-            "footerEdited":       this.domain.record.footerEdited,
-            "businessUnit":       this.userData.businessUnit,
+            "closingMemo": this.domain.record.closingMemoText,
+            "closingEdited": this.domain.record.closingEdited,
+            "footerMemo": this.domain.record.reportFooterMemoText,
+            "footerEdited": this.domain.record.footerEdited,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params ).subscribe( data => {
@@ -126,18 +126,18 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: NcProcessReportTypeRequestDTO = {
-            "isNew":              false,
-            "delete":             true,
-            "processRecord":      this.domain.record,
-            "headerMemo":         "",
-            "headerEdited":       false,
-            "introductionMemo":   "",
+            "isNew": false,
+            "delete": true,
+            "processRecord": this.domain.record,
+            "headerMemo": "",
+            "headerEdited": false,
+            "introductionMemo": "",
             "introductionEdited": false,
-            "closingMemo":        "",
-            "closingEdited":      false,
-            "footerMemo":         "",
-            "footerEdited":       false,
-            "businessUnit":       this.userData.businessUnit,
+            "closingMemo": "",
+            "closingEdited": false,
+            "footerMemo": "",
+            "footerEdited": false,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params ).subscribe( data => {

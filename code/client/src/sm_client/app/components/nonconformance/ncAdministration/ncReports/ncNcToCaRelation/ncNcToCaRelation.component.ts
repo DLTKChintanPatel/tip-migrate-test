@@ -29,7 +29,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         PartNumberFindFormComponent,
         LocationFindFormComponent,
         ProcessFindFormComponent
-    ],    
+    ]    
   })
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService,
@@ -60,9 +60,9 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     partNumberMRUValues: string[],
     ncNumberMRUValues: string[],
     findFormLoaded : {
-        locationCode?: boolean,
-        processCode?: boolean,
-        partNumber?: boolean,
+        locationCode?!: boolean;
+        processCode?!: boolean;
+        partNumber?!: boolean;
     } = {};
 
     constructor(ncNcToCaRelationService: NcNcToCaRelationService, angularDataService: AngularDataService,

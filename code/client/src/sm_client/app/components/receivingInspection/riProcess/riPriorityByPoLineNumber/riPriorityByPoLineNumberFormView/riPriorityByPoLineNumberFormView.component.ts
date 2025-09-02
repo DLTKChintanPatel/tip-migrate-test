@@ -99,7 +99,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
 
             let params : RiPriorityUpdateRequestDTO = {
                 riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-                isNew:            this.domain.newRecord,
+                isNew: this.domain.newRecord
             };
     
             this.riPriorityByPoLineNumberFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
@@ -131,8 +131,8 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     updateRiRecordsPrioritys() {
         let params: RiPriorityUpdateRequestDTO = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-            loginId:          this.userData.loginId,
-            businessUnit:     this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
         };
 
         this.riPriorityByPoLineNumberFormViewService.updateRiRecordsPriority(params).subscribe(data => {
@@ -169,7 +169,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -178,8 +178,8 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -20,8 +20,8 @@ export class SfeTestInspectNcCreateService {
         let userData = this.angularDataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
-            "loginId":      userData.loginId, // rjw: required, users may be restricted access to some types
-            "modLinkFrom":  "SN"
+            "loginId": userData.loginId, // rjw: required, users may be restricted access to some types,
+            "modLinkFrom": "SN"
         };
         return this.angularDataService.getNcTypeList(request).pipe(map(response => response.body));
     }
@@ -33,24 +33,24 @@ export class SfeTestInspectNcCreateService {
     getListGridColumns(lang: Map<string,string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "caption":      lang['SERIAL_NUMBER'],
+                "caption": lang['SERIAL_NUMBER'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    "center",
-                "dataField":    'serial'
+                "cssClass": 'readonly',
+                "alignment": "center",
+                "dataField": 'serial'
             },
             {
-                "caption":      lang['TOTAL_DEFECT_QUANTITY'],
+                "caption": lang['TOTAL_DEFECT_QUANTITY'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    "center",
-                "dataField":    'defectQty'
+                "cssClass": 'readonly',
+                "alignment": "center",
+                "dataField": 'defectQty'
             }, {
-                "caption":      lang['DEFECT_CODE'],
+                "caption": lang['DEFECT_CODE'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    "center",
-                "dataField":    'defectCode'
+                "cssClass": 'readonly',
+                "alignment": "center",
+                "dataField": 'defectCode'
             }
 
         ];
@@ -62,17 +62,17 @@ export class SfeTestInspectNcCreateService {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang['NC_TYPE']
+                "caption": lang['NC_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang['NC_TYPE_DESCRIPTION']
+                "caption": lang['NC_TYPE_DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
-                "caption":   lang['TYPE_CLASSIFICATION']
+                "caption": lang['TYPE_CLASSIFICATION']
             }
         ];
         return columns;

@@ -7,7 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class PartGroupToCommonCritFormViewService {
@@ -32,22 +32,22 @@ export class PartGroupToCommonCritFormViewService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'amPartGroupToCommonCritGrid1',
+				"id": 'amPartGroupToCommonCritGrid1',
                 alignment: 'center',
                 dataField: 'critCode',
                 caption: lang["COMMON_CRITERIA_CODE"],
                 "cellTemplate": "commCritViewTemplate",
-                "editCellTemplate": "commCritEditTemplate",
+                "editCellTemplate": "commCritEditTemplate"
             }, 
             {
-				"id":	'amPartGroupToCommonCritGrid2',
+				"id": 'amPartGroupToCommonCritGrid2',
                 alignment: 'center',
                 dataField: 'critDesc',
                 caption: lang["DESCRIPTION"],
                 allowEditing: false
             }, 
             {
-				"id":	'amPartGroupToCommonCritGrid3',
+				"id": 'amPartGroupToCommonCritGrid3',
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang["DISPLAY_ORDER"],
@@ -56,21 +56,21 @@ export class PartGroupToCommonCritFormViewService {
                 // allowEditing: false
             }, 
             {
-				"id":	'amPartGroupToCommonCritGrid4',
+				"id": 'amPartGroupToCommonCritGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang["ORIGINATING_BUSINESS_UNIT"],
                 allowEditing: false
             },
             {
-				"id":	'amPartGroupToCommonCritGrid5',
+				"id": 'amPartGroupToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"],
                 allowEditing: false
             },
             {
-				"id":	'amPartGroupToCommonCritGrid6',
+				"id": 'amPartGroupToCommonCritGrid6',
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang["DATE_REVISED"],
@@ -79,7 +79,7 @@ export class PartGroupToCommonCritFormViewService {
                 allowEditing: false
             },
             {
-				"id":	'amPartGroupToCommonCritGrid7',
+				"id": 'amPartGroupToCommonCritGrid7',
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang["REVISED_BY"],

@@ -30,7 +30,7 @@ export class RiPriorityByPoLineNumberList extends BaseComponentController implem
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService, angularDataService: AngularDataService,
-        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, 
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPoLineNumberList", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
 

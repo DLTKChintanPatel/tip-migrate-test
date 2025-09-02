@@ -13,7 +13,7 @@ import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/nc
     ncType : null,   //Used on create of new NC
     ncsn: null,
     ncData: null
-  },
+  }
 };*/
 
 // Angular Router equivalent configured in routing modules

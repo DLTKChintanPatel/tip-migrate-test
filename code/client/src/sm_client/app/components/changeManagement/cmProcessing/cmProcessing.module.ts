@@ -55,6 +55,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
 ]),
         CmProcessingComponent
     ],
-    exports: [],
+    exports: []
 })
 export class CmProcessingModule {}

@@ -8,7 +8,7 @@ import { ChLetterTypeClosing } from "./chLetterTypeClosing.component";
 
     name: 'app.chlettertype.chlettertypeclosing',
     url: '/chlettertypeclosing',
-    component: ChLetterTypeClosing,
+    component: ChLetterTypeClosing
 }*/
 
 // Angular Router equivalent configured in routing modules

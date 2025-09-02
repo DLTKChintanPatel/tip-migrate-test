@@ -32,7 +32,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
     RelationTabInterface<CmTypeApprGroupRelDTO, CmTypeDomain, CmTypeRelApprovalGroupService> {

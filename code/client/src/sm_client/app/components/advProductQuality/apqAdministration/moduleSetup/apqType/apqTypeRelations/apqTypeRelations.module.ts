@@ -25,7 +25,7 @@ import { ApqTypeRelTaskPlanTemplateModule } from './apqTypeRelTaskPlanTemplate/a
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqTypeRelations
-    ],
+    ]
 })
 class ApqTypeRelationsModule { }
 

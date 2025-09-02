@@ -54,7 +54,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
         TipAttachmentBarComponent,
         AssetNumberFindFormComponent
-    ],    
+    ]    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService,
@@ -198,16 +198,16 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     getGtType(): void {
         let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         this.checkInTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType,
+            this.domain.gtSetup = data.gtType
         });
     }
 
     getCurrentLoggedInUserData(): void {
         let params: FindFormLoginIdRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.checkInTransactionService.getLoginIdList(params).subscribe(data => {
@@ -239,7 +239,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             }
         } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      this.domain.header.loginId,
+                "loginId": this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.checkInTransactionService.getLoginIdList(params).subscribe(data => {
@@ -269,8 +269,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.domain.header = {
             ...this.domain.header,
             "firstName": '',
-            "lastName":  '',
-            "deptNum":   '',
+            "lastName": '',
+            "deptNum": '',
             "workShift": ''
         };
     }
@@ -325,7 +325,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     validatePassword(): void {
         let params: ValidatePasswordRequestDTO = {
-            "loginId":  this.domain.requestingEmployee.loginId,
+            "loginId": this.domain.requestingEmployee.loginId,
             "password": this.domain.requestingEmployee.password
         };
 
@@ -387,7 +387,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -401,7 +401,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 super.cleanup("unloadHandler");
                 break;
             }
-            default:
+            default:;
                 break;
         }
         return doLogout;
@@ -415,9 +415,9 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     createRecord(): void {
         if (!isNullOrEmpty(this.domain.header.toolNum)) {
             let params: ListRequestDTO = {
-                "toolNumList":  [ this.domain.header.toolNum ],
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "toolNumList": [ this.domain.header.toolNum ],
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit
             };
             this.loadTransactionData(params);
@@ -460,7 +460,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = "";
              let hasInvalidData: boolean = false;
     
-            for(let i = 0, i < this.domain.selectedRows.length; i++) {
+            for (let i = 0; i < this.domain.selectedRows.length; i++) {
                 if((this.domain.gtSetup.calDueReq == 'P' || this.domain.gtSetup.calDueReq == 'M') && !this.domain.selectedRows[i].calDueDate) {
                     message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
                     hasInvalidData = true;
@@ -494,7 +494,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = "";
             let hasInvalidData: boolean = false;
     
-            for(let i = 0, i < this.domain.selectedRows.length; i++) {
+            for (let i = 0; i < this.domain.selectedRows.length; i++) {
                 if((this.domain.gtSetup.certificateReq == 'P' || this.domain.gtSetup.certificateReq == 'M') && !this.domain.selectedRows[i].certificateNum) {
                     message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
                     hasInvalidData = true;
@@ -559,11 +559,11 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             });
             let params: TransactionInRequestDTO = {
                 "transactionList": [ ...this.domain.selectedRows as GridRecordInterface[] ],
-                "gtType":          this.userData.gtData.gtype,
-                "stockRoom":       this.userData.gtData.stockRoom,
-                "employee":        this.domain.header.loginId,
+                "gtType": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "employee": this.domain.header.loginId,
                 "warningAccepted": warningAccepted,
-                "businessUnit":    this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             let response: Observable<TransactionInResponseDTO> = this.checkInTransactionDataResponse(params);
@@ -596,11 +596,11 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let preventList: string[] = [];
         let preventToolList: string[] = [];
         this.fieldLabels = {
-            "location":       this.getVariMessage('STOCK_ROOM_LOCATION'),
-            "calDueDate":     this.getVariMessage('DATE_NEXT_CALIBRATION_DUE'),
+            "location": this.getVariMessage('STOCK_ROOM_LOCATION'),
+            "calDueDate": this.getVariMessage('DATE_NEXT_CALIBRATION_DUE'),
             "certificateNum": this.getVariMessage('CERTIFICATE_NUMBER'),
             "customerNumber": this.getVariMessage('CUSTOMER'),
-            "owningContract": this.getVariMessage('CONTRACT'),
+            "owningContract": this.getVariMessage('CONTRACT')
         };
 
         for (let tool in failsList) {
@@ -734,10 +734,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     getGtData(): any {
         let gtData: any = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
@@ -771,8 +771,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if(lodash.size(rows.selectedRows) > 0) {
                 let params: ListRequestDTO = {
                     "toolNumList":  rows.selectedRows.map(row => row.toolNum),
-                    "gtype":        rows.selectedRows[0].gtype,
-                    "stockRoom":    rows.selectedRows[0].stockRoom,
+                    "gtype": rows.selectedRows[0].gtype,
+                    "stockRoom": rows.selectedRows[0].stockRoom,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.loadTransactionData(params);
@@ -803,7 +803,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     maintenanceDetails(): void {
         let params: GtPreventMaintenanceRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum
+            "toolNum": this.domain.currentSelectedRecord.toolNum
         };
         this.checkInTransactionService.getgtMasterPreventiveMaintenance(params).subscribe(data => {
             if (data.message) {
@@ -845,7 +845,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length === 0) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rstatus":       "A",
+                "rstatus": "A"
             };
             this.checkInTransactionService.listStockRoomLocation(params).subscribe(data => {
                 if (data.message) {
@@ -863,7 +863,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.bindingOptions = {
-            "value":    'domain.commentsOutMemoText',
+            "value": 'domain.commentsOutMemoText',
             "readOnly": 'true',
             "disabled": 'false'
         };
@@ -880,7 +880,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.bindingOptions = {
-            "value":    'commentsInMemoText',
+            "value": 'commentsInMemoText',
             "readOnly": 'false',
             "disabled": 'false'
         };
@@ -895,15 +895,15 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     initializeCheckOutTransactionAttachmentBar(): void {
         this.checkOutTransactionMemoAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
+            "isViewOnly": true,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.checkOutTransactionMemoAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.checkOutTransactionMemoAttachmentComponent ];
@@ -911,15 +911,15 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     initializeCheckInTransactionAttachmentBar(): void {
         this.checkInTransactionMemoAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.checkInTransactionMemoAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.checkInTransactionMemoAttachmentComponent ];

@@ -26,7 +26,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         OptionsComponent
-    ],
+    ]
 })
 
 export class OptionsModule {};

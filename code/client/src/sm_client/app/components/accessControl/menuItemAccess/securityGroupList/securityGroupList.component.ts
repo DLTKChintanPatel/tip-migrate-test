@@ -28,7 +28,7 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;
@@ -111,7 +111,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 } else {
                     if (data.securityGroupList) {
                         this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc,
+                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] !: row.securityDesc;
                             return row;
                         });
                         this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);
@@ -146,7 +146,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -219,8 +219,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     runCopyWizard() {
         // TODO: Fix hlog usage - $log.info("runCopyWizard: ", this.copySource, this.copyTarget);
         let params: CopyMenuItemAccessRequestDTO = {
-            "sourceGroup":   this.copySource.securityGroup,
-            "targetGroup":   this.copyTarget.securityGroup,
+            "sourceGroup": this.copySource.securityGroup,
+            "targetGroup": this.copyTarget.securityGroup,
             "sourceBusUnit": this.copySource.businessUnit,
             "targetBusUnit": this.copyTarget.businessUnit
         };

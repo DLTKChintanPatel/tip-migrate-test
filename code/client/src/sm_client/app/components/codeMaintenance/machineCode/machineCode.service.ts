@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { SpcMachineDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MachineCodeService {

@@ -32,7 +32,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
-        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService ) {
         super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
@@ -55,7 +55,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit,
             "templateName": this.domain.userData.templateName,
             "templateDesc": this.domain.userData.templateDesc,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params).subscribe(data => {
                 if (data.message) {

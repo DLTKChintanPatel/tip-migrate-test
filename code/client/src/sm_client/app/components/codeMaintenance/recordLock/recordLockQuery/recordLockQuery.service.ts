@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RecordLockQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockQueryRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RecordLockQueryService {

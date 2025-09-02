@@ -8,7 +8,7 @@ import {SecurityGroupList} from './securityGroupList.component';
 
   name: "app.accesscontrol.menuitemaccess.securitygrouplist",
   url: "/securitygrouplist",
-  component: SecurityGroupList,
+  component: SecurityGroupList
 };*/
 
 // Angular Router equivalent configured in routing modules

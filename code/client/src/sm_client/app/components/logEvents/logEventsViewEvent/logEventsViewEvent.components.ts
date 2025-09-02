@@ -75,8 +75,8 @@ interface LooseObject {
 })
 
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    logEventsViewEventService : LogEventsViewEventService,
-    angularDataService : AngularDataService,
+    logEventsViewEventService !: LogEventsViewEventService;
+    angularDataService !: AngularDataService;
     vari: any[],
     domain: LogEventsDomain,
     navigationService: NavigationService;
@@ -109,7 +109,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     isCustomElementUpdated: boolean,
     validCustomaData: boolean;
 
-    adminDrawerView: TipQaUiElement[] = [],
+    adminDrawerView: TipQaUiElement[] = [];
     displayErrorMessage: any,
     customDataDivArray: any[],
     receiving: boolean,
@@ -192,7 +192,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             ($('#eventDetails').find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
             $('#eventDetails').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
-                    'max-height': '100%'
+                    'max-height'!: '100%';
                 });
             });
             $('#eventDetails').on('shown.bs.modal', function () {
@@ -203,7 +203,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             ($('#infoModal').find('.modal-dialog') as any).draggable({ "handle": '.modal-body' });
             $('#infoModal').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
-                    'max-height': '100%'
+                    'max-height'!: '100%';
                 });
             });
             $('#infoModal').on('shown.bs.modal', function () {
@@ -281,7 +281,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             if (this.record.commentsMtsn) {
                 this.getMemoTextByMtsn(this.record.commentsMtsn).then(data => {
-                    this.commentsText = data.memoHtml,
+                    this.commentsText = data.memoHtml
                 });
             } else {
                 this.commentsText = null;
@@ -303,8 +303,8 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     addDataSegment(): void {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
-                    "forEventType":              this.uiconfigdomain.currentSelectedRecord.eventType,
-                    "forEventBusinessUnit":      this.uiconfigdomain.currentSelectedRecord.businessUnit,
+                    "forEventType": this.uiconfigdomain.currentSelectedRecord.eventType,
+                    "forEventBusinessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
                     "disableAppliesToOperation": true
                 },
                 element.showFindForm(findFormParams, false, false, false, true);
@@ -314,7 +314,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) : void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0, i < selectedElements.length; i++) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -400,15 +400,15 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     getAttachmentSettings() : TipAttachmentSettings {
         let attachmentSetting : TipAttachmentSettings = {
-            "isViewOnly":          this.recordViewOnly,
-            "moduleType":          "SN",
+            "isViewOnly": this.recordViewOnly,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -469,9 +469,9 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
                 record.eventDate = dateToFrmtDateDetailedWithoutAmPm(record.eventDate);
                 let params : CreateLogEventRequestDTO = {
-                    "logEvent":           record,
+                    "logEvent": record,
                     "customElementsData": this.createCustomElementDataDto(),
-                    "businessUnit":       this.record.businessUnit
+                    "businessUnit": this.record.businessUnit
                 };
                 this.validateCustomElements();
                 if (this.validCustomaData) {
@@ -561,16 +561,16 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                     }
                     data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
                     switch ( this.lookUpUIElementById.get(key).elementType ) {
-                        case 'input':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             data.textValue = this.customElementData[key];
                             break;
-                        case 'checkbox':
+                        case 'checkbox':;
                             data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
                             data.memoText = this.customElementData[key];
                             if ((data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) || this.saveCustomDataFromOtherModule ) {
                                 data.isMemoTextChanged = true;
@@ -579,20 +579,20 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                 data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number( this.customElementData[key] );
                             break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.customElementData[key], true ) : null;
                             break;
-                        case 'timeControlled'://TODO
+                        case 'timeControlled'!: //TODO;
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                             // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                             // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push( data );
@@ -613,16 +613,16 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
             let uiLayout = {
-                "generalView":     generalView,
-                "adminDrawerView": adminDrawerView,
+                "generalView": generalView,
+                "adminDrawerView": adminDrawerView
             };
             let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
             let params : SaveLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   `event:${this.uiconfigdomain.currentSelectedRecord.eventType}`,
-                "typeCode":     "logEvents",
-                "typeRev":      this.uiconfigdomain.currentSelectedRecord.revision,
+                "loginId": this.userData.loginId,
+                "screenName": `event:${this.uiconfigdomain.currentSelectedRecord.eventType}`,
+                "typeCode": "logEvents",
+                "typeRev": this.uiconfigdomain.currentSelectedRecord.revision,
                 "businessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
                 "layoutObject": uiLayoutString
             };
@@ -645,10 +645,10 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             let eventRevision = (this.eventRecord && this.eventRecord.revision) ? this.eventRecord.revision : null;
             let eventBusinessUnit = (this.eventRecord && this.eventRecord.businessUnit) ? this.eventRecord.businessUnit : null;
             let params : LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   `event:${eventType}`,
-                "typeCode":     "logEvents",
-                "typeRev":      eventRevision,
+                "loginId": this.userData.loginId,
+                "screenName": `event:${eventType}`,
+                "typeCode": "logEvents",
+                "typeRev": eventRevision,
                 "businessUnit": eventBusinessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -729,13 +729,13 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
             let params : EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.eventRecord.snEventPk,
-                "moduleRev":         this.eventRecord.revision,
-                "moduleName":        "SN",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.eventRecord.businessUnit
+                "moduleFk": this.eventRecord.snEventPk,
+                "moduleRev": this.eventRecord.revision,
+                "moduleName": "SN",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.eventRecord.businessUnit
             };
             return firstValueFrom(this.logEventsViewEventService.updateRecordsToElementsRelation( params )).then( result => {
                 if ( result.message ) {
@@ -753,12 +753,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     loadCustomElements ( ) {
         if (this.eventRecord) {
             let params : CustomElementGetRequestDTO = {
-                "moduleFk":     this.eventRecord.snEventPk,
-                "moduleRev":    this.eventRecord.revision,
-                "moduleSn":     0,
+                "moduleFk": this.eventRecord.snEventPk,
+                "moduleRev": this.eventRecord.revision,
+                "moduleSn": 0,
                 "businessUnit": this.eventRecord.businessUnit,
-                "moduleName":   "SN",
-                "screenName":   this.name
+                "moduleName": "SN",
+                "screenName": this.name
             };
             this.customElementData = {};
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -769,9 +769,9 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         let elements : CustomElementDTO[] = data.elements ? data.elements : [];
                         if (!this.isFromUIConfig && !this.domain.newRecord) {
                             let params1 : GetRelatedSegmentListRequestDTO = {
-                                "partNumber":   this.record.partNumber,
+                                "partNumber": this.record.partNumber,
                                 "businessUnit": this.record.businessUnit,
-                                "rStatus":      'A'
+                                "rStatus": 'A'
                             };
                             this.logEventsViewEventService.getRelatedSegmentList(params1).subscribe(data1 => {
                                 if (data1.message) {
@@ -780,9 +780,9 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                 } else {
                                     let params2 : GetEventSegmentRelListRequestDTO = {
                                         "businessUnit": this.userData.businessUnit,
-                                        "eventType":    this.eventRecord.eventType,
-                                        "revision":     this.eventRecord.revision,
-                                        "rStatus":      'A'
+                                        "eventType": this.eventRecord.eventType,
+                                        "revision": this.eventRecord.revision,
+                                        "rStatus": 'A'
                                     };
                                     this.logEventsViewEventService.getEventSegmentRelList(params2).subscribe(data2 =>{
                                         if (data2.message) {
@@ -804,7 +804,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         if (elements && elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0, i < elements.length; i++) {
+                            for (let i = 0; i < elements.length; i++) {
                                 elements[i].isCustomElement = true;
                                 let newElementToAdd: TipQaUiElement = {};
                                 newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
@@ -842,11 +842,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
         if ( this.record && this.record.snLogEventPk && elementIdList.length > 0) {
             let params : CustomElementGetSaveDataRequestDTO = {
-                "elementId":     elementIdList,
-                "moduleSn":      this.record.snLogEventPk,
-                "screenName":    this.name,
+                "elementId": elementIdList,
+                "moduleSn": this.record.snLogEventPk,
+                "screenName": this.name,
                 "snTransHistSn": 0;
-                "businessUnit":  this.record.businessUnit
+                "businessUnit": this.record.businessUnit
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
@@ -871,37 +871,37 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) : void {
-        for (let i = 0, i < elementIdList.length; i++) {
+        for (let i = 0; i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             this.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.customElementData[elementIdList[i]] = "";
                             if (this.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = 0;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.customElementData[elementIdList[i]] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -913,7 +913,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     assignCustomDataToElement ( dataFromDb, validationOnly? :boolean, moduleName?: AttachmentModuleName, isfromOtherModule?:boolean ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0, i < dataFromDb.length; i++ ) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.lookUpUIElementById.get(key).elementType ) {
@@ -957,20 +957,20 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                     }
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
-                            case 'datetimewithstamp':
+                            case 'date':;
+                            case 'datetime':;
+                            case 'datetimewithstamp':;
                                 customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
                                 customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -984,9 +984,9 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) : Promise<any> {
         let caParams : MemoRequestDTO = {
             "businessUnit": this.record.businessUnit,
-            "moduleType":   moduleName,
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": moduleName,
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.logEventsViewEventService.getMemoText( caParams )).then( data => {
             if ( data ) {
@@ -999,9 +999,9 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     getMemoTextByMtsn( mtsn ) : Promise<any>{
         let snParams : MemoRequestDTO = {
             "businessUnit": this.record.businessUnit,
-            "moduleType":   'SN',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'SN',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.logEventsViewEventService.getMemoText( snParams )).then( data => {
             if ( data ) {
@@ -1097,7 +1097,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     lookUpPartNumber (fromElse = 'logEventPartNumber')  {
         if (this.record.partNumber) {
             let params : ItemMasterRequestDTO = {
-                "partNumber":   this.record.partNumber,
+                "partNumber": this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.logEventsViewEventService.getItemMaster(params)).then(data => {
@@ -1135,7 +1135,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     lookUpWorkOrder () {
         if (this.record.workOrder) {
             let params : WorkOrderRequestDTO = {
-                "workOrder":    this.record.workOrder,
+                "workOrder": this.record.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.logEventsViewEventService.getWorkOrder(params).subscribe(data => {
@@ -1186,7 +1186,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         setTimeout(() => {
             this.partNumberFindForm.loadComponent().then(component => {
                 let params = {
-                    "forceTraceBySerialNumber":    'T',
+                    "forceTraceBySerialNumber": 'T'
                 },
                 component.showFindForm(false, params);
             });
@@ -1243,33 +1243,33 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     createNewRecord (partNumber, serialNumber, workOrder) : void {
         this.record = {
-            "eventType":        this.eventRecord.eventType,
-            "eventRevision":    this.eventRecord.revision,
+            "eventType": this.eventRecord.eventType,
+            "eventRevision": this.eventRecord.revision,
             "eventDescription": this.eventRecord.description,
-            "partNumber":       partNumber ? partNumber : null,
-            "serialNumber":     serialNumber ? serialNumber : null,
-            "workOrder":        workOrder ? workOrder : null,
-            "businessUnit":     this.userData.businessUnit
+            "partNumber": partNumber ? partNumber : null,
+            "serialNumber": serialNumber ? serialNumber : null,
+            "workOrder": workOrder ? workOrder : null,
+            "businessUnit": this.userData.businessUnit
         };
         if (partNumber) {
             this.lookUpPartNumber();
         }
         this.getCurrentDbDate().then(date => {
-            this.record.eventDate = date as unknown as string,
+            this.record.eventDate = date as unknown as string
         });
     }
 
     setAttachmentSettings() : void {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.recordViewOnly,
-            "moduleType":          "SN",
+            "isViewOnly": this.recordViewOnly,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.allAttachmentBarSettings = [this.commentsAttachSettings];
@@ -1318,7 +1318,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1327,8 +1327,8 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

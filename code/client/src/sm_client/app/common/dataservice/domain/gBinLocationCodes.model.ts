@@ -8,5 +8,5 @@ export class GBinLocationCodes implements BaseInterface{
     businessUnit?: string;
     fieldName?: string;
     revisedBy?: string;
-    dateRevised? : Date
+    dateRevised? !: Date;
 }

@@ -36,7 +36,7 @@ export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
 			($(this.modelNumberInfoModal.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
       $(this.modelNumberInfoModal.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
       $(this.modelNumberInfoModal.nativeElement).on('shown.bs.modal', function () {

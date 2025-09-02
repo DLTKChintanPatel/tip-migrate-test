@@ -5,7 +5,7 @@ import { DispositionCodeUpdateRequestDTO } from 'src/sm_client/app/common/datase
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DispositionCodeService {
   angularDataService: AngularDataService;

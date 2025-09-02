@@ -73,15 +73,15 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         this.isDataLoading = false;
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly(),
-            "moduleType":          "G",
+            "isViewOnly": this.isScreenReadOnly(),
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.workOrderAttachSettings );
@@ -133,7 +133,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         if (!isObjectNullOrEmpty(this.domain.selectedListRow)) {
             this.dataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -158,9 +158,9 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         if (this.domain.recordEdited) {
             this.isDataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
-                "workOrder":     this.domain.selectedListRow.workOrder,
-                "businessUnit":  this.userData.businessUnit,
-                "text":          this.workOrderNotes,
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "text": this.workOrderNotes,
                 "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
             };
 
@@ -197,7 +197,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -206,8 +206,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

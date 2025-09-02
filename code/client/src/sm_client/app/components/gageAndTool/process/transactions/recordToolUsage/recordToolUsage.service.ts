@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import { SaveUpdateRecordToolUsagesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RecordToolUsageService {
@@ -28,20 +28,20 @@ export class RecordToolUsageService {
     getGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'recordToolUsageGrid1',
-                "alignment":        'center',
-                "dataField":        'toolNumber',
-                "caption":          lang["ASSET_NUMBER"],
-                "cellTemplate":     "toolNumViewTemplate",
+				"id": 'recordToolUsageGrid1',
+                "alignment": 'center',
+                "dataField": 'toolNumber',
+                "caption": lang["ASSET_NUMBER"],
+                "cellTemplate": "toolNumViewTemplate",
                 "editCellTemplate": "toolNumEditTemplate"
             },
             {
-				"id":	'recordToolUsageGrid2',
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'recordToolUsageGrid2',
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

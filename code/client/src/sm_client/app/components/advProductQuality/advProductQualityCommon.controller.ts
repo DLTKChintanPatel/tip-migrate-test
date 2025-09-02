@@ -181,7 +181,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     resetApqRecordTextAttachmentEditFlags(apqRecord: ExtendedApqRecord) {
-        let textAttachmentEditFlags: (keyof PickKeysByType<ExtendedApqRecord, string>)[] = ["isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+        let textAttachmentEditFlags: (keyof PickKeysByType<ExtendedApqRecord, string>)[] = ["isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised";
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised"];
         textAttachmentEditFlags.forEach(flagName => apqRecord[flagName] = 'F');
     }
@@ -189,7 +189,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     getApqData(record: ApqListResultDTO) {
         let params: AdvProductQualityRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn": record.apqsn,
+            "apqsn": record.apqsn
         };
         return firstValueFrom(this.advProductQualityService.getApqData(params));
     }
@@ -250,7 +250,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0, i < selectedElements.length; i++) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -378,7 +378,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0, i < data.elements.length; i++) {
+                        for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -426,36 +426,36 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) {
-        for (let i = 0, i < elementIdList.length; i++) {
+        for (let i = 0; i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             this.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.customElementData[elementIdList[i]] = "";
                             if (this.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
+                        case 'date':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.customElementData[elementIdList[i]] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -466,19 +466,19 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: ApqCustomData[]) {
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0, i < dataFromDb.length; i++) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for (let key of this.lookUpUIElementById.keys()) {
                     const element = this.lookUpUIElementById.get(key);
                     if (dataFromDb[i].elementId == element.elementId) {
                         switch (element.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[dataFromDb[i].elementId] = data.text,
@@ -491,19 +491,19 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -661,21 +661,21 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'apqSummary': 'APQ_SUMMARY',
-            'apqPo': 'PO_NUMBER',
-            'apqSupplier': 'SUPPLIER',
-            'siteCode': 'SITE_CODE',
-            'apqPn': 'PART_NUMBER',
-            'apqProgramcode': 'PROGRAM_CODE',
-            'apqProject': 'PROJECT',
-            'apqContract': 'CONTRACT',
-            'customerNumber': 'CUSTOMER',
-            'owner': 'OWNER',
-            'dueDate': 'DATE_DUE',
-            'category': 'CATEGORY_CODE',
-            'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
-            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE',
-            'customerName': 'CUSTOMER_NAME'
+            'apqSummary'!: 'APQ_SUMMARY';
+            'apqPo'!: 'PO_NUMBER';
+            'apqSupplier'!: 'SUPPLIER';
+            'siteCode'!: 'SITE_CODE';
+            'apqPn'!: 'PART_NUMBER';
+            'apqProgramcode'!: 'PROGRAM_CODE';
+            'apqProject'!: 'PROJECT';
+            'apqContract'!: 'CONTRACT';
+            'customerNumber'!: 'CUSTOMER';
+            'owner'!: 'OWNER';
+            'dueDate'!: 'DATE_DUE';
+            'category'!: 'CATEGORY_CODE';
+            'riskAssessmentLevel'!: 'RISK_ASSESSMENT_LEVEL';
+            'apqDocumentCompleted'!: 'APQP_DOCUMENT_COMPLETE';
+            'customerName'!: 'CUSTOMER_NAME';
         };
     }
 
@@ -734,16 +734,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -808,7 +808,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId,
                 "lockSN": lockSn,
-                "moduleCode": "APQ",
+                "moduleCode": "APQ"
             };
 
             return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params)).then(result => result.body);
@@ -995,7 +995,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
             this.domain.subscribedRecords.push({
-                topicSn: this.getCurrentRecordSn(), 
+                topicSn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
@@ -1115,7 +1115,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 const goingToState = transitionInfo.goingToState
                 if (transitionInfo) {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
@@ -1144,9 +1144,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if (this.getCurrentRecordSn()) {
                     this.unlockApq(this.getCurrentRecordSn());
@@ -1167,8 +1167,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.domain.isRecordRefreshing = true;
 
         let params: AdvProductQualityRequestDTO = {
-            "apqsn":        this.domain.apqData.apqRecord.apqsn,
-            "businessUnit": self.userData.businessUnit,
+            "apqsn": this.domain.apqData.apqRecord.apqsn,
+            "businessUnit": self.userData.businessUnit
         };
         this.advProductQualityService.getApqData(params).subscribe(data => {
                 if (data.message) {

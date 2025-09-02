@@ -9,7 +9,7 @@ import { SubtierSupplierListResponseDTO } from 'src/sm_client/app/common/dataser
 import { SupplierListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmAssociatedSubtiersService {
     constructor(public angularDataService: AngularDataService) {}
@@ -31,64 +31,64 @@ export class SmAssociatedSubtiersService {
             {
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang['SM_SUPPLIER_NAME']
+                "caption": lang['SM_SUPPLIER_NAME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'tier',
+                "alignment": 'center',
+                "dataField": 'tier',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":      lang['TIER']
+                "cssClass": 'readonly',
+                "caption": lang['TIER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'subTierType',
-                "caption":   lang['SM_SUBTIER_TYPE']
+                "caption": lang['SM_SUBTIER_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierStatus',
-                "caption":   lang['SM_SUPPLIER_STATUS']
+                "caption": lang['SM_SUPPLIER_STATUS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'MRPStatus',
-                "caption":   lang['SM_MRP_STATUS']
+                "caption": lang['SM_MRP_STATUS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'parentNumber',
-                "caption":   lang['SM_PARENT_SUPPLIER']
+                "caption": lang['SM_PARENT_SUPPLIER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'srCategory',
-                "caption":   lang['SR_CATEGORY']
+                "caption": lang['SR_CATEGORY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'busCode',
-                "caption":   lang['SM_BUSINESS_CODE']
+                "caption": lang['SM_BUSINESS_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolMfgOnly',
-                "caption":   lang['ASSET_MANUFACTURER']
+                "caption": lang['ASSET_MANUFACTURER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierNumber',
-                "caption":   lang['SUPPLIER_NUMBER']
+                "caption": lang['SUPPLIER_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierType',
-                "caption":   lang['SUPPLIER_TYPE']
+                "caption": lang['SUPPLIER_TYPE']
             }
 
         ];

@@ -30,7 +30,7 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(repairListService: RepairListService, angularDataService: AngularDataService,
-        repairDomain: RepairDomain, 
+        repairDomain: RepairDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("repairList", angularDataService, navigationService, repairDomain, tipSharedService);
 

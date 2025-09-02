@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChVoidComplaintDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChVoidComplaintResponseDTO, ChVoidComplaintDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     currentSelectedRecord: ChVoidComplaintResponseDTO,
     originalGridData: (ChVoidComplaintResponseDTO) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -49,19 +49,19 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     setCustomTabSettings() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "list",
+                "title": "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
-                "title":    "VOID_COMPLAINT"
+                "name": "form",
+                "url": "form",
+                "title": "VOID_COMPLAINT"
             }
         ]
     }
@@ -188,11 +188,11 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }

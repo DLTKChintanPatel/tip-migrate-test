@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SampleMethodDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSamplePlansDTO, SampleMethodDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     originalGridData: (GSamplePlansDTO) [],
     newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -157,11 +157,11 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

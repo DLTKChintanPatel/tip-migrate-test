@@ -11,7 +11,7 @@ export type ChLetterTypeDomainEventTypes = "RECORD_CHANGED" | "SAVE_CHANGES" | "
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEventTypes, any> implements DomainInterface{
@@ -52,23 +52,23 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
         return [
             {
                 title: 'LIST',
-                url:'list',
-                name:'list',
+                url: 'list',
+                name: 'list'
             },
             {
                 title: 'GENERAL',
-                url:'general',
-                name:'general',
+                url: 'general',
+                name: 'general'
             },
             {
                 title: 'INTRODUCTION',
-                url:'introduction',
-                name:'introduction',
+                url: 'introduction',
+                name: 'introduction'
             },
             {
                 title: 'CLOSING',
-                url:'closing',
-                name:'closing',
+                url: 'closing',
+                name: 'closing'
             }]
     }
 

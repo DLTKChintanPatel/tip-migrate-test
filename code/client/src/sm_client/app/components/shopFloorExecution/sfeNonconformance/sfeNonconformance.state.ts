@@ -8,7 +8,7 @@ import { NonconformanceComponent } from "../../nonconformance/nonconformance.com
 
   name: 'app.shopfloorexecution.sfenonconformance',
   url:  '/sfenonconformance',
-  component: NonconformanceComponent,
+  component: NonconformanceComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

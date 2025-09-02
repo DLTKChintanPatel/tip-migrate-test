@@ -8,7 +8,7 @@ import { NcActionHistoryComponent } from "../../../nonconformance/ncActionHistor
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencactionhistory',
   url:  '/sfencactionhistory',
-  component: NcActionHistoryComponent,
+  component: NcActionHistoryComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

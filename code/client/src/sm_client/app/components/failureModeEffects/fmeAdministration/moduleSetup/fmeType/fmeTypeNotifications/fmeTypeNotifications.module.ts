@@ -22,7 +22,7 @@ import { FmeEscalationModule } from './fmeEscalation/fmeEscalation.module';
         FmeEscalationModule,
         FmeNotificationModule,
         FmeTypeNotificationsComponent
-    ],
+    ]
 })
 class FmeTypeNotificationsModule {};
 export { FmeTypeNotificationsModule };

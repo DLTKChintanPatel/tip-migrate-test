@@ -221,7 +221,7 @@ class CaTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params = {
-                "moduleType":   'CA',
+                "moduleType": 'CA',
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getNotificationTemplates(params).subscribe(data => {
@@ -254,7 +254,7 @@ class CaTypeCommonController extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
@@ -280,8 +280,8 @@ class CaTypeCommonController extends BaseComponentController {
                     this.domain.caTypeGridData = [];
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

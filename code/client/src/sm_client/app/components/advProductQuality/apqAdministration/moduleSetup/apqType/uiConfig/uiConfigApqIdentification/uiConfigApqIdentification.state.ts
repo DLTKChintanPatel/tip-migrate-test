@@ -8,7 +8,7 @@ import { ApqIdentificationComponent } from 'src/sm_client/app/components/advProd
 
   name: "app.apqtype.apqtypeuiconfig.apqidentification",
   url: "/apqidentification",
-  component: ApqIdentificationComponent,
+  component: ApqIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

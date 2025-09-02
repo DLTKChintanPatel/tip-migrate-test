@@ -8,7 +8,7 @@ import { CharManagementDrawingUploadRequestDTO } from 'src/sm_client/app/common/
 import { CharManagementSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CharManagementService {

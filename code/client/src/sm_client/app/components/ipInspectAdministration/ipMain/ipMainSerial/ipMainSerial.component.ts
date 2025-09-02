@@ -34,7 +34,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
         FormsModule,
         TipInfoDrilldownComponent,
         TipTwoPaneFormComponent
-    ],    
+    ]    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string,
@@ -161,17 +161,17 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             let minLeft = 0;
             let minRight = 1;
             let lrparams: TipTwoPaneFormParamType = {
-                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
-                "itemOneTitle":        this.vari[0].PART_NUMBER,
-                "itemOne":             this.domain.inspectDetails.ipRec.partNumber,
-                "itemTwoTitle":        this.vari[0].WORK_ORDER,
-                "itemTwo":             this.domain.inspectDetails.ipRec.workOrder,
-                "leftTitle":           this.vari[0].UNASSIGNED,
-                "leftItems":           this.domain.serialNumbers,
-                "rightTitle":          this.vari[0].ASSIGNED,
-                "rightItems":          this.domain.inspectDetails.assignedSerialNumbers ? this.domain.inspectDetails.assignedSerialNumbers : [],
-                "minLeft":             minLeft,
-                "minRight":            minRight,
+                "title": this.vari[0].ALLOCATED_SN_FROM_WO,
+                "itemOneTitle": this.vari[0].PART_NUMBER,
+                "itemOne": this.domain.inspectDetails.ipRec.partNumber,
+                "itemTwoTitle": this.vari[0].WORK_ORDER,
+                "itemTwo": this.domain.inspectDetails.ipRec.workOrder,
+                "leftTitle": this.vari[0].UNASSIGNED,
+                "leftItems": this.domain.serialNumbers,
+                "rightTitle": this.vari[0].ASSIGNED,
+                "rightItems": this.domain.inspectDetails.assignedSerialNumbers ? this.domain.inspectDetails.assignedSerialNumbers : [],
+                "minLeft": minLeft,
+                "minRight": minRight,
                 "scrapStatusBySerial": this.scrapStatusBySerial
             };
             this.twoPanForm.openTwoPaneForm(lrparams);
@@ -196,8 +196,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.domain.recordEdited = true;
         let params: SerialDispositionRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
-            "serialList":   this.assigned,
+            "partNumber": this.domain.inspectDetails.ipRec.partNumber,
+            "serialList": this.assigned
         };
         this.ipMainSerialService.getSerialDispositionFail(params).subscribe(data => {
             if (data.serialList && data.serialList.length > 0) {
@@ -209,8 +209,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 this.domain.inspectDetails.serialList = (this.domain.inspectDetails.assignedSerialNumbers.map(serial => {
                     return {
                         "serialNum": serial,
-                        "quantity":  1
-                    },
+                        "quantity": 1
+                    }
                 })) ;
                 this.domain.inspectDetails.ipRec.lotQty = this.domain.inspectDetails.assigned.length;
                 this.saveSerials();
@@ -258,10 +258,10 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         // this.traceBySerialGridData = [];
         let serialsList = lodash.cloneDeep(this.traceBySerialGridData);
         let params: SerialNumberRangeRequestDTO = {
-            "serialPattern":  this.serialPattern,
+            "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
-            "endingSerial":   this.endSerialNum,
-            "quantity":       0//this.domain.inspectDetails.ipRec.lotQty
+            "endingSerial": this.endSerialNum,
+            "quantity": 0//this.domain.inspectDetails.ipRec.lotQty
         };
         this.ipMainSerialService.getSerialNumberRange(params).subscribe(data => {
             this.invalidSerialRange = false,
@@ -274,26 +274,26 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
-                    case 2:
+                    case 2:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
-                    case 3:
+                    case 3:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
-                    case 5:
+                    case 5:;
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
-                    case 6:
+                    case 6:;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message) + " " + data.messageText;
                         break;
-                    default:
+                    default:;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
                 let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});)
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialNum = '';
-                for (let i = 0, i < data.serialNumbers.length; i++) {
+                for (let i = 0; i < data.serialNumbers.length; i++) {
                     serialNum = data.serialNumbers[i];
                     let serialNumObj = {
                         "serialNum": serialNum
@@ -309,7 +309,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     removeSerialNum(): void {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0, i < this.traceBySerialGridData.length; i++) {
+            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
                     this.traceBySerialGridData.splice(i, 1);
                 }
@@ -328,12 +328,12 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
-                    "serialNumbers":         serials,
+                    "serialNumbers": serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
-                    "serialPattern":         this.serialPattern,
+                    "serialPattern": this.serialPattern,
                     "quantity":              -1, // this.domain.inspectDetails.ipRec.lotQty,
-                    "moduleType":            'IP',
-                    "businessUnit":          this.userData.businessUnit
+                    "moduleType": 'IP',
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.ipMainSerialService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
@@ -395,8 +395,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.domain.inspectDetails.serialList = this.traceBySerialGridData.map(serial => {
             return {
                 "serialNum": serial.serialNum,
-                "quantity":  1
-            },
+                "quantity": 1
+            }
         });
         this.saveSerials();
     }
@@ -408,9 +408,9 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.domain.inspectDetails.ipRec.dateCompleted = dateToFrmtDate(this.domain.inspectDetails.ipRec.dateCompleted);
 
         let params: IPInspectionResponseDTO = {
-            "ipRec":              this.domain.inspectDetails.ipRec as IPInspectRecord,
-            "processCodeList":    this.domain.inspectDetails.processCodeRel ? this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode) : null,
-            "serialList":         this.domain.inspectDetails.serialList as SerialDTO[],
+            "ipRec": this.domain.inspectDetails.ipRec as IPInspectRecord,
+            "processCodeList":    this.domain.inspectDetails.processCodeRel ? this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode) !: null;
+            "serialList": this.domain.inspectDetails.serialList as SerialDTO[],
             "isFromIpMainSerial": 'T'
         };
         this.ipMainSerialService.saveIpIdent(params).subscribe(data => {
@@ -444,7 +444,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -453,8 +453,8 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

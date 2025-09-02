@@ -62,7 +62,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         super.onInit();
 
         if (this.userData.suppliers) {
-            for (var i = 0, i < this.userData.suppliers.length; i++) {
+            for (var i = 0; i < this.userData.suppliers.length; i++) {
                 this.domain.userData.supplierList.push(this.userData.suppliers[i]);
             }
         }
@@ -105,17 +105,17 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         let dateOfInventory = dateToFrmtDate(this.domain.userData.dateOfInventory);
         let dateOfInventoryTo = dateToFrmtDate(this.domain.userData.dateOfInventoryTo);
         let params : AssetInventoryRequestDTO = {
-            "itemNumber":        this.domain.userData.itemNumber,
-            "outEmployee":       this.domain.userData.outEmployee,
-            "supplier":          this.domain.userData.supplier,
-            "siteCode":          this.domain.userData.siteCode,
+            "itemNumber": this.domain.userData.itemNumber,
+            "outEmployee": this.domain.userData.outEmployee,
+            "supplier": this.domain.userData.supplier,
+            "siteCode": this.domain.userData.siteCode,
             "stockRoomLocation": this.domain.userData.stockRoomLocation,
-            "dateOfInventory":   dateOfInventory,
+            "dateOfInventory": dateOfInventory,
             "dateOfInventoryTo": dateOfInventoryTo,
-            "businessUnit":      this.userData.businessUnit,
-            "toolOptions":       this.domain.userData.toolOptions,
-            "stockRoom":         this.userData.gtData.stockRoom,
-            "gtype":             this.userData.gtData.gtype,
+            "businessUnit": this.userData.businessUnit,
+            "toolOptions": this.domain.userData.toolOptions,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype
         };
         this.assetinventoryQueryService.getAssetInventoryList( params ).subscribe( data => {
                 console.log( 'getAssetInventoryList: ', data );
@@ -150,11 +150,11 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     openAssetNumberFind() {
         let gtData = {
-            "readOnly":      true,
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "readOnly": true,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "calStandard":   true
+            "calStandard": true
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);
     }
@@ -192,10 +192,10 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         if (this.domain.userData.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier": this.domain.userData.supplier
             };
             this.assetinventoryQueryService.getSupplierName(params).subscribe(data=>{
-                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.domain.userData.siteCode = siteCode;
                 this.domain.userData.siteCodeList.sort();
             });

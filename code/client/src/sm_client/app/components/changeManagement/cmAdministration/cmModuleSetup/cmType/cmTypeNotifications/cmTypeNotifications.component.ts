@@ -17,7 +17,7 @@ import { CmTypeNotificationsService } from "./cmTypeNotifications.svc";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeNotificationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
 

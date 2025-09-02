@@ -43,7 +43,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         LocationFindFormComponent,
         ProjectFindFormComponent,
         ContractFindFormComponent
-    ],    
+    ]    
 })
 
 export class OutTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -141,9 +141,9 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
             "pageSize": 8
         };
         gridConfig.selection = {
-            "mode":               'multiple',
-            "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
+            "mode": 'multiple',
+            "allowSelectAll": false,
+            "selectAllMode": 'allPages',
             "showCheckBoxesMode": 'none'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -229,9 +229,9 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     setContractFromProject() {
         if (!isNullOrEmpty(this.domain.info.project)) {
             let params: FindFormProjectListRequestDTO = {
-                "project":             this.domain.info.project,
+                "project": this.domain.info.project,
                 "useProgramToProject": "F",
-                "businessUnit":        this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getProjectList(params).subscribe(data => {
                 if (data.projectList && data.projectList.length > 0) {
@@ -266,7 +266,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     setProjectAndContractFromWorkOrder() {
         if (!isNullOrEmpty(this.domain.info.workOrder)) {
             let params: WorkOrderRequestDTO = {
-                "workOrder":    this.domain.info.workOrder,
+                "workOrder": this.domain.info.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.outTransactionService.getWorkOrder(params).subscribe(data => {
@@ -282,12 +282,12 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         this.validateEmployee(skipLoginIdValidation).then(() => {
             let params: ConsumableTransactionRequestDTO = {
                 ...this.domain.info,
-                "gtType":               this.userData.gtData.gtype,
-                "stockRoom":            this.userData.gtData.stockRoom,
-                "loginId":              this.domain.header.loginId,
-                "warningAccepted":      warningAccepted,
-                "businessUnit":         this.userData.businessUnit,
-                "continueCheckOut":     continueDespiteFails,
+                "gtType": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "loginId": this.domain.header.loginId,
+                "warningAccepted": warningAccepted,
+                "businessUnit": this.userData.businessUnit,
+                "continueCheckOut": continueDespiteFails,
                 "gtInventoryTransList": this.domain.originalGridData
             };
             this.outTransactionService.checkOutConsumableTransaction(params).subscribe(data => {
@@ -306,10 +306,10 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         let failList: string[] = [];
         let preventList: string[] = [];
         this.fieldLabels = {
-            "location":  this.vari[0].LOCATION_CODE,
+            "location": this.vari[0].LOCATION_CODE,
             "workOrder": this.vari[0].WORK_ORDER,
-            "project":   this.vari[0].PROJECT,
-            "contract":  this.vari[0].CONTRACT
+            "project": this.vari[0].PROJECT,
+            "contract": this.vari[0].CONTRACT
         };
         for (let field in fails) {
             if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION || fails[field] == this.enums.VALIDATION_TYPE.NULL_ALLOW) {

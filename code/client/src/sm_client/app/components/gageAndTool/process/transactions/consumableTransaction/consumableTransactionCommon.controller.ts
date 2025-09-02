@@ -20,7 +20,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     getCurrentLoggedInUserData() {
         if (this.objectIsEmpty(this.domain.currentUserData)) {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.consumableTransactionService.getLoginIdList(params).subscribe(data => {
@@ -39,7 +39,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     createMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
+            "store": this.domain.originalGridData.slice(),
             "paginate": false
         });
         
@@ -253,7 +253,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     getIndexFromList(list, record) {
         return list.findIndex(x => {
-            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit,
+            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit
         });
     }
 }

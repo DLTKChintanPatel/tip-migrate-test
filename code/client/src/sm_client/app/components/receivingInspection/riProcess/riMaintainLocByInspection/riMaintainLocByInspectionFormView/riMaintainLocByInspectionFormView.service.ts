@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {RiRecordLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class RiMaintainLocByInspectionFormViewService {

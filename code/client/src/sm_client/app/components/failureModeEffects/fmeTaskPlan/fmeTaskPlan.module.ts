@@ -38,6 +38,6 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         DxTextBoxModule,
         TipTaskPlanCommonModule,
         FmeTaskPlanComponent
-    ],
+    ]
 })
 export class FmeTaskPlanModule {};

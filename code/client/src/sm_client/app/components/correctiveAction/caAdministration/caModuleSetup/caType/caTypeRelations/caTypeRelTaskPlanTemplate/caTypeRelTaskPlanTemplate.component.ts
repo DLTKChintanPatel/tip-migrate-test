@@ -32,7 +32,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         LanguageOptionsComponent,
         CaTaskPlanTemplateFindFormComponent,
         CaSupplierRecoveryPopUpComponent
-    ],    
+    ]    
 })
 
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

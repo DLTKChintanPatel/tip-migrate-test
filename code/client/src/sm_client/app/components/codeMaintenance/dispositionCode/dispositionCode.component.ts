@@ -63,10 +63,10 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":             false,
+            "isNew": false,
             "dispositionRecord": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit,
-            "isReactivating":    isReactivating,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.dispositionRecord.RStatus = isReactivating ? "A" : "I";
         this.dispositionCodeService.saveUpdateDispositionCode(params).subscribe(data => {

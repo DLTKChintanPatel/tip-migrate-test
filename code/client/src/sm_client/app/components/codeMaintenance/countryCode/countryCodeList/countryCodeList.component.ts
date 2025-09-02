@@ -30,7 +30,7 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(countryCodeListService: CountryCodeListService, angularDataService: AngularDataService,
-        countryCodeDomain: CountryCodeDomain, 
+        countryCodeDomain: CountryCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("countryCodeList", angularDataService, navigationService, countryCodeDomain, tipSharedService);
 

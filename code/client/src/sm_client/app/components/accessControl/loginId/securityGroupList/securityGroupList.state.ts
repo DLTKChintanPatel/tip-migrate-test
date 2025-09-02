@@ -9,7 +9,7 @@ import { SecurityGroupListComponent } from "./securityGroupList.component";
 
   name: "app.accesscontrol.loginid.loginidsecuritygrouplist",
   url: "/loginidsecuritygrouplist",
-  component: SecurityGroupListComponent,
+  component: SecurityGroupListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

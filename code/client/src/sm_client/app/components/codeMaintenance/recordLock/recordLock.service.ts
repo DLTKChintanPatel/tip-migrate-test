@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { SaveRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRecordLockRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RecordLockService {

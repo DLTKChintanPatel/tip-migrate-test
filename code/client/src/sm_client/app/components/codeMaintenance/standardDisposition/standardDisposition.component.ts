@@ -66,10 +66,10 @@ export class StandardDisposition extends BaseComponentController implements OnIn
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":             false,
+            "isNew": false,
             "dispositionRecord": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit,
-            "isReactivating":    isReactivating,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.dispositionRecord.RStatus = isReactivating ? "A" : "I";
         this.standardDispositionService.saveUpdateStandardDisposition(params).subscribe(data => {

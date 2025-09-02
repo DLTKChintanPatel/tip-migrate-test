@@ -8,7 +8,7 @@ import { Shipments } from "./shipments.component";
 
     name: 'app.suppliermanagement.purchasingdetail.shipments',
     url: '/shipments',
-    component: Shipments,
+    component: Shipments
 }*/
 
 // Angular Router equivalent configured in routing modules

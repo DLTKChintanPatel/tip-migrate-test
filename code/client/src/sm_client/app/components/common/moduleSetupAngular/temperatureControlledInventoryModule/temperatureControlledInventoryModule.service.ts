@@ -5,7 +5,7 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TcmPwAdminResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcmPwAdminResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TemperatureControlledInventoryModuleService {
 

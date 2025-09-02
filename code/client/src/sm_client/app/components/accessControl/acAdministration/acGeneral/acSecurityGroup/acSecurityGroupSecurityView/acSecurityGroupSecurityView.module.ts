@@ -25,7 +25,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         AcSecurityGroupSecurityViewComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupSecurityViewModule { }

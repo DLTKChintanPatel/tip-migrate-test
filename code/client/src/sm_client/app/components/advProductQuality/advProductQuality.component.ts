@@ -63,7 +63,7 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         ApqSubscriptionComponent,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     nextTaskAfterApprovalGroupFindFormClickOk: string,
@@ -82,7 +82,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     documentReversalAskComments: boolean,
     reassignmentSupplier: string,
     reassignmentSiteCode: string,
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper(),
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     apqTaskPlanGridData: ApqTaskPlan[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -112,11 +112,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.reassignFindForm.componentSetter(element);
     }
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: any,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: any;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
     thisContext: any;
@@ -359,7 +359,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     doDeleteRecord() {
         let params: ApqDeleteRequestDTO = {
             "apqsn": this.domain.selectedApqListRow.apqsn,
-            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit
         };
         this.tipSharedService.angularDataService.deleteApq(params).pipe(map(result => result.body)).subscribe(data => {
             if (data.message) {
@@ -410,10 +410,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openReportModal() {
         this.processReport = {
-            'reportOption': 'selectedCurApq',
-            'printRelatedAttachments': false,
-            'headerImage': true,
-            'includeTaskPlanning': true,
+            'reportOption'!: 'selectedCurApq';
+            'printRelatedAttachments'!: false;
+            'headerImage'!: true;
+            'includeTaskPlanning'!: true;
         };
         this.apqReportOptionChanged();
         showModal('#processReport');
@@ -502,8 +502,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     prepParamsForReport() {
         let params: ApqReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
-            'reportBusinessUnit': ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit)
+            'businessUnit'!: this.userData.businessUnit;
+            'reportBusinessUnit'!: ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit);
         };
         if (this.processReport.reportOption == "selectedCurApq") {
             params.apqsnList = [];
@@ -830,12 +830,12 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(apqRecord?.apqsn)) {
             let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    newWhoResp,
-                "supplier":                   apqRecord?.apqSupplier,
-                "siteCode":                   apqRecord?.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": newWhoResp,
+                "supplier": apqRecord?.apqSupplier,
+                "siteCode": apqRecord?.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  ccLoginId
+                "ccLoginId": ccLoginId
             };
             this.advProductQualityService.validateDocumentReassignmentUser(validationParams).subscribe(data => {
                 if ( data?.message ) {
@@ -848,10 +848,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.cancelReassignModal();
                 } else {
                     let params: ReassignApqRequestDTO = {
-                        "apqsn":               apqRecord?.apqsn,
-                        "businessUnit":        apqRecord?.businessUnit,
-                        "newApqWhoResp":       newWhoResp,
-                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "apqsn": apqRecord?.apqsn,
+                        "businessUnit": apqRecord?.businessUnit,
+                        "newApqWhoResp": newWhoResp,
+                        "ccLoginId": ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
                         "conditions":          this.getListQueryConditions();
                     };
@@ -927,7 +927,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     getApqTaskPlanGridAndValidate(approvalOrLoginId?:string){
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn":        this.domain.apqData.apqRecord.apqsn
+            "apqsn": this.domain.apqData.apqRecord.apqsn
         };
         this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );

@@ -30,7 +30,7 @@ export class RiPriorityByPartNumberList extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riPriorityByPartNumberListService: RiPriorityByPartNumberListService, angularDataService: AngularDataService,
-        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, 
+        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPartNumberList", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService);
 

@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AcSecurityGroupApprovalRelService {
     angularDataService: AngularDataService;
@@ -17,58 +17,58 @@ export class AcSecurityGroupApprovalRelService {
         let self = this;
         let columns:  Array<TipGridColumn> = [
             {
-                "alignment":     'center',
-                "dataField":     'approvalGroup',
-                "caption":       lang["APPROVAL_GROUP"],
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption": lang["APPROVAL_GROUP"],
                 //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : "",
+                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() !: "";
                 "cellTemplate": "approvalGroupViewTemplate",
-                "editCellTemplate":"approvalGroupEditTemplate"
+                "editCellTemplate": "approvalGroupEditTemplate"
             },
             {
-                "alignment":          'center',
-                "dataField":          'approvalGroupDesc',
-                "caption":            lang["DESCRIPTION"],
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "alignment": 'center',
+                "dataField": 'approvalGroupDesc',
+                "caption": lang["DESCRIPTION"],
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.approvalGroupDesc) ? data.approvalGroupDesc : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang["REVISED_BY"],
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang["DATE_REVISED"],
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "dataType":           'date',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "dataType": 'date',
                 "calculateCellValue": data => self.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

@@ -21,10 +21,10 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     active: Boolean,
     viewOnly: Boolean,
     toolNum: string,
-    assetListGridData: any[]; //add a type to this if possible
-    originalGridData: any[]; //add a type to this if possible
-    currentGridResults: any[]; //add a type to this if possible
-    currentSelectedRecord: any; //add a type to this if possible
+    assetListGridData: any[]; //add a type to this if possible;
+    originalGridData: any[]; //add a type to this if possible;
+    currentGridResults: any[]; //add a type to this if possible;
+    currentSelectedRecord: any; //add a type to this if possible;
     currentRecordIndex: number,
     defaultAll: string,
     businessUnit: string,

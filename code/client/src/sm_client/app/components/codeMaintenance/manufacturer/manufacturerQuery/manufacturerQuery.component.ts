@@ -74,7 +74,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
             country: '',
             issuingAgencyCode: '',
             enterpriseIdentifier: '',
-            usingChildren: false,
+            usingChildren: false
         };
         this.domain.active = true;
     }
@@ -82,17 +82,17 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            manufacturer:         this.domain.userData.manufacturer,
-            manufacturerDesc:     this.domain.userData.manufacturerDesc,
-            city:                 this.domain.userData.city,
-            state:                this.domain.userData.state,
-            zip:                  this.domain.userData.zip,
-            country:              this.domain.userData.country,
-            issuingAgencyCode:    this.domain.userData.issuingAgencyCode,
+            manufacturer: this.domain.userData.manufacturer,
+            manufacturerDesc: this.domain.userData.manufacturerDesc,
+            city: this.domain.userData.city,
+            state: this.domain.userData.state,
+            zip: this.domain.userData.zip,
+            country: this.domain.userData.country,
+            issuingAgencyCode: this.domain.userData.issuingAgencyCode,
             enterpriseIdentifier: this.domain.userData.enterpriseIdentifier,
-            rStatus:              this.domain.active == true ? "A" : "I",
-            businessUnit:         this.userData.businessUnit,
-            queryLbu:             this.domain.userData.usingChildren
+            rStatus:              this.domain.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.userData.usingChildren
         }
         this.manufacturerQueryService.getManufacturerList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('manufacturerList: ', data);

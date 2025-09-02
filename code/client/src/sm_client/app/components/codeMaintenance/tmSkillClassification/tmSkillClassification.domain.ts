@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmSkillClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GInspSkillClass, TmSkillClassificationDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
     currentSelectedRecord: GInspSkillClass,
     originalGridData: (GInspSkillClass) [],
     newRecord: boolean,
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    queryData: QueryType; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,

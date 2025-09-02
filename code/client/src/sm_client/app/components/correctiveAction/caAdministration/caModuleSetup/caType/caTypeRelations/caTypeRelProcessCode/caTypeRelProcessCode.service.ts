@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelProcessCodeService implements RelationTabServiceInterface {
@@ -31,36 +31,36 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelProcessCodeGrid1',
+				"id": 'caTypeRelProcessCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   lang.PROCESS_CODE,
+                "caption": lang.PROCESS_CODE,
                 "cellTemplate": "processCodeViewTemplate",
-                "editCellTemplate": "processCodeEditTemplate",
+                "editCellTemplate": "processCodeEditTemplate"
             },
             {
-				"id":	'caTypeRelProcessCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'processDesc',
-                "caption":      lang.DESCRIPTION,
+				"id": 'caTypeRelProcessCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'processDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelProcessCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'caTypeRelProcessCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelProcessCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelProcessCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

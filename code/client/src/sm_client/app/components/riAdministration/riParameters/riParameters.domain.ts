@@ -33,7 +33,7 @@ export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMET
 | 'CREATE_RI_PARAMETER_REVISION';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiParametersDomain extends EventQueueService<RiParametersDomainEventTypes, any> {
     isScreenReadOnly: boolean,
@@ -149,7 +149,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
 
     loadRevisionHistoryGrid() {
         this.mapSource = new DataSource({
-            "store":    this.revisionHistoryData.slice(),
+            "store": this.revisionHistoryData.slice(),
             "paginate": false
         });
         this.currentRevisionHistoryGridResults = (this.mapSource.store() as any)._array.slice();

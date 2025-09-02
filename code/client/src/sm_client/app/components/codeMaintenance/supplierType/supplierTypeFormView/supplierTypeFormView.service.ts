@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class SupplierTypeFormViewService {

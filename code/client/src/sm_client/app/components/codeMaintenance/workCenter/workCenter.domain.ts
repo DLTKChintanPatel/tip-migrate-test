@@ -9,7 +9,7 @@ export type WorkCenterDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCE
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -64,12 +64,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
         this.queryData = {
             usingChildren: false,
             workCenter: null,
-            wcDesc: null,
+            wcDesc: null
         };
         this.userData = {
             usingChildren: false,
             workCenter: null,
-            wcDesc: null,
+            wcDesc: null
         };
         this.recordEdited = false;
         this.newRecord = false;

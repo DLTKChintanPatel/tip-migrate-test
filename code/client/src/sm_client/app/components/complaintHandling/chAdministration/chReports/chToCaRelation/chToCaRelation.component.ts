@@ -20,7 +20,7 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 

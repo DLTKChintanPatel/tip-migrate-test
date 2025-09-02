@@ -10,7 +10,7 @@ const AP = new WeakMap();
 const SFEDASH = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEventTypes, any> implements DomainInterface{

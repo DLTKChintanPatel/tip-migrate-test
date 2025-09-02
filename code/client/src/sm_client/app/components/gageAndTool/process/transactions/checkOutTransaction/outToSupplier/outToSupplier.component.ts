@@ -42,7 +42,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         DxHtmlEditorModule,    TipDateFieldComponent,
     SupplierFindFormComponent,
     PoNumberFindFormComponent,
-  ],
+  ]
     
 })
 
@@ -150,10 +150,10 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         if (this.domain.outToSupplierInfo.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.outToSupplierInfo.supplier
+                "supplier": this.domain.outToSupplierInfo.supplier
             };
             this.outToSupplierService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.domain.supplierName = data.supplierName;
                 // Assign back previous siteCode
                 this.domain.outToSupplierInfo.siteCode = siteCode;
@@ -190,7 +190,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
 
     populatePoNumberFields(): void {
         let params: FindFormPoListRequestDTO = {
-            "poNumber":     this.domain.outToSupplierInfo.poNumber,
+            "poNumber": this.domain.outToSupplierInfo.poNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.outToSupplierService.getPoNumberList( params ).subscribe( data => {
@@ -225,10 +225,10 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType, fieldData2: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
-                "drilldownValue":  fieldData,
+                "drilldownValue": fieldData,
                 "drilldownValue2": fieldData2,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDownComponent.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, params);

@@ -64,11 +64,11 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : AcExportClassificationRequestDTO = {
-            "exportClassification":     this.domain.userData.exportClassification,
+            "exportClassification": this.domain.userData.exportClassification,
             "exportClassificationDesc": this.domain.userData.exportClassificationDesc,
-            "rStatus":                  this.domain.active == true ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "includeChild":             this.domain.includeChild
+            "rStatus":                  this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": this.domain.includeChild
         };
         this.exportClassificationQueryService.getExportClassificationList(params)
             .subscribe(data => {

@@ -8,7 +8,7 @@ import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 
     name: "app.ipglobalparams.ipglobalparamsactivation",
     url: "/ipglobalparamsactivation",
-    component: IpGlobalParamsActivation,
+    component: IpGlobalParamsActivation
   };*/
 
 // Angular Router equivalent configured in routing modules

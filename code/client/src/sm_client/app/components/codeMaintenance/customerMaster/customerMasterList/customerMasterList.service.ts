@@ -2,7 +2,7 @@ import {Injectable} from "@angular/core";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterListService {
@@ -12,53 +12,53 @@ export class CustomerMasterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'customerMasterListGrid1',
+				"id": 'customerMasterListGrid1',
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   lang['CUSTOMER']
+                "caption": lang['CUSTOMER']
             },
             {
-				"id":	'customerMasterListGrid2',
+				"id": 'customerMasterListGrid2',
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   lang['CUSTOMER_NAME']
+                "caption": lang['CUSTOMER_NAME']
             },
             {
-				"id":	'customerMasterListGrid3',
+				"id": 'customerMasterListGrid3',
                 "alignment": 'center',
                 "dataField": 'enterpriseIdentifier',
-                "caption":   lang['ENTERPRISE_IDENTIFIER']
+                "caption": lang['ENTERPRISE_IDENTIFIER']
             },
             {
-				"id":	'customerMasterListGrid4',
+				"id": 'customerMasterListGrid4',
                 "alignment": 'center',
                 "dataField": 'hostCustomerId',
-                "caption":   lang['HOST_CUSTOMER_ID']
+                "caption": lang['HOST_CUSTOMER_ID']
             },
             {
-				"id":	'customerMasterListGrid5',
+				"id": 'customerMasterListGrid5',
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   lang['APPLIES_TO_FRACAS']
+                "caption": lang['APPLIES_TO_FRACAS']
             },
             {
-				"id":	'customerMasterListGrid6',
+				"id": 'customerMasterListGrid6',
                 "alignment": 'center',
                 "dataField": 'dateLastLogin',
-                "caption":   lang['LAST_CUSTOMER_LOGIN_DATE'],
-                "dataType":  'date'
+                "caption": lang['LAST_CUSTOMER_LOGIN_DATE'],
+                "dataType": 'date'
             },
             {
-				"id":	'customerMasterListGrid7',
+				"id": 'customerMasterListGrid7',
                 "alignment": 'center',
                 "dataField": 'issuingAgencyCode',
-                "caption":   lang['ISSUING_AGENCY_CODE']
+                "caption": lang['ISSUING_AGENCY_CODE']
             },
             {
-				"id":	'customerMasterListGrid8',
+				"id": 'customerMasterListGrid8',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

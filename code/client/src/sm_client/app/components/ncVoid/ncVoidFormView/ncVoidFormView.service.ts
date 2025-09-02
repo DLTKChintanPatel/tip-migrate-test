@@ -6,7 +6,7 @@ import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTyp
 import { NcVoidDTO } from 'src/sm_client/app/common/dataservice/dto/ncVoidDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class NcVoidFormViewService {

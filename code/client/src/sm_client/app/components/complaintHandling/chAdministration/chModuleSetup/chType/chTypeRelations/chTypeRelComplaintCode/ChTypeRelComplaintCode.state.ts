@@ -8,7 +8,7 @@ import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.compon
 
   name: "app.chtype.chtyperelations.chtyperelcomplaintcode",
   url: "/chtyperelcomplaintcode",
-  component: ChTypeRelComplaintCodeComponent,
+  component: ChTypeRelComplaintCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

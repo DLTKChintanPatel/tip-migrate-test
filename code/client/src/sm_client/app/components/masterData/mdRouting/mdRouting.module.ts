@@ -35,7 +35,7 @@ import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
   }
 ]),
         MdRoutingComponent
-    ],
+    ]
 })
 
 class MdRoutingModule { }

@@ -38,7 +38,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         TipAttributeDirectivesModule,
-        TipDownloadFileModule, GageRR],
+        TipDownloadFileModule, GageRR]
 })
 
 export class GageRRModule {};

@@ -41,7 +41,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         LocationFindFormComponent,
         ProgramFindFormComponent,
         ProjectFindFormComponent
-    ],    
+    ]    
   })
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService,

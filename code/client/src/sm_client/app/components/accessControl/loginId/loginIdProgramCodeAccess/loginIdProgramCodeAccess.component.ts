@@ -29,15 +29,15 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     loginIdProgramCodeAccessGridContainer: string,
     loginIdProgramCodeAccessGenericName: string,
-    loginIdProgramCodeAccessGridData:  ProgramCodeAccessLoginIdDTO[],
+    loginIdProgramCodeAccessGridData: ProgramCodeAccessLoginIdDTO[],
     programCodeHistoryGridContainer: string,
-    programCodeHistoryGenericName : string
+    programCodeHistoryGenericName !: string;
     programCodeHistoryData: ProgramCodeAccessHistoryDTO[],
     allBusinessUnitsGridContainer: string,
     allBusinessUnitsGenericName: string,
@@ -107,7 +107,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.loginIdProgramCodeAccessGridCanEdit = false;
 
         this.mapSource = new DataSource({
-            "store":    this.loginIdProgramCodeAccessGridData.slice(),
+            "store": this.loginIdProgramCodeAccessGridData.slice(),
             "paginate": false
         });
     }
@@ -192,7 +192,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     loadLoginIdProgramCodeAccess() {
         if (lodash.get(this, "domain.currentSelectedLoginIdRecord.loginid")) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
@@ -243,22 +243,22 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
             } else {
                 lodash.forEach(data, (element) => {  
                     let newElement: ProgramCodeAccessLoginIdDTO = {
-                        "programCode":         element.programCode,
-                        "programDesc":         element.programDesc,
-                        "appliesToFracas":     Number(element.appliesToFracas).toString(),
+                        "programCode": element.programCode,
+                        "programDesc": element.programDesc,
+                        "appliesToFracas": Number(element.appliesToFracas).toString(),
                         "useAutogenTraceInRi": element.useAutogenTraceInRi,
-                        "useProgramMrbAppr":   element.useProgramMrbAppr,
-                        "revisedBy":           this.loginIdService.getUser().getUserData().loginId,
-                        "dateRevised":         dateToFrmtDateDetailed(result.currentDate)
+                        "useProgramMrbAppr": element.useProgramMrbAppr,
+                        "revisedBy": this.loginIdService.getUser().getUserData().loginId,
+                        "dateRevised": dateToFrmtDateDetailed(result.currentDate)
                     };
                     this.loginIdProgramCodeAccessGridData.push(newElement);
                     this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData.length - 1;
                     this.domain.currentSelectedProgramCodeAccessRecord = newElement;
                     let newProgramCodeAccess = {
-                        "programCode":       element.programCode,
-                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                        "programCode": element.programCode,
+                        "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                         "gProgramCodeRelPk": 0,
-                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
+                        "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
                     this.domain.addOrDeleteProgramCodeAccessList.push(newProgramCodeAccess);
                 });
@@ -272,10 +272,10 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let deletedProgramCodeAccess = {
-                        "programCode":       this.domain.currentSelectedProgramCodeAccessRecord.programCode,
-                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                        "programCode": this.domain.currentSelectedProgramCodeAccessRecord.programCode,
+                        "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                         "gProgramCodeRelPk": this.domain.currentSelectedProgramCodeAccessRecord.gProgramCodeRelPk,
-                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
+                        "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
                     this.domain.addOrDeleteProgramCodeAccessList.push(deletedProgramCodeAccess);
                     this.loginIdProgramCodeAccessGridData.splice(this.domain.currentSelectedProgramCodeAccessRecordIndex, 1);
@@ -302,7 +302,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     openAuditTrailModal() {
         this.programCodeHistoryGridConfig = this.getAuditTrailGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.programCodeHistoryData = [];
@@ -331,7 +331,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.allBusinessUnitsData = [];
@@ -352,7 +352,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         if (lodash.size(this.domain.addOrDeleteProgramCodeAccessList) > 0) {
             let params = {
                 "programCodeList": this.domain.addOrDeleteProgramCodeAccessList,
-                "businessUnit":    this.domain.currentSelectedLoginIdRecord.businessUnit
+                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
             this.domain.addOrDeleteProgramCodeAccessList = [];
             this.loginIdProgramCodeAccessService

@@ -105,14 +105,14 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.export = {
             enabled: true,
             fileName: 'DataFile',
-            allowExportSelectedData: true,
+            allowExportSelectedData: true
         };
         gridConfig.scrolling = {
             mode: 'standard',
             showScrollbar: 'always',
             useNative: false,
             scrollByContent: true,
-            scrollByThumb: true,
+            scrollByThumb: true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -122,10 +122,10 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             superOnContentReady(e);
             this.machineCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
-                forceSelection: true,
+                forceSelection: true
             });
             this.machineCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             e.component.endUpdate();
             this.machineCodeGridDataSource.storeState(e.component, this.domain.setMachineCodeGridState.bind(this.domain));

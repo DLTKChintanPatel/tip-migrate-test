@@ -30,7 +30,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeApprGroupRelDTO, RskTypeDomain, RskTypeRelApprovalGroupService> {
@@ -270,9 +270,9 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
         };
         if (params.rskTypeApprGroupRelRecord.groupId) {
             if (this.gridData.map(item => {
-                return item.groupId,
+                return item.groupId
             }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
-                return item.groupId,
+                return item.groupId
             }).lastIndexOf(this.selectedRelation.groupId)) {
                 this.showMessage("DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL", MESSAGE_DIALOG_BOX.OK);
                 return;

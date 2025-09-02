@@ -14,7 +14,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROCEDURE_CHANGED';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProcedureToCommonRelationDomain extends EventQueueService<ProcedureToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureToCommonRelationDomainEventTypes> {
     currentRecordIndex: number,

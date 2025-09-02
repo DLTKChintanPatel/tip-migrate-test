@@ -71,7 +71,7 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
         TipQaUiModule,
         RiAuditTrailModule,
         RiMaintenanceIdentification
-    ],
+    ]
 })
 class RiMaintenanceIdentModule { }
 

@@ -33,7 +33,7 @@ export class ProgramFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProgramFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -58,10 +58,10 @@ export class ProgramFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'programFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,37 +70,37 @@ export class ProgramFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   this.lang.PROGRAM_CODE
+                "caption": this.lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToFracas',
-                "caption":            this.lang.APPLIES_TO_FRACAS,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption": this.lang.APPLIES_TO_FRACAS,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAutogenTraceInRi',
-                "caption":   this.lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
+                "caption": this.lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
             },
             {
                 "alignment": 'center',
                 "dataField": 'useProgramMrbAppr',
-                "caption":   this.lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
+                "caption": this.lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
             }
     ];
 
@@ -111,16 +111,16 @@ export class ProgramFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : FindFormProgramListRequestDTO = {
-            "programCode":          this.findFormData.program ? this.findFormData.program.toUpperCase() : "",
-            "description":          this.findFormData.description,
-            "businessUnit":         this.userData.businessUnit,
+            "programCode": this.findFormData.program ? this.findFormData.program.toUpperCase() : "",
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
             "appliesToFracas":      prepareCheckboxParams(this.findFormData, "appliesToFracas"),
-            "useContractToProgram": (this.additionalParams?.useContractToProgram == "T") ? "T" : "F",
-            "contract":             (this.additionalParams?.contract) ? this.additionalParams.contract : "",
-            "useProjectToProgram":  (this.additionalParams?.useProjectToProgram == "T") ? "T" : "F",
-            "project":              (this.additionalParams?.project) ? this.additionalParams.project : "",
-            "useChTypeToProgram":   (this.additionalParams?.useChTypeToProgram == "T") ? "T" : "F",
-            "chType":               (this.additionalParams?.chType) ? this.additionalParams.chType : ""
+            "useContractToProgram": (this.additionalParams?.useContractToProgram == "T") ? "T" !: "F";
+            "contract": (this.additionalParams?.contract) ? this.additionalParams.contract : "",
+            "useProjectToProgram":  (this.additionalParams?.useProjectToProgram == "T") ? "T" !: "F";
+            "project": (this.additionalParams?.project) ? this.additionalParams.project : "",
+            "useChTypeToProgram":   (this.additionalParams?.useChTypeToProgram == "T") ? "T" !: "F";
+            "chType": (this.additionalParams?.chType) ? this.additionalParams.chType : ""
         };
 
         this.angularDataService.getProgramList(params).subscribe(data => {

@@ -28,7 +28,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
   }
 ]),
         AcSecurityGroupFmeTypeRelComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupFmETypeRelModule { }

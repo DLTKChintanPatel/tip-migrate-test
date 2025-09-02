@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CaReportsService {

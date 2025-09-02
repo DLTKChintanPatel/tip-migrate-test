@@ -45,8 +45,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     riMaintenanceDateDetailListGridContainer: string,
     riMaintenanceDateDetailListGenericName: string,
     riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>,
-    riMaintenanceDateDetailListData:  SrReceiver[] = [],
-    currentDateDetailGridResults:  SrReceiver[] = [],
+    riMaintenanceDateDetailListData:  SrReceiver[] = [];
+    currentDateDetailGridResults:  SrReceiver[] = [];
     currentSelectedDateDetail:  SrReceiver = {};
     currentDateDetailIndex: number,
     editedDateDetail: SrReceiver,
@@ -68,7 +68,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     updating: boolean;
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
-    riMaintenanceDateDetailDataSource:TipGridDataSource<SrReceiver>,
+    riMaintenanceDateDetailDataSource: TipGridDataSource<SrReceiver>,
     gridSettings:any;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
@@ -237,10 +237,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             });
         }
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     'RI',
-            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": 'RI',
+            "typeRev": this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit
         };
         return super.loadUILayout(params).then(result => {
@@ -317,10 +317,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         };
         if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || !this.riParametersDomain.recordIsEdited) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsRevisionView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -332,7 +332,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,
-            "criticalView": criticalView,
+            "criticalView": criticalView
         };
         let uiLayoutString = JSON.stringify(uiLayout);
         self.riParametersDomain.datedetailUILayout = uiLayoutString;
@@ -349,7 +349,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             "enabled": true
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode": 'cell'
         };
         gridConfig.editing.allowUpdating = true;
         gridConfig.scrolling = {
@@ -416,38 +416,38 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "allowEditing": this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
-                "alignment":    'center',
-                "dataField":    'lotQty',
-                "dataType":     'number',
-                "caption":      lang["LOT_QUANTITY"],
+                "allowEditing": this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false !: true) : false;
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "dataType": 'number',
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'scheduleDate',
-                "dataType":     'date',
-                "caption":      lang["DATE_SCHEDULED"]
+                "alignment": 'center',
+                "dataField": 'scheduleDate',
+                "dataType": 'date',
+                "caption": lang["DATE_SCHEDULED"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'dateOrgPromised',
-                "dataType":     'date',
-                "caption":      lang["DATE_ORIGINALLY_PROMISED"]
+                "alignment": 'center',
+                "dataField": 'dateOrgPromised',
+                "dataType": 'date',
+                "caption": lang["DATE_ORIGINALLY_PROMISED"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'hostOrderNumber',
-                "caption":      lang["HOST_ORDER_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'hostOrderNumber',
+                "caption": lang["HOST_ORDER_NUMBER"],
                 "editorOptions": { "maxLength": 50 }
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'shipmentNum',
-                "caption":      lang["SHIPMENT_NUMBER"]
+                "alignment": 'center',
+                "dataField": 'shipmentNum',
+                "caption": lang["SHIPMENT_NUMBER"]
             }
     ];
         return columns;
@@ -523,9 +523,9 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             }
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "lotQty":       this.lotQty,
-                "rstatus":      'A',
+                "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                "lotQty": this.lotQty,
+                "rstatus": 'A',
                 "srReceiverPk": 0
             };
             this.riMaintenanceDateDetailListData.push(dateDetail);
@@ -553,8 +553,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : any = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
-                        "isNew":            false,
-                        "businessUnit":     this.userData.businessUnit
+                        "isNew": false,
+                        "businessUnit": this.userData.businessUnit
                     };
                     if (params.srReceiverRecord.scheduleDate != null && !(params.srReceiverRecord.scheduleDate instanceof Date)) {
                         params.srReceiverRecord.scheduleDate = new Date(params.srReceiverRecord.scheduleDate);
@@ -569,7 +569,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                         if (data.message) {
                             this.handleSaveError(data.message);
                         } else {
-                            for (let i = 0, i < this.riMaintenanceDateDetailListData.length; i++) {
+                            for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                                 if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.currentSelectedDateDetail.srReceiverId) {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
@@ -609,8 +609,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
                 let params: any = {
                     "srReceiverRecord": lodash.cloneDeep(this.editedDateDetail),
-                    "isNew":            !this.editedDateDetail.srReceiverPk,
-                    "businessUnit":     this.userData.businessUnit
+                    "isNew": !this.editedDateDetail.srReceiverPk,
+                    "businessUnit": this.userData.businessUnit
                 };
                 if (params.srReceiverRecord.scheduleDate != null && !(params.srReceiverRecord.scheduleDate instanceof Date)) {
                     params.srReceiverRecord.scheduleDate = new Date(params.srReceiverRecord.scheduleDate);
@@ -653,10 +653,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     saveComments(eventName) {
         if (this.domain.modifiedRiIdentRec != null && this.domain.modifiedRiIdentRec.riRecord != null) {
             let params = {
-                "risn":              this.domain.modifiedRiIdentRec.riRecord.risn,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
                 "auditCommentsText": this.domain.modifiedRiIdentRec.riRecord.riComment,
                 "auditCommentsMtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
-                "businessUnit":      this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
             this.riMaintenanceDateDetailService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
@@ -689,7 +689,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
     getUsedLotQty() {
         let tempLotQty = null;
-        for (let i = 0, i < this.riMaintenanceDateDetailListData.length; i++ ) {
+        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
             tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
         }
         this.usedLotQty = tempLotQty;
@@ -757,118 +757,118 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.RIDrawerView = [];
         this.criticalView = [
             {
-                "id":                      "dateRec",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_RECEIVED",
-                "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              true,
-                "drawRedBorder":           true,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "dateRec",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateRec",
+                "elementType": "date",
+                "displayLabelID": "DATE_RECEIVED",
+                "isVisible": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "dateRec",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_RECEIVED"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_RECEIVED"
             },
             {
-                "id":                      "dateInsp",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_INSPECTION_STARTED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "dateInsp",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateInsp",
+                "elementType": "date",
+                "displayLabelID": "DATE_INSPECTION_STARTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "dateInsp",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_STARTED"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_STARTED"
             },
             {
-                "id":                      "dueDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_MRP_NEEDED",
-                "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           true,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_MRP_NEEDED",
+                "isVisible": true,
+                "isReadOnly": this.domain.isFieldsReadOnly,
+                "isRequired": false,
+                "drawRedBorder": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_MRP_NEEDS"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_MRP_NEEDS"
             },
             {
-                "id":                      "dateCompleted",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_INSPECTION_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "dateCompleted",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateCompleted",
+                "elementType": "date",
+                "displayLabelID": "DATE_INSPECTION_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "dateCompleted",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_COMPLETED"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
-                "id":                      "srcDateInserted",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_SOURCE_INSERTED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "srcDateInserted",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "srcDateInserted",
+                "elementType": "date",
+                "displayLabelID": "DATE_SOURCE_INSERTED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "srcDateInserted",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_INSERTED"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_INSERTED"
             },
             {
-                "id":                      "dateSourceInspDue",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_SOURCE_INSPECTION_DUE",
-                "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S'),
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":               "dateSourceInspDue",
-                "ngChangeEvent":           this.valueChanged.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateSourceInspDue",
+                "elementType": "date",
+                "displayLabelID": "DATE_SOURCE_INSPECTION_DUE",
+                "isVisible": true,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S');
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "dateSourceInspDue",
+                "ngChangeEvent": this.valueChanged.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "helpdoc_key":             "DATE_DUE"
+                "isDrilldown": true,
+                "helpdoc_key": "DATE_DUE"
             }
     ];
     }

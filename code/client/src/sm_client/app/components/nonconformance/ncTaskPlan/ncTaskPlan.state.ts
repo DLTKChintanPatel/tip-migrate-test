@@ -15,7 +15,7 @@ import { NcTaskPlanComponent } from "./ncTaskPlan.component";
     "lineNumber":       null,
     "recordIsViewOnly": null,
     "currentNumber":    null,
-    "currentDisp":      null,
+    "currentDisp":      null
   }
 };*/
 

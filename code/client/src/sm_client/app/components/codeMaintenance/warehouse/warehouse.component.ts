@@ -110,9 +110,9 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
             "warehouseRecord": {
                 ...this.domain.currentSelectedRecord,
                 "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                "reqBaanAutomation": this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
                 "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                "rstatus":              'I'
+                "rstatus": 'I'
             },
             "isNew": false
         };
@@ -159,9 +159,9 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                         "warehouseRecord": {
                             ...this.domain.currentSelectedRecord,
                             "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                            "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                            "reqBaanAutomation": this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
                             "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                            "rstatus":              'A'
+                            "rstatus": 'A'
                         },
                         "isNew": false
                     };
@@ -186,7 +186,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -195,8 +195,8 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

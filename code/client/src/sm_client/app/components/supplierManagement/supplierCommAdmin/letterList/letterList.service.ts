@@ -7,7 +7,7 @@ import {SupplierCommunicationDetailRequestDTO} from "src/sm_client/app/common/da
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LetterListService {
@@ -17,40 +17,40 @@ export class LetterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'letterListGrid1',
+				"id": 'letterListGrid1',
                 "alignment": 'center',
                 "dataField": 'configName',
-                "caption": lang['LETTER_SETUP_TYPE'],
+                "caption": lang['LETTER_SETUP_TYPE']
             },
             {
-				"id":	'letterListGrid2',
+				"id": 'letterListGrid2',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
-                "caption": lang['REPORT_TITLE'],
+                "caption": lang['REPORT_TITLE']
             },
             {
-				"id":	'letterListGrid3',
+				"id": 'letterListGrid3',
                 "alignment": 'center',
                 "dataField": 'attention',
                 "caption": lang['ATTENTION_LINE']
             },
             {
-				"id":	'letterListGrid4',
+				"id": 'letterListGrid4',
                 "alignment": 'center',
                 "dataField": 'subjectLine',
-                "caption": lang['SUBJECT_LINE'],
+                "caption": lang['SUBJECT_LINE']
             },
             {
-				"id":	'letterListGrid5',
+				"id": 'letterListGrid5',
                 "alignment": 'center',
                 "dataField": 'salutation',
-                "caption": lang['SALUTATION'],
+                "caption": lang['SALUTATION']
             },
             {
-				"id":	'letterListGrid6',
+				"id": 'letterListGrid6',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang['BUSINESS_UNIT'],
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

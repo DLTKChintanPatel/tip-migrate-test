@@ -17,7 +17,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
-    ],    
+    ]    
 })
 export class ChTypeUiConfigComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

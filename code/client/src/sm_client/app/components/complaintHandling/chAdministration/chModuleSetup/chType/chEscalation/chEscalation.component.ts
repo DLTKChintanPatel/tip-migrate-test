@@ -19,7 +19,7 @@ import * as lodash from 'lodash';
         CommonModule,
         FormsModule,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
 })
 export class ChEscalationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     dataField: string,

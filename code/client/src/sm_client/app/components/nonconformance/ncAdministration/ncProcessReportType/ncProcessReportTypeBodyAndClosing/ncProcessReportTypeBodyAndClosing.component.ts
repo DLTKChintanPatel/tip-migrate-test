@@ -26,7 +26,7 @@ import {
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
 })
 export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService,
@@ -115,11 +115,11 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
 
     openZoomMemoClosing( ) {
         let closeTextElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'closingMemoText',
-            "ngChangeEvent": this.closeTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'closingMemoText',
+            "ngChangeEvent": this.closeTextEdit.bind(this)
         };
 
         this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
@@ -127,11 +127,11 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'reportFooterMemoText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'reportFooterMemoText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

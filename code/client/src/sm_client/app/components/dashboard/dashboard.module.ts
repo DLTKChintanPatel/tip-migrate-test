@@ -37,6 +37,6 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
   }
 ]),
         DashboardComponent
-    ],
+    ]
 })
 export class DashboardModule { }

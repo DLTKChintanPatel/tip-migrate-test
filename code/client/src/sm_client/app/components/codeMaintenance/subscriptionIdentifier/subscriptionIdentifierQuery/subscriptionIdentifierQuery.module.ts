@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         SubscriptionIdentifierQuery
-    ],
+    ]
 })
 class SubscriptionIdentifierQueryModule { }
  

@@ -72,14 +72,14 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
             this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.userData.commRefNum);
         }
         let params : ListCommCodeRequestDTO = {
-            "commRefNum":       this.domain.userData.commRefNum,
-            "commDesc":         this.domain.userData.commDesc,
-            "loginId":          this.domain.userData.loginId,
-            "clauseCode":       this.domain.userData.clauseCode,
+            "commRefNum": this.domain.userData.commRefNum,
+            "commDesc": this.domain.userData.commDesc,
+            "loginId": this.domain.userData.loginId,
+            "clauseCode": this.domain.userData.clauseCode,
             "opportunityCount": this.domain.userData.opportunityCount,
-            "RStatus":          this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "RStatus":          this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.commodityCodeQueryService.listCommodityCodes( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listCommodityCodes: ', data );

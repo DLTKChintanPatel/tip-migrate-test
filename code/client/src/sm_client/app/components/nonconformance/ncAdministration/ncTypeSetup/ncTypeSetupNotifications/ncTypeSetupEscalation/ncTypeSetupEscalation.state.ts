@@ -8,7 +8,7 @@ import { NcTypeSetupEscalation } from './ncTypeSetupEscalation.component';
 
   name: "app.nctypesetup.nctypesetupnotifications.escalation",
   url: "/escalation",
-  component: NcTypeSetupEscalation,
+  component: NcTypeSetupEscalation
 };*/
 
 // Angular Router equivalent configured in routing modules

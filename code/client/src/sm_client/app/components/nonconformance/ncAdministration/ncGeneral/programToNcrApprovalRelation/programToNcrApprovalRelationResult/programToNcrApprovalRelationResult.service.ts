@@ -7,7 +7,7 @@ import { ProgramNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/da
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ProgramToNcrApprovalRelationResultService {
@@ -33,65 +33,65 @@ export class ProgramToNcrApprovalRelationResultService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
         {
-				"id":	'programToNcrApprovalRelationResultGrid1',
-            "alignment":    'center',
-            "dataField":    'loginid',
-            "caption":      lang["LOGIN_ID"],
+				"id": 'programToNcrApprovalRelationResultGrid1',
+            "alignment": 'center',
+            "dataField": 'loginid',
+            "caption": lang["LOGIN_ID"],
             "cellTemplate": "programToNcrApprovalRelationViewTemplate",
             "editCellTemplate": "programToNcrApprovalRelationEditTemplate",
-            "validationRules": [
+            "validationRules": [,
                 {
                     "type": "required",
                     "message": lang["ENTER_VALID_LOGIN_ID"]
                 }]
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid2',
-            "alignment":    'center',
-            "dataField":    'firstname',
-            "caption":      lang["FIRST_NAME"],
+				"id": 'programToNcrApprovalRelationResultGrid2',
+            "alignment": 'center',
+            "dataField": 'firstname',
+            "caption": lang["FIRST_NAME"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid3',
-            "alignment":    'center',
-            "dataField":    'lastname',
-            "caption":      lang["LAST_NAME"],
+				"id": 'programToNcrApprovalRelationResultGrid3',
+            "alignment": 'center',
+            "dataField": 'lastname',
+            "caption": lang["LAST_NAME"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid4',
-            "alignment":    'center',
-            "dataField":    'whoModified',
-            "caption":      lang["REVISED_BY"],
+				"id": 'programToNcrApprovalRelationResultGrid4',
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption": lang["REVISED_BY"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid5',
-            "alignment":    'center',
-            "dataField":    'dateModified',
-            "caption":      lang["DATE_REVISED"],
+				"id": 'programToNcrApprovalRelationResultGrid5',
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption": lang["DATE_REVISED"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid6',
-            "alignment":    'center',
-            "dataField":    'origBusinessUnit',
-            "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+				"id": 'programToNcrApprovalRelationResultGrid6',
+            "alignment": 'center',
+            "dataField": 'origBusinessUnit',
+            "caption": lang["ORIGINATING_BUSINESS_UNIT"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         },
         {
-				"id":	'programToNcrApprovalRelationResultGrid7',
-            "alignment":    'center',
-            "dataField":    'businessUnit',
-            "caption":      lang["BUSINESS_UNIT"],
+				"id": 'programToNcrApprovalRelationResultGrid7',
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption": lang["BUSINESS_UNIT"],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass": 'readonly'
         }]
     return columns;
 }

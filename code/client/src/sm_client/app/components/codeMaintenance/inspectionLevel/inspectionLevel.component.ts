@@ -78,11 +78,11 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
         }
         let params : InspectionLevelUpdateRequestDTO = {
             inspectionLevel: {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.currentSelectedRecord
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false,
-            isDeleting:   true
+            isNew: false,
+            isDeleting: true
         };
 
         this.inspectionLevelService.saveOrUpdateRecord(params).subscribe(data => {

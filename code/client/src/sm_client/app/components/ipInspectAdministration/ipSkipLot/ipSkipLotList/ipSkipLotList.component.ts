@@ -21,7 +21,7 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpSkipLotDomain,

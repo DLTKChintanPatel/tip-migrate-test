@@ -48,7 +48,7 @@ interface CmApprovalsData extends CmData {
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmData: CmApprovalsData,
@@ -160,26 +160,26 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
 
     initializeAttachmentBars(): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "isViewOnly": true,
+            "moduleType": this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.updateCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "isViewOnly": false,
+            "moduleType": this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updateCommentsAttachSettings);
@@ -199,9 +199,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     loadCommentMemoText() : void{
         if (this.cmRecord.approvalMtsn > 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
-                "rStatus":      "A",
-                "mtsn":         this.cmRecord.approvalMtsn,
+                "moduleType": this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "rStatus": "A",
+                "mtsn": this.cmRecord.approvalMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.cmApprovalsService.getMemo(params).subscribe(data => {
@@ -216,8 +216,8 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
 
     loadCmApprovalsGrid(): void {
         let params: CmApprovalsListRequestDTO = {
-            "cmsn":         this.cmRecord.cmsn,
-            "businessUnit": this.userData.businessUnit,
+            "cmsn": this.cmRecord.cmsn,
+            "businessUnit": this.userData.businessUnit
         };
         this.cmApprovalsService.getCmApprovalsList(params).subscribe(data => {
             if (data.message) {
@@ -243,13 +243,13 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     createCMApprovalGroup(newApprovalGroupOrLoginId: string): void {
         let params: CmApprovalsCreateOrUpdateRequestDTO = {
             "cmAppr": {
-                "cmApprPk":     0,
-                "cmsn":         this.cmRecord.cmsn,
+                "cmApprPk": 0,
+                "cmsn": this.cmRecord.cmsn,
                 "businessUnit": this.userData.businessUnit,
-                "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   1,
+                "presp": newApprovalGroupOrLoginId,
+                "asmntOrder": 1
             },
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.cmApprovalsService.createOrUpdateCmApproval(params).subscribe(data => {
             if (data.message) {
@@ -277,11 +277,11 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachment ]).then(() => {
             if (this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp || this.cmData.descriptionText != this.previousDescriptionText) {
                 let params: CmApprovalCommentsAttachRequestDTO = {
-                    "cmsn":         this.cmRecord.cmsn,
-                    "commentsText": this.cmData.descriptionText != this.previousDescriptionText ? this.cmData.descriptionText : null,
+                    "cmsn": this.cmRecord.cmsn,
+                    "commentsText": this.cmData.descriptionText != this.previousDescriptionText ? this.cmData.descriptionText !: null;
                     "commentsMtsn": this.cmRecord.approvalMtsn,
-                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                    "businessUnit": this.cmRecord.businessUnit,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp !: null;
+                    "businessUnit": this.cmRecord.businessUnit
                 };
                 this.cmApprovalsService.updateCmApprovalCommentsAndAttach(params).subscribe(data => {
                     this.setCmRecordAndHeader(data.cmRecord);
@@ -315,12 +315,12 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
             this.showMessageBox("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "CM"
+                "userChanged": true,
+                "moduleName": "CM"
             };
             this.cmApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -374,9 +374,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
             this.lockCm(this.cmRecord.cmsn);
             let reassignTo: string = this.getReassignTo();
             let params: CmApprovalsCreateOrUpdateRequestDTO = {
-                "cmAppr":       this.selectedRowData,
+                "cmAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.cmAppr.approvalStatus = "N/A";
             this.cmApprovalsService.createOrUpdateCmApproval(params).subscribe(data => {
@@ -407,10 +407,10 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK);
         } else if (!userConfirmed) {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "moduleName":         "CM"
+                "moduleName": "CM"
             };
             this.cmApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -433,9 +433,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
             this.lockCm(this.cmRecord.cmsn);
             let reassignTo: string = this.getReassignTo();
             let params: CmApprovalsCreateOrUpdateRequestDTO = {
-                "cmAppr":       this.selectedRowData,
+                "cmAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.cmAppr.approvalStatus = "ACC";
             this.cmApprovalsService.createOrUpdateCmApproval(params).subscribe(data => {
@@ -471,7 +471,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         } else {
             this.lockCm(this.cmRecord.cmsn);
             let params: CmApprovalsCreateOrUpdateRequestDTO = {
-                "cmAppr":       this.selectedRowData,
+                "cmAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit
             };
             params.cmAppr.approvalStatus = "REJ";
@@ -561,8 +561,8 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
 
     saveSortedApprovals(): void {
         let params: CmApprovalsListSaveRequestDTO = {
-            "cmsn":         this.cmRecord.cmsn,
-            "cmApprList":   this.cmApprovalsGridData,
+            "cmsn": this.cmRecord.cmsn,
+            "cmApprList": this.cmApprovalsGridData,
             "businessUnit": this.userData.businessUnit
         };
         this.cmApprovalsService.saveCmApprovalList(params).subscribe(data => {

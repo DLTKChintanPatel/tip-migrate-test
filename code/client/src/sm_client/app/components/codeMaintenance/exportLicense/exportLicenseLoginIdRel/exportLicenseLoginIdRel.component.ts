@@ -128,8 +128,8 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -244,7 +244,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
 
     isNewLoginIdAlreadyExists(newLoginId: string) {
         let exists = false;
-        for (let j = 0, j < this.loginIdRelationList.length; j++) {
+        for (let j = 0; j < this.loginIdRelationList.length; j++) {
             exists = this.loginIdRelationList[j].loginid == newLoginId;
             if (exists) {
                 break;
@@ -255,22 +255,22 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
 
     updateRelationList(recordsToSave: LoginIdFindFormEvent) {
         let duplicateList = [];
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].loginId) {
                 let row: AcExportLicenseDetailDTO = {
                     "acExportLicenseDetailPk": 0,
-                    "detailElsn":              0,
-                    "elsn":                    this.domain.currentSelectedRecord.elsn,
-                    "revision":                0,
-                    "recordType":              "L",
-                    "partNumber":              null,
-                    "partType":                null,
-                    "permission":              "T",
-                    "loginid":                 recordsToSave[i].loginId,
-                    "countryName":             recordsToSave[i].countryName,
-                    "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified":            null,
-                    "whoModified":             this.userData.loginId,
+                    "detailElsn": 0,
+                    "elsn": this.domain.currentSelectedRecord.elsn,
+                    "revision": 0,
+                    "recordType": "L",
+                    "partNumber": null,
+                    "partType": null,
+                    "permission": "T",
+                    "loginid": recordsToSave[i].loginId,
+                    "countryName": recordsToSave[i].countryName,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "dateModified": null,
+                    "whoModified": this.userData.loginId
                 };
                 if (!this.isNewLoginIdAlreadyExists(recordsToSave[i].loginId)) {
                     this.loginIdRelationList.push(row);
@@ -300,7 +300,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
-            for (let i = 0,i < this.loginIdRelationList.length;i++) {
+            for (let i = 0; i < this.loginIdRelationList.length; i++) {
                 if (this.loginIdRelationList[i].acExportLicenseDetailPk == 0 && this.loginIdRelationList[i].loginid && !alreadyAdded.get(this.loginIdRelationList[i].loginid)) {
                     this.domain.exportLicenseRelations.push(this.loginIdRelationList[i]);
                     alreadyAdded.set(this.loginIdRelationList[i].loginid, true);

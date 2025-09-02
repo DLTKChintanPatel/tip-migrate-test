@@ -30,7 +30,7 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(supplierStatusListService: SupplierStatusListService, angularDataService: AngularDataService,
-        supplierStatusDomain: SupplierStatusDomain, 
+        supplierStatusDomain: SupplierStatusDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("supplierStatusList", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
 

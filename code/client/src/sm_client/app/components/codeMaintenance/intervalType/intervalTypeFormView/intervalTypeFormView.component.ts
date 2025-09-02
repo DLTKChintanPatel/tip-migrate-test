@@ -63,13 +63,13 @@ export class IntervalTypeFormView extends BaseComponentController {
             return;
         }
         let params = {
-            "isNew":                    this.domain.newRecord,
-            "businessUnit":             this.userData.businessUnit,
-            "intervalType":             this.record.intervalType,
-            "intervalDesc":             this.record.intervalDesc,
-            "rstatus":                   "A",
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "intervalType": this.record.intervalType,
+            "intervalDesc": this.record.intervalDesc,
+            "rstatus": "A",
             "alwInterQtyCheckInUpdate": this.record.alwInterQtyCheckInUpdate,
-            "alwInterQtyPmUpdate":      this.record.alwInterQtyPmUpdate
+            "alwInterQtyPmUpdate": this.record.alwInterQtyPmUpdate
 
         };
 
@@ -99,7 +99,7 @@ export class IntervalTypeFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -108,8 +108,8 @@ export class IntervalTypeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -148,7 +148,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     refreshParentData() {
         let params = {
-            "planNumber":   this.planNumber,
+            "planNumber": this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.userData.businessUnit
         };
@@ -166,11 +166,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     getSfeSetup() {
         let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
-                this.sfeSetup = data.sfePwAdmin,
+                this.sfeSetup = data.sfePwAdmin
             });
     }
 
@@ -223,10 +223,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     loadGAApprovalsGrid() {
         let param = {
-            "planNumber":     this.planNumber,
-            "planRevision":   this.planRevision,
+            "planNumber": this.planNumber,
+            "planRevision": this.planRevision,
             "authorizedOnly": this.authorizedOnly,
-            "businessUnit":   this.businessUnit
+            "businessUnit": this.businessUnit
         };
 
         if (param.planNumber && param.planRevision) {
@@ -237,7 +237,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                     } else {
                         this.gaApprovalsGridData = [];
                         if (this.authorizedOnly === true) {
-                            for (let i = 0, i < data.gplanApprList.length; i++) {
+                            for (let i = 0; i < data.gplanApprList.length; i++) {
                                 if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
                                     this.gaApprovalsGridData.push(data.gplanApprList[i]);
                                 }
@@ -270,7 +270,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     setSelectedRowDataList(data) {
         this.selectedRowDataList = data ? data : [];
-        for (var i = 0, i < this.selectedRowDataList.length; i++) {
+        for (var i = 0; i < this.selectedRowDataList.length; i++) {
             if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
                 this.isAllNotPlanItemSelected = true;
             } else {
@@ -385,7 +385,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {
         let message = this.getVariMessage(responseMessage);
         let opCodesString = opCodesList[0];
-        for (let i = 1, i < opCodesList.length; i++) {
+        for (let i = 1; i < opCodesList.length; i++) {
             opCodesString = opCodesString.concat(', ', opCodesList[i]);
         }
         message = message.replace('%1%', opCodesString);
@@ -410,13 +410,13 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 let params = {
-                    "specInstSn":            this.specInstSn,
-                    "planItem":              this.planItem,
-                    "planNumber":            this.planNumber,
-                    "businessUnit":          this.businessUnit,
-                    "itemValue":             this.itemValue,
+                    "specInstSn": this.specInstSn,
+                    "planItem": this.planItem,
+                    "planNumber": this.planNumber,
+                    "businessUnit": this.businessUnit,
+                    "itemValue": this.itemValue,
                     "gPlanningApprovalType": this.planApprovalType,
-                    "planRevision":          this.planRevision,
+                    "planRevision": this.planRevision
                 };
                 this.mdManufacturingPlanApprovalService.readyForApproval(params).subscribe(data => {
                     this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -454,13 +454,13 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 let params  = {
-                    "planItem":              this.planItem,
-                    "itemValue":             this.itemValue,
-                    "specInstSn":            this.specInstSn,
-                    "planNumber":            this.planNumber,
-                    "businessUnit":          this.businessUnit,
-                    "planRevision":          this.planRevision,
-                    "gPlanningApprovalType": this.planApprovalType,
+                    "planItem": this.planItem,
+                    "itemValue": this.itemValue,
+                    "specInstSn": this.specInstSn,
+                    "planNumber": this.planNumber,
+                    "businessUnit": this.businessUnit,
+                    "planRevision": this.planRevision,
+                    "gPlanningApprovalType": this.planApprovalType
                 };
                 this.mdManufacturingPlanApprovalService.cancelPlanApproval(params).subscribe(data => {
                     this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -485,21 +485,21 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     createCAApprovalGroup(newWhoResp) {
         let newApproval = {
-            "planItem":     this.planItem,
-            "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
-            "planNumber":   this.planNumber,
+            "planItem": this.planItem,
+            "itemValue": this.itemValue,
+            "specInstSn": this.specInstSn,
+            "planNumber": this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,
-            "revision":     "" + this.revision,
-            "approvedBy":   newWhoResp,
+            "revision": "" + this.revision,
+            "approvedBy": newWhoResp
         };
         let params = {
-            "planNumber":         this.planNumber,
-            "planRevision":       this.planRevision,
-            "businessUnit":       this.businessUnit,
+            "planNumber": this.planNumber,
+            "planRevision": this.planRevision,
+            "businessUnit": this.businessUnit,
             "planApprovalStatus": "NULL",
-            "approvalList":       [ newApproval ]
+            "approvalList": [ newApproval ]
         };
        // angular.element('#findAssigneeModel').modal('hide');
         hideModal("#findAssigneeModel");
@@ -526,10 +526,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         this.currentSelectedIndex = index;
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let params = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
+            "loginid": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
-            "moduleName":         'SFE'
+            "moduleName": 'SFE'
         };
         this.mdManufacturingPlanApprovalService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -551,12 +551,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             this.showWarningMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
         } else {
             let params = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
-                "userChanged":        true,
-                "moduleName":         'SFE'
+                "userChanged": true,
+                "moduleName": 'SFE'
             };
             //angular.element('#changeApprovalModel').modal('hide');
             hideModal("#changeApprovalModel");
@@ -607,11 +607,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             return;
         }
         let params = {
-            "planNumber":         this.planNumber,
-            "planRevision":       this.planRevision,
+            "planNumber": this.planNumber,
+            "planRevision": this.planRevision,
             "planApprovalStatus": status,
-            "businessUnit":       this.businessUnit,
-            "approvalList":       this.selectedRowDataList
+            "businessUnit": this.businessUnit,
+            "approvalList": this.selectedRowDataList
         };
         this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
             this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -647,9 +647,9 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     loadCommentMemoText() {
         let params = {
-            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-            "rStatus":      "A",
-            "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
+            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' !: 'G';
+            "rStatus": "A",
+            "mtsn": this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
         this.mdManufacturingPlanApprovalService.getMemoText(params).subscribe(res => {
@@ -676,12 +676,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             let params = {
                 "approvalDescription": this.memoTextModal,
-                "planItem":            this.planItem,
-                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
-                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
-                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
-                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
-                "businessUnit":        this.userData.businessUnit
+                "planItem": this.planItem,
+                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject !: null;
+                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject !: null;
+                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject !: null;
+                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject !: null;
+                "businessUnit": this.userData.businessUnit
             };
 
             this.mdManufacturingPlanApprovalService.updateApprovalComment(params).subscribe(data => {
@@ -780,7 +780,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         editorConfig.height = 250;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'memoText',
+            "value": 'memoText',
             "readOnly": 'true',
             "disabled": 'false'
         };
@@ -798,7 +798,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         editorConfig.height = 350;
         editorConfig.readOnly = false;
         editorConfig.bindingOptions = {
-            "value":    'memoTextModal',
+            "value": 'memoTextModal',
             "readOnly": 'false',
             "disabled": 'false'
         };
@@ -838,27 +838,27 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     setAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          'G',
+            "isViewOnly": true,
+            "moduleType": 'G',
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc": false
         };
 
         this.updatecommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          'G',
+            "isViewOnly": false,
+            "moduleType": 'G',
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc": false
         };
         
         this.setupAttachBars(this.commentsAttachSettings);
@@ -876,14 +876,14 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     cleanup(eventType, transitionInfo?) {
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
                     this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
                     if (this.domain.lockedSn > 0) {

@@ -5,7 +5,7 @@ import { environment } from '../../../../environments/environment';
 import Stomp from 'stompjs';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NotificationService implements OnDestroy {
     ws: any,
@@ -50,7 +50,7 @@ export class NotificationService implements OnDestroy {
             console.log("Websocket: connection success");
             this.connected = true;
             let length = this.TopicSubscibers.length;
-            for (let i = 0, i < length; i++) {
+            for (let i = 0; i < length; i++) {
                 this.topicSubscribe(this.TopicSubscibers[i].topic,
                     this.TopicSubscibers[i].scope);
             }
@@ -106,7 +106,7 @@ export class NotificationService implements OnDestroy {
 
     getSubscription(topic: string, scope: any): any {
         let length = this.TopicSubscibers.length;
-        for (let i = 0, i < length; i++) {
+        for (let i = 0; i < length; i++) {
             if (this.TopicSubscibers[i].topic == topic) {
                 if (this.TopicSubscibers[i].scope.name && scope && scope.name) {
                     if (this.TopicSubscibers[i].scope.name == scope.name) {
@@ -139,7 +139,7 @@ export class NotificationService implements OnDestroy {
         const subscribers = [...this.TopicSubscibers];
         
         // Find all subscriptions for this scope and unsubscribe them
-        for (let i = 0, i < subscribers.length; i++) {
+        for (let i = 0; i < subscribers.length; i++) {
             const sub = subscribers[i];
             if (sub.scope === scope || 
                 (sub.scope.name && scope.name && sub.scope.name === scope.name)) {

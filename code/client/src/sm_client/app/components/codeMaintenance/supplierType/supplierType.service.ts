@@ -5,7 +5,7 @@ import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/cod
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SupplierTypeService {

@@ -25,7 +25,7 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain,
@@ -112,8 +112,8 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     loadSecGrpToSprTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToSprTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToSprTypeRelationGridData: ', data);
@@ -136,14 +136,14 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToSprTypePk": 0
         };
         this.secGrpToSprTypeRelationGridData.push(params);
@@ -170,9 +170,9 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     deleteRelation() {
         let params : SecGrpToSprTypeRelSaveRequestDTO = {
             "secGrpToSprTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToSprTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToSprTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -237,8 +237,8 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -362,7 +362,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'typeCode',
+                        "valueExpr": 'typeCode',
                         "displayExpr": 'typeCode'
                     };
                 }
@@ -378,7 +378,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.sprTypeList.length ; i++) {
+        for (var i = 0; i < this.sprTypeList.length ; i++) {
             if (row.sprType == this.sprTypeList[i].typeCode) {
                 row.sprTypeDesc = this.sprTypeList[i].typeDesc;
                 break;
@@ -393,14 +393,14 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
         let params:SecGrpToSprTypeRelSaveRequestDTO = {
             "secGrpToSprTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists = true;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].sprType) {
                  exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].sprType && (this.gridDataCopyBeforeInserting[j].sprType == data[i].sprType) && this.relationNewRecord) {
@@ -461,8 +461,8 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     getSprTypeList() {
         let params = {
-            "typeIdentifier": "SprType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "SprType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )).subscribe(result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );

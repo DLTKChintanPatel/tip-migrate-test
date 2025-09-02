@@ -156,7 +156,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     getRiSetup () {
         if ( !this.domain.riSetup || !this.domain.riSetup.risetupSn ) {
             let params: BusinessUnitOnlyRequestDTO = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit
             };
             this.riSpecificCriteriaService.getRiSetup(params).subscribe( data => {
                 if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -174,8 +174,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     getRiPwAdmin () {
         if (!this.domain.riPwadmin || !this.domain.riPwadmin.riPwadminPk) {
             let params: pwAdminRequestDTO = {
-                loginId:      this.userData.loginId,
-                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
             };
             this.riSpecificCriteriaService.getRiPwAdmin(params).subscribe( data => {
                 if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -222,9 +222,9 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     validateDeletePermission () {
         let validateDeleteParams: ValidatePermissionToDeleteRequestDTO = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         null,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": null,
             "validApprovalGroup": this.domain.riSetup.approvalGroup
         };
         this.riSpecificCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
@@ -245,10 +245,10 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         let recordCopy = lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
-            critRecord:         recordCopy,
-            businessUnit:       this.userData.businessUnit,
-            isDeleting:         !isReactivating,
-            isReactivating:     isReactivating,
+            critRecord: recordCopy,
+            businessUnit: this.userData.businessUnit,
+            isDeleting: !isReactivating,
+            isReactivating: isReactivating
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params).subscribe(data => {
             if (data.message) {
@@ -294,16 +294,16 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.copyWizQuery.supplier);
         }
         let params: RiSpecCriteriaRequestDTO = {
-            "critCode":     this.domain.copyWizQuery.critCode ? this.domain.copyWizQuery.critCode.toUpperCase() : "",
-            "partNumber":   this.domain.copyWizQuery.partNumber ? this.domain.copyWizQuery.partNumber.toUpperCase() : "",
+            "critCode": this.domain.copyWizQuery.critCode ? this.domain.copyWizQuery.critCode.toUpperCase() : "",
+            "partNumber": this.domain.copyWizQuery.partNumber ? this.domain.copyWizQuery.partNumber.toUpperCase() : "",
             "partRevision": this.domain.copyWizQuery.partRevision ? this.domain.copyWizQuery.partRevision.toUpperCase() : "",
-            "supplier":     this.domain.copyWizQuery.supplier ? this.domain.copyWizQuery.supplier.toUpperCase() : "",
-            "siteCode":     this.domain.copyWizQuery.siteCode ? this.domain.copyWizQuery.siteCode.toUpperCase() : "",
+            "supplier": this.domain.copyWizQuery.supplier ? this.domain.copyWizQuery.supplier.toUpperCase() : "",
+            "siteCode": this.domain.copyWizQuery.siteCode ? this.domain.copyWizQuery.siteCode.toUpperCase() : "",
             "manufacturer": this.domain.copyWizQuery.manufacturer ? this.domain.copyWizQuery.manufacturer.toUpperCase() : "",
-            "poNumber":     this.domain.copyWizQuery.poNumber ? this.domain.copyWizQuery.poNumber.toUpperCase() : "",
-            "poLine":       this.domain.copyWizQuery.poLine,
+            "poNumber": this.domain.copyWizQuery.poNumber ? this.domain.copyWizQuery.poNumber.toUpperCase() : "",
+            "poLine": this.domain.copyWizQuery.poLine,
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      "A"
+            "rstatus": "A"
         };
         this.riSpecificCriteriaService.getRiSpecCriteriaList(params).subscribe(data =>{
             if (data.message) {
@@ -340,7 +340,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
-            "mode":               'multiple',
+            "mode": 'multiple',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.height = window.innerHeight - 205;
@@ -424,7 +424,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     validateNewCritEntries() {
         this.mergeNewHeaderWithSelectedCritRows();
         let params: ValidateRiSpecCritRequestDTO = {
-            riCritList:   this.selectedCritCopyFromList,
+            riCritList: this.selectedCritCopyFromList,
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.validateRiSpecCritList(params).subscribe(data =>{
@@ -464,7 +464,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
-            for (let i = 0, i < this.selectedCritCopyFromList.length; i++) {
+            for (let i = 0; i < this.selectedCritCopyFromList.length; i++) {
                 this.selectedCritCopyFromList[i].partNumber = this.domain.newHeaderObj.partNumber ? this.domain.newHeaderObj.partNumber : null;
                 this.selectedCritCopyFromList[i].partRevision = this.domain.newHeaderObj.partRevision ? this.domain.newHeaderObj.partRevision : null;
                 this.selectedCritCopyFromList[i].supplier = this.domain.newHeaderObj.supplier ? this.domain.newHeaderObj.supplier : null;
@@ -538,8 +538,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             let xmlData = e.target.result;
             let params: QIFUploadDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "xmlString":    xmlData as string,
+                "loginId": this.userData.loginId,
+                "xmlString": xmlData as string
             };
             this.riSpecificCriteriaService.uploadRiCriteria(params).subscribe( data => {
                 if ( data.message ) {
@@ -572,8 +572,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             supplier = this.domain.newHeaderObj.supplier;
         }
         let params: SupplierNameRequestDTO = {
-            businessUnit:   this.userData.businessUnit,
-            supplier:       supplier,
+            businessUnit: this.userData.businessUnit,
+            supplier: supplier
         }
         this.riSpecificCriteriaService.getSupplierName(params).subscribe(data => {
             if (data.siteCodeList) {
@@ -662,7 +662,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             return;
         }
         const params: ItemMasterRequestDTO = {
-            "partNumber":   critRecord.partNumber,
+            "partNumber": critRecord.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.riSpecificCriteriaService.getItemMaster(params).subscribe(data => {

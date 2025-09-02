@@ -41,7 +41,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
 
     constructor(defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService, angularDataService: AngularDataService, 
-        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
         super("defectLocationToDefectRelationQuery", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             navigationService, defectLocationToDefectRelationDomain, tipSharedService);
@@ -63,10 +63,10 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
 
     queryDefectLocationData() {
         let params: MdDefectLocationListRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "defectLocation": lodash.toUpper(this.domain.userData.defectLocation),
-            "defectLocDesc":  this.domain.userData.defectLocDesc,
-            "queryLbu":       this.domain.userData.usingChildren
+            "defectLocDesc": this.domain.userData.defectLocDesc,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectLocationToDefectRelationQueryService.getDefectLocationList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('DefectLocationList: ', data);

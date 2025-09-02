@@ -8,7 +8,7 @@ import {IpInspectCreateUi} from 'src/sm_client/app/components/ipInspect/ipInspec
 
   name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate",
   url: "/ipinspectcreateuiuiconfigcreate",
-  component: IpInspectCreateUi,
+  component: IpInspectCreateUi
 };*/
 
 // Angular Router equivalent configured in routing modules

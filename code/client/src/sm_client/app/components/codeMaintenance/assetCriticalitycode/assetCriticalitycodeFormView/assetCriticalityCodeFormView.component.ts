@@ -66,13 +66,13 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             return;
         }
         let params = {
-            "isNew":               this.domain.newRecord,
-            "businessUnit":        this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
             "toolCriticalityCode": this.record.toolCriticalityCode,
             "toolCriticalityDesc": this.record.toolCriticalityDesc,
-            "priority":            this.record.priority,
-            "status":              "A",
-            "isDefault":           this.record.isDefault 
+            "priority": this.record.priority,
+            "status": "A",
+            "isDefault": this.record.isDefault 
         };
 
         this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params).subscribe(data => {
@@ -94,7 +94,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
 
     getAllCriticalityCodes() {
         let params = {
-            "status":       "A",
+            "status": "A",
             "businessUnit": this.userData.businessUnit
         };
         this.assetCriticalityCodeFormViewService.listAssetCriticality(params).subscribe(data => {
@@ -124,7 +124,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -133,8 +133,8 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

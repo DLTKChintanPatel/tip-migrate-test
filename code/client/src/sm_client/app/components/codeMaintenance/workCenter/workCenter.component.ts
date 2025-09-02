@@ -82,8 +82,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit,
             "reactivating": false
         };
@@ -114,8 +114,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     reactivateSegment() {
         let params = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit,
             "reactivating": true
         };

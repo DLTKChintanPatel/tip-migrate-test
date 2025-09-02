@@ -8,7 +8,7 @@ import { ChClosureComponent } from "src/sm_client/app/components/complaintHandli
 
   name: "app.chtype.chtypeuiconfig.closure",
   url: "/closure",
-  component: ChClosureComponent,
+  component: ChClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

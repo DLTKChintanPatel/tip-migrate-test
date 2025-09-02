@@ -18,7 +18,7 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
         RouterModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 

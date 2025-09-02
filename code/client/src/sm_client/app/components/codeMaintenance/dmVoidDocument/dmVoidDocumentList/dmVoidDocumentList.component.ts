@@ -29,7 +29,7 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(dmVoidDocumentListService: DmVoidDocumentListService, angularDataService: AngularDataService,
-        dmVoidDocumentDomain: DmVoidDocumentDomain, 
+        dmVoidDocumentDomain: DmVoidDocumentDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmVoidDocumentList", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
 

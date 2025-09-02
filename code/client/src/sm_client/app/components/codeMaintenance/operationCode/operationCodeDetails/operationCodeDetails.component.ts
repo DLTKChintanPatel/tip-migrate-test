@@ -84,7 +84,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     dmTemplateAttachmentSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; useDmTemplate: boolean; excludeDocRev: boolean; };
     isNew: boolean,
     customDataCapture: CustomElementDTO[],
-    messageDialogBoxService : MessageDialogBoxService,
+    messageDialogBoxService !: MessageDialogBoxService;
     reToolsEditRowIndex: number,
     assetRecordType: string,
     isToolNumberDisable: boolean,
@@ -137,7 +137,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     moduleType: string;
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
-        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
+        operationcodedomain : OperationCodeDomain, messageDialogBoxService !: MessageDialogBoxService;
         navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService);   
    
@@ -160,9 +160,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         let self1 = this;
 
         this.toolNumberBtnDisable = {
-            "add":    true,
+            "add": true,
             "delete": true,
-            "save":   true,
+            "save": true,
             "cancel": true
         };
         this.searchOnAssetType = "assetNumber";
@@ -198,16 +198,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             window.location.reload();
         });
         this.nmpOptions = [ {
-            "id":   '',
+            "id": '',
             "name": ''
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
 
@@ -322,17 +322,17 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         }
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
+            "isViewOnly": false,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.isNew = false;
@@ -347,9 +347,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (this.operationRecord.goperationPk && this.operationRecord.goperationPk != 0
             && this.operationRecord.revision && this.operationRecord.revision != 0) {
             let params = {
-                "moduleFk":   this.operationRecord.goperationPk,
-                "moduleRev":  this.operationRecord.revision,
-                "moduleName": "SN",
+                "moduleFk": this.operationRecord.goperationPk,
+                "moduleRev": this.operationRecord.revision,
+                "moduleName": "SN"
             };
             this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
                 let message = data.message,
@@ -365,8 +365,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     getOpRequiredToolsGridList(record) {
         let params = {
             "operationCode": record.operationCode,
-            "revision":      record.revision,
-            "businessUnit":  record.businessUnit
+            "revision": record.revision,
+            "businessUnit": record.businessUnit
         };
         this.operationCodeDetailsService.getOpRequiredToolsGridList(params).subscribe(res => {
             if (res.message) {
@@ -822,13 +822,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
         this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
         let params = {
-            "isOperationCodeDetailUpdated":   true,
+            "isOperationCodeDetailUpdated": true,
             "isOpCodeToSkillLevelRelUpdated": false,
             "isOpCodeToDefectCodeRelUpdated": false,
-            "operationRecord":                this.operationRecord,
-            "opeartionCodeToSkillLevelList":  [],
-            "operationCodeToDefectCodeList":  [],
-            "requiredToolsList":              this.requiredToolsList
+            "operationRecord": this.operationRecord,
+            "opeartionCodeToSkillLevelList": [],
+            "operationCodeToDefectCodeList": [],
+            "requiredToolsList": this.requiredToolsList
         };
         this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data => {
             if ( data.message == "NO_DATA_CHANGES" ) {
@@ -887,7 +887,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
-                    "operationRecord":       operationRecord
+                    "operationRecord": operationRecord
                 };
                 this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
@@ -898,7 +898,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
             this.findFormLoaded.tipOperationUpdateForm = true;
             let formParams = {
-                    "isFromMfgPlan":   this.isFromMfgPlan,
+                    "isFromMfgPlan": this.isFromMfgPlan,
                     "operationRecord": operationRecord
                 };
 
@@ -940,7 +940,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -952,8 +952,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 this.saveData();
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
@@ -1100,13 +1100,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     getSfeWitnessDropdown() {
         return  [ 
             {
-                "id":   'N',
+                "id": 'N',
                 "name": this.vari[0].NMP_NO_MESSAGE
             }, {
-                "id":   'M',
+                "id": 'M',
                 "name": this.vari[0].NMP_MESSAGE
             }, {
-                "id":   'P',
+                "id": 'P',
                 "name": this.vari[0].NMP_PREVENT
             }
         ]

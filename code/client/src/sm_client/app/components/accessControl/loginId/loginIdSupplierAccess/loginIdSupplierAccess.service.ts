@@ -22,42 +22,42 @@ export class LoginIdSupplierAccessService {
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "id":                 'isDefault',
-                "alignment":          'center',
-                "dataField":          'isDefault',
-                "caption":            lang.DEFAULT,
-                "allowEditing":       false,
+                "id": 'isDefault',
+                "alignment": 'center',
+                "dataField": 'isDefault',
+                "caption": lang.DEFAULT,
+                "allowEditing": false,
                 "calculateCellValue": data => data.isDefault === 'T'
             },
             {
-                "id":           'supplier',
-                "alignment":    'center',
-                "dataField":    'supplier',
-                "caption":      lang.SUPPLIER,
+                "id": 'supplier',
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption": lang.SUPPLIER,
                 "allowEditing": false
             },
             {
-                "id":           'supplierName',
-                "alignment":    'center',
-                "dataField":    'supplierName',
-                "caption":      lang.SUPPLIER_NAME,
+                "id": 'supplierName',
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption": lang.SUPPLIER_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'whoModified',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "id": 'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false
             },
             {
-                "id":                 'dateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "calculateCellValue": data => dateToFrmtDateDetailed(data.dateModified),
-                "dataType":           'date'
+                "id": 'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "calculateCellValue": data => dateToFrmtDateDetailed(data.dateModified);
+                "dataType": 'date'
             }
         ];
 
@@ -69,29 +69,29 @@ export class LoginIdSupplierAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "calculateCellValue": data => dateToFrmtDateDetailed(data.dateModified),
-                "dataType":           'date'
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "calculateCellValue": data => dateToFrmtDateDetailed(data.dateModified);
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang.SUPPLIER
+                "caption": lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang.SUPPLIER_NAME
+                "caption": lang.SUPPLIER_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'recordStatus',
-                "caption":   lang.RECORD_STATUS
+                "caption": lang.RECORD_STATUS
             }
         ];
 
@@ -103,22 +103,22 @@ export class LoginIdSupplierAccessService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'allowBuAccess',
-                "caption":   lang.ALLOW_ACCESS
+                "caption": lang.ALLOW_ACCESS
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang.SUPPLIER
+                "caption": lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierName',
-                "caption":   lang.SUPPLIER_NAME
+                "caption": lang.SUPPLIER_NAME
             }];
 
         return columns;
@@ -151,10 +151,10 @@ export class LoginIdSupplierAccessService {
     addSupplierAccess(newSupplierAccessList: LoginIdSupplierAccessDTO[], loginId: string) {
         const promises = newSupplierAccessList.map(supplierAccess => {
             return firstValueFrom(this.angularDataService.addLoginIdSupplierAccess({
-                "loginId":      loginId,
-                "supplier":     supplierAccess.supplier,
-                "siteCode":     supplierAccess.siteCode,
-                "isDefault":    supplierAccess.isDefault
+                "loginId": loginId,
+                "supplier": supplierAccess.supplier,
+                "siteCode": supplierAccess.siteCode,
+                "isDefault": supplierAccess.isDefault
             }).pipe( map(response => response.body)));
         });
 

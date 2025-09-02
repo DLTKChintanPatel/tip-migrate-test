@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PotentialAreasOfImpactDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAreasOfImpactDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,9 +118,9 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit":     queryData.businessUnit,
-            "RStatus":          "A"
+            "revisedBy": queryData.loginId,
+            "businessUnit": queryData.businessUnit,
+            "RStatus": "A"
         };
     }
 
@@ -159,7 +159,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             potentialAreasOfImpact: ""
         };
     }

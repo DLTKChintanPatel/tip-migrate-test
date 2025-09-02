@@ -22,7 +22,7 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
         FormsModule,
         GridComponent],})
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
-    ipTypeListGridContainerUI:string,
+    ipTypeListGridContainerUI: string,
     ipTypeListGridConfig:TipGridConfig<IpType>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

@@ -38,7 +38,7 @@ import { CritRecMeasurementPopUpModule } from "src/sm_client/app/components/comm
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule
-    ],
+    ]
 })
 class SfeIpInspectInspectModule { }
 

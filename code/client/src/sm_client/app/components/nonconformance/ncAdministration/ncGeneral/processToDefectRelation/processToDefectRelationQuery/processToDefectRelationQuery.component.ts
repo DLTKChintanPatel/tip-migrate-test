@@ -41,7 +41,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, angularDataService: AngularDataService, 
-        processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
         super("processToDefectRelationQuery", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             navigationService, processToDefectRelationDomain, tipSharedService);
@@ -64,9 +64,9 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     queryProcessList() {
         let params: ProcessListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "processCode":  lodash.toUpper(this.domain.userData.processCode),
-            "processDesc":  this.domain.userData.processDesc,
-            "queryLbu":     this.domain.userData.usingChildren
+            "processCode": lodash.toUpper(this.domain.userData.processCode),
+            "processDesc": this.domain.userData.processDesc,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.processToDefectRelationQueryService.getProcessList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProcessList: ', data);

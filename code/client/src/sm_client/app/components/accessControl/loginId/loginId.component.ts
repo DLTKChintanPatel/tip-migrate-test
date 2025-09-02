@@ -21,7 +21,7 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
         DxCheckBoxModule,
         FormsModule,
         PersonnelIdFindFormComponent
-    ],    
+    ]    
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 

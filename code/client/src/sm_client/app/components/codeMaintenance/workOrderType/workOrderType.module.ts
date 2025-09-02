@@ -15,7 +15,7 @@ import {WorkOrderType} from './workOrderType.component';
         WorkOrderTypeListModule,
         WorkOrderTypeFormViewModule,
         WorkOrderType
-    ],
+    ]
 })
 
 class WorkOrderTypeModule { }

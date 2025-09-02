@@ -31,7 +31,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         CorrectiveActionFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent],
+        GenericCodeMaintenanceQueryButtonRowComponent]
     
   })
 export class CaEscalationQuery extends BaseComponentController {
@@ -92,11 +92,11 @@ export class CaEscalationQuery extends BaseComponentController {
             this.angularDataService.addMRUEntry('caNumberMRU', this.domain.userData.canumber);
         }
         let params = {
-            "selectedCaType":      this.domain.userData.caType ? this.domain.userData.caType : null,
-            "canumber":            this.domain.userData.canumber ? this.domain.userData.canumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-            "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.userData.selectedStatus,
+            "selectedCaType": this.domain.userData.caType ? this.domain.userData.caType : null,
+            "canumber": this.domain.userData.canumber ? this.domain.userData.canumber : null,
+            "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "businessUnit": this.userData.businessUnit,
+            "selectedNcStatus": this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.caEscalationQueryService.getCaListForEsca(params).subscribe( data => {

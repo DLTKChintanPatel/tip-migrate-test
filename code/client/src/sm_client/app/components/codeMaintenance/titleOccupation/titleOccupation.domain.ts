@@ -15,7 +15,7 @@ export type TitleOccupationDomainEventTypes =
     'CANCEL_CHANGES';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TitleOccupationDomain extends EventQueueService<TitleOccupationDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,

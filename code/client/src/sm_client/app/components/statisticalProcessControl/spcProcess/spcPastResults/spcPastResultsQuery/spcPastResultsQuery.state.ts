@@ -12,7 +12,7 @@ import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
   url: "/spcpastresultsquery",
   component: SpcPastResultsQueryComponent,
   params: {
-      "sessionSn": null,
+      "sessionSn": null
   }   
 };
 */

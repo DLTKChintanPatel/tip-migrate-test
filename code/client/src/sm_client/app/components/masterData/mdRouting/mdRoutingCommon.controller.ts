@@ -30,16 +30,16 @@ export class MdRoutingCommonController extends  BaseComponentController  {
         let routeData = this.domain.selectedRouting;
         if ( routeData ) {
             let params: RoutingDataRequestDTO = {
-                "businessUnit":      routeData.businessUnit,
-                "routeCode":         routeData.routeCode,
-                "alternate":         routeData.alternate,
+                "businessUnit": routeData.businessUnit,
+                "routeCode": routeData.routeCode,
+                "alternate": routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
-                "routeNumber":       routeData.routeNumber,
-                "planNumber":        routeData.planNumber,
-                "planRevision":      routeData.planRevision,
-                "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev,
-                "ignoreRouteRev":    true
+                "routeNumber": routeData.routeNumber,
+                "planNumber": routeData.planNumber,
+                "planRevision": routeData.planRevision,
+                "rStatus": this.domain.active ? "A" : "I",
+                "mrpRouteRev": routeData.mrpRouteRev,
+                "ignoreRouteRev": true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);

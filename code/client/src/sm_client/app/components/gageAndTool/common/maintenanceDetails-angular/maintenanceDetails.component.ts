@@ -21,7 +21,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();
@@ -81,7 +81,7 @@ export class MaintenanceDetailsComponent implements OnInit {
 
     getMaintenanceDetailsList(): void {
         let params: GtIntervalResultRequestDTO = {
-            "toolNum":      this.selectedRecord.toolNum,
+            "toolNum": this.selectedRecord.toolNum,
             "intervalType": this.selectedRecord.intervalType,
             "businessUnit": this.selectedRecord.businessUnit
         };
@@ -101,9 +101,9 @@ export class MaintenanceDetailsComponent implements OnInit {
                 this.showOkWarningMessage("DANGER DANGER WILL ROBINSON");
             }
             let params: SaveGtIntervalResultRequestDTO = {
-                "gtIntervalResult":          this.selectedRecord,
-                "currentInterval":           this.curInterval,
-                "gtPreventMaintenancePk":    this.selectedRecord.gtPreventMaintenancePk,
+                "gtIntervalResult": this.selectedRecord,
+                "currentInterval": this.curInterval,
+                "gtPreventMaintenancePk": this.selectedRecord.gtPreventMaintenancePk,
                 "fromPreventiveMaintenance": this.fromPreventiveMaintenance ? true : false
             };
             this.angularDataService.saveOrUpdateGtIntervalResult(params).subscribe(data =>{
@@ -126,7 +126,7 @@ export class MaintenanceDetailsComponent implements OnInit {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         gridConfig['height'] = 200;
@@ -217,17 +217,17 @@ export class MaintenanceDetailsComponent implements OnInit {
     getMaintenanceDetailsUpperGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'intervalType',
-                "caption":      lang['INTERVAL_TYPE'],
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption": lang['INTERVAL_TYPE'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "dataType":  'number',
-                "caption":   lang['CURRENT_INTERVAL']
+                "dataType": 'number',
+                "caption": lang['CURRENT_INTERVAL']
             }
         ];
 
@@ -239,38 +239,38 @@ export class MaintenanceDetailsComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'intervalType',
-                "caption":   lang['INTERVAL_TYPE']
+                "caption": lang['INTERVAL_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "caption":   lang['CURRENT_INTERVAL']
+                "caption": lang['CURRENT_INTERVAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang['PROCEDURE_CODE']
+                "caption": lang['PROCEDURE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_PM_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_PM_DUE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
-                "caption":   lang['LAST_INTERVAL_COMPLETED']
+                "caption": lang['LAST_INTERVAL_COMPLETED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
-                "caption":   lang['INTERVAL_FREQUENCY']
+                "caption": lang['INTERVAL_FREQUENCY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
-                "caption":   lang['INTERVAL_DUE']
+                "caption": lang['INTERVAL_DUE']
             }
         ];
 
@@ -282,23 +282,23 @@ export class MaintenanceDetailsComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'intervalType',
-                "caption":   lang['INTERVAL_TYPE']
+                "caption": lang['INTERVAL_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "caption":   lang['CURRENT_INTERVAL']
+                "caption": lang['CURRENT_INTERVAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang['DATE_MODIFIED']
+                "dataType": 'date',
+                "caption": lang['DATE_MODIFIED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['WHO_MODIFIED']
+                "caption": lang['WHO_MODIFIED']
             }
         ];
 

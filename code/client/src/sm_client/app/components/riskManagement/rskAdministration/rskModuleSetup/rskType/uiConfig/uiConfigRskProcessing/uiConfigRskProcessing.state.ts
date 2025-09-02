@@ -8,7 +8,7 @@ import { RskProcessingComponent } from "src/sm_client/app/components/riskManagem
 
   name: "app.rsktype.rsktypeuiconfig.rskprocessing",
   url: "/rskprocessing",
-  component: RskProcessingComponent,
+  component: RskProcessingComponent
 };
 */
 

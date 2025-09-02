@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelProgramCodeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -37,20 +37,20 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelProgramCodeGrid1',
+				"id": 'ChTypeRelProgramCodeGrid1',
                 alignment: 'center',
                 dataField: 'programCode',
                 caption: lang['PROGRAM_CODE'],
                 "cellTemplate": "programCodeViewTemplate",
                 "editCellTemplate": "programCodeEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_PROGRAM_CODE']
                     }]
             },
             {
-				"id":	'ChTypeRelProgramCodeGrid2',
+				"id": 'ChTypeRelProgramCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,20 +58,20 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
                 cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProgramCodeGrid3',
+				"id": 'ChTypeRelProgramCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProgramCodeGrid4',
+				"id": 'ChTypeRelProgramCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

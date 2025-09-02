@@ -29,7 +29,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     ncTypeSetupDomain: NcTypeSetupDomain,
@@ -74,7 +74,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -179,10 +179,10 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             let params = {
-                "ncType":        ncTypeReq,
-                "newNcType":     ncTypeReq.ncTypePk ? false : true,
-                "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true : false,
-                "useHistory":    this.useHistory
+                "ncType": ncTypeReq,
+                "newNcType": ncTypeReq.ncTypePk ? false : true,
+                "historyRecord": (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0) ? true !: false;
+                "useHistory": this.useHistory
             };
             this.ncTypeSetupService.saveOrUpdateNcType(params).subscribe(data =>{
                 let warningMessage = "",
@@ -294,7 +294,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     deleteNcType() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
-            "typeCode":     this.domain.ncType.typeCode
+            "typeCode": this.domain.ncType.typeCode
         };
         this.ncTypeSetupService.deleteNcType(params).subscribe(data =>{
             if (data.message) {

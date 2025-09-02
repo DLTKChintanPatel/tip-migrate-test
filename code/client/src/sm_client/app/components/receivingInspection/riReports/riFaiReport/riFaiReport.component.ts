@@ -185,7 +185,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.params.vNumber = row[0].supplierNumber;
         let params : SupplierNameRequestDTO = {
             "businessUnit": row[0].businessUnit,
-            "supplier":     row[0].supplierNumber
+            "supplier": row[0].supplierNumber
         };
         this.getSupplierSiteData(params);
     }
@@ -195,7 +195,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
             if (!params) {
                 params = {
                     "businessUnit": this.userData.businessUnit,
-                    "supplier":     this.params.vNumber
+                    "supplier": this.params.vNumber
                 };
             }
             this.riFaiReportService.getSupplierName(params).subscribe(data => {

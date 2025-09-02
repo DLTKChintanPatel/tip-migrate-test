@@ -190,7 +190,7 @@ export class TraceableElementTransactions extends BaseComponentController {
 
     getNcPwadmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.traceableElementTransactionsService.getNcPwAdmin(params).subscribe(data => {
@@ -242,11 +242,11 @@ export class TraceableElementTransactions extends BaseComponentController {
                 }
                 let params = {
                     "snTransHistRecord": this.domain.currentSelectedRecord,
-                    "businessUnit":      this.domain.currentSelectedRecord.businessUnit,
-                    "isReactivating":    isReactivating ? true : false,
-                    "isUpdating":        !isDeleting && this.domain.currentSelectedRecord.snTransHistPk > 0 ? true : false,
-                    "isCreating":        ( this.domain.currentSelectedRecord.snTransHistPk != 0 && this.domain.currentSelectedRecord.snTransHistPk > 0 ) ? false : true,
-                    "isDeleting":        isDeleting ? true : false,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "isReactivating": isReactivating ? true : false,
+                    "isUpdating": !isDeleting && this.domain.currentSelectedRecord.snTransHistPk > 0 ? true : false,
+                    "isCreating":        ( this.domain.currentSelectedRecord.snTransHistPk != 0 && this.domain.currentSelectedRecord.snTransHistPk > 0 ) ? false !: true;
+                    "isDeleting": isDeleting ? true : false
                 };
                 // if((params.isUpdating) && !this.validateData()){
                 //     return;

@@ -7,8 +7,8 @@ import { environment } from '../../../environments/environment';
 })
 
 export class EncryptDecryptService {
-    _keySize : number,
-    _ivSize : number,
+    _keySize !: number;
+    _ivSize !: number;
     _iterationCount : number;
     constructor() {
         this._keySize = 256;

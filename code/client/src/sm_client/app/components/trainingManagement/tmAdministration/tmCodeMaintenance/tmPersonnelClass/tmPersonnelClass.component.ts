@@ -22,7 +22,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService,
@@ -93,10 +93,10 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":                false,
+            "isNew": false,
             "personnelClassRecord": record,
-            "businessUnit":         this.userData.businessUnit,
-            "reactivating":         isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.personnelClassRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params ).subscribe( data => {

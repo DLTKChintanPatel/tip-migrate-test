@@ -8,7 +8,7 @@ import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenan
 
   name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritlist",
   url: "/workinstructionspeccritlist",
-  component: SpecificCriteriaList,
+  component: SpecificCriteriaList
 };*/
 
 // Angular Router equivalent configured in routing modules

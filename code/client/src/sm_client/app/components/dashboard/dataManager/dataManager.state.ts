@@ -8,7 +8,7 @@ import { DataManagerComponent } from "./dataManager.component";
 
   name: "app.dashboarddataManager",
   url: "/dataManager",
-  component: DataManagerComponent,
+  component: DataManagerComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

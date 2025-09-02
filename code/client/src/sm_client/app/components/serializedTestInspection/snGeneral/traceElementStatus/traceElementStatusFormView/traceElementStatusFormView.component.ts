@@ -269,7 +269,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     openAuditTrail() {
         if (this.domain.currentSelectedRecord) {
             let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
-                "snsn":         this.domain.currentSelectedRecord.snsn,
+                "snsn": this.domain.currentSelectedRecord.snsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.traceElementStatusFormViewService.getTraceElementStatusHistory(params).subscribe(data =>{
@@ -305,9 +305,9 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 			pageSize: 10
 		};
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding':   false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -322,7 +322,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -331,8 +331,8 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

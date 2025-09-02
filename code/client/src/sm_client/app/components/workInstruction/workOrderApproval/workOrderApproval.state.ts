@@ -9,7 +9,7 @@ import { WorkOrderApprovalComponent } from "./workOrderApproval.component";
 
   name: "app.workinstruction.workorderapproval",
   url: "/workorderapproval",
-  component: WorkOrderApprovalComponent,
+  component: WorkOrderApprovalComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

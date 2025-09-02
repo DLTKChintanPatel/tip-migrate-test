@@ -105,8 +105,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -234,9 +234,9 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
             let entry = {
-                "locateCode":      this.domain.currentSelectedRecord.locateCode,
+                "locateCode": this.domain.currentSelectedRecord.locateCode,
                 "binLocationCode": '',
-                "businessUnit":    this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
             this.locationCodeBinLocationListData.push(entry);
             this.selectedRelation = entry;
@@ -249,10 +249,10 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     saveData () {
         if ( this.domain.recordEdited ) {
             let params: LocCodeBinRelSaveRequestDTO =  {
-                "isDeleting":     false,
-                "locationCode":   this.domain.currentSelectedRecord,
+                "isDeleting": false,
+                "locationCode": this.domain.currentSelectedRecord,
                 "locToBinLocRel": [this.selectedRelation],
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             if (this.checkDuplicateRecord()<= 1) {
                 this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
@@ -277,7 +277,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     checkDuplicateRecord(): number {
         let repeatCount = 0;
-        for (let i = 0, i < this.locationCodeBinLocationListData.length; i++) {
+        for (let i = 0; i < this.locationCodeBinLocationListData.length; i++) {
             if (lodash.toUpper(this.locationCodeBinLocationListData[i].binLocationCode.trim()) == lodash.toUpper(this.selectedRelation.binLocationCode.trim())) {
                 repeatCount++;
             }
@@ -299,10 +299,10 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
             let locList = [];
             locList.push(this.selectedRelation);
             let params: LocCodeBinRelSaveRequestDTO = {
-                "isDeleting":     true,
-                "locationCode":   this.domain.currentSelectedRecord,
+                "isDeleting": true,
+                "locationCode": this.domain.currentSelectedRecord,
                 "locToBinLocRel": locList,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
                 if (data.message) {
@@ -350,7 +350,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -359,8 +359,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

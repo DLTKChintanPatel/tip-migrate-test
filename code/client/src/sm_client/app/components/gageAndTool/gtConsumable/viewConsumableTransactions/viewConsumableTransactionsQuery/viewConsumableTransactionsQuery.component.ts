@@ -35,7 +35,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     WorkOrderFindFormComponent,
     ConsumableInventoryFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
-  ],
+  ]
     
   })
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -93,7 +93,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
         }
         let params : GtInventoryTransListRequestDTO= {
             ...this.domain.userData,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{
             if (data?.message) {

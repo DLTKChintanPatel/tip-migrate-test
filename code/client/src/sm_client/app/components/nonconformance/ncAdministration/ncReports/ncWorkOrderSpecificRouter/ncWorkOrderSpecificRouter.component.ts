@@ -25,14 +25,14 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         CommonModule,
         FormsModule,
         WorkOrderFindFormComponent
-    ],    
+    ]    
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService,
     angularDataService: AngularDataService,
     vari: any[],
     findFormLoaded : {
-        workOrder?: boolean,
+        workOrder?!: boolean;
     } = {};
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;

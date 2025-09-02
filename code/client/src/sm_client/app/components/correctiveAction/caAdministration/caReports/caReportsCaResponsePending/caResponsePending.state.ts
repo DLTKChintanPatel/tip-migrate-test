@@ -8,7 +8,7 @@ import { CaResponsePending } from "./caResponsePending.component";
 
   name: "app.careports.caresponsepending",
   url: "/caresponsepending",
-  component: CaResponsePending,
+  component: CaResponsePending
 };*/
 
 // Angular Router equivalent configured in routing modules

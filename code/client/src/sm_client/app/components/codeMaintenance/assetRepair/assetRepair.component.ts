@@ -76,29 +76,29 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: AssetRepairRequestDTO = {
-            "isNew":            false,
-            "businessUnit":     this.userData.businessUnit,
-            "toolNum":          this.domain.currentSelectedRecord.toolNum,
-            "repairStartDate":  dateToFrmtDate(this.domain.currentSelectedRecord.repairStartDate),
-            "repairHrs":        this.domain.currentSelectedRecord.repairHrs,
-            "repairEndDate":    dateToFrmtDate(this.domain.currentSelectedRecord.repairEndDate),
-            "repairCost":       this.domain.currentSelectedRecord.repairCost,
-            "repairCode":       this.domain.currentSelectedRecord.repairCode,
-            "loginid":          this.domain.currentSelectedRecord.loginid,
-            "repairMtsn":       this.domain.currentSelectedRecord.repairMtsn,
-            "ncsn":             this.domain.currentSelectedRecord.ncsn,
-            "repairedBy":       this.domain.currentSelectedRecord.repairedBy,
-            "repairSn":         this.domain.currentSelectedRecord.repairSn,
-            "workOrder":        this.domain.currentSelectedRecord.workOrder,
-            "attachmentGrp":    this.domain.currentSelectedRecord.attachmentGrp,
-            "gtype":            this.domain.currentSelectedRecord.gtype,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "repairStartDate": dateToFrmtDate(this.domain.currentSelectedRecord.repairStartDate),
+            "repairHrs": this.domain.currentSelectedRecord.repairHrs,
+            "repairEndDate": dateToFrmtDate(this.domain.currentSelectedRecord.repairEndDate),
+            "repairCost": this.domain.currentSelectedRecord.repairCost,
+            "repairCode": this.domain.currentSelectedRecord.repairCode,
+            "loginid": this.domain.currentSelectedRecord.loginid,
+            "repairMtsn": this.domain.currentSelectedRecord.repairMtsn,
+            "ncsn": this.domain.currentSelectedRecord.ncsn,
+            "repairedBy": this.domain.currentSelectedRecord.repairedBy,
+            "repairSn": this.domain.currentSelectedRecord.repairSn,
+            "workOrder": this.domain.currentSelectedRecord.workOrder,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "gtype": this.domain.currentSelectedRecord.gtype,
             "replaceByToolNum": this.domain.currentSelectedRecord.replaceByToolNum,
-            "purchaseOrder":    this.domain.currentSelectedRecord.purchaseOrder,
-            "ncRequired":       this.domain.currentSelectedRecord.ncRequired,
-            "replaceAction":    this.domain.currentSelectedRecord.replaceAction,
-            "RStatus":          isReactivating ? "A" : "I",
-            "warningAccepted":  [],
-            "isDeletingOrReactivating" : true
+            "purchaseOrder": this.domain.currentSelectedRecord.purchaseOrder,
+            "ncRequired": this.domain.currentSelectedRecord.ncRequired,
+            "replaceAction": this.domain.currentSelectedRecord.replaceAction,
+            "RStatus": isReactivating ? "A" : "I",
+            "warningAccepted": [],
+            "isDeletingOrReactivating" !: true;
         };
 
         this.assetRepairService.saveUpdateAssetRepair(params).subscribe( data => {
@@ -116,10 +116,10 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
     getGtType() {
         let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         this.assetRepairService.getGtType(params).subscribe(result => {
-            this.domain.gtSetup = result.gtType,
+            this.domain.gtSetup = result.gtType
         });
     }
 }

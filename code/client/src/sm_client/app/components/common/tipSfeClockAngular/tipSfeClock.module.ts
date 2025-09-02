@@ -21,7 +21,7 @@ import { TipSfeIncompleteOperationModule } from '../tipSfeIncompleteOperation/ti
     ],
     exports: [
         TipSfeClockComponent
-    ],
+    ]
 })
 class TipSfeClockModule { }
 

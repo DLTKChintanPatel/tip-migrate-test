@@ -8,7 +8,7 @@ import { AmTypeCATypeRelationComponent } from './amTypeCATypeRelation.component'
 
   name: "app.amtype.amtyperelations.amtypecatyperelation",
   url: "/amtypecatyperelation",
-  component: AmTypeCATypeRelationComponent,
+  component: AmTypeCATypeRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

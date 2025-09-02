@@ -30,7 +30,7 @@ export class ProductGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProductGroupFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -57,10 +57,10 @@ export class ProductGroupFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'productGroupFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickProductGroupOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,17 +70,17 @@ export class ProductGroupFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'productGroup',
-                caption:   this.lang.PRODUCT_GROUP
+                caption: this.lang.PRODUCT_GROUP
             },
             {
                 alignment: 'center',
                 dataField: 'productGroupDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
 
         ];
@@ -92,7 +92,7 @@ export class ProductGroupFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormProductGroupRequestDTO = {
-            description:  this.findFormData.description,
+            description: this.findFormData.description,
             productGroup: this.findFormData.productGroup,
             businessUnit: this.userData.businessUnit
         };

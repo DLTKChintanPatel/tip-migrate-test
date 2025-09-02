@@ -34,6 +34,6 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
     ],
     exports: [
         TipQaUiComponent
-    ],
+    ]
 })
 export class TipQaUiModule { }

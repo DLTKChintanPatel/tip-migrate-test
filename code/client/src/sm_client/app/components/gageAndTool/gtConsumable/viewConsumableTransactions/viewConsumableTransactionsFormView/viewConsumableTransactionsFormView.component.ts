@@ -24,7 +24,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     DxHtmlEditorModule
-  ],
+  ]
     
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -90,9 +90,9 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType:   "GT",
-                rStatus:      "A",
-                mtsn:         this.record.commentsMtsn,
+                moduleType: "GT",
+                rStatus: "A",
+                mtsn: this.record.commentsMtsn,
                 businessUnit: this.record.businessUnit
             };
             if(!this.isNullOrEmpty(params.mtsn)) {
@@ -121,7 +121,7 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -130,8 +130,8 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

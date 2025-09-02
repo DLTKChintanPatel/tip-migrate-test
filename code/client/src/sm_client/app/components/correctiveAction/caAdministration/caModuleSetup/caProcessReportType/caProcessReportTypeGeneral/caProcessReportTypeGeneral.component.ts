@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService,

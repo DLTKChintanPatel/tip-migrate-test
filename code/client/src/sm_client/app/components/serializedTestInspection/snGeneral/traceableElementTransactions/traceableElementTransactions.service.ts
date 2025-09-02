@@ -6,7 +6,7 @@ import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAd
 import { SnTransHistUpdateDelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransHistUpdateDelRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TraceableElementTransactionsService {

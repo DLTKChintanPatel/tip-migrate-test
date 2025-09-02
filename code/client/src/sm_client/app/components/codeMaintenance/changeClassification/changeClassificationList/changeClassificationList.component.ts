@@ -31,7 +31,7 @@ export class ChangeClassificationList extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
-        changeClassificationDomain: ChangeClassificationDomain, 
+        changeClassificationDomain: ChangeClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeClassificationList", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 

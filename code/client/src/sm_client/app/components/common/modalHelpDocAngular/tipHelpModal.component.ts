@@ -20,8 +20,8 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     angularDataService: AngularDataService,
     tipHelpModalService: TipHelpModalService,
     fileHelpPage: any,
-    fileData: any; // used in the modal template and service
-    modalName: string; // used in the modal template and service
+    fileData: any; // used in the modal template and service;
+    modalName: string; // used in the modal template and service;
     
 	constructor(angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
 		this.angularDataService = angularDataService;

@@ -60,7 +60,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         WorkCenterFindFormComponent,
         WorkOrderFindFormComponent
-    ],    
+    ]    
   })
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsHistoryService: NcReportsHistoryService,
@@ -213,7 +213,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;
@@ -232,7 +232,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     chooseDownloadReportType() {
         let status: string[] = [];
         let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
-        for (let i = 0, i < ncStatusLength; i++) {
+        for (let i = 0; i < ncStatusLength; i++) {
             status.push(this.record.ncStatus[i]);
         }
         
@@ -273,34 +273,34 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         }
 
         let params = {
-            "ncTypes":              this.record.ncType,
-            "dateCreatedFrom":      this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "dateCreatedTo":        this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            "ncPn":                 this.record.ncPn != undefined ? this.record.ncPn : "",
-            "ncCommodity":          this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            "ncLocation":           this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            "ncWhoResp":            this.record.whoModified != undefined ? this.record.whoModified : "",
-            "ncDeptResp":           this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            "ncRecNum":             this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
-            "ncPo":                 this.record.ncPo != undefined ? this.record.ncPo : "",
-            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn : "",
-            "ncSupplier":           this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            "ncFactoryCode":        this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "ncContract":           this.record.ncContract != undefined ? this.record.ncContract : "",
-            "ncProject":            this.record.ncProject != undefined ? this.record.ncProject : "",
-            "ncPriority":           this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            "ncProgramcode":        this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            "workOrder":            this.record.workOrder != undefined ? this.record.workOrder : "",
-            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "ncStatus":             status,
-            "groupBy":              this.record.groupBy,
+            "ncTypes": this.record.ncType,
+            "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber !: "";
+            "ncPn":                 this.record.ncPn != undefined ? this.record.ncPn !: "";
+            "ncCommodity":          this.record.ncCommodity != undefined ? this.record.ncCommodity !: "";
+            "ncLocation":           this.record.ncLocation != undefined ? this.record.ncLocation !: "";
+            "ncWhoResp":            this.record.whoModified != undefined ? this.record.whoModified !: "";
+            "ncDeptResp":           this.record.ncDeptResp != undefined ? this.record.ncDeptResp !: "";
+            "ncRecNum":             this.record.ncRecNum != undefined ? this.record.ncRecNum !: "";
+            "ncPo":                 this.record.ncPo != undefined ? this.record.ncPo !: "";
+            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn !: "";
+            "ncSupplier":           this.record.ncSupplier != undefined ? this.record.ncSupplier !: "";
+            "ncFactoryCode":        this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode !: "";
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "ncContract":           this.record.ncContract != undefined ? this.record.ncContract !: "";
+            "ncProject":            this.record.ncProject != undefined ? this.record.ncProject !: "";
+            "ncPriority":           this.record.ncPriority != undefined ? this.record.ncPriority !: "";
+            "ncProgramcode":        this.record.ncProgramcode != undefined ? this.record.ncProgramcode !: "";
+            "workOrder":            this.record.workOrder != undefined ? this.record.workOrder !: "";
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "ncStatus": status,
+            "groupBy": this.record.groupBy,
             "includeInactiveTypes": this.record.includeInactive,
-            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true,
-            "showSqlQuery":         this.record.showSqlQuery,
-            "businessUnit":         this.userData.businessUnit,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
+            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false !: true;
+            "showSqlQuery": this.record.showSqlQuery,
+            "businessUnit": this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

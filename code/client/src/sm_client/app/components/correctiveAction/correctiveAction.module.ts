@@ -62,7 +62,7 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
     // MIGRATION: Import the routing module
     CorrectiveActionRoutingModule,
     CorrectiveActionComponent
-],
+]
 })
 
 export class CorrectiveActionModule {};

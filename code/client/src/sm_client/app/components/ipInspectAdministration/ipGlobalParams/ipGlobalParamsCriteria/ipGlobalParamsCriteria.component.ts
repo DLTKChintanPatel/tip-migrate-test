@@ -17,7 +17,7 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
         CommonModule,
         ReassigneeFindFormComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 

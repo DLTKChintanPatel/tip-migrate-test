@@ -27,7 +27,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         CommonModule,
         GridComponent,        FormsModule,
         CauseCodeFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCauseCdRelDTO, CaTypeDomain, CaTypeRelCauseCodeService> {

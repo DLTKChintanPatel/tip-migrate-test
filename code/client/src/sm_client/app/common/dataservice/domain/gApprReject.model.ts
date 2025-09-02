@@ -11,5 +11,5 @@ export class GApprReject implements BaseInterface{
     rStatus?: string;
     businessUnit?: string;
     revisedBy?: string;
-    dateRevised? : Date
+    dateRevised? !: Date;
 }

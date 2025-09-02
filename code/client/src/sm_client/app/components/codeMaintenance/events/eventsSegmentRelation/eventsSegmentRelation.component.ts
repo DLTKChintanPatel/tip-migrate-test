@@ -121,8 +121,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     loadEventSegmentRelData(): void {
         let params : GetEventSegmentRelListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "eventType":    this.eventRecord.eventType,
-            "rStatus":      'A'
+            "eventType": this.eventRecord.eventType,
+            "rStatus": 'A'
         };
         this.eventsSegmentRelationService.getEventSegmentRelList(params).subscribe(data => {
             if (data.message) {
@@ -184,7 +184,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": false
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -261,8 +261,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
             if (success) {
                 this.eventRecord = this.domain.currentSelectedRecord;
                 let params = {
-                    "eventType":           this.eventRecord.eventType,
-                    "businessUnit":        this.eventRecord.businessUnit,
+                    "eventType": this.eventRecord.eventType,
+                    "businessUnit": this.eventRecord.businessUnit,
                     "eventSegmentRelList": this.eventSegmentRelList
                 };
                 this.eventsSegmentRelationService.saveUpdateEventSegmentRel(params).subscribe(data => {
@@ -286,7 +286,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
             let row = dataGrid.getVisibleRows()[rowIndex];
             if (row) {
                 let params : GetEventSegmentRelPartsRequestDTO = {
-                    "elementId":    row.data.elementId,
+                    "elementId": row.data.elementId,
                     "businessUnit": row.data.origBusinessUnit
                 };
                 this.eventsSegmentRelationService.getEventSegmentRelParts(params).subscribe(data => {
@@ -304,61 +304,61 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     getEventSegmentRelListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
-                "alignment":    'center',
-                "dataField":    'label',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'label',
+                "dataType": 'string',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-                "alignment":     'center',
-                "dataField":     'elementType',
-                "dataType":      'string',
-                "allowEditing":  false,
-                "caption":       lang['SEGMENT_TYPE'],
+                "alignment": 'center',
+                "dataField": 'elementType',
+                "dataType": 'string',
+                "allowEditing": false,
+                "caption": lang['SEGMENT_TYPE'],
                 "customizeText": (e) => this.lookUpElementType(lang, e.value);
             },
             {
-                "alignment":          'center',
-                "dataField":          'segmentStyleHours',
-                "dataType":           'boolean',
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'segmentStyleHours',
+                "dataType": 'boolean',
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     return (data.segmentStyleHours == 'T' || data.segmentStyleHours == true);
                 },
                 "caption": lang['INCREMENT_HOURS']
             },
             {
-                "alignment":          'center',
-                "dataField":          'segmentStyleUse',
-                "dataType":           'boolean',
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'segmentStyleUse',
+                "dataType": 'boolean',
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     return (data.segmentStyleUse == 'T' || data.segmentStyleUse == true);
                 },
                 "caption": lang['INCREMENT_USE']
             },
             {
-                "alignment":     'center',
-                "dataField":     'segmentStyleFormData',
-                "dataType":      'string',
-                "allowEditing":  false,
-                "caption":       lang['FORM_DATA'],
+                "alignment": 'center',
+                "dataField": 'segmentStyleFormData',
+                "dataType": 'string',
+                "allowEditing": false,
+                "caption": lang['FORM_DATA'],
                 "customizeText": (e) => this.lookUpFormData(lang, e.value);
             },
             {
-                "alignment":    'center',
-                "dataField":    'snEventSegmentRelPk',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'snEventSegmentRelPk',
+                "dataType": 'string',
                 "allowEditing": false,
-                "caption":      lang['RELATED_PN'],
+                "caption": lang['RELATED_PN'],
                 "cellTemplate": 'relatedPNViewTemplate'
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToEvent',
-                "dataType":           'boolean',
-                "allowEditing":       true,
+                "alignment": 'center',
+                "dataField": 'appliesToEvent',
+                "dataType": 'boolean',
+                "allowEditing": true,
                 "calculateCellValue": (data) => {
                     return (data.appliesToEvent == 'T' || data.appliesToEvent == true) ? true : false;
                 },
@@ -369,25 +369,25 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "caption": lang['APPLIES_TO_EVENT']
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType": 'string',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
                 "allowEditing": false,
-                "caption":      lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "dataType":     'string',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "dataType": 'string',
                 "allowEditing": false,
-                "caption":      lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
     ];
         return columns;
@@ -398,14 +398,14 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "dataType":  'string',
-                "caption":   lang['PART_NUMBER']
+                "dataType": 'string',
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "dataType":  'string',
-                "caption":   lang['DESCRIPTION']
+                "dataType": 'string',
+                "caption": lang['DESCRIPTION']
             }
     ];
         return columns;
@@ -414,7 +414,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -423,8 +423,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -83,7 +83,7 @@ export class SessionVariables extends DocumentManagementController implements On
     validateType() {
         let params : DmTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmType":       this.sessionVar.dmType,
+            "dmType": this.sessionVar.dmType
         };
         this.sessionVariablesService.getDmType(params).subscribe(data => {
             if (data.message) {
@@ -120,11 +120,11 @@ export class SessionVariables extends DocumentManagementController implements On
 
     defaultVars() {
         this.sessionVar = {
-            "enable":    'F',
-            "dmType":    null,
+            "enable": 'F',
+            "dmType": null,
             "enableRev": 'F',
             "initalRev": null,
-            "time":      null
+            "time": null
         };
     }
 

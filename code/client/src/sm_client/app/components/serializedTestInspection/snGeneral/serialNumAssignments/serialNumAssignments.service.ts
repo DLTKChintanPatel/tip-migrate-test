@@ -6,7 +6,7 @@ import { ModifyKeyDataSnAssignmentsRequestDTO } from 'src/sm_client/app/common/d
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SerialNumAssignmentsService {
 

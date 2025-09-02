@@ -87,7 +87,7 @@ export class LocalizationService {
         };
         return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);)
             .pipe(map(response => response.body))).then(resultLang => {
-            return resultLang[0],
+            return resultLang[0]
         });
     }
 
@@ -153,7 +153,7 @@ export class LocalizationService {
         let changes = this.getAllChanges();
         let params = {
             "language": this.selectedLanguage,
-            "changes":  changes
+            "changes": changes
         };
         return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params);)
             .pipe(map(response => response.body))).then(data => {

@@ -13,7 +13,7 @@ import { FailureModeEffectsModuleComponent  } from './failureModeEffectsModule.c
     ],
     exports: [
         FailureModeEffectsModuleComponent
-    ],
+    ]
 })
 class FailureModeEffectsModuleModule { }
 export {FailureModeEffectsModuleModule }

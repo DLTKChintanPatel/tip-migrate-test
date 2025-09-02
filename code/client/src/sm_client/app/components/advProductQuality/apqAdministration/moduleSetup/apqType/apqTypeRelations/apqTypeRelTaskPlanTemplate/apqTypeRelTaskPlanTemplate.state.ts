@@ -8,7 +8,7 @@ import { ApqTypeRelTaskPlanTemplate } from './apqTypeRelTaskPlanTemplate.compone
 
   name: "app.apqtype.apqtyperelations.apqtypereltaskplantemplate",
   url: "/apqtypereltaskplantemplate",
-  component: ApqTypeRelTaskPlanTemplate,
+  component: ApqTypeRelTaskPlanTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

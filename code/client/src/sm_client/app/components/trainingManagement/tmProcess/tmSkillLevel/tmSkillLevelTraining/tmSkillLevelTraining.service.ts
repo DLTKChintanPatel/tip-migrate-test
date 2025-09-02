@@ -6,7 +6,7 @@ import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservi
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class TmSkillLevelTrainingService {
@@ -25,8 +25,8 @@ export class TmSkillLevelTrainingService {
             {
                 "alignment": 'center',
                 "dataField": 'appProcedure',
-                "dataType":  'string',
-                "caption":   lang["APPLICABLE_PROCEDURES"]
+                "dataType": 'string',
+                "caption": lang["APPLICABLE_PROCEDURES"]
             }
         ];
         return columns;
@@ -37,30 +37,30 @@ export class TmSkillLevelTrainingService {
             {
                 "alignment": 'center',
                 "dataField": 'prereqSkill',
-                "dataType":  'string',
-                "caption":   lang["SKILL_LEVEL"],
+                "dataType": 'string',
+                "caption": lang["SKILL_LEVEL"],
                 "cellTemplate": 'prereqSkillViewTemplate',
                 "editCellTemplate": 'prereqSkillEditTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'skillLevelDesc',
-                "dataType":     'string',
-                "caption":      lang["SKILL_LEVEL_DESC"],
+                "alignment": 'center',
+                "dataField": 'skillLevelDesc',
+                "dataType": 'string',
+                "caption": lang["SKILL_LEVEL_DESC"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "dataType":     'string',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "dataType": 'string',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "dataType":     'string',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false
             }];
         return columns;
@@ -71,22 +71,22 @@ export class TmSkillLevelTrainingService {
             {
                 "alignment": 'center',
                 "dataField": 'courseId',
-                "dataType":  'string',
-                "caption":   lang["COURSE_ID"],
+                "dataType": 'string',
+                "caption": lang["COURSE_ID"],
                 "cellTemplate": 'courseIdViewTemplate',
                 "editCellTemplate": 'courseIdEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'courseDesc',
-                "dataType":  'string',
-                "caption":   lang["DESCRIPTION"]
+                "dataType": 'string',
+                "caption": lang["DESCRIPTION"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "dataType":     'string',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false
             }];
         return columns;

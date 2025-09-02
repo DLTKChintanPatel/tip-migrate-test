@@ -25,7 +25,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmPartStatusService {
     constructor(public angularDataService: AngularDataService) {}
@@ -62,100 +62,100 @@ export class SmPartStatusService {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SITE_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SITE_CODE']
             },
             {
-                "alignment":    'center',
+                "alignment": 'center',
                 "allowEditing": false,
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER']
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDesc',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":      lang['DESCRIPTION']
+                "cssClass": 'readonly',
+                "caption": lang['DESCRIPTION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'commRefNum',
+                "alignment": 'center',
+                "dataField": 'commRefNum',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":      lang['COMMODITY_CODE']
+                "cssClass": 'readonly',
+                "caption": lang['COMMODITY_CODE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierStatus',
-                "caption":      lang['PART_SUPPLIER_STATUS'],
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption": lang['PART_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options: ColumnCellTemplateData<PartStatusResponseDTO, PartStatusResponseDTO>) => {
                     $(container)[0].innerText = this.getSupplierStatusCellValue(options.data);
                 },
                 "lookup": {
-                    "dataSource":  self.supplierStatusList,
-                    "valueExpr":   'supplierStatus',
+                    "dataSource": self.supplierStatusList,
+                    "valueExpr": 'supplierStatus',
                     "displayExpr": 'supplierStatus'
                 },
                 "calculateCellValue": (data: PartStatusResponseDTO) => this.getSupplierStatusCellValue(data);
             },
             {
-                "alignment":    'center',
-                "dataField":    'effectiveFrom',
-                "dataType":     'date',
-                "allowEditing": self.srSetup.partStatusEffectiveFrom  == "F" ? true : false,
-                "caption":      lang['PART_STATUS_EFFECTIVE_FROM']
+                "alignment": 'center',
+                "dataField": 'effectiveFrom',
+                "dataType": 'date',
+                "allowEditing": self.srSetup.partStatusEffectiveFrom  == "F" ? true !: false;
+                "caption": lang['PART_STATUS_EFFECTIVE_FROM']
             },
             {
-                "alignment":    'center',
-                "dataField":    'effectiveTo',
-                "dataType":     'date',
-                "allowEditing": self.srSetup.partStatusEffectiveTo == "F" ? true : false,
-                "caption":      lang['PART_STATUS_EFFECTIVE_TO']
+                "alignment": 'center',
+                "dataField": 'effectiveTo',
+                "dataType": 'date',
+                "allowEditing": self.srSetup.partStatusEffectiveTo == "F" ? true !: false;
+                "caption": lang['PART_STATUS_EFFECTIVE_TO']
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 "cellTemplate": 'whoModifiedViewTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":       lang['DATE_REVISED']
+                "cssClass": 'readonly',
+                "caption": lang['DATE_REVISED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang['HOST_ORGANIZATION'],
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang['HOST_ORGANIZATION'],
                 "cellTemplate": (container, options) => {
                     $(container)[0].innerText = options.data.hostOrganization ? options.data.hostOrganization : "";
                 },
                 "lookup": {
-                    "dataSource":  self.hostOrganizationList,
-                    "valueExpr":   'name',
+                    "dataSource": self.hostOrganizationList,
+                    "valueExpr": 'name',
                     "displayExpr": 'name'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":      lang['BU']
+                "cssClass": 'readonly',
+                "caption": lang['BU']
             },
             {
-                "alignment":          'center',
-                "dataField":          'usesSubTierSuppliers',
-                "dataType":           'boolean',
-                "caption":            lang['USES_SUB_TIER_SUPPLIERS'],
+                "alignment": 'center',
+                "dataField": 'usesSubTierSuppliers',
+                "dataType": 'boolean',
+                "caption": lang['USES_SUB_TIER_SUPPLIERS'],
                 "calculateCellValue": (data) => {
                     let cellvalue = data.usesSubTierSuppliers == 'T' ? true : false;
                     return cellvalue;
@@ -163,7 +163,7 @@ export class SmPartStatusService {
                 "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             }
 
         ];
@@ -187,76 +187,76 @@ export class SmPartStatusService {
     getDmDocumentModalListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment"     : 'center',
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "dataField"     : 'dmsn',
-                "dataType"      : 'number',
-                "caption"       : lang['DM_NUMBER']
+                "alignment"     !: 'center';
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "dataField"     !: 'dmsn';
+                "dataType"      !: 'number';
+                "caption"       !: lang['DM_NUMBER'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'docTitle',
-                "dataType"      : 'string',
-                "caption"       : lang['TITLE']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'docTitle';
+                "dataType"      !: 'string';
+                "caption"       !: lang['TITLE'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'documentIdentifier',
-                "dataType"      : 'string',
-                "caption"       : lang['IDENTIFIER']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'documentIdentifier';
+                "dataType"      !: 'string';
+                "caption"       !: lang['IDENTIFIER'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'docRev',
-                "dataType"      : 'string',
-                "caption"       : lang['DM_REVISION']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'docRev';
+                "dataType"      !: 'string';
+                "caption"       !: lang['DM_REVISION'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'dmStatus',
-                "dataType"      : 'string',
-                "caption"       : lang['DM_STATUS']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'dmStatus';
+                "dataType"      !: 'string';
+                "caption"       !: lang['DM_STATUS'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'dmTypeCode',
-                "dataType"      : 'string',
-                "caption"       : lang['DM_TYPE']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'dmTypeCode';
+                "dataType"      !: 'string';
+                "caption"       !: lang['DM_TYPE'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'dmCategory',
-                "dataType"      : 'string',
-                "caption"       : lang['DM_CATEGORY']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'dmCategory';
+                "dataType"      !: 'string';
+                "caption"       !: lang['DM_CATEGORY'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'dmReferenceDoc',
-                "dataType"      : 'string',
-                "caption"       : lang['REFERENCE_DOCUMENT']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'dmReferenceDoc';
+                "dataType"      !: 'string';
+                "caption"       !: lang['REFERENCE_DOCUMENT'];
             },
             {
-                "allowEditing"  : false,
-                "cssClass"      : 'readonly',
-                "alignment"     : 'center',
-                "dataField"     : 'owner',
-                "dataType"      : 'string',
-                "caption"       : lang['OWNER']
+                "allowEditing"  !: false;
+                "cssClass"      !: 'readonly';
+                "alignment"     !: 'center';
+                "dataField"     !: 'owner';
+                "dataType"      !: 'string';
+                "caption"       !: lang['OWNER'];
             }];
 
         return columns;

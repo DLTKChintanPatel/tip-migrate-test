@@ -62,9 +62,9 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
 
     loadCaProcessReportTypeMemoText(memoType, mtsn) {
         let caProcessReportTypeIntroRequestDto = {
-            "moduleType":   "CA",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "CA",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (caProcessReportTypeIntroRequestDto.mtsn != null && caProcessReportTypeIntroRequestDto.mtsn != 0) {
@@ -84,23 +84,23 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introText":
+            case "introText":;
                 this.domain.record.introTextUpdated = false;
                 this.domain.record.introText = memoText;
                 break;
-            case "headerText":
+            case "headerText":;
                 this.domain.record.pageHeaderTextUpdated = false;
                 this.domain.record.pageHeaderText = memoText;
                 break;
-            case "closeText":
+            case "closeText":;
                 this.domain.record.closeTextUpdated = false;
                 this.domain.record.closeText = memoText;
                 break;
-            case "footerText":
+            case "footerText":;
                 this.domain.record.pageFooterTextUpdated = false;
                 this.domain.record.pageFooterText = memoText;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -112,7 +112,7 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
@@ -121,8 +121,8 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

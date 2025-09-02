@@ -44,7 +44,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
@@ -289,34 +289,34 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
             return;
         }
         let params: CaParetoRequestDTO = {
-            "caType":              this.record.caType,
-            "caNumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":         this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caDeptResp":          this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
-            "caRecNum":            this.record.caRecNum != undefined ? this.record.caRecNum : "",
-            "caPo":                this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "minPareto":           this.record.minPareto,
-            "caContract":          this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":           this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":            this.record.caStatus,
-            "paretoOption":        this.record.paretoOption,
-            "groupBy":             this.record.groupBy,
-            "showBlank":           this.record.showBlank,
-            "businessUnit":        this.userData.businessUnit,
-            "exportType":           this.domain.reportType,
+            "caType": this.record.caType,
+            "caNumber":            this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "caPn":                this.record.caPn != undefined ? this.record.caPn !: "";
+            "caCommodity":         this.record.caCommodity != undefined ? this.record.caCommodity !: "";
+            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "caDeptResp":          this.record.caDeptResp != undefined ? this.record.caDeptResp !: "";
+            "caRecNum":            this.record.caRecNum != undefined ? this.record.caRecNum !: "";
+            "caPo":                this.record.caPo != undefined ? this.record.caPo !: "";
+            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "minPareto": this.record.minPareto,
+            "caContract":          this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":           this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "caStatus": this.record.caStatus,
+            "paretoOption": this.record.paretoOption,
+            "groupBy": this.record.groupBy,
+            "showBlank": this.record.showBlank,
+            "businessUnit": this.userData.businessUnit,
+            "exportType": this.domain.reportType,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
-            "dateCreatedFrom":      dateToFrmtDate(this.record.dateCreatedFrom),
-            "dateCreatedTo":        dateToFrmtDate(this.record.dateCreatedTo),
-            "caLn":                 this.record.caLn
+            "dateCreatedFrom": dateToFrmtDate(this.record.dateCreatedFrom),
+            "dateCreatedTo": dateToFrmtDate(this.record.dateCreatedTo),
+            "caLn": this.record.caLn
         };
         return params;
     }

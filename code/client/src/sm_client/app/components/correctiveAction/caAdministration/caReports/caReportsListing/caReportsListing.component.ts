@@ -41,7 +41,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class CaReportsListing extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
@@ -282,31 +282,31 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
             return;
         }
         let params: CaListingReportRequestDTO = {
-            "caTypes":              this.record.caType,
-            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caSupPn":              this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber : "",
-            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":           this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":            this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatuses":           this.record.caStatus,
+            "caTypes": this.record.caType,
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber !: "";
+            "caPn":                 this.record.caPn != undefined ? this.record.caPn !: "";
+            "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity !: "";
+            "caLocation":           this.record.caLocation != undefined ? this.record.caLocation !: "";
+            "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp !: "";
+            "caPo":                 this.record.caPo != undefined ? this.record.caPo !: "";
+            "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier !: "";
+            "caSupPn":              this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber !: "";
+            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode !: "";
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber !: "";
+            "caContract":           this.record.caContract != undefined ? this.record.caContract !: "";
+            "caProject":            this.record.caProject != undefined ? this.record.caProject !: "";
+            "caPriority":           this.record.caPriority != undefined ? this.record.caPriority !: "";
+            "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode !: "";
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter !: "";
+            "caStatuses": this.record.caStatus,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
-            "businessUnit":         this.userData.businessUnit,
-            "exportType":           this.domain.reportType,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
-            "caDateCreatFrom":      dateToFrmtDate(this.record.dateCreatedFrom),
-            "caDateCreatTo":        dateToFrmtDate(this.record.dateCreatedTo),
-            "caLn":                 this.record.caLn,
-            "partStdCost":          this.record.caPartStandardCost
+            "businessUnit": this.userData.businessUnit,
+            "exportType": this.domain.reportType,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "caDateCreatFrom": dateToFrmtDate(this.record.dateCreatedFrom),
+            "caDateCreatTo": dateToFrmtDate(this.record.dateCreatedTo),
+            "caLn": this.record.caLn,
+            "partStdCost": this.record.caPartStandardCost
         };
         return params;
     }

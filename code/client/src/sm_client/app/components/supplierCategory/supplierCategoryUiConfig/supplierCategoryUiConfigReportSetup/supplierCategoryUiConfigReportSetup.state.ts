@@ -10,7 +10,7 @@ import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/sm
 
     name: "app.suppliercategory.suppliercategoryuiconfig.reportsetup",
     url: "/reportsetup",
-    component: SmReportSetupComponent,
+    component: SmReportSetupComponent
   };
 */
 

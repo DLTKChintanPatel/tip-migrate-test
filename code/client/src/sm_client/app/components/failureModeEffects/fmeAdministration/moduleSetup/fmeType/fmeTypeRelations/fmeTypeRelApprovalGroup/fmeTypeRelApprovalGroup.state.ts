@@ -8,7 +8,7 @@ import { FmeTypeRelApprovalGroupComponent } from './fmeTypeRelApprovalGroup.comp
 
   name: "app.fmetype.fmetyperelations.fmetyperelapprovalgroup",
   url: "/fmetyperelapprovalgroup",
-  component: FmeTypeRelApprovalGroupComponent,
+  component: FmeTypeRelApprovalGroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

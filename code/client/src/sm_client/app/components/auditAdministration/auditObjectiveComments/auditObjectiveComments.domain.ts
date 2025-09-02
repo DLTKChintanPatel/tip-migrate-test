@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AuditObjectiveCommentsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjectiveCommentsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmObjComments, AuditObjectiveCommentsDomainEventTypes> {
     currentRecordIndex: number,

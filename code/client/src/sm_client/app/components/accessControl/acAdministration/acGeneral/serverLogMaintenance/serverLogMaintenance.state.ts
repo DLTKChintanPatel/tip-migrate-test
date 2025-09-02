@@ -8,7 +8,7 @@ import { ServerLogMaintenance } from "./serverLogMaintenance.component";
 
     name: 'app.accesscontrol.serverlogmaintenance',
     url: '/serverlogmaintenance',
-    component: ServerLogMaintenance,
+    component: ServerLogMaintenance
 }*/
 
 // Angular Router equivalent configured in routing modules

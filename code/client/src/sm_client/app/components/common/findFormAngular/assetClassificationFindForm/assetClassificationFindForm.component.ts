@@ -28,7 +28,7 @@ import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolC
 export class AssetClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GtToolClass[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AssetClassificationFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -51,10 +51,10 @@ export class AssetClassificationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'assetClassificationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.assetClassificationGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class AssetClassificationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption":   this.lang.ASSET_CLASSIFICATION
+                "caption": this.lang.ASSET_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolClassDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,10 +84,10 @@ export class AssetClassificationFindFormComponent implements OnInit {
     findassetClassifictaionCodes() {
         this.gridInfo.gridData = [];
         let params = {
-            "toolClass":     this.findFormData.toolClass,
+            "toolClass": this.findFormData.toolClass,
             "toolClassDesc": this.findFormData.toolClassDesc,
-            "status":        'A',
-            "businessUnit":  this.userData.businessUnit,
+            "status": 'A',
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.listAssetClassification(params).subscribe(data => {

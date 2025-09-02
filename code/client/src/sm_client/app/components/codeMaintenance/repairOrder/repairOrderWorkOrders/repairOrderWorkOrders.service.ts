@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RepairOrderWorkOrdersService {
@@ -26,177 +26,177 @@ export class RepairOrderWorkOrdersService {
         {
           "alignment": 'center',
           "dataField": 'workOrder',
-          "caption":   lang['WORK_ORDER']
+          "caption": lang['WORK_ORDER']
         },
         {
             "alignment": 'center',
             "dataField": 'subjobNum',
-            "caption":   lang['SUBJOB_NUMBER']
+            "caption": lang['SUBJOB_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang['PART_NUMBER']
+            "caption": lang['PART_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'partRevision',
-            "caption":   lang['PART_REVISION']
+            "caption": lang['PART_REVISION']
         },
         {
             "alignment": 'center',
             "dataField": 'snPattern',
-            "caption":   lang['SN_PATTERN_FORMAT']
+            "caption": lang['SN_PATTERN_FORMAT']
         },
         {
             "alignment": 'center',
             "dataField": 'adddate',
-            "caption":   lang['DATE_ADDED_TO_SYSTEM']
+            "caption": lang['DATE_ADDED_TO_SYSTEM']
         },
         {
             "alignment": 'center',
             "dataField": 'jobdate',
-            "caption":   lang['DATE_RELEASED']
+            "caption": lang['DATE_RELEASED']
         },
         {
             "alignment": 'center',
             "dataField": 'project',
-            "caption":   lang['PROJECT']
+            "caption": lang['PROJECT']
         },
         {
             "alignment": 'center',
             "dataField": 'orderQty',
-            "caption":   lang['ORDER_QUANTITY']
+            "caption": lang['ORDER_QUANTITY']
         },
         {
             "alignment": 'center',
             "dataField": 'planner',
-            "caption":   lang['PLANNER']
+            "caption": lang['PLANNER']
         },
         {
             "alignment": 'center',
             "dataField": 'schCompleteDate',
-            "caption":   lang['DATE_COMPLETE_SCHED']
+            "caption": lang['DATE_COMPLETE_SCHED']
         },
         {
             "alignment": 'center',
             "dataField": 'customerId',
-            "caption":   lang['CUSTOMER_CODE']
+            "caption": lang['CUSTOMER_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'priority',
-            "caption":   lang['WORKORDER_PRIORITY']
+            "caption": lang['WORKORDER_PRIORITY']
         },
         {
             "alignment": 'center',
             "dataField": 'woOffset',
-            "caption":   lang['WORKORDER_OFFSET']
+            "caption": lang['WORKORDER_OFFSET']
         },
         {
             "alignment": 'center',
             "dataField": 'configEffDate',
-            "caption":   lang['CONFIGURATION_EFFECTIVE_DATE']
+            "caption": lang['CONFIGURATION_EFFECTIVE_DATE']
         },
         {
             "alignment": 'center',
             "dataField": 'bomConfigId',
-            "caption":   lang['BOM_CONFIGURATION_ID']
+            "caption": lang['BOM_CONFIGURATION_ID']
         },
         {
             "alignment": 'center',
             "dataField": 'partStdCost',
-            "caption":   lang['PART_STANDARD_COST']
+            "caption": lang['PART_STANDARD_COST']
         },
         {
             "alignment": 'center',
             "dataField": 'actualCost',
-            "caption":   lang['ACTUAL_COST']
+            "caption": lang['ACTUAL_COST']
         },
         {
             "alignment": 'center',
             "dataField": 'totalIncurredCost',
-            "caption":   lang['TOTAL_INCUR_COST']
+            "caption": lang['TOTAL_INCUR_COST']
         },
         {
             "alignment": 'center',
             "dataField": 'workOrderType',
-            "caption":   lang['WORK_ORDER_TYPE']
+            "caption": lang['WORK_ORDER_TYPE']
         },
         {
             "alignment": 'center',
             "dataField": 'acctClassCode',
-            "caption":   lang['ACCT_CLASS_CODE']
+            "caption": lang['ACCT_CLASS_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'productGroup',
-            "caption":   lang['PRODUCT_GROUP']
+            "caption": lang['PRODUCT_GROUP']
         },
         {
             "alignment": 'center',
             "dataField": 'productSubgroup',
-            "caption":   lang['PROD_SUB_GROUP']
+            "caption": lang['PROD_SUB_GROUP']
         },
         {
             "alignment": 'center',
             "dataField": 'fracasIdentifier',
-            "caption":   lang['FRACAS_IDENTIFIER']
+            "caption": lang['FRACAS_IDENTIFIER']
         },
         {
             "alignment": 'center',
             "dataField": 'workSupervisor',
-            "caption":   lang['WORK_SUPERVISOR']
+            "caption": lang['WORK_SUPERVISOR']
         },
         {
             "alignment": 'center',
             "dataField": 'templateRouterCodeUsed',
-            "caption":   lang['ROUTE_TEMPLATE_USED']
+            "caption": lang['ROUTE_TEMPLATE_USED']
         },
         {
             "alignment": 'center',
             "dataField": 'templateRouteRevUsed',
-            "caption":   lang['ROUTE_TEMPLATE_REV']
+            "caption": lang['ROUTE_TEMPLATE_REV']
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         },
         {
             "alignment": 'center',
             "dataField": 'woRoutingTemplate',
-            "caption":   lang['WO_TEMPLATE_USED']
+            "caption": lang['WO_TEMPLATE_USED']
         },
         {
             "alignment": 'center',
             "dataField": 'woRoutingTemplateRev',
-            "caption":   lang['WO_TEMPLATE_REV']
+            "caption": lang['WO_TEMPLATE_REV']
         },
         {
             "alignment": 'center',
             "dataField": 'routeRev',
-            "caption":   lang['ROUTE_HEADER_REV']
+            "caption": lang['ROUTE_HEADER_REV']
         },
         {
             "alignment": 'center',
             "dataField": 'whoModifiedRouting',
-            "caption":   lang['ROUTE_REV_BY']
+            "caption": lang['ROUTE_REV_BY']
         },
         {
             "alignment": 'center',
             "dataField": 'dateModifiedRouting',
-            "caption":   lang['ROUTE_REV_DATE']
+            "caption": lang['ROUTE_REV_DATE']
         },
         {
             "alignment": 'center',
             "dataField": 'routingFromHost',
-            "caption":   lang['ROUTING_FROM_HOST']
+            "caption": lang['ROUTING_FROM_HOST']
         },
         {
             "alignment": 'center',
             "dataField": 'mrpRouteRev',
-            "caption":   lang['MRP_REVISION']
+            "caption": lang['MRP_REVISION']
         }];
       return columns;
   }

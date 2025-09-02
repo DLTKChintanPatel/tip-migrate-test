@@ -8,7 +8,7 @@ import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
 
     name: "app.ipglobalparams.ipglobalparamshistory",
     url: "/ipglobalparamshistory",
-    component: IpGlobalParamsHistory,
+    component: IpGlobalParamsHistory
   };*/
 
 // Angular Router equivalent configured in routing modules

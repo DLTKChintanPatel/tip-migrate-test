@@ -127,7 +127,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             "mode": 'row',
-            "allowUpdating": this.sfeListgridCanEdit,
+            "allowUpdating": this.sfeListgridCanEdit
         };
         gridConfig['paging'] = {
             "pageSize": 10
@@ -142,16 +142,16 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
-                "workOrder":          this.domain.step.workOrder,
-                "operationCode":      this.domain.step.operationCode,
-                "stepOrder":          this.domain.step.stepOrder.toString(),
-                "stepOrderSub":       this.domain.step.stepOrderSub.toString(),
-                "businessUnit":       super.getUser().getUserData().businessUnit,
+                "workOrder": this.domain.step.workOrder,
+                "operationCode": this.domain.step.operationCode,
+                "stepOrder": this.domain.step.stepOrder.toString(),
+                "stepOrderSub": this.domain.step.stepOrderSub.toString(),
+                "businessUnit": super.getUser().getUserData().businessUnit,
                 "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
-                "serials":            null,
-                "loginid":            super.getUser().getUserData().loginId,
+                "serials": null,
+                "loginid": super.getUser().getUserData().loginId,
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
-                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
+                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null)
             };
             return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms)).then(data => {
                     this.results = data,
@@ -230,8 +230,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         if (!isNullOrEmpty(drilldownValue) && drilldownType != null) {
             let params = {
                 "drilldownValue": drilldownValue,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  drilldownType
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": drilldownType
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);

@@ -80,9 +80,9 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.qicCode,
-            "description":  this.domain.currentSelectedRecord.qicDesc,
-            "loginId":      this.userData.loginId,
+            "code": this.domain.currentSelectedRecord.qicCode,
+            "description": this.domain.currentSelectedRecord.qicDesc,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
@@ -100,10 +100,10 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.qicCode,
-            "description":  this.domain.currentSelectedRecord.qicDesc,
+            "code": this.domain.currentSelectedRecord.qicCode,
+            "description": this.domain.currentSelectedRecord.qicDesc,
             "doDeleteCode": true,
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.qualitativeIndicatorService.deleteQICCodes( params ).subscribe( data => {

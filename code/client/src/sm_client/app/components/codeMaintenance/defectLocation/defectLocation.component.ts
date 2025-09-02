@@ -71,9 +71,9 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     saveData(record) {
         let params: DefectLocationUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "defectRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -133,9 +133,9 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     deleteSegment() {
         let params: DefectLocationUpdateRequestDTO = {
-            "isNew":          false,
-            "defectRecord":   this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "defectRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.defectRecord.RStatus = "I";
@@ -158,9 +158,9 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DefectLocationUpdateRequestDTO = {
-                        "isNew":          false,
-                        "defectRecord":   this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "defectRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.defectRecord.RStatus = "A";

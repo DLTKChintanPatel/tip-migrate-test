@@ -26,7 +26,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         CommonModule,
         GridComponent,        FormsModule,
         CauseCodeFindFormComponent
-    ],    
+    ]    
 })
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypeCcCdRel, NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService> {
@@ -188,7 +188,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
 
     causeCodeFindFormGridMutipleClickOK(selectedRowData) {
         if (selectedRowData && selectedRowData.length > 0) {
-            for (let i = 0,i < selectedRowData.length;i++) {
+            for (let i = 0; i < selectedRowData.length; i++) {
                 let row = {
                     "ncTypeCcCdRelPk":  0,
                     "ncType":           this.domain.ncType.typeCode,
@@ -249,7 +249,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         if (!this.isSaveInvalid()) {
             let params = {
                 "ncTypeToCauseCodeRelationList": this.gridData,
-                "businessUnit":                  this.domain.ncType.businessUnit,
+                "businessUnit":                  this.domain.ncType.businessUnit
             };
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
@@ -265,7 +265,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
 
     isSaveInvalid() {
         let error = false;
-        for (let i = 0,i < this.gridData.length;i++) {
+        for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].causeCode) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_CAUSE_CODE");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -274,7 +274,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
             }
         }
         if (!error) {
-            for (let i = 0,i < this.gridData.length && !error;i++) {
+            for (let i = 0; i < this.gridData.length && !error; i++) {
                 for (let j = 0, i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].causeCode == this.gridData[i].causeCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST");

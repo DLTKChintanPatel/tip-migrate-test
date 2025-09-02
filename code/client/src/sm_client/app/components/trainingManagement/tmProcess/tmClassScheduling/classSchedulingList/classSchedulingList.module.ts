@@ -22,10 +22,10 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./classSchedulingList.component').then(m => m.Component),
+    loadComponent: () => import('./classSchedulingList.component').then(m => m.Component)
   }
 ]),
         ClassSchedulingListComponent
-    ],
+    ]
 })
 export class ClassSchedulingListModule {}

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type InventoryStatusDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class InventoryStatusDomain extends EventQueueService<InventoryStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, InventoryStatusDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -162,11 +162,11 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

@@ -53,25 +53,25 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
         if (this.domain.recordEdited) {
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm:  'F',
-                appliesToIp:  'F',
-                appliesToRi:  'F',
-                appliesToNc:  'F',
-                appliesToCa:  'F',
-                appliesToDm:  'F',
-                appliesToSr:  'F',
+                appliesToAm: 'F',
+                appliesToIp: 'F',
+                appliesToRi: 'F',
+                appliesToNc: 'F',
+                appliesToCa: 'F',
+                appliesToDm: 'F',
+                appliesToSr: 'F',
                 appliesToNcCreate: "F",
-                appliesToNcIdent:  "F",
-                customerApproval:  "N/A",
+                appliesToNcIdent: "F",
+                customerApproval: "N/A"
             };
         }
     }
 
     saveData(record) {
         let params = {
-            "isNew":          this.domain.newRecord,
-            "processRecord":  record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "processRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -133,14 +133,14 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                businessUnit:      this.userData.businessUnit,
-                appliesToAm:       "F",
-                appliesToCa:       "F",
-                appliesToIp:       "F",
+                businessUnit: this.userData.businessUnit,
+                appliesToAm: "F",
+                appliesToCa: "F",
+                appliesToIp: "F",
                 appliesToNcCreate: "F",
-                appliesToNcIdent:  "F",
-                appliesToSr:       "F",
-                customerApproval:  "N/A",
+                appliesToNcIdent: "F",
+                appliesToSr: "F",
+                customerApproval: "N/A"
             };
         });
 
@@ -164,7 +164,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -173,8 +173,8 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

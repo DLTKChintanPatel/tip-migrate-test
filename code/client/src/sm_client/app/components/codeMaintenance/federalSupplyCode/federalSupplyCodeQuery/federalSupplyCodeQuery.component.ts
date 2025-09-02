@@ -43,11 +43,11 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "fedSupplyCode":     this.domain.userData.fedSupplyCode,
+            "fedSupplyCode": this.domain.userData.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.userData.fedSupplyCodeDesc,
-            "status":            this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit,
-            "queryLbu":          this.domain.userData.usingChildren
+            "status":            this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.federalSupplyCodeQueryService.listFederalSupplyCode(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'federalSupplyCodeList: ', data );

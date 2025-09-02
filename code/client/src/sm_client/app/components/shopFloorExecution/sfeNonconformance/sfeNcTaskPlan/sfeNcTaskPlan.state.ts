@@ -15,7 +15,7 @@ import { NcTaskPlanComponent } from "../../../nonconformance/ncTaskPlan/ncTaskPl
     "lineNumber":       null,
     "recordIsViewOnly": null,
     "currentNumber":    null,
-    "currentDisp":      null,
+    "currentDisp":      null
   }
 };*/
 

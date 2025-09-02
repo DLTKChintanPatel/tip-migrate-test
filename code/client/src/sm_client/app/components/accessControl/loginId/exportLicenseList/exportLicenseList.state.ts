@@ -9,7 +9,7 @@ import { ExportLicenseListComponent } from "./exportLicenseList.component";
 
   name: "app.accesscontrol.loginid.exportlicenselist",
   url: "/exportlicenselist",
-  component: ExportLicenseListComponent,
+  component: ExportLicenseListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

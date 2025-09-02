@@ -72,9 +72,9 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : KeywordRequestDTO = {
-            "gkeyword":       this.domain.currentSelectedRecord,
-            "isNew":          false,
-            "businessUnit":   this.userData.businessUnit,
+            "gkeyword": this.domain.currentSelectedRecord,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": isReactivating
         }
         this.keyWordService.deleteOrReactivateKeywordRecord( params ).subscribe( data => {

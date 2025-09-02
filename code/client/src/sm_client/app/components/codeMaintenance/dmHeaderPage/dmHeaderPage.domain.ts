@@ -78,7 +78,7 @@ export class DmHeaderPageDomain extends EventQueueService<DmHeaderPageDomainEven
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.dmHeaderPageGridData.slice(),
+            "store": this.dmHeaderPageGridData.slice(),
             "paginate": false
         });
     }

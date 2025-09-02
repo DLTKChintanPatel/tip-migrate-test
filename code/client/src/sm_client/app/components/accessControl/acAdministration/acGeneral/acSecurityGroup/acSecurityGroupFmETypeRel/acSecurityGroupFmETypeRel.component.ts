@@ -23,7 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService,
@@ -101,8 +101,8 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
 
     loadSecGrpToFmeTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.acSecurityGroupFmETypeRelService.getSecGrpToFmeTypeRelList(params).subscribe(data => {
             if (data.message) {
@@ -120,14 +120,14 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToFmeTypePk": 0
         };
         this.secGrpToFmeTypeRelationGridData.push(params);
@@ -149,9 +149,9 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
     deleteRelation() {
         let params:SecGrpToFmeTypeRelSaveRequestDTO = {
             "secGrpToFmeTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToFmeTypeRelList.push(this.selectedRelation);
         this.acSecurityGroupFmETypeRelService.updateSecGrpToFmeTypeRel(params).subscribe(data => {
@@ -199,8 +199,8 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -311,7 +311,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -335,11 +335,11 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
         this.newRec = this.selectedRelationIndex;
         let params: SecGrpToFmeTypeRelSaveRequestDTO = {
             "secGrpToFmeTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         let exists = false;
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (data[i].fmeType) {
                 exists = this.gridDataCopyBeforeInserting.some(x => x.fmeType && x.fmeType == data[i].fmeType && this.relationNewRecord);
                 if (!exists) {
@@ -386,7 +386,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
     getFmeTypeList() {
         let params = {
             "typeIdentifier": "FmeType",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.acSecurityGroupFmETypeRelService.getActiveTypeList(params)).then(data => {
             if (data.message) {

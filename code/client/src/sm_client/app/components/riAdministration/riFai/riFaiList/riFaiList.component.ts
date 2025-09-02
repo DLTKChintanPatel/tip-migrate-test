@@ -78,7 +78,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         };
 
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -88,7 +88,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
             superOnContentReady(e);
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 			this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
+                forceSelection!: true, // to enforce at least one record is selected in the grid;
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
 			this.gridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -5,7 +5,7 @@ import { IpSkipLotAuditTrailRequestDTO } from "src/sm_client/app/common/dataserv
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IpSkipLotFormViewService {

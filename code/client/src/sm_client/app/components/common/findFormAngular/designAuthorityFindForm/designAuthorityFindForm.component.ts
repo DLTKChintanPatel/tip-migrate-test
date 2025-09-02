@@ -28,7 +28,7 @@ import { DesignAuthorityListRequestDTO } from "src/sm_client/app/common/dataserv
 export class DesignAuthorityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class DesignAuthorityFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'designAuthorityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class DesignAuthorityFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'designAuthority',
-                "caption":   this.lang.DESIGN_AUTHORITY,
+                "caption": this.lang.DESIGN_AUTHORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -86,8 +86,8 @@ export class DesignAuthorityFindFormComponent implements OnInit {
 
         let params : DesignAuthorityListRequestDTO = {
             "designAuthority": this.findFormData.designAuthority,
-            "description":     this.findFormData.description,
-            "businessUnit":    this.userData.businessUnit
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getDesignAuthorityFindFormList(params).subscribe(data => {

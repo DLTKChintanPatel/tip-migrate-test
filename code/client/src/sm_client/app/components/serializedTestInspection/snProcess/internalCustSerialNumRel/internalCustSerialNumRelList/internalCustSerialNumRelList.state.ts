@@ -9,7 +9,7 @@ import {InternalCustSerialNumRelList} from "./internalCustSerialNumRelList.compo
 export const internalCustSerialNumRelListState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
     name: "app.internalcustserialnumrel.internalcustserialnumrellist",
     url: "/internalcustserialnumrellist",
-    component: InternalCustSerialNumRelList,
+    component: InternalCustSerialNumRelList
 };
 */
 

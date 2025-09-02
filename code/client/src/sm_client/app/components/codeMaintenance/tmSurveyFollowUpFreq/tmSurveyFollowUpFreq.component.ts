@@ -79,9 +79,9 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":                false,
+            "isNew": false,
             "surveyFollowUpRecord": record,
-            "businessUnit":         this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.surveyFollowUpRecord.RStatus = isReactivating == true ? "A" : "I";
 

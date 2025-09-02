@@ -81,7 +81,7 @@ type CurrentRecordType = {
         InventoryItemNumberFindFormComponent,
         AssetNumberFindFormComponent,
         TransactionInAndOutWarningComponent
-    ],    
+    ]    
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
     visibleItems: IMInventoryTransactionRecord[],
@@ -184,7 +184,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getLocationCodesDropDownList () {
         let params: FindFormLocationCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   "IM",
+            "moduleType": "IM"
         };
         this.tipSharedService.angularDataService.getLocationList(params).subscribe(data => {
             if ( data.locationCodesList && data.locationCodesList.length > 0 ) {
@@ -229,7 +229,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             "businessUnit": this.userData.businessUnit
         };
         this.tcmTransactionInService.getTcmImSetup(params).subscribe(data => {
-            this.tcmSetup = data.imSetup || {},
+            this.tcmSetup = data.imSetup || {}
         });
     }
 
@@ -240,7 +240,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.IN
+            "statusType": this.enums.INVENTORY_STATUS_TYPES.IN
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -259,7 +259,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryOutStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+            "statusType": this.enums.INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -292,14 +292,14 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.currentRecord = {
             ...this.currentRecord,
             "inventoryItemNumber": '',
-            "inventoryStatus":     '',
-            "toolNum":             '',
-            "workOrder":           '',
+            "inventoryStatus": '',
+            "toolNum": '',
+            "workOrder": '',
             //"allocationStatus":    '',
-            "storageType":         '',
-            "partNumber":          '',
-            "stockRoomLocation":   '',
-            "locationCode":        '',
+            "storageType": '',
+            "partNumber": '',
+            "stockRoomLocation": '',
+            "locationCode": ''
         };
         this.setFocusToMainField();
         this.currentSelectedRecord = {};
@@ -316,7 +316,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     createMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.transactionGridData.slice(),
+            "store": this.transactionGridData.slice(),
             "paginate": false
         });
         this.visibleItems = this.domain.mapSource.store()._array.slice();
@@ -366,13 +366,13 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             "mode": 'standard'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.height = 550;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.screenReadOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.screenReadOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -461,7 +461,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         }
 
         let params = {
-            "toolNum":      this.currentRecord.toolNum,
+            "toolNum": this.currentRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.tcmTransactionInService.tcmWarningOverdueFreezerOrCoolerCalibrations(params)).then(data => {
@@ -502,16 +502,16 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                             this.validateStockRoomLocation().then(res => {
                                 if (res === true) {
                                     let params: SaveTcmTransactionInRecordRequestDTO = {
-                                        "inventoryList":             this.transactionGridData,
-                                        "inventoryStatus":           this.currentRecord.inventoryStatus,
-                                        "allocationStatus":          this.currentRecord.allocationStatus,
-                                        "toolNum":                   this.currentRecord.toolNum,
-                                        "businessUnit":              this.userData.businessUnit,
-                                        "transactionType":           this.currentRecord.transactionType,
-                                        "storageType":               this.currentRecord.storageType,
-                                        "loginId":                   this.userData.loginId,
-                                        "validateAssetNumber":       validateAssetNumber,
-                                        "stockRoomLocation":         this.currentRecord.stockRoomLocation,
+                                        "inventoryList": this.transactionGridData,
+                                        "inventoryStatus": this.currentRecord.inventoryStatus,
+                                        "allocationStatus": this.currentRecord.allocationStatus,
+                                        "toolNum": this.currentRecord.toolNum,
+                                        "businessUnit": this.userData.businessUnit,
+                                        "transactionType": this.currentRecord.transactionType,
+                                        "storageType": this.currentRecord.storageType,
+                                        "loginId": this.userData.loginId,
+                                        "validateAssetNumber": validateAssetNumber,
+                                        "stockRoomLocation": this.currentRecord.stockRoomLocation,
                                         "transactionOutDTO":         this.prepareTransactionOutDTO();
                                     };
                                     this.tcmTransactionInService.saveTcmTransactionInRecord(params).subscribe(data => {
@@ -574,9 +574,9 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             });
         }
         let params: StockRoomValidationRequestDTO = {
-            "toolNum":           this.currentRecord.toolNum,
-            "businessUnit":      this.userData.businessUnit,
-            'stockRoomLocation': this.currentRecord.stockRoomLocation
+            "toolNum": this.currentRecord.toolNum,
+            "businessUnit": this.userData.businessUnit,
+            'stockRoomLocation'!: this.currentRecord.stockRoomLocation;
         };
         return firstValueFrom(this.tcmTransactionInService.validateStockRoomLocation(params)).then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
@@ -677,9 +677,9 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             if (this.currentRecord.partNumber) {
                 let inventoryRecord: GetInventoryRecordForTransactionOutRequestDTO = {
                     "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
-                    "businessUnit":        this.userData.businessUnit,
-                    "transactionType":     this.currentRecord.transactionType,
-                    "partNumber":          this.currentRecord.partNumber
+                    "businessUnit": this.userData.businessUnit,
+                    "transactionType": this.currentRecord.transactionType,
+                    "partNumber": this.currentRecord.partNumber
                 };
                 this.setParamsAndFetchTransactionList([ inventoryRecord ]);
             } else if (this.pnList.length == 0 ) {
@@ -696,8 +696,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     reloadForWorkOrder() {
         let workOrder: GetInventoryRecordForTransactionOutRequestDTO = {
-            "workOrder":       this.currentRecord.workOrder,
-            "businessUnit":    this.userData.businessUnit,
+            "workOrder": this.currentRecord.workOrder,
+            "businessUnit": this.userData.businessUnit,
             "transactionType": this.currentRecord.transactionType
         };
         this.setParamsAndFetchTransactionList([ workOrder ]);
@@ -883,8 +883,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     generateSplitInventory(): void {
         if (this.splitQuantity > 0) {
             let params: SplitInventoryItemTransactionInRequestDTO = {
-                "inventory":    this.currentSelectedRecord,
-                "splitNumber":  this.splitQuantity,
+                "inventory": this.currentSelectedRecord,
+                "splitNumber": this.splitQuantity,
                 "businessUnit": this.userData.businessUnit
             };
             this.tcmTransactionInService.splitInventoryItemTransactionIn(params).subscribe(data => {
@@ -909,7 +909,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         gridConfig.columns = this.tcmTransactionInService.getSplitRecordListGridColumns(this.vari[0]);
         gridConfig.height = "40vh";
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         gridConfig.export = {
@@ -981,11 +981,11 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         let transactionIdList = transactionPkList ? transactionPkList.map(id => id.toString()) : null;
         let transactionOutSnList = transactionSnListOut ? transactionSnListOut.map(sn => sn.toString()) : null;
         let params = {
-            "businessUnit":         this.userData.businessUnit,
-            "transactionIdList":    transactionIdList,
+            "businessUnit": this.userData.businessUnit,
+            "transactionIdList": transactionIdList,
             "transactionOutSnList": transactionOutSnList,
-            "rStatus":              null,
-            "transactionType":      transactionType
+            "rStatus": null,
+            "transactionType": transactionType
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printMaterialLabel', fields: params});
@@ -993,9 +993,9 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":     this.tcmSetup.gtype,
+            "gtype": this.tcmSetup.gtype,
             "stockRoom": this.tcmSetup.stockRoom,
-            "readOnly":  false
+            "readOnly": false
         };
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);
@@ -1048,7 +1048,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     getPnListByInventoryNumber(inventoryNumber: string) {
         let params: TcmInventoryBaseReqDTO = {
-            "inventory":    inventoryNumber,
+            "inventory": inventoryNumber,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.tcmTransactionInService.getPnListByInventoryNumber(params)).then(data =>{
@@ -1070,7 +1070,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.currentRecord.stockRoomLocation = null;
         if (this.currentRecord && this.currentRecord.toolNum) {
             let params: FindFormAssetNumberRequestDTO = {
-                "toolNum":      this.currentRecord.toolNum,
+                "toolNum": this.currentRecord.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findAssetNumberList(params).subscribe(data => {
@@ -1094,7 +1094,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rstatus":       "A",
+                "rstatus": "A"
             };
             this.tipSharedService.angularDataService.listStockRoomLocation(params).subscribe(data => {
                     if (data.message) {
@@ -1114,7 +1114,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
             let params: GtAssetToStockRoomDTO = {
                 "businessUnit": gtMaster.businessUnit,
-                "toolNum":      gtMaster.toolNum
+                "toolNum": gtMaster.toolNum
             };
             this.tcmTransactionInService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
@@ -1143,12 +1143,12 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         let transactionOutRecords = this.transactionGridData.filter(row => !row.transactionIn);
         if (transactionOutRecords && transactionOutRecords.length > 0) {
             return {
-                "containerTransacCB": selectedInventoryOutStatus != null ? selectedInventoryOutStatus.dfltOpnCntnrTransVal : null,
-                "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn),
-                "inventoryStatus":    this.currentRecord.inventoryOutStatus,
-                "locationCode":       this.currentRecord.locationCode,
-                "businessUnit":       this.userData.businessUnit,
-                "loginId":            this.userData.loginId
+                "containerTransacCB": selectedInventoryOutStatus != null ? selectedInventoryOutStatus.dfltOpnCntnrTransVal !: null;
+                "inventoryList":      this.transactionGridData.filter(row => !row.transactionIn);
+                "inventoryStatus": this.currentRecord.inventoryOutStatus,
+                "locationCode": this.currentRecord.locationCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId
             };
         } else {
             return null;
@@ -1158,8 +1158,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     setParamsAndFetchTransactionList(recordsToFetchInventoryList: GetInventoryRecordForTransactionOutRequestDTO[]) {
         let params: GetInventoryRecordListForTransactionRequestDTO = {
             "recordsToFetchInventoryList": recordsToFetchInventoryList,
-            "transactionType":             this.currentRecord.transactionType,
-            "businessUnit":                this.userData.businessUnit
+            "transactionType": this.currentRecord.transactionType,
+            "businessUnit": this.userData.businessUnit
         };
         this.fetchTransactionList(params);
     }

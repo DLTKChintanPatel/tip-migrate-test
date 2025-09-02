@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IndustrialSecurityClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IndustrialSecurityClassificationDomain extends EventQueueService<IndustrialSecurityClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,7 +118,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

@@ -27,7 +27,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface FmeClosureFmeRecord extends ExtendedFmeRecord {
-    closureComment?: string,
+    closureComment?: string
 }
 
 @Component({
@@ -44,7 +44,7 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: FmeClosureFmeRecord,
     closureAttachSettings: TipAttachmentSettings,
-    generalView: TipQaUiElement[] = [],
+    generalView: TipQaUiElement[] = [];
     receiving: boolean,
     sortableOptionsAdminDrawer: TipUiSortableOptions,
     sortableOptionsGeneralView: TipUiSortableOptions,
@@ -239,15 +239,15 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     initAttachmentBars () {
         let isViewOnly = this.isClosureViewOnly();
         this.closureAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "FME",
+            "isViewOnly": isViewOnly,
+            "moduleType": "FME",
             "canInsertAttachment": !isViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.closureAttachSettings );
@@ -262,10 +262,10 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         if (!objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getFmeType().type,
-                    "typeRev":      this.domain.getFmeType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getFmeType().type,
+                    "typeRev": this.domain.getFmeType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -305,10 +305,10 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getFmeType().type,
-            "typeRev":      this.domain.getFmeType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getFmeType().type,
+            "typeRev": this.domain.getFmeType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -327,7 +327,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     loadMemoTextOfClosureTab() {
         this.fmeRecord.closureComment = null;
         this.getMemoTextByMtsn(this.fmeRecord.closureMtsn).then(data => {
-            this.fmeRecord.closureComment = data.text,
+            this.fmeRecord.closureComment = data.text
         });
     }
 
@@ -348,14 +348,14 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     saveData(userAcceptedAllWarnings: boolean) {
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
-            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
-            "isCreating":              this.domain.isFmeCreating,
-            "isUpdating":              this.domain.isFmeUpdating,
-            "isDeleting":              false,
+            "fmeRecord": this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
+            "isCreating": this.domain.isFmeCreating,
+            "isUpdating": this.domain.isFmeUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "closureCommentText":      this.fmeRecord.closureComment
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "closureCommentText": this.fmeRecord.closureComment
         };
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
@@ -415,7 +415,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'fmeDocumentCompleted': 'generalView'
+            'fmeDocumentCompleted'!: 'generalView';
         };
     }
 
@@ -428,10 +428,10 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.infoDrillDownComponent
                 .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
                     },
                     element.showInfoDrilldown(caption, params);
                 })
@@ -442,76 +442,76 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "whoModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.fmeRecord,
+                "bindValue": "whoModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "dateModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.fmeRecord,
+                "bindValue": "dateModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "fmeDocumentCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "FMEA_DOCUMENT_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "fmeDocumentCompleted",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "fmeDocumentCompleted",
+                "elementType": "checkbox",
+                "displayLabelID": "FMEA_DOCUMENT_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "dataSource": this.fmeRecord,
+                "bindValue": "fmeDocumentCompleted",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "FMEA_DOCUMENT_COMPLETE"
+                "helpdoc_key": "FMEA_DOCUMENT_COMPLETE"
             },
             {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isClosureViewOnly(),
-                "attachmentSettings":      this.closureAttachSettings,
-                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateClosureComment.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isClosureViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "closureComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLOSURE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isClosureViewOnly(),
+                "attachmentSettings": this.closureAttachSettings,
+                "attachmentSaveEvent": this.saveClosureAttachments.bind(this),
+                "dataSource": this.fmeRecord,
+                "bindValue": "closureComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateClosureComment.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isClosureViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
 

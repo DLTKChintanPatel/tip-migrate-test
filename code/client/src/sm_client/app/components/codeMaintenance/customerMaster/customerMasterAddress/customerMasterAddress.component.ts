@@ -90,9 +90,9 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     addAddress() : void {
         this.selectedAddressCopy = lodash.cloneDeep(this.selectedAddress);
         this.selectedAddress = {
-            "customerNumber":        this.domain.currentSelectedRecord.customerNumber,
-            "RStatus":               "A",
-            "businessUnit":          this.userData.businessUnit,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "RStatus": "A",
+            "businessUnit": this.userData.businessUnit,
             "useForComplaintReport": "F"
         };
         this.addressDataEdited = true;
@@ -149,9 +149,9 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     deleteAddressData() : void {
         let params : CustomerMasterDeleteAddressRequestDTO = {
             "gcustomerSitesPk": this.selectedAddress.gcustomerSitesPk,
-            "customerNumber":   this.selectedAddress.customerNumber,
-            "rstatus":          this.selectedAddress.RStatus,
-            "businessUnit":     this.selectedAddress.businessUnit
+            "customerNumber": this.selectedAddress.customerNumber,
+            "rstatus": this.selectedAddress.RStatus,
+            "businessUnit": this.selectedAddress.businessUnit
         };
         this.customerMasterAddressService.deleteCustomerAddress(params).subscribe(data => {
             if (data.message) {
@@ -254,7 +254,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.addressDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -263,8 +263,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

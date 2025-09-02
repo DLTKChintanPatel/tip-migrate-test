@@ -16,7 +16,7 @@ export type WorkShiftDomainEventTypes =
      'CANCEL_WORK_SHIFT_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes, any> implements DomainInterface {

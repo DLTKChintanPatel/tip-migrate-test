@@ -15,7 +15,7 @@ import { ChProcessReportListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { ChProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportListResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelProcessReportTypeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -41,32 +41,32 @@ export class ChTypeRelProcessReportTypeService implements RelationTabServiceInte
     getGridColumns(lang: Map<string, string>, processReportTypesLookUpData: string[]): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelProcessReportTypeGrid1',
+				"id": 'ChTypeRelProcessReportTypeGrid1',
                 "alignment": 'center',
                 "dataField": 'chRptType',
-                "caption":   lang['REPORT_SETUP_TYPE'],
+                "caption": lang['REPORT_SETUP_TYPE'],
                 "lookup":     {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
                             "store": processReportTypesLookUpData
                         };
                         return dataSourceConfiguration;
-                    },
+                    }
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

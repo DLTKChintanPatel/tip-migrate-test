@@ -18,7 +18,7 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 	selector: 'transaction-log-list',
 	templateUrl: './transactionLogList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class TransactionLogList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -30,7 +30,7 @@ export class TransactionLogList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(transactionLogListService: TransactionLogListService, angularDataService: AngularDataService,
-        transactionLogDomain: TransactionLogDomain, 
+        transactionLogDomain: TransactionLogDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("transactionLogList", angularDataService, navigationService, transactionLogDomain, tipSharedService);
 

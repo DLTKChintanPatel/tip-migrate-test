@@ -30,7 +30,7 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(chEscalationListService: ChEscalationListService, angularDataService: AngularDataService,
-        chEscalationDomain: ChEscalationDomain, 
+        chEscalationDomain: ChEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chEscalationList", angularDataService, navigationService, chEscalationDomain, tipSharedService);
 

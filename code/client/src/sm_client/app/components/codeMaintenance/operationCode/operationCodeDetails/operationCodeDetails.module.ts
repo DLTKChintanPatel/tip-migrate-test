@@ -48,7 +48,7 @@ import { DxDataGridModule, DxCheckBoxModule, DxTextBoxModule } from 'devextreme-
   }
 ]),
         OperationCodeDetailsComponent
-    ],
+    ]
 })
 
 class OperationCodeDetailsModule { }

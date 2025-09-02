@@ -8,7 +8,7 @@ import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.compone
 
     name: "app.ipglobalparams.ipglobalparamsautosampling",
     url: "/ipglobalparamsautosampling",
-    component: IpGlobalParamsAutoSampling,
+    component: IpGlobalParamsAutoSampling
   };*/
 
 // Angular Router equivalent configured in routing modules

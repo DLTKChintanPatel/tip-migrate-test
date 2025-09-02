@@ -48,7 +48,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     sapVendorGridConfig: TipGridConfig<any>,
     activeDirectoryAgentDBMappingGridConfig: TipGridConfig<ActiveDirectoryAndDatabaseFieldMap>,
     isOra: boolean,
-    StartDateForOra:  Date,
+    StartDateForOra: Date,
     isDeltek: boolean,
     StartDateForDeltek: Date,
     origReceverOutTransactionOption: any,
@@ -104,10 +104,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.updateSendComplete = false;
         this.radioItems = [ {
                             "text": this.vari[0].ASSIGN,
-                            "id":   'A'
+                            "id": 'A'
                         }, {
                             "text": this.vari[0].UNASSIGN,
-                            "id":   'U'
+                            "id": 'U'
                         } ],
         this.getActiveRecords();
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
@@ -122,27 +122,27 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
        
             if (!objectIsEmpty(this.userData)) {
                 switch (this.userData.mrpType) {
-                    case 'ORACLE':
+                    case 'ORACLE':;
                         this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
                         this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
                         this.isOra = true;
                         break;
-                    case 'DELTEK':
+                    case 'DELTEK':;
                         this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
                         this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
                         this.isDeltek = true;
                         break;
-                    case 'TIPQA':
+                    case 'TIPQA':;
                         this.inboundOptionsDataKey = 'THostToQAOptions.Data';
                         break;
-                    case 'SAP':
+                    case 'SAP':;
                         this.inboundOptionsDataKey = 'TSAPOptions.Data';
                         break;
-                    case 'D365':
+                    case 'D365':;
                         this.inboundOptionsDataKey = 'TD365ToQAOptions.Data';
                         this.outboundOptionsDataKey = 'TQAToD365Options.Data';
                         break;
-                    default:
+                    default:;
                         break;
                 }
                 console.log(JSON.stringify(this.userData));
@@ -224,9 +224,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         gridConfig.height = 200;
 
         gridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": !this.screenIsViewOnly,
-            "allowAdding":   !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly
         };
         gridConfig.onRowInserted = (e) => {
@@ -278,11 +278,11 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         }
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":    this.userData.agentStatusPk,
-            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
             "interfaceOptions": agentOptionsString,
-            "updateSchedule":   false,
-            "updateOptions":    true
+            "updateSchedule": false,
+            "updateOptions": true
         };
         this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
@@ -346,12 +346,12 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     saveVendor() {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "updateVendorOptions":     true,
-            "oraVendorSupplierOnly":   this.currentBuRecord.oraVendorSupplierOnly,
+            "updateVendorOptions": true,
+            "oraVendorSupplierOnly": this.currentBuRecord.oraVendorSupplierOnly,
             "oraPurchaseSupplierOnly": this.currentBuRecord.oraPurchaseSupplierOnly,
-            "oraDeleteSupplier":       this.currentBuRecord.oraDeleteSupplier,
-            "currentBusinessUnit":     this.currentBuRecord.businessUnit,
-            "businessUnit":            this.domain.originalGridDataFromInterface.businessUnit
+            "oraDeleteSupplier": this.currentBuRecord.oraDeleteSupplier,
+            "currentBusinessUnit": this.currentBuRecord.businessUnit,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
         return this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
@@ -428,9 +428,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         gridConfig.height = 200;
        
         gridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": !this.screenIsViewOnly,
-            "allowAdding":   !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly
         };
 
@@ -506,7 +506,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         gridConfig.height = 500;
       
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.screenIsViewOnly
         };
         gridConfig.onRowUpdated = (e) => {
@@ -528,8 +528,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     populateActiveDirectoryDatabaseMapping() {
         let params: ActiveDirectoryStgTableMapReqDTO = {
-            "businessUnit":                           this.userData.businessUnit,
-            "agentName":                              "Personnel",
+            "businessUnit": this.userData.businessUnit,
+            "agentName": "Personnel",
             "activeDirectoryAndDatabaseFieldMapList": this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel
         };
         this.optionsService.getStgTableColumnsAndActiveDirMapping(params).subscribe((data) => {

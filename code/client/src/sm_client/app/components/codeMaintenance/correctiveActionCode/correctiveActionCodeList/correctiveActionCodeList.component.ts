@@ -32,7 +32,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     correctiveActionCodeGridHelper: GridHelper,
-    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>
+    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>,
     correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>,
     gridListGenericName: string,
     gridListContainer: string,

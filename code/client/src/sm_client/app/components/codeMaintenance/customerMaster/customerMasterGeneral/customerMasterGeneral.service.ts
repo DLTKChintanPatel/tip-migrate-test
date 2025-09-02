@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterGeneralService {

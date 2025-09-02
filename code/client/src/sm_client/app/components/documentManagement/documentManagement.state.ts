@@ -9,7 +9,7 @@ import { DocumentManagement } from "./documentManagement.component";
 
   name: "app.documentmanagement",
   url: "/documentmanagement",
-  component: DocumentManagement,
+  component: DocumentManagement
 };*/
 
 // Angular Router equivalent configured in routing modules

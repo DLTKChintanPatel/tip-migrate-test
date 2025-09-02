@@ -21,7 +21,7 @@ import { map } from 'rxjs/operators';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -90,8 +90,8 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
 
     loadSecGrpToLoginIdGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToLoginIdList(params).pipe(map(response => response.body)).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getSecGrpToLoginIdList: ', data);
@@ -116,8 +116,8 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

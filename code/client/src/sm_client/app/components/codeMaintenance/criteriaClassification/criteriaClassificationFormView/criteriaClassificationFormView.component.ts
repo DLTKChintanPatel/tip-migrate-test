@@ -108,8 +108,8 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.RStatus
             },
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
             "isReactivating": false
         };
 
@@ -143,7 +143,7 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -152,8 +152,8 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

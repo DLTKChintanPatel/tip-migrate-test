@@ -21,7 +21,7 @@ import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WOSerialNumbersComponent
-    ],
+    ]
 })
 class WOSerialNumbersModule {};
 

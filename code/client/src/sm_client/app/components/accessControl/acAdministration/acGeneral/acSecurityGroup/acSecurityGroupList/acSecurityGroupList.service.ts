@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AcSecurityGroupListService {
     angularDataService: AngularDataService;
@@ -15,47 +15,47 @@ export class AcSecurityGroupListService {
     getSecurityGroupListGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  = [
             {
-				"id":	'acSecurityGroupListGrid1',
+				"id": 'acSecurityGroupListGrid1',
                 "alignment": 'center',
                 "dataField": 'securityGroup',
-                "caption":   lang["SECURITY_GROUP"]
+                "caption": lang["SECURITY_GROUP"]
             },
             {
-				"id":	'acSecurityGroupListGrid2',
+				"id": 'acSecurityGroupListGrid2',
                 "alignment": 'center',
                 "dataField": 'securityDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'acSecurityGroupListGrid3',
+				"id": 'acSecurityGroupListGrid3',
                 "alignment": 'center',
                 "dataField": 'itarAllowFindPartForm',
-                "caption":   lang["ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION"]
+                "caption": lang["ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION"]
             },
             {
-				"id":	'acSecurityGroupListGrid4',
+				"id": 'acSecurityGroupListGrid4',
                 "alignment": 'center',
                 "dataField": 'itarAllowFindProcessForm',
-                "caption":   lang["ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION"]
+                "caption": lang["ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION"]
             },
             {
-				"id":	'acSecurityGroupListGrid5',
+				"id": 'acSecurityGroupListGrid5',
                 "alignment": 'center',
                 "dataField": 'denyAppAccess',
-                "caption":   lang["DO_NOT_ALLOW_APP_ACCESS"]
+                "caption": lang["DO_NOT_ALLOW_APP_ACCESS"]
             },
             {
-				"id":	'acSecurityGroupListGrid6',
+				"id": 'acSecurityGroupListGrid6',
                 "alignment": 'center',
                 "dataField": 'licForViewOnlyAccess',
-                "caption":   lang["LICENSED_FOR_VIEW_ONLY_ACCESS"]
+                "caption": lang["LICENSED_FOR_VIEW_ONLY_ACCESS"]
             },
             {
-				"id":	'acSecurityGroupListGrid7',
+				"id": 'acSecurityGroupListGrid7',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "cellTemplate": 'downloadModuleTypeSettingsTemplate',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

@@ -30,7 +30,7 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, angularDataService: AngularDataService,
-        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, 
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("federalSupplyClassificationList", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
 

@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
   
   export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {
@@ -104,9 +104,9 @@ import * as lodash from 'lodash';
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         false,
+            "isNew": false,
             "personnelType": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.personnelType.RStatus = rStatus;
 

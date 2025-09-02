@@ -21,7 +21,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiMasterRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -77,29 +77,29 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title:  'QUERY',
-                url:    'query',
-                name:   CODE_MAINTENANCE_TABS.QUERY,
+                title: 'QUERY',
+                url: 'query',
+                name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title:  'LIST',
-                url:    'list',
-                name:   CODE_MAINTENANCE_TABS.LIST,
+                title: 'LIST',
+                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title:  'SKIP_LOT',
-                url:    'skiplot',
-                name:   'skipLot',
+                title: 'SKIP_LOT',
+                url: 'skiplot',
+                name: 'skipLot'
             },
             {
-                title:  'FIRST_RECEIPT',
-                url:    'firstreceipt',
-                name:   'firstReceipt',
+                title: 'FIRST_RECEIPT',
+                url: 'firstreceipt',
+                name: 'firstReceipt'
             },
             {
-                title:  'SAMPLING',
-                url:    'sampling',
-                name:   'sampling',
+                title: 'SAMPLING',
+                url: 'sampling',
+                name: 'sampling'
             }
         ]
     }
@@ -186,26 +186,26 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     getNewRecord(userData: any): RiMasterQueryResultRecordDTO {
         return {
-            isSkipLotModified:      false,
+            isSkipLotModified: false,
             isFirstReceiptModified: false,
-            isSamplingModified:     false,
-            rstatus:                "A",
+            isSamplingModified: false,
+            rstatus: "A",
             partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
-                                        : null,
-            partNumber:             "",
-            manufacturer:           "",
-            supplier:               "",
-            siteCode:               "",
-            partFamily:             "",
-            businessUnit:           userData.businessUnit,
-            riMasterPk:             0,
-            useAsFirstRcpt:         "F",
-            firstDate:              null,
-            forceFOnNextR:          "F",
-            useAsSkipLot:           "T",
-            allowSkipLotTmpl:       "T",
-            qualLotsReq:            1,
+                                        !: null;
+            partNumber: "",
+            manufacturer: "",
+            supplier: "",
+            siteCode: "",
+            partFamily: "",
+            businessUnit: userData.businessUnit,
+            riMasterPk: 0,
+            useAsFirstRcpt: "F",
+            firstDate: null,
+            forceFOnNextR: "F",
+            useAsSkipLot: "T",
+            allowSkipLotTmpl: "T",
+            qualLotsReq: 1
         };
     }
 
@@ -243,20 +243,20 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active:                     true,
-            usingChildren:              false,
-            recordUsedInFirstRcptChk:   undefined,
-            recordUsedInSkipLotChk:     undefined,
-            disContSampl:               undefined,
-            recordUsedInSampling:       undefined,
+            active: true,
+            usingChildren: false,
+            recordUsedInFirstRcptChk: undefined,
+            recordUsedInSkipLotChk: undefined,
+            disContSampl: undefined,
+            recordUsedInSampling: undefined
         };
         this.userData = {
-            active:                     true,
-            usingChildren:              false,
-            recordUsedInFirstRcptChk:   undefined,
-            recordUsedInSkipLotChk:     undefined,
-            disContSampl:               undefined,
-            recordUsedInSampling:       undefined,
+            active: true,
+            usingChildren: false,
+            recordUsedInFirstRcptChk: undefined,
+            recordUsedInSkipLotChk: undefined,
+            disContSampl: undefined,
+            recordUsedInSampling: undefined
         };
         this.siteCodeArrayForQuery = [];
     }

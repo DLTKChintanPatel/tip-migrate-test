@@ -17,7 +17,7 @@ import { CmReportsService } from "./cmReports.service";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class CmReports extends CmReportsCommonController implements OnInit, OnDestroy{

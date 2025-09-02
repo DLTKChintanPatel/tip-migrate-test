@@ -27,7 +27,7 @@ export class GtEscalationList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
-        gtEscalationDomain: GtEscalationDomain, 
+        gtEscalationDomain: GtEscalationDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
 

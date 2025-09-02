@@ -8,7 +8,7 @@ import { RskIdentificationComponent } from "src/sm_client/app/components/riskMan
 
   name: "app.rsktype.rsktypeuiconfig.rskidentification",
   url: "/rskidentification",
-  component: RskIdentificationComponent,
+  component: RskIdentificationComponent
 };
 */
 

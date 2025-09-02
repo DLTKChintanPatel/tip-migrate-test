@@ -123,7 +123,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         let  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         let moveTo = lodash.cloneDeep(this.amProcessToCommonCritListGridData[targetIndex]);
         const changedCriterias = [];
-        for (let dataIndex = 0, dataIndex < this.amProcessToCommonCritListGridData.length; dataIndex++) {
+        for (let dataIndex = 0; dataIndex < this.amProcessToCommonCritListGridData.length; dataIndex++) {
             if ((this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.amProcessToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amProcessToCommonCritListGridData[dataIndex]);
@@ -154,8 +154,8 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             "pageSize": 10
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
 
         let superOnContentReady = gridConfig['onContentReady'];
@@ -225,13 +225,13 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         let currentProcessCode = this.domain.getCurrentSelectedRecord();
         if (currentProcessCode) {
             let params : GetAmProcessCodesToCommonCritListRequestDTO = {
-                "processCode":            currentProcessCode.processCode,
-                "businessUnit":           this.userData.businessUnit,
-                "parentBusinessUnit":     this.userData.masterBusinessUnit,
+                "processCode": currentProcessCode.processCode,
+                "businessUnit": this.userData.businessUnit,
+                "parentBusinessUnit": this.userData.masterBusinessUnit,
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                "activatedCriterias":     !this.queryInactiveCriterias,
-                "getAllRecords":          true,
-                "queryLbu":               this.domain.userData.usingChildren,
+                "activatedCriterias": !this.queryInactiveCriterias,
+                "getAllRecords": true,
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).subscribe(data => {
                     if (data.message) {
@@ -258,13 +258,13 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params : AmProcessToCrit = {
-            "critCode":         '',
-            "critDesc":         '',
-            "critCodeOrder":    null,
+            "critCode": '',
+            "critDesc": '',
+            "critCodeOrder": null,
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "processCode":      this.domain.getCurrentSelectedRecord().processCode,
-            "rStatus":          "A"
+            "businessUnit": this.userData.businessUnit,
+            "processCode": this.domain.getCurrentSelectedRecord().processCode,
+            "rStatus": "A"
         };
         this.amProcessToCommonCritListGridData.push(params);
         this.selectedRelation = params;
@@ -279,12 +279,12 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     saveProcessToCommonCritList(criteriaList) {
         let params : AmProcessToCritSaveOrUpdateRequestDTO = {
             "auditProcessCodeToCommonCritList": criteriaList,
-            "processCode":                      this.domain.getCurrentSelectedRecord().processCode,
-            "businessUnit":                     this.userData.businessUnit,
-            "parentBusinessUnit":               this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint":           this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "loginId":                          this.userData.loginId,
-            "activateCriterias":                true
+            "processCode": this.domain.getCurrentSelectedRecord().processCode,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "loginId": this.userData.loginId,
+            "activateCriterias": true
         };
         this.amProcessToCommonCritService.saveProcessToCommonCritData(params).subscribe(data =>{
             if (data.message) {
@@ -310,12 +310,12 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         let selectedCriteriaRelationToBeDeactivated = this.dataGrid.getGridInstance().getSelectedRowsData();
         let params: AmProcessToCritSaveOrUpdateRequestDTO = {
             "auditProcessCodeToCommonCritList": selectedCriteriaRelationToBeDeactivated,
-            "processCode":                      this.domain.currentSelectedRecord.processCode,
-            "businessUnit":                     this.userData.businessUnit,
-            "parentBusinessUnit":               this.userData.masterBusinessUnit,
-            "allowQueryLbuCodeMaint":           this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "loginId":                          this.userData.loginId,
-            "activateCriterias":                false
+            "processCode": this.domain.currentSelectedRecord.processCode,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "loginId": this.userData.loginId,
+            "activateCriterias": false
         };
         this.amProcessToCommonCritService.saveProcessToCommonCritData(params).subscribe(data => {
             if (data.message) {
@@ -357,15 +357,15 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0,i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCodeOrder": selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "processCode":      this.domain.getCurrentSelectedRecord().processCode,
-                        "rStatus":          "A"
+                        "businessUnit": this.userData.businessUnit,
+                        "processCode": this.domain.getCurrentSelectedRecord().processCode,
+                        "rStatus": "A"
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -419,7 +419,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -428,8 +428,8 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

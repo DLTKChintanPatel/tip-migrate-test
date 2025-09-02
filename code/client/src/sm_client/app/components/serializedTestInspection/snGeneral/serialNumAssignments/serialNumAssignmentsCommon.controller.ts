@@ -60,11 +60,11 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                 }
                 let params: InternalCustSerialNumRelUpdateRequestDTO = {
                     "gSerialAssignRecord": lodash.cloneDeep(this.domain.selectedListRow),
-                    "businessUnit":        this.domain.selectedListRow.businessUnit,
-                    "isUpdating":          !isDeleting && this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
-                    "isCreating":          (this.domain.selectedListRow.gserialAssignPk != 0 && this.domain.selectedListRow.gserialAssignPk > 0) ? false : true,
-                    "isDeleting":          isDeleting ? true : false,
-                    "fromScreen":          "SN_ASSIGNMENTS"
+                    "businessUnit": this.domain.selectedListRow.businessUnit,
+                    "isUpdating": !isDeleting && this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                    "isCreating":          (this.domain.selectedListRow.gserialAssignPk != 0 && this.domain.selectedListRow.gserialAssignPk > 0) ? false !: true;
+                    "isDeleting": isDeleting ? true : false,
+                    "fromScreen": "SN_ASSIGNMENTS"
                 };
                 params.gSerialAssignRecord.opdatetime = dateToFrmtDate(params.gSerialAssignRecord.opdatetime);
                 this.serialNumAssignmentsService.updateInternalCustSerialNumRel(params).subscribe(data =>{

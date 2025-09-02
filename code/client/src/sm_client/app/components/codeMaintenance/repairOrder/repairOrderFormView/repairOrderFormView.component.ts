@@ -90,7 +90,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                 } else {
                     let newWarning = data.results;
                     let emitMess = "";
-                    for ( var i = 0, i < newWarning.length; i++ ) {
+                    for (var i = 0; i < newWarning.length; i++) {
                         emitMess = emitMess + newWarning[i] + "\n";
                     }
                     this.messageDialogBoxService.show(emitMess, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -163,9 +163,9 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
         this.convertDataForServer(saveRecord);
 
         let params: RepairOrderUpdateRequestDTO = {
-            "isNew":             this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "repairOrderRecord": saveRecord,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.repairOrderFormViewService.saveUpdateRepairOrder(params).subscribe(data => {
@@ -201,7 +201,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -210,8 +210,8 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

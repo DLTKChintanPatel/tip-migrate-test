@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartCriticalityCodeListService {
@@ -14,35 +14,35 @@ export class PartCriticalityCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'partCriticalityCodeListGrid1',
+				"id": 'partCriticalityCodeListGrid1',
                 alignment: 'center',
                 dataField: 'partCriticalityCode',
-                caption:   lang['PART_CRITICALITY']
+                caption: lang['PART_CRITICALITY']
             },
             {
-				"id":	'partCriticalityCodeListGrid2',
+				"id": 'partCriticalityCodeListGrid2',
                 alignment: 'center',
                 dataField: 'partCriticalityDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
-				"id":	'partCriticalityCodeListGrid3',
+				"id": 'partCriticalityCodeListGrid3',
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang['BUSINESS_UNIT']
+                caption: lang['BUSINESS_UNIT']
             },
             {
-				"id":	'partCriticalityCodeListGrid4',
+				"id": 'partCriticalityCodeListGrid4',
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
-				"id":	'partCriticalityCodeListGrid5',
+				"id": 'partCriticalityCodeListGrid5',
                 alignment: 'center',
-                dataType:  'date',
+                dataType: 'date',
                 dataField: 'dateRevised',
-                caption:   lang['DATE_REVISED'],
+                caption: lang['DATE_REVISED']
             }
         ]
         return columns;

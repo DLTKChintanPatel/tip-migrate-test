@@ -30,7 +30,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
-        keyWordDomain: KeyWordDomain, 
+        keyWordDomain: KeyWordDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService);
 

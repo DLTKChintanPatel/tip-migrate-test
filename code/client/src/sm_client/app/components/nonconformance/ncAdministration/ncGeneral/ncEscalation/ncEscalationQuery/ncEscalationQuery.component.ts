@@ -34,7 +34,7 @@ import { Router } from '@angular/router';
         TipDateFieldComponent,
         NonconformanceFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],
+    ]
     
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -93,12 +93,12 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.userData.ncnumber);
         }
         let params = {
-            "ncType":              this.domain.userData.ncType ? this.domain.userData.ncType : null,
-            "ncnumber":            this.domain.userData.ncnumber ? this.domain.userData.ncnumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-            "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.userData.selectedStatus,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "ncType": this.domain.userData.ncType ? this.domain.userData.ncType : null,
+            "ncnumber": this.domain.userData.ncnumber ? this.domain.userData.ncnumber : null,
+            "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "businessUnit": this.userData.businessUnit,
+            "selectedNcStatus": this.domain.userData.selectedStatus,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.ncEscalationQueryService.getNcListForEsca(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );

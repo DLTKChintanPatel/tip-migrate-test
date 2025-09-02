@@ -52,7 +52,7 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
-    vari:any,
+    vari: any,
     userData: UserData,
     messageHandler: any,
     stateTransitionList: string[],
@@ -63,8 +63,8 @@ class BaseComponentController {
     securityGroups: {};
     gridConfigList: any,
     enums: Enums,
-    unloadHandler: () => void,
-    beforeunloadHandler: () => void,
+    unloadHandler: () => void;
+    beforeunloadHandler: () => void;
     hasLanguageLoadedForUnAuthenticated: any,
     locale: any,
     language: any,
@@ -224,7 +224,7 @@ class BaseComponentController {
                         let tempLData = null;
                         let availablelanguages = result.langList;
                         let selectedLanguage = null;
-                        for (var i = 0, i < result.langList.length; i++) {
+                        for (var i = 0; i < result.langList.length; i++) {
                             if (result.langList[i].isEnabled == true) {
                                 selectedLanguage = result.langList[i].langLocale;
                             }
@@ -308,48 +308,48 @@ class BaseComponentController {
         this.config = {
             "columns": {
                 "alignment": {
-                    "right":     "right",
-                    "left":      "left",
-                    "center":    "center",
+                    "right": "right",
+                    "left": "left",
+                    "center": "center",
                     "undefined": undefined
                 },
                 "dataType": {
-                    "string":  "string",
-                    "number":  "number",
-                    "date":    "date",
+                    "string": "string",
+                    "number": "number",
+                    "date": "date",
                     "boolean": "boolean"
                 },
                 "format": {
-                    "currency":       "currency",
-                    "fixedPoint":     "fixedPoint",
-                    "percent":        "percent",
-                    "decimal":        "decimal",
-                    "exponential":    "exponential",
-                    "largeNumber":    "largeNumber",
-                    "thousands":      "thousands",
-                    "millions":       "millions",
-                    "billions":       "billions",
-                    "trillions":      "trillions",
-                    "longDate":       "longDate",
-                    "longTime":       "longTime",
-                    "monthAndDay":    "monthAndDay",
-                    "monthAndYear":   "monthAndYear",
+                    "currency": "currency",
+                    "fixedPoint": "fixedPoint",
+                    "percent": "percent",
+                    "decimal": "decimal",
+                    "exponential": "exponential",
+                    "largeNumber": "largeNumber",
+                    "thousands": "thousands",
+                    "millions": "millions",
+                    "billions": "billions",
+                    "trillions": "trillions",
+                    "longDate": "longDate",
+                    "longTime": "longTime",
+                    "monthAndDay": "monthAndDay",
+                    "monthAndYear": "monthAndYear",
                     "quarterAndYear": "quarterAndYear",
-                    "shortDate":      "shortDate",
-                    "shortTime":      "shortTime",
-                    "millisecond":    "millisecond",
-                    "day":            "day",
-                    "month":          "month",
-                    "quarter":        "quarter",
-                    "year":           "year"
+                    "shortDate": "shortDate",
+                    "shortTime": "shortTime",
+                    "millisecond": "millisecond",
+                    "day": "day",
+                    "month": "month",
+                    "quarter": "quarter",
+                    "year": "year"
                 }
             },
             "summaryType": {
-                "sum":    "sum",
-                "min":    "min",
-                "max":    "max",
-                "avg":    "avg",
-                "count":  "count",
+                "sum": "sum",
+                "min": "min",
+                "max": "max",
+                "avg": "avg",
+                "count": "count",
                 "custom": "custom"
             }
         };
@@ -440,10 +440,10 @@ class BaseComponentController {
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         switch (eventType) {
-            case "tip:download":
+            case "tip!: download":;
                 break;
-            case "tip:logout":
-            case "unloadHandler":
+            case "tip!: logout":;
+            case "unloadHandler":;
 				sessionStorage.clear();
                 this.removeOrAddListeners(false);
                 break;
@@ -509,17 +509,17 @@ class BaseComponentController {
             if (data) {
                 this.userData = this.angularDataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
-                for (var i = 0, i < data.length; i++) {
+                for (var i = 0; i < data.length; i++) {
                     this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
                 }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 this.tempLayoutArray = data;
-                for (let j = 0, j < this.tempLayoutArray.length; j++) {
+                for (let j = 0; j < this.tempLayoutArray.length; j++) {
                     this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
                     for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
-                        for (let k = 0, k < this.userData.secGrpToGridConfig.length; k++) {
+                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
                             if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
                                 secGroupCount++;
                             }
@@ -543,7 +543,7 @@ class BaseComponentController {
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
         if (this.userData) {
-            for (let i = 0, i < this.userData.secGrpToGridConfig.length; i++) {
+            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
                 if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                     let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                     let isEnabled = (index < 0) ? false : true;
@@ -566,7 +566,7 @@ class BaseComponentController {
         this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
-        for (var i = 0, i < this.userData.securityGroups.length; i++) {
+        for (var i = 0; i < this.userData.securityGroups.length; i++) {
             if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                 let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                 let isEnabled = (index < 0) ? false : true;
@@ -582,9 +582,9 @@ class BaseComponentController {
     flashSelectedGridConfig(gridContainer, pageScope) {
         let self = pageScope;
         let newConfig = {
-            "configName":   "",
-            "configPk":     0,
-            "canEdit":      true,
+            "configName": "",
+            "configPk": 0,
+            "canEdit": true,
             "hasSecGroups": true
         };
         //Update the map with changed configuration
@@ -695,9 +695,9 @@ class BaseComponentController {
 
     createGUserSettingsDTO(settingType, genericName, specificName) {
         let dto = {
-            "loginId":      this.userData.loginId,
-            "settingType":  settingType,
-            "genericName":  genericName,
+            "loginId": this.userData.loginId,
+            "settingType": settingType,
+            "genericName": genericName,
             "specificName": specificName
         };
         return dto;
@@ -936,10 +936,10 @@ class BaseComponentController {
             if (key) {
                 return this.userData.menuAccessMap[key];
             } else {
-                return { "accessType": 'N' };
+                return { "accessType": 'N' }
             }
         } else {
-            return { "accessType": 'N' };
+            return { "accessType": 'N' }
         }
     }
 
@@ -1008,9 +1008,9 @@ class BaseComponentController {
         if (mtsn && moduleName) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "moduleType":   moduleName,
-                "rStatus":      'A',
-                "mtsn":         mtsn
+                "moduleType": moduleName,
+                "rStatus": 'A',
+                "mtsn": mtsn
             };
             const result = await firstValueFrom(this.angularDataService.getMemoText( params ).pipe(map(response => (response as any).body)));
             if(result) {
@@ -1028,7 +1028,7 @@ class BaseComponentController {
         if ( srcModule && destModule && srcAttachmentGroup && srcBusinessUnit && destBusinessUnit ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {} as any,
-                "copyToAttachmentDTO":   {} as any
+                "copyToAttachmentDTO": {} as any
             };
 
             copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = srcModule;
@@ -1132,7 +1132,7 @@ class BaseComponentController {
         if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
             return false;
         }
-        return this.userData.suppliers.length > 1 ? true :
+        return this.userData.suppliers.length > 1 ? true :;
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
@@ -1205,16 +1205,16 @@ class BaseComponentController {
 
     carriageReturnPressed(validateSupervisor, id: string) {
         switch (id) {
-            case "loginIdInput":
+            case "loginIdInput":;
                 $("#passwordInput").trigger("focus");
                 break;
-            case "passwordInput":
-            case "authenticateSupervisor":
+            case "passwordInput":;
+            case "authenticateSupervisor":;
                 if (validateSupervisor) {
                     validateSupervisor();
                 }
                 break;
-            default:
+            default:;
                 $("#loginIdInput").trigger("focus");
                 break;
         }
@@ -1222,14 +1222,14 @@ class BaseComponentController {
 
     tabPressed(validateSupervisor, id: string) {
         switch (id) {
-            case "passwordInput":
+            case "passwordInput":;
                 break;
-            case "authenticateSupervisor":
+            case "authenticateSupervisor":;
                 if (validateSupervisor) {
                     validateSupervisor();
                 }
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -1265,7 +1265,7 @@ class BaseComponentController {
     async isValidUserForSupplierSite(supplier?: string, siteCode?: string, siteCodeEnabled?: string, whoResp?: string, businessUnit?: string, moduleName?: string, loginId?: string) {
         if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
             let params = {
-                "loginId":      whoResp,
+                "loginId": whoResp,
                 "businessUnit": businessUnit
             };
             const result = await firstValueFrom(this.angularDataService.checkWhoRespInternal(params));
@@ -1294,7 +1294,7 @@ class BaseComponentController {
             }
         });
         let warningMessages = [];
-        for (let opStepIndex = 0, opStepIndex < opStepsList.length; opStepIndex++) {
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
             if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
                 let currentStepOrder = opStepsList[opStepIndex].stepOrder;
                 opStepIndex++;
@@ -1319,7 +1319,7 @@ class BaseComponentController {
 
     showWarningForOpStepList(warningMessages: string[]) {
         let warningMessage = warningMessages[0];
-        for (let warningMessageIndex = 1, warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1362,7 +1362,7 @@ class BaseComponentController {
     /** Set the screen in view only mode */
     setScreenViewOnly(allSections) {
         let tempLayoutArray = allSections;
-        for (let j = 0, j < tempLayoutArray.length; j++) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -1395,7 +1395,7 @@ class BaseComponentController {
     createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
-        for (let j = 0, j < this.tempLayoutArray.length; j++) {
+        for (let j = 0; j < this.tempLayoutArray.length; j++) {
             if (this.tempLayoutArray[j]) {
                 for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
@@ -1607,7 +1607,7 @@ class BaseComponentController {
         if (referenceString) {
             let names = referenceString.split(".");
             names.forEach(name => {
-                obj = obj[name],
+                obj = obj[name]
             });
         } else {
             // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
@@ -1640,9 +1640,9 @@ class BaseComponentController {
     }): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => (response as any).body))).then((data: any) => {
@@ -1696,42 +1696,42 @@ class BaseComponentController {
     initializeWorkOrderStatuseLists() {
         this.workOrderStatusList = [
             {
-                "key":     "REL",
+                "key": "REL",
                 "display": this.vari[0].RELEASED
             },
             {
-                "key":     "WIP",
+                "key": "WIP",
                 "display": this.vari[0].STARTED
             },
             {
-                "key":     "CLS",
+                "key": "CLS",
                 "display": this.vari[0].CANCELLED
             },
             {
-                "key":     "CMP",
+                "key": "CMP",
                 "display": this.vari[0].COMPLETE
             }
         ];
 
         this.workOrderStatusListWithEmptyString = [
             {
-                "key":     "",
+                "key": "",
                 "display": ""
             },
             {
-                "key":     "REL",
+                "key": "REL",
                 "display": this.vari[0].RELEASED
             },
             {
-                "key":     "WIP",
+                "key": "WIP",
                 "display": this.vari[0].STARTED
             },
             {
-                "key":     "CLS",
+                "key": "CLS",
                 "display": this.vari[0].CANCELLED
             },
             {
-                "key":     "CMP",
+                "key": "CMP",
                 "display": this.vari[0].COMPLETE
             }
         ];
@@ -1885,10 +1885,10 @@ class BaseComponentController {
 
    /**
     * The method add selected item to dropdown list if selected item is deleted.
-    * E.g: If we create a NCR with a process code (say A) from Discrepancy tab. And then delete this process code(A). Then go back to NC to see the process code.
-    * @param  objName  parent object of dropdown list. E.g: ncLineItem
-    * @param  listName  dropdown list name. E.g.: ncProcessCodes (ncLineItem.ncProcessCodes)
-    * @param  itemName  selected item that is deleted. E.g: processCode (ncLineItem.processCode)
+    * E.g!: If we create a NCR with a process code (say A) from Discrepancy tab. And then delete this process code(A). Then go back to NC to see the process code.;
+    * @param  objName  parent object of dropdown list. E.g!: ncLineItem;
+    * @param  listName  dropdown list name. E.g.!: ncProcessCodes (ncLineItem.ncProcessCodes);
+    * @param  itemName  selected item that is deleted. E.g!: processCode (ncLineItem.processCode);
     * @param  listProp  property of dropdown new added item. E.g: {"processCode": ncLineItem.processCode}
     */
     addDeletedItemToListIfSelected(objName: any, listName: string, itemName: string, listProp: string[]): void {
@@ -1896,7 +1896,7 @@ class BaseComponentController {
             let hasDisCode = objName[listName].some(element => element[listProp[0]] === objName[itemName]);
             if (!hasDisCode) {
                 let newItem = {isItemDeleted: true};
-                for (let i = 0, i < listProp.length; i++) {
+                for (let i = 0; i < listProp.length; i++) {
                     newItem[listProp[i]] = objName[itemName];
                 }
                 objName[listName].push(newItem);
@@ -1905,16 +1905,16 @@ class BaseComponentController {
     }
 
     /**
-     * Update DM_WHERE_USED data when no attachments are updated, but some associated fields are updated. E.g: partAssetNum (rskRecord.rskPn)
+     * Update DM_WHERE_USED data when no attachments are updated, but some associated fields are updated. E.g!: partAssetNum (rskRecord.rskPn);
      */
     async applyDmWhereUsedChanges(businessUnit: string, moduleType: string, seqSuppNum: string | number,
         prevSeqSuppNum: string | number, partAssetNum: string): Promise<void> {
         let params : DmWhereUsedChangeRequestDTO = {
-            businessUnit:   businessUnit,
-            moduleType:     moduleType,
+            businessUnit: businessUnit,
+            moduleType: moduleType,
             prevSeqSuppNum: prevSeqSuppNum?.toString(),
-            seqSuppNum:     seqSuppNum?.toString(),
-            partAssetNum:   partAssetNum,
+            seqSuppNum: seqSuppNum?.toString(),
+            partAssetNum: partAssetNum
         };
         const data = await firstValueFrom(this.angularDataService.applyDmWhereUsedChanges(params));
         if (data.message) {
@@ -1942,7 +1942,7 @@ class BaseComponentController {
         let supressedSerialList: string[] = [];
         let validSerialList: Set<string> = new Set();
 
-        for (let i = 0, i < sourceSerialList.length; i++) {
+        for (let i = 0; i < sourceSerialList.length; i++) {
             if(originalSerialGridData.some(item => item.serialNumber === sourceSerialList[i])
             || validSerialList.has(sourceSerialList[i])) {
                 supressedSerialList.push(sourceSerialList[i]);
@@ -1981,9 +1981,9 @@ class BaseComponentController {
         if (sn) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       sn,
-                "moduleCode":   domain.recordLockModuleCode
+                "loginId": this.userData.loginId,
+                "lockSN": sn,
+                "moduleCode": domain.recordLockModuleCode
             };
 
             return firstValueFrom(this.angularDataService.lockRecord(params).pipe(map(result => (result as any).body))).then( (data: any) => {
@@ -2019,9 +2019,9 @@ class BaseComponentController {
     updateRecordLockWithNewSessionByDomain(lockSn: number, domain: any): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   domain.recordLockModuleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": domain.recordLockModuleCode
         };
 
         return firstValueFrom(this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => (result as any).body))).then((data: any) => {
@@ -2040,9 +2040,9 @@ class BaseComponentController {
         if (sn != 0) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       sn,
-                "moduleCode":   domain.recordLockModuleCode
+                "loginId": this.userData.loginId,
+                "lockSN": sn,
+                "moduleCode": domain.recordLockModuleCode
             };
 
             this.angularDataService.unLockRecord(params, cleanup).pipe(map(result => (result as any).body)).subscribe();
@@ -2062,7 +2062,7 @@ class BaseComponentController {
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, domain.recordLockModuleCode, {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenReadOnly(domain);
                     this.updateLockStatus(0, true, domain);
@@ -2081,7 +2081,7 @@ class BaseComponentController {
         "showPromptIfLockedInOtherSession": true,
         handleLockInOtherSession: null,
         onClickOkInPrompt: null,
-        messageDialogBoxService: null,
+        messageDialogBoxService: null
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
             .then((data: any) => {
@@ -2091,8 +2091,8 @@ class BaseComponentController {
                     }
                 } else {
                     if (this.isLockedByLoggedInUserButInDifferentSession({
-                        "isLocked":             data.isLocked,
-                        "lockedBy":             data.lockedBy,
+                        "isLocked": data.isLocked,
+                        "lockedBy": data.lockedBy,
                         "lockedInOtherSession": data.lockedInOtherSession
                     })) {
                         if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
@@ -2109,9 +2109,9 @@ class BaseComponentController {
     fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       sn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": sn,
+            "moduleCode": moduleCode
         };
         return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => (response as any).body)));
     }
@@ -2159,9 +2159,9 @@ class BaseComponentController {
         domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       sn,
-            "moduleCode":   domain.recordLockModuleCode
+            "loginId": this.userData.loginId,
+            "lockSN": sn,
+            "moduleCode": domain.recordLockModuleCode
         };
         return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => (result as any).body))).then( (data: any) => {
             if (data) {

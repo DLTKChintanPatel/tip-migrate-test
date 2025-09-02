@@ -56,10 +56,10 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
 
     queryAuditTypeList() {
         let params: ViewableAuditTypeListRequestDTO = {
-            "typeDesc":      this.domain.userData.description,
+            "typeDesc": this.domain.userData.description,
             "auditTypeCode": lodash.toUpper(this.domain.userData.auditTypeCode),
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.amAuditTypeQueryService.getAuditTypeViewList(params).subscribe(data => {
                 if (data.message) {

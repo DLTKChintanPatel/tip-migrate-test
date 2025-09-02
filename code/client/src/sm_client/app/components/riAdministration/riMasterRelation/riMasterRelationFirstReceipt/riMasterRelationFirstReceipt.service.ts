@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiMasterRelationFirstReceiptService {
     angularDataService: AngularDataService;
@@ -23,39 +23,39 @@ export class RiMasterRelationFirstReceiptService {
     getRiMasterRelationAuditGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riMasterRelationFirstReceiptGrid1',
+				"id": 'riMasterRelationFirstReceiptGrid1',
                 alignment: 'center',
                 dataField: 'partRevision',
                 caption: lang['PART_REVISION']
             },
             {
-				"id":	'riMasterRelationFirstReceiptGrid2',
+				"id": 'riMasterRelationFirstReceiptGrid2',
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang['REVISED_BY']
             },
             {
-				"id":	'riMasterRelationFirstReceiptGrid3',
+				"id": 'riMasterRelationFirstReceiptGrid3',
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: "date",
                 caption: lang['DATE_REVISED']
             },
             {
-				"id":	'riMasterRelationFirstReceiptGrid4',
+				"id": 'riMasterRelationFirstReceiptGrid4',
                 alignment: 'center',
                 dataField: 'useAsFirstRcpt',
                 caption: lang['RECORD_USED_IN_FIRST_RECEIPT']
             },
             {
-				"id":	'riMasterRelationFirstReceiptGrid5',
+				"id": 'riMasterRelationFirstReceiptGrid5',
                 alignment: 'center',
                 dataField: 'firstDate',
                 dataType: "date",
                 caption: lang['DATE_OF_FIRST_RECEIPT']
             },
             {
-				"id":	'riMasterRelationFirstReceiptGrid6',
+				"id": 'riMasterRelationFirstReceiptGrid6',
                 alignment: 'center',
                 dataField: 'forceFOnNextR',
                 caption: lang['MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT']

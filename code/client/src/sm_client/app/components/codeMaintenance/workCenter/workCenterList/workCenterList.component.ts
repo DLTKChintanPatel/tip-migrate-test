@@ -33,7 +33,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     workCenterGridHelper: GridHelper,
-    workCenterGridConfig: TipGridConfig<GWorkCenter>
+    workCenterGridConfig: TipGridConfig<GWorkCenter>,
     workCenterGridDataSource: TipGridDataSource<GWorkCenter>,
     gridListGenericName: string,
     gridListContainer: string,

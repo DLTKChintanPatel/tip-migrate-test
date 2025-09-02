@@ -99,9 +99,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.logEventsDomain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED, this.selectedRow);
         } else {
             this.selectedRow = {
-                "partNumber":   null,
+                "partNumber": null,
                 "serialNumber": null,
-                "workOrder":    null,
+                "workOrder": null,
                 "businessUnit": null
             };
             this.showGrid = false;
@@ -110,17 +110,17 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
 
     convertRow(row: TraceableIndenturedTreeView): TcEventHistoryDTO {
         return {
-            "partNumber":   row.partNumber,
+            "partNumber": row.partNumber,
             "serialNumber": row.serialNumber,
-            "workOrder":    row.workOrder,
+            "workOrder": row.workOrder,
             "businessUnit": row.businessUnit
         };
     }
 
     openViewLogEvent(logEvent: SnLogEventDTO): void {
         let params: EventAuditAtRevisionRequestDTO = {
-            "eventType":    logEvent.eventType,
-            "revision":     logEvent.eventRevision,
+            "eventType": logEvent.eventType,
+            "revision": logEvent.eventRevision,
             "businessUnit": logEvent.eventBusinessUnit
         };
         this.tcManageIndentureEventHistoryService.getEventAuditAtRevision(params).subscribe(data => {
@@ -134,7 +134,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 // });
                 this.logEventsViewModal.openViewLogEvent({
                     "logEvent": logEvent,
-                    "event":    data.eventAudit
+                    "event": data.eventAudit
                 }, false);
 
             }
@@ -143,9 +143,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
 
     addLogEvent(): void {
         let params: EventListRequestDTO = {
-            "eventType":    null,
-            "description":  null,
-            "rStatus":      'A',
+            "eventType": null,
+            "description": null,
+            "rStatus": 'A',
             "businessUnit": this.userData.businessUnit
         };
         this.tcManageIndentureEventHistoryService.getEventList(params).subscribe(data => {
@@ -164,10 +164,10 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         let rows: SnEvent[] = this.eventTypeListGrid.getGridInstance().getSelectedRowKeys();
         if (rows?.length > 0) {
             let arg: any = {
-                "event":        rows[0],
-                "partNumber":   this.selectedRow.partNumber,
+                "event": rows[0],
+                "partNumber": this.selectedRow.partNumber,
                 "serialNumber": this.selectedRow.serialNumber,
-                "workOrder":    this.selectedRow.workOrder
+                "workOrder": this.selectedRow.workOrder
             }
             // There is no subscribed event in LogEventsViewEventComponent
             // this.domain.dispatchEvent('OPEN_NEW_LOG_EVENT', arg);

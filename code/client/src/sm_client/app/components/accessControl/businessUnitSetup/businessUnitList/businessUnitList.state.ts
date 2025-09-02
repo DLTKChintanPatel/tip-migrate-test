@@ -10,8 +10,8 @@ import { BusinessUnitListComponent } from "./businessUnitList.component";
     url: '/businessunitlist',
     component: BusinessUnitListComponent,
     params: {
-        accessType : null,  
-    },
+        accessType : null  
+    }
 }*/
 
 // Angular Router equivalent configured in routing modules

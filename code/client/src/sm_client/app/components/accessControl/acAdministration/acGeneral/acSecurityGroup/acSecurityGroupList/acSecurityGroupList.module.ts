@@ -28,7 +28,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleT
   }
 ]),
         AcSecurityGroupListComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupListModule { }

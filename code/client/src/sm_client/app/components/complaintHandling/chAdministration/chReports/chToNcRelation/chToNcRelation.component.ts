@@ -20,7 +20,7 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
     imports: [
         CommonModule,
         TipDownloadFileComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChToNcRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 
@@ -30,7 +30,7 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     showSql: boolean,
     domain: ChReportsDomain,
     findFormLoaded: {
-        location: boolean,
+        location: boolean
     } = { location: false }
     locationFindFormComponent: LocationFindFormComponent;
 

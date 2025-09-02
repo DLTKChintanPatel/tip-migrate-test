@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DispositionCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DispositionCodeDomain extends EventQueueService<DispositionCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GDispCodes, DispositionCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,15 +118,15 @@ export class DispositionCodeDomain extends EventQueueService<DispositionCodeDoma
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":          userData.businessUnit,
-            "revisedBy":             userData.loginId,
-            "mrpDisCode":            "",
-            "forceFailChain":        "F",
-            "forcePopupComplete":    "F",
+            "businessUnit": userData.businessUnit,
+            "revisedBy": userData.loginId,
+            "mrpDisCode": "",
+            "forceFailChain": "F",
+            "forcePopupComplete": "F",
             "promptForConfigUpdate": "F",
-            "deviceHistoryCheck":    "F",
-            "useForRework":          "F",
-            "markNoNaAppr":          "F",
+            "deviceHistoryCheck": "F",
+            "useForRework": "F",
+            "markNoNaAppr": "F"
         };
     }
 

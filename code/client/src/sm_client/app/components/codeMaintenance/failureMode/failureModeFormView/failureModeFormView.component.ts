@@ -80,8 +80,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
             }
     
             let params = {
-                "isNew":        this.domain.newRecord,
-                "failureMode":  this.record,
+                "isNew": this.domain.newRecord,
+                "failureMode": this.record,
                 "businessUnit": this.userData.businessUnit
             };
     
@@ -121,7 +121,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -130,8 +130,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

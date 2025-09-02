@@ -22,18 +22,18 @@ export class IpGlobalParamsHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'ipsetupSn',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
-                "caption":   lang.DATE_MODIFIED,
-                "dataType":  'datetime'
+                "caption": lang.DATE_MODIFIED,
+                "dataType": 'datetime'
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             }];
 
         return columns;

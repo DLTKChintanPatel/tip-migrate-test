@@ -27,7 +27,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         FormsModule,
         LocationFindFormComponent,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToChRelationService: NcNcToChRelationService,
@@ -35,7 +35,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     vari: any[],
     domain: NcReportsDomain,
     findFormLoaded : {
-        locateCode?: boolean,
+        locateCode?!: boolean;
     } = {};
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;

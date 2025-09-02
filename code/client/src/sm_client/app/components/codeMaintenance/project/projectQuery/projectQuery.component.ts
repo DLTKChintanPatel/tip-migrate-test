@@ -46,7 +46,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
         this.domain.userData = {
-            "contractType":  "",
+            "contractType": "",
             "usingChildren": false
         };
         this.domain.active = true;
@@ -63,16 +63,16 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "project":         this.domain.userData.project,
-            "projectDesc":     this.domain.userData.projectDesc,
-            "contract":        this.domain.userData.contract,
-            "priorityRating":  this.domain.userData.priorityRating,
-            "contractType":    this.domain.userData.contractType,
-            "appliesToFracas": this.domain.userData.appliesToFracas == true ? 'T' : (this.domain.userData.appliesToFracas == false ? 'F' : null),
-            "RStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit,
-            "loginId":         this.userData.loginId,
-            "queryLbu":        this.domain.userData.usingChildren
+            "project": this.domain.userData.project,
+            "projectDesc": this.domain.userData.projectDesc,
+            "contract": this.domain.userData.contract,
+            "priorityRating": this.domain.userData.priorityRating,
+            "contractType": this.domain.userData.contractType,
+            "appliesToFracas": this.domain.userData.appliesToFracas == true ? 'T' : (this.domain.userData.appliesToFracas == false ? 'F' !: null);
+            "RStatus":         this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectQueryService.getProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectList: ', data);
@@ -87,7 +87,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     let modifiedData = data.contractList.map(row => {
-                        row.appliesToFracas = row.appliesToFracas == 'T' ? true : false,
+                        row.appliesToFracas = row.appliesToFracas == 'T' ? true !: false;
                         row.useProjMrbAppr = row.useProjMrbAppr == 'T' ? true : false;
                         row.contractType = row.contractType ? row.contractType : '';
                         return row;

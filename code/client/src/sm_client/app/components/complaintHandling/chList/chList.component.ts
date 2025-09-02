@@ -32,7 +32,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: "ch-list",
     templateUrl: "./chList.html",
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
     
 })
 
@@ -93,11 +93,11 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.addCol = {};
         this.addCol.radio = this.domain.sumDelRadioValue;
         this.queryArg = {
-            "queryType":  'CH',
+            "queryType": 'CH',
             "accessName": '',
             "useDefault": true,
-            "autoLoad":   !this.domain.getListGridCurrentPageResults()?.length && !this.passedQuery,
-            "addCol":     this.addCol
+            "autoLoad": !this.domain.getListGridCurrentPageResults()?.length && !this.passedQuery,
+            "addCol": this.addCol
         };
 
         this.domain.setIsStateFromChUIConfig(false);
@@ -149,8 +149,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "dataSource": this.chListGridCustomStore,
             "gridContainer": this.chListGridContainer,
             "gridHelper": this.chListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         };
     }
@@ -159,7 +159,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         let dataGrid = this.chListDataGrid.getGridInstance();
         let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid;
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = lodash.size(additionalColumns) > 0 ? additionalColumns : columns;
 

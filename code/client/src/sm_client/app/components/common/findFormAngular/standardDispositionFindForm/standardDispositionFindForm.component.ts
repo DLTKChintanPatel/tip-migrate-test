@@ -35,7 +35,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class StandardDispositionFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -67,10 +67,10 @@ export class StandardDispositionFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'standardDispositionFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -88,23 +88,23 @@ export class StandardDispositionFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   this.lang.REVISED_BY
+                "caption": this.lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ndate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": this.lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -115,8 +115,8 @@ export class StandardDispositionFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
           let params = {
-            "shortDesc":    this.findFormData.shortDesc ? this.findFormData.shortDesc : "",
-            "rStatus":      "A",
+            "shortDesc": this.findFormData.shortDesc ? this.findFormData.shortDesc : "",
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getStandardDispositionList(params).subscribe(data => {
@@ -160,9 +160,9 @@ export class StandardDispositionFindFormComponent implements OnInit {
 
     getMemoTextAndAttachment (rowdata) {
         let param = {
-             "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         rowdata.standDispMtsn,
+             "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": rowdata.standDispMtsn,
             "businessUnit": rowdata.businessUnit
         };
         this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;

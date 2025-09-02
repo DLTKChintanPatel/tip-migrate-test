@@ -19,7 +19,7 @@ import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/comm
 	selector: 'mass-doc-reassignment-list',
 	templateUrl: './massDocReassignmentList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -32,7 +32,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
-        massDocReassignmentDomain: MassDocReassignmentDomain, 
+        massDocReassignmentDomain: MassDocReassignmentDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("massDocReassignmentList", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
@@ -101,11 +101,11 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         // This is a comment
         let selectedRowDataList = this.domain.dataGrid.getGridInstance().getSelectedRowsData();
         let params : MassDocumentReassignmentUpdateRequestDTO = {
-            docList:       selectedRowDataList,
+            docList: selectedRowDataList,
             newAssignedTo: this.domain.newAssignedTo,
-            newAuthor:     this.domain.newAuthor,
+            newAuthor: this.domain.newAuthor,
             newSupervisor: this.domain.newSupervisor,
-            businessUnit:  this.userData.businessUnit
+            businessUnit: this.userData.businessUnit
         };
         let self = this;
         this.massDocReassignmentListService.updateMassRecReassignment(params).subscribe(data =>{
@@ -114,7 +114,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
                 showModal("#massDocReassignmentListWarningModal");
             } else {
                 if (data.docList) {
-                    for (let i = 0,i < selectedRowDataList.length;i++) {
+                    for (let i = 0; i < selectedRowDataList.length; i++) {
                         self.domain.originalGridData[self.domain.originalGridData.indexOf(selectedRowDataList[i])] = data.docList[i];
                     }
                     // let datagrid = getGridInstance(this.gridInfo.gridContainer);

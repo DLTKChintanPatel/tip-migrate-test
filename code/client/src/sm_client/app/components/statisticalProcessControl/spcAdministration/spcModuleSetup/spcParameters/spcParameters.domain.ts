@@ -14,7 +14,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ImSetupDomainEventTypes = 'SPC_PARAMETERS_RECORD_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,

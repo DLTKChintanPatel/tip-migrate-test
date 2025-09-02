@@ -22,7 +22,7 @@ export type ChTypeDomainEventTypes =
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -55,7 +55,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     allAttachmentBarComponents: TipAttachmentBarComponent[],
     saveDataWarningModalActive: boolean,
     localizationService: LocalizationService,
-    chTypeListGridDataSource: TipGridDataSource<ChType>
+    chTypeListGridDataSource: TipGridDataSource<ChType>,
     firstLoad: boolean,
     chTypeListGridState: any;
     
@@ -105,7 +105,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
                 "useEmailForCh": 'T',
                 "notiTempltWarnUser": 'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
-                "notiTempltReassigned": 'Default CH Notification Template',
+                "notiTempltReassigned": 'Default CH Notification Template'
             }
         };
     }

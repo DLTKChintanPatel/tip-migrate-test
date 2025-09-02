@@ -67,11 +67,11 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProductSubgroupListRequestDTO= {
-            "productSubgroup":     this.domain.userData.productSubgroup,
+            "productSubgroup": this.domain.userData.productSubgroup,
             "productSubgroupDesc": this.domain.userData.productSubgroupDesc,
-            "rstatus":             this.domain.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "rstatus":             this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.productSubgroupQueryService.getProductSubgroupList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productSubgroupList: ', data );

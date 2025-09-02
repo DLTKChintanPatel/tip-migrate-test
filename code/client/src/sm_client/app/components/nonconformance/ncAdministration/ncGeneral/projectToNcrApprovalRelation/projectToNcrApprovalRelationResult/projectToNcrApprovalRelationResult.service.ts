@@ -8,7 +8,7 @@ import { ProjectNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/da
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ProjectToNcrApprovalRelationResultService {
@@ -40,65 +40,65 @@ export class ProjectToNcrApprovalRelationResultService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'projectToNcrApprovalRelationResultGrid1',
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang["LOGIN_ID"],
+				"id": 'projectToNcrApprovalRelationResultGrid1',
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang["LOGIN_ID"],
                 "cellTemplate": "projectToNcrApprovalRelationViewTemplate",
                 "editCellTemplate": "projectToNcrApprovalRelationEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang["ENTER_VALID_LOGIN_ID"]
                     }]
             },
             {
-				"id":	'projectToNcrApprovalRelationResultGrid2',
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang["FIRST_NAME"],
+				"id": 'projectToNcrApprovalRelationResultGrid2',
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang["FIRST_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
 			{
-				"id":	'projectToNcrApprovalRelationResultGrid3',
-                "alignment":    'center',
-                "dataField":    'lastname', // ? 'lastname' : null,
-                "caption":      lang["LAST_NAME"],
+				"id": 'projectToNcrApprovalRelationResultGrid3',
+                "alignment": 'center',
+                "dataField":    'lastname', // ? 'lastname' !: null;
+                "caption": lang["LAST_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'projectToNcrApprovalRelationResultGrid4',
-                "alignment":    'center',
-                "dataField":    'whoModified', // ? 'whoModified' : null,
-                "caption":      lang["REVISED_BY"],
+				"id": 'projectToNcrApprovalRelationResultGrid4',
+                "alignment": 'center',
+                "dataField":    'whoModified', // ? 'whoModified' !: null;
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'projectToNcrApprovalRelationResultGrid5',
-                "alignment":    'center',
-                "dataField":    'dateModified', // ? 'dateModified' : null,
-                "caption":      lang["DATE_REVISED"],
+				"id": 'projectToNcrApprovalRelationResultGrid5',
+                "alignment": 'center',
+                "dataField":    'dateModified', // ? 'dateModified' !: null;
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'projectToNcrApprovalRelationResultGrid6',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+				"id": 'projectToNcrApprovalRelationResultGrid6',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'projectToNcrApprovalRelationResultGrid7',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+				"id": 'projectToNcrApprovalRelationResultGrid7',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }]
         return columns;
     }

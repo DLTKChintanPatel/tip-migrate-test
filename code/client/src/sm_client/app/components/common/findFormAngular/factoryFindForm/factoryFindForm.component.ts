@@ -30,7 +30,7 @@ export class FactoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FactoryFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FactoryFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -60,10 +60,10 @@ export class FactoryFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'factoryFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickFactoryOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -73,47 +73,47 @@ export class FactoryFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption: this.lang.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'factoryDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToAm',
-                caption:   this.lang.APPLIES_TO_AM
+                caption: this.lang.APPLIES_TO_AM
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToIp',
-                caption:   this.lang.APPLIES_TO_IP
+                caption: this.lang.APPLIES_TO_IP
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToRi',
-                caption:   this.lang.APPLIES_TO_RI
+                caption: this.lang.APPLIES_TO_RI
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToNc',
-                caption:   this.lang.APPLIES_TO_NC
+                caption: this.lang.APPLIES_TO_NC
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCa',
-                caption:   this.lang.APPLIES_TO_CA
+                caption: this.lang.APPLIES_TO_CA
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToDm',
-                caption:   this.lang.APPLIES_TO_DM
+                caption: this.lang.APPLIES_TO_DM
             }
     ];
 
@@ -124,11 +124,11 @@ export class FactoryFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params: FindFormFactoryCodeRequestDTO = {
-            "factoryCode":  this.findFormData.factoryCode ? this.findFormData.factoryCode.toUpperCase() : "",
-            "description":  this.findFormData.description,
-            "moduleType":   this.moduleType,
+            "factoryCode": this.findFormData.factoryCode ? this.findFormData.factoryCode.toUpperCase() : "",
+            "description": this.findFormData.description,
+            "moduleType": this.moduleType,
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.locateCode,
+            "locateCode": this.locateCode
         };
         this.angularDataService.getFactoryList( params ).subscribe( data =>{
             if ( data?.message ) {

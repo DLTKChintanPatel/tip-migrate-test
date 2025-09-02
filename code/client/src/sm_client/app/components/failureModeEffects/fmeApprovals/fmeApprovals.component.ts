@@ -52,7 +52,7 @@ interface FmeApprovalData extends FmeData {
     ]
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: FmeApprovalsComponent = this,
+    thisContext: FmeApprovalsComponent = this;
     fmeApprovalsGridContainer: string,
     fmeApprovalsGridGenericName: string,
     fmeApprovalsGridHelper: GridHelper,
@@ -199,26 +199,26 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     initializeAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "FME",
+            "isViewOnly": true,
+            "moduleType": "FME",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.updateCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "FME",
+            "isViewOnly": false,
+            "moduleType": "FME",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updateCommentsAttachSettings);
@@ -227,9 +227,9 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     loadCommentMemoText() {
         if (this.fmeRecord.approvalMtsn > 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   "FME",
-                "rStatus":      "A",
-                "mtsn":         this.fmeRecord.approvalMtsn,
+                "moduleType": "FME",
+                "rStatus": "A",
+                "mtsn": this.fmeRecord.approvalMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeApprovalsService.getMemo(params).subscribe(data => {
@@ -244,8 +244,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     loadFmeApprovalsGrid() {
         let params: FmeApprovalsListRequestDTO = {
-            "fmesn":        this.fmeRecord.fmesn,
-            "businessUnit": this.userData.businessUnit,
+            "fmesn": this.fmeRecord.fmesn,
+            "businessUnit": this.userData.businessUnit
         };
         this.fmeApprovalsService.getFmeApprovalsList(params).subscribe(data => {
             if (data.message) {
@@ -282,11 +282,11 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     createFmeApprovalGroup(newApprovalGroupOrLoginId: string) {
         let params: FmeApprovalsCreateOrUpdateRequestDTO = {
             "fmeAppr": {
-                "fmeApprPk":    0,
-                "fmesn":        this.fmeRecord.fmesn,
+                "fmeApprPk": 0,
+                "fmesn": this.fmeRecord.fmesn,
                 "businessUnit": this.userData.businessUnit,
-                "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   1
+                "presp": newApprovalGroupOrLoginId,
+                "asmntOrder": 1
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -316,11 +316,11 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentAttachment ]).then(() => {
             if (this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp || this.fmeData.descriptionText != this.previousDescriptionText) {
                 let params: FmeApprovalCommentsAttachRequestDTO = {
-                    "fmesn":        this.fmeRecord.fmesn,
-                    "commentsText": this.fmeData.descriptionText != this.previousDescriptionText ? this.fmeData.descriptionText : null,
+                    "fmesn": this.fmeRecord.fmesn,
+                    "commentsText": this.fmeData.descriptionText != this.previousDescriptionText ? this.fmeData.descriptionText !: null;
                     "commentsMtsn": this.fmeRecord.approvalMtsn,
-                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                    "businessUnit": this.fmeRecord.businessUnit,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp !: null;
+                    "businessUnit": this.fmeRecord.businessUnit
                 };
                 this.fmeApprovalsService.updateFmeApprovalCommentsAndAttach(params).subscribe(data => {
                     this.setFmeRecordAndHeader(data.fmeRecord);
@@ -354,12 +354,12 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             this.showMessageBox("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "FME"
+                "userChanged": true,
+                "moduleName": "FME"
             };
             this.fmeApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -413,9 +413,9 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             this.lockFme(this.fmeRecord.fmesn);
             let reassignTo = this.getReassignTo();
             let params: FmeApprovalsCreateOrUpdateRequestDTO = {
-                "fmeAppr":      this.selectedRowData,
+                "fmeAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.fmeAppr.approvalStatus = "N/A";
             this.fmeApprovalsService.createOrUpdateFmeApproval(params).subscribe(data => {
@@ -449,10 +449,10 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "moduleName":         "FME"
+                "moduleName": "FME"
             };
             this.fmeApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -475,9 +475,9 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             this.lockFme(this.fmeRecord.fmesn);
             let reassignTo = this.getReassignTo();
             let params: FmeApprovalsCreateOrUpdateRequestDTO = {
-                "fmeAppr":      this.selectedRowData,
+                "fmeAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit,
-                "reassignTo":   reassignTo
+                "reassignTo": reassignTo
             };
             params.fmeAppr.approvalStatus = "ACC";
             this.fmeApprovalsService.createOrUpdateFmeApproval(params).subscribe(data => {
@@ -513,7 +513,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         } else {
             this.lockFme(this.fmeRecord.fmesn);
             let params: FmeApprovalsCreateOrUpdateRequestDTO = {
-                "fmeAppr":      this.selectedRowData,
+                "fmeAppr": this.selectedRowData,
                 "businessUnit": this.userData.businessUnit
             };
             params.fmeAppr.approvalStatus = "REJ";
@@ -602,8 +602,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     saveSortedApprovals() {
         let params: FmeApprovalsListSaveRequestDTO = {
-            "fmesn":        this.fmeRecord.fmesn,
-            "fmeApprList":  this.fmeApprovalsGridData,
+            "fmesn": this.fmeRecord.fmesn,
+            "fmeApprList": this.fmeApprovalsGridData,
             "businessUnit": this.userData.businessUnit
         };
         this.fmeApprovalsService.saveFmeApprovalList(params).subscribe(data => {

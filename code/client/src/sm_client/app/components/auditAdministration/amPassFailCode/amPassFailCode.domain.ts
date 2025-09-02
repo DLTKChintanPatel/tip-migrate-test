@@ -14,7 +14,7 @@ const AP = new WeakMap();
 export type AmPassFailCodeDomainEventTypes =  DomainEventTypes;
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmPfCodes, AmPassFailCodeDomainEventTypes> {
@@ -155,9 +155,9 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "rstatus":              'A',
-            "revisedBy":            userData.loginId
+            "businessUnit": userData.businessUnit,
+            "rstatus": 'A',
+            "revisedBy": userData.loginId
         };
     }
 

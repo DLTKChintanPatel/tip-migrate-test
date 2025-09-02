@@ -3,7 +3,7 @@ import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
@@ -14,7 +14,7 @@ export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RECORD_SAVED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GlobalProductParametersDomain extends EventQueueService<GlobalProductParametersDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,

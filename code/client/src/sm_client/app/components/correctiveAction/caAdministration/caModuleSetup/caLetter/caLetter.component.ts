@@ -27,7 +27,7 @@ interface CaLetterRecordType extends CaLetterDTO {
     imports: [
         CommonModule,
         DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
   closeLoading: boolean,
@@ -91,9 +91,9 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   loadCaLetterIndroductionText() {
     if (this.currentSelectedRecord && this.currentSelectedRecord.introMtsn) {
         let caLetterintroTextRequestDto: MemoRequestDTO = {
-            "moduleType":   "CA",
-            "rStatus":      "A",
-            "mtsn":         this.currentSelectedRecord.introMtsn,
+            "moduleType": "CA",
+            "rStatus": "A",
+            "mtsn": this.currentSelectedRecord.introMtsn,
             "businessUnit": this.currentSelectedRecord.businessUnit
         };
         if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn != 0) {
@@ -120,9 +120,9 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   loadCaLetterCloseText() {
     if (this.currentSelectedRecord && this.currentSelectedRecord.closeMtsn) {
         let caLetterCloseTextRequestDto: MemoRequestDTO = {
-            "moduleType":   "CA",
-            "rStatus":      "A",
-            "mtsn":         this.currentSelectedRecord.closeMtsn,
+            "moduleType": "CA",
+            "rStatus": "A",
+            "mtsn": this.currentSelectedRecord.closeMtsn,
             "businessUnit": this.currentSelectedRecord.businessUnit
         };
         if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn != 0) {
@@ -148,13 +148,13 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
 
   createNewCaLetter(configName: string) {
     this.saveNewCaLetter({
-        "configName":       configName,
-        "introMtsn":        0,
-        "closeMtsn":        0,
-        "businessUnit":     this.userData.businessUnit,
-        "introText":        null,
+        "configName": configName,
+        "introMtsn": 0,
+        "closeMtsn": 0,
+        "businessUnit": this.userData.businessUnit,
+        "introText": null,
         "introTextUpdated": false,
-        "closeText":        null,
+        "closeText": null,
         "closeTextUpdated": false
     });
   }
@@ -162,8 +162,8 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   saveNewCaLetter(config: CaLetterRecordType) {
     let params: CaLetterUpdateSaveRequestDTO = {
         "caLetterRecord": config,
-        "businessUnit":   config.businessUnit,
-        "isNew":          true
+        "businessUnit": config.businessUnit,
+        "isNew": true
     };
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
@@ -183,8 +183,8 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   saveChanges() {
     let params: CaLetterUpdateSaveRequestDTO = {
         "caLetterRecord": this.currentSelectedRecord,
-        "businessUnit":   this.currentSelectedRecord.businessUnit,
-        "isNew":          false
+        "businessUnit": this.currentSelectedRecord.businessUnit,
+        "isNew": false
     };
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
@@ -297,7 +297,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   cleanup(eventType, transitionInfo?) {
     // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
     switch (eventType) {
-        case "stateChange":
+        case "stateChange":;
             super.cleanup();
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -306,8 +306,8 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
                 return false;
             }
             break;
-        case "unloadHandler":
-        case "tip:logout":
+        case "unloadHandler":;
+        case "tip!: logout":;
             super.cleanup(eventType);
             break;
     }

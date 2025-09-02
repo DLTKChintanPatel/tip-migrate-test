@@ -130,9 +130,9 @@ export class Department extends DepartmentCommonController implements OnInit, On
                     let params : SaveCodeMaintenanceDepartmentListRequestDTO = {
                         "departmentRecord": {
                             ...this.domain.currentSelectedRecord,
-                            "rstatus":           'A'
+                            "rstatus": 'A'
                         },
-                        "isNew":          false,
+                        "isNew": false,
                         "isReactivating": true
                     };
 
@@ -153,7 +153,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
         let params : SaveCodeMaintenanceDepartmentListRequestDTO = {
             "departmentRecord": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus":           'I'
+                "rstatus": 'I'
             },
             "isNew": false
         };

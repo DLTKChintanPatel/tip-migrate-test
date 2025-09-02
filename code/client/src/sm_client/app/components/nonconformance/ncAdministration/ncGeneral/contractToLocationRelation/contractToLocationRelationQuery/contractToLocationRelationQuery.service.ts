@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ContractListRequestDTO} from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ContractToLocationRelationQueryService {

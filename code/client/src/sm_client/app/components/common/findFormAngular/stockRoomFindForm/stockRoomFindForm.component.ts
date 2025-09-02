@@ -30,7 +30,7 @@ export class StockRoomFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() currentBusinessUnitOnly: boolean;
     @Output() onOkClicked= new EventEmitter<StockRoomFindFormEvent[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -54,10 +54,10 @@ export class StockRoomFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'stockRoomFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,17 +67,17 @@ export class StockRoomFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   this.lang.STOCK_ROOM
+                "caption": this.lang.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoomDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -89,10 +89,10 @@ export class StockRoomFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "stockRoom":     this.findFormData.stockRoom,
+            "stockRoom": this.findFormData.stockRoom,
             "stockRoomDesc": this.findFormData.stockRoomDesc,
-            "businessUnit":  this.userData.businessUnit,
-            "currentBUOnly": this.currentBusinessUnitOnly,
+            "businessUnit": this.userData.businessUnit,
+            "currentBUOnly": this.currentBusinessUnitOnly
         };
         this.angularDataService.listStockRoom(params).subscribe(data => {
             if (data.message) {

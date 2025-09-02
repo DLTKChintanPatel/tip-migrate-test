@@ -59,10 +59,10 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     
     clearQuery() {
         this.domain.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false,
             "partCriticalityCode": null,
-            "partCriticalityDesc": null,
+            "partCriticalityDesc": null
         };
     }
 
@@ -70,9 +70,9 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         let params : PartCriticalityCodeListRequestDTO = {
             partCriticalityCode: this.domain.query.partCriticalityCode,
             partCriticalityDesc: this.domain.query.partCriticalityDesc,
-            RStatus:             this.domain.query.active == true ? "A" : "I",
-            businessUnit:        this.userData.businessUnit,
-            queryLbu:            this.domain.query.usingChildren
+            RStatus:             this.domain.query.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params ).subscribe(data => {
                 if ( data.message ) {

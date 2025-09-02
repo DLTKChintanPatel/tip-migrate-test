@@ -8,7 +8,7 @@ import { CmProcessingComponent } from "src/sm_client/app/components/changeManage
 
   name: "app.cmtype.cmtypeuiconfig.cmprocessing",
   url: "/cmprocessing",
-  component: CmProcessingComponent,
+  component: CmProcessingComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -29,11 +29,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmCourseTemplateCourse').then(m => m.Component),
+    loadComponent: () => import('./tmCourseTemplateCourse').then(m => m.Component)
   }
 ]),
         TmCourseTemplateCourse
-    ],
+    ]
 })
 class TmCourseTemplateCourseModule{};
 export { TmCourseTemplateCourseModule };

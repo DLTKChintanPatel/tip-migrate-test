@@ -30,7 +30,7 @@ export class QualitativeIndicatorList extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(qualitativeIndicatorListService: QualitativeIndicatorListService, angularDataService: AngularDataService,
-        qualitativeIndicatorDomain: QualitativeIndicatorDomain, 
+        qualitativeIndicatorDomain: QualitativeIndicatorDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("qualitativeIndicatorList", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
 

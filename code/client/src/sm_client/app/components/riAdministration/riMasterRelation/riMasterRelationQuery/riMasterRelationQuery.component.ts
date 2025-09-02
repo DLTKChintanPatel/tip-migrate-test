@@ -102,36 +102,36 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
         let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: RiMasterQueryRequestDTO = {
-            "businessUnit":             this.userData.businessUnit,
-            "partNumber":               queryDataCopy.partNumber,
-            "partRev":                  queryDataCopy.partRev,
-            "supplier":                 queryDataCopy.supplier,
-            "siteCode":                 queryDataCopy.siteCode,
-            "manufacturer":             queryDataCopy.manufacturer,
-            "partFamily":               queryDataCopy.partFamily,
-            "dateOfFirstReceipt":       queryDataCopy.dateOfFirstReceipt,
-            "partCriticalityCode":      queryDataCopy.partCriticalityCode,
-            "lotsSkipped":              queryDataCopy.lotsSkipped,
-            "qualificationLots":        queryDataCopy.qualificationLots,
-            "skipLots":                 queryDataCopy.skipLots,
-            "qualifyingLotsReq":        queryDataCopy.qualifyingLotsReq,
-            "overrideNumberOfDays":     queryDataCopy.overrideNumberOfDays,
-            "reasonChangedSkipLot":     queryDataCopy.reasonChangedSkipLot,
-            "dateLastInspected":        queryDataCopy.dateLastInspected,
-            "dateLastSkipped":          queryDataCopy.dateLastSkipped,
-            "currentLevel":             queryDataCopy.currentLevel,
-            "previousLevel":            queryDataCopy.previousLevel,
-            "changeDirection":          queryDataCopy.changeDirection,
-            "revisedBy":                queryDataCopy.revisedBy,
-            "changeSource":             queryDataCopy.changeSource,
-            "reasonChangedSampling":    queryDataCopy.reasonChangedSampling,
-            "currentLevelRevision":     queryDataCopy.currentLevelRevision,
-            "dateRevised":              queryDataCopy.dateRevised,
-            "disContSampl":             booleanToTf(queryDataCopy.disContSampl),
-            "recordUsedInSampling":     booleanToTf(queryDataCopy.recordUsedInSampling),
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": queryDataCopy.partNumber,
+            "partRev": queryDataCopy.partRev,
+            "supplier": queryDataCopy.supplier,
+            "siteCode": queryDataCopy.siteCode,
+            "manufacturer": queryDataCopy.manufacturer,
+            "partFamily": queryDataCopy.partFamily,
+            "dateOfFirstReceipt": queryDataCopy.dateOfFirstReceipt,
+            "partCriticalityCode": queryDataCopy.partCriticalityCode,
+            "lotsSkipped": queryDataCopy.lotsSkipped,
+            "qualificationLots": queryDataCopy.qualificationLots,
+            "skipLots": queryDataCopy.skipLots,
+            "qualifyingLotsReq": queryDataCopy.qualifyingLotsReq,
+            "overrideNumberOfDays": queryDataCopy.overrideNumberOfDays,
+            "reasonChangedSkipLot": queryDataCopy.reasonChangedSkipLot,
+            "dateLastInspected": queryDataCopy.dateLastInspected,
+            "dateLastSkipped": queryDataCopy.dateLastSkipped,
+            "currentLevel": queryDataCopy.currentLevel,
+            "previousLevel": queryDataCopy.previousLevel,
+            "changeDirection": queryDataCopy.changeDirection,
+            "revisedBy": queryDataCopy.revisedBy,
+            "changeSource": queryDataCopy.changeSource,
+            "reasonChangedSampling": queryDataCopy.reasonChangedSampling,
+            "currentLevelRevision": queryDataCopy.currentLevelRevision,
+            "dateRevised": queryDataCopy.dateRevised,
+            "disContSampl": booleanToTf(queryDataCopy.disContSampl),
+            "recordUsedInSampling": booleanToTf(queryDataCopy.recordUsedInSampling),
             "recordUsedInFirstRcptChk": booleanToTf(queryDataCopy.recordUsedInFirstRcptChk),
-            "recordUsedInSkipLotChk":   booleanToTf(queryDataCopy.recordUsedInSkipLotChk),
-            "rStatus":                  queryDataCopy.active ? "A" : "I",
+            "recordUsedInSkipLotChk": booleanToTf(queryDataCopy.recordUsedInSkipLotChk),
+            "rStatus": queryDataCopy.active ? "A" : "I"
         };
         this.riMasterRelationQueryService.getRiMasterRelationQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -154,10 +154,10 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
         if (this.domain.userData && this.domain.userData.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier": this.domain.userData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [],
+                this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.userData.siteCode) == -1) {
                     this.domain.userData.siteCode = '';
                 }

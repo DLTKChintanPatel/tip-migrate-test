@@ -33,7 +33,7 @@ import { CommonModule } from '@angular/common';
         LoginIdFindFormComponent,
         DepartmentFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],
+    ]
     
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -76,13 +76,13 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
     getChPersonList() {
         const params : ChPersonListRequestDTO = {
-            "loginid":      this.domain.userData.person.loginId,
-            "deptNum":      this.domain.userData.person.deptNum,
-            "firstname":    this.domain.userData.person.firstName,
-            "lastname":     this.domain.userData.person.lastName,
-            "orderBy":      this.domain.userData.person.orderBy,
+            "loginid": this.domain.userData.person.loginId,
+            "deptNum": this.domain.userData.person.deptNum,
+            "firstname": this.domain.userData.person.firstName,
+            "lastname": this.domain.userData.person.lastName,
+            "orderBy": this.domain.userData.person.orderBy,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
@@ -102,9 +102,9 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     getChApprovalGroupList() {
         const params : ChApprovalGroupListRequestDTO = {
             "approvalGroup": this.domain.userData.approvalGroup.approvalGroup,
-            "description":   this.domain.userData.approvalGroup.description,
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "description": this.domain.userData.approvalGroup.description,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {

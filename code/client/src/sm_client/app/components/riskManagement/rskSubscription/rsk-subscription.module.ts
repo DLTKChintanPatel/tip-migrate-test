@@ -11,6 +11,6 @@ import { RskSubscriptionComponent  } from './rsk-subscription.component';
         TipProcessSubscriptionModule,
         RskSubscriptionComponent
     ],
-    exports: [RskSubscriptionComponent],
+    exports: [RskSubscriptionComponent]
 })
 export class RskUsubscriptionModule {}

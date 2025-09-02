@@ -8,7 +8,7 @@ import {RiDefaultCriteria} from './riDefaultCriteria.component';
 
   name: "app.ridefaultcriteria",
   url: "/ridefaultcriteria",
-  component: RiDefaultCriteria,
+  component: RiDefaultCriteria
 };*/
 
 // Angular Router equivalent configured in routing modules

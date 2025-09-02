@@ -8,7 +8,7 @@ import { ChLetterTypeGeneral } from "./chLetterTypeGeneral.component";
 
     name: 'app.chlettertype.chlettertypegeneral',
     url: '/chlettertypegeneral',
-    component: ChLetterTypeGeneral,
+    component: ChLetterTypeGeneral
 }*/
 
 // Angular Router equivalent configured in routing modules

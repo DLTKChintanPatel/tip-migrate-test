@@ -24,7 +24,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {

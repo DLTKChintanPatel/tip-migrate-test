@@ -14,7 +14,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DefectToFactoryRelationDomainEventTypes = DomainEventTypes | "DEFECT_CODE_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFactoryRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, DefectToFactoryRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -23,7 +23,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
+    queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData;
     userData: defectToFactoryRelationQuery,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -175,7 +175,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             defectCode: null,
             defLongDesc: null
         };
@@ -186,19 +186,19 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "factorycode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "factorycode",
+                "title": formViewTitle
             }
         ]
     }

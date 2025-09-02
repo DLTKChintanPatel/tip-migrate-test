@@ -63,7 +63,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     loadData(): void {
         if (this.domain.dmData.dmRecord) {
             let params: DmDocumentManagementRequestDTO = {
-                "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                "dmsn": this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             };
             this.dmWhereUsedService.getDmWhereUsedList(params).subscribe(data => {

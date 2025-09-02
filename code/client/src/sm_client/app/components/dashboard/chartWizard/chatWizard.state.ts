@@ -8,7 +8,7 @@ import { ChartWizardComponent } from "./chartWizard.component";
 
   name: "app.dashboardchartWizard",
   url: "/dashboardchartWizard",
-  component: ChartWizardComponent,
+  component: ChartWizardComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

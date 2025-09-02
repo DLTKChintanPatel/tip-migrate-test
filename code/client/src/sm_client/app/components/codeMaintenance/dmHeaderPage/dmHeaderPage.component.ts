@@ -126,34 +126,34 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
     getNewDmHeaderPage() {
         return {
-            "rptHeader":           null,
-            "dmProcessReportPk":   null,
-            "rptOrder":            null,
-            "dfltLinesHeader":     0,
-            "dfltLinesBody":       0,
-            "dfltLinesFooter":     0,
-            "showReportTitle":     'F',
-            "reportTitle":         null,
-            "showAuthor":          'F',
-            "showOwner":           'F',
-            "showTitle":           'F',
-            "showProject":         'F',
-            "showType":            'F',
-            "showCategory":        'F',
-            "showDepartment":      'F',
-            "showRevision":        'F',
-            "showDateReleased":    'F',
-            "addPageHeader":       'F',
-            "addPageFooter":       'F',
-            "showApprovals":       'F',
-            "businessUnit":        this.userData.businessUnit,
-            "reportApprovalType":  'T',
-            "pageHeaderMtsn":      0,
-            "pageFooterMtsn":      0,
+            "rptHeader": null,
+            "dmProcessReportPk": null,
+            "rptOrder": null,
+            "dfltLinesHeader": 0,
+            "dfltLinesBody": 0,
+            "dfltLinesFooter": 0,
+            "showReportTitle": 'F',
+            "reportTitle": null,
+            "showAuthor": 'F',
+            "showOwner": 'F',
+            "showTitle": 'F',
+            "showProject": 'F',
+            "showType": 'F',
+            "showCategory": 'F',
+            "showDepartment": 'F',
+            "showRevision": 'F',
+            "showDateReleased": 'F',
+            "addPageHeader": 'F',
+            "addPageFooter": 'F',
+            "showApprovals": 'F',
+            "businessUnit": this.userData.businessUnit,
+            "reportApprovalType": 'T',
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
             "showChkoutinDetails": 'F',
-            "showDmRevision":      'F',
-            "pageHeaderText":      null,
-            "pageFooterText":      null
+            "showDmRevision": 'F',
+            "pageHeaderText": null,
+            "pageFooterText": null
         };
     }
 
@@ -169,8 +169,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         let params: DmProcessReport = {
             "dmProcessReportPk": this.domain.currentSelectedRecord.dmProcessReportPk,
-            "rptHeader":         this.domain.currentSelectedRecord.rptHeader,
-            "businessUnit":      this.domain.currentSelectedRecord.businessUnit
+            "rptHeader": this.domain.currentSelectedRecord.rptHeader,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.dmHeaderPageService.deleteDmHeaderPage(params).subscribe(data => {
             if (data && data.message && data.message !== 'RECORD_DELETED') {
@@ -257,7 +257,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         console.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 console.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
@@ -267,8 +267,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

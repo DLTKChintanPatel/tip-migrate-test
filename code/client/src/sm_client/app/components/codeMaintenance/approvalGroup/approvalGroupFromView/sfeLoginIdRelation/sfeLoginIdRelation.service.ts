@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SfeLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -41,34 +41,34 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
-                "id":        'sfeloginid',
+                "id": 'sfeloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'sfefirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'sfefirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'sfelastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'sfelastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'sfeuseAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_SFE_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'sfeuseAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_SFE_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -79,12 +79,12 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'sfeuseAsEscalation',
-                "alignment":          'center',
-                "dataField":          'useAsEscalation',
-                "caption":            lang.USE_FOR_SFE_ESCALATION,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'sfeuseAsEscalation',
+                "alignment": 'center',
+                "dataField": 'useAsEscalation',
+                "caption": lang.USE_FOR_SFE_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
@@ -95,12 +95,12 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'sfeappliesToApprovals',
-                "alignment":          'center',
-                "dataField":          'appliesToApprovals',
-                "caption":            lang.APPLIES_TO_APPROVALS,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'sfeappliesToApprovals',
+                "alignment": 'center',
+                "dataField": 'appliesToApprovals',
+                "caption": lang.APPLIES_TO_APPROVALS,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
@@ -111,12 +111,12 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'sfeappliesToDashboard',
-                "alignment":          'center',
-                "dataField":          'appliesToDashboard',
-                "caption":            lang.APPLIES_TO_DASHBOARD,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'sfeappliesToDashboard',
+                "alignment": 'center',
+                "dataField": 'appliesToDashboard',
+                "caption": lang.APPLIES_TO_DASHBOARD,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.appliesToDashboard == 'T' || data.appliesToDashboard == true) ? true : false;
                     return cellvalue;
@@ -127,24 +127,24 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'sfewhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'sfewhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'sfedateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'sfedateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -152,12 +152,12 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'sfebusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'sfebusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

@@ -84,23 +84,23 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
 
     getNewDefectCodeRecord() {
         return {
-            "businessUnit":             this.userData.businessUnit,
-                "appliesToSpr":             "F",
-                "appliesToIp":              "F",
-                "appliesToCh":              "F",
-                "appliesToNc":              "F",
-                "appliesToFracas":          "F",
-                "excludeFromDpm":           "F",
-                "appliesToSn":              "F",
-                "forceFailChain":           "F",
-                "forceNcCreation":          "F",
-                "useForExcessiveRework":    "F",
+            "businessUnit": this.userData.businessUnit,
+                "appliesToSpr": "F",
+                "appliesToIp": "F",
+                "appliesToCh": "F",
+                "appliesToNc": "F",
+                "appliesToFracas": "F",
+                "excludeFromDpm": "F",
+                "appliesToSn": "F",
+                "forceFailChain": "F",
+                "forceNcCreation": "F",
+                "useForExcessiveRework": "F",
                 "useForExcessiveDelidding": "F",
-                "forceCompDetails":         "F",
-                "componentDefect":          "F",
-                "assembly":                 "F",
-                "operErrorDefect":          "F",
-                "appliesToMtbfReporting":   "F",
+                "forceCompDetails": "F",
+                "componentDefect": "F",
+                "assembly": "F",
+                "operErrorDefect": "F",
+                "appliesToMtbfReporting": "F"
         };
     }
 
@@ -111,7 +111,7 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -120,8 +120,8 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

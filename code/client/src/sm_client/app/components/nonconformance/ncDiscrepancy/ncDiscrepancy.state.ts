@@ -15,7 +15,7 @@ import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
     "reverse":            false,
     "currentNumber":      null,
     "stateToReturn":      null,
-    "autoDisplayPopup84": false,
+    "autoDisplayPopup84": false
   }
 };*/
 

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type KeyWordDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GKeyword, KeyWordDomainEventTypes> {
     currentRecordIndex: number,
@@ -124,10 +124,10 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
 
     getNewRecord(userData: any) {
         return {
-            "whoModified":  userData.loginId,
+            "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "rstatus":      "A",
-            "appliesToDm":       "T",
+            "rstatus": "A",
+            "appliesToDm": "T",
             "appliesToDmViewer": "F"
         };
     }
@@ -167,12 +167,12 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             keyword: ""
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             keyword: ""
         };
     }

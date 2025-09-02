@@ -115,7 +115,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.riCommodityToCommonCritListGridData.slice(),
+            "store": this.riCommodityToCommonCritListGridData.slice(),
             "paginate": false
         });
     }
@@ -126,9 +126,9 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         let currentCommodityCode = this.domain.currentSelectedRecord;
         if (currentCommodityCode && currentCommodityCode.commRefNum) {
             let params : GetRiCommodityToCommonCritListRequestDTO = {
-                "commRefNum":   currentCommodityCode.commRefNum,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentCommodityCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "commRefNum": currentCommodityCode.commRefNum,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentCommodityCode.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.riCommodityToCommonCritService.getRiCommodityToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {
@@ -158,8 +158,8 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         gridConfig['height'] = 500;
 
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !self.domain.isViewOnly()
         };
 
         let superOnContentReady = gridConfig['onContentReady'];
@@ -257,8 +257,8 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     saveCommodityToCommonCritList(criteriaList,isDragging?: boolean) {
         let params : RiCommodityToCritSaveOrUpdateRequestDTO = {
             "riCommodityToCommList": this.processCriteriaListForSave(criteriaList),
-            "commRefNum":            this.domain.currentSelectedRecord.commRefNum,
-            "businessUnit":          this.userData.businessUnit,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "businessUnit": this.userData.businessUnit
         };
         this.riCommodityToCommonCritService.riCommodityToCommonCritSaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
@@ -287,14 +287,14 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true,
+            crit.isDeleting = true
         });
 
         if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params : RiCommodityToCritSaveOrUpdateRequestDTO = {
                 "riCommodityToCommList": selectedCriteriaRelationToBeDeactivated,
-                "commRefNum":            this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit":          this.userData.businessUnit
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "businessUnit": this.userData.businessUnit
             };
             this.riCommodityToCommonCritService.riCommodityToCommonCritSaveOrUpdate(params).subscribe(data =>{
                 if (data.message) {
@@ -318,14 +318,14 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
 
     addCommodityCommonCrit() {
         let newCommodityToCommonCrit : RiCommodityToCommonDTO = {
-            "critCode":         '',
-            "critDesc":         '',
-            "critCodeOrder":    this.getMaxCritCodeOrder() + 1,
+            "critCode": '',
+            "critDesc": '',
+            "critCodeOrder": this.getMaxCritCodeOrder() + 1,
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "commRefNum":       this.domain.currentSelectedRecord.commRefNum,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
             //"rStatus":          "A",
-            "isCreating":       true
+            "isCreating": true
         };
 
         this.riCommodityToCommonCritListGridData.push(newCommodityToCommonCrit);
@@ -362,9 +362,9 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         }
 
         if (this.riCommodityToCommonCritListGridData.map(item => {
-            return item.critCode,
+            return item.critCode
         }).indexOf(this.currentSelectedRecord.critCode) != this.riCommodityToCommonCritListGridData.map(item => {
-            return item.critCode,
+            return item.critCode
         }).lastIndexOf(this.currentSelectedRecord.critCode)) {
             let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -392,7 +392,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -401,8 +401,8 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -472,16 +472,16 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                 }
                 const newCriterias :RiCommodityToCommonDTO[]= [];
                 const maxCritCodeOrder = this.getMaxCritCodeOrder();
-                for (let i = 0,i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj : RiCommodityToCommonDTO = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    maxCritCodeOrder + 1 + i,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
+                        "critCodeOrder": maxCritCodeOrder + 1 + i,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "commRefNum":       this.domain.currentSelectedRecord.commRefNum,
+                        "businessUnit": this.userData.businessUnit,
+                        "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                         //"rStatus":          "A",
-                        "isCreating":       true
+                        "isCreating": true
                     };
                     newCriterias.push(criteriaObj);
                 }

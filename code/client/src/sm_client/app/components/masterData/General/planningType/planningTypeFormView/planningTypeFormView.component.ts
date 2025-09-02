@@ -114,11 +114,11 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
         let params: GPlanningTypeUpdateRequestDTO = {
             "gPlanningType": {
                 ...this.record,
-                "isDefault": this.isDefault == true ? "T" : "F",
-                "RStatus":   'A'
+                "isDefault": this.isDefault == true ? "T" !: "F";
+                "RStatus": 'A'
             },
             "businessUnit": this.record.businessUnit,
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord
         };
 
         this.planningTypeFormViewService.saveOrUpdatePlanningType(params).subscribe(data => {
@@ -158,7 +158,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -167,8 +167,8 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

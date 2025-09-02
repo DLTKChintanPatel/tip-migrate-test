@@ -77,9 +77,9 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "project":         this.domain.userData.project,
-            "inspPriority":    this.domain.userData.inspPriority,
-            "businessUnit":    this.userData.businessUnit,
+            "project": this.domain.userData.project,
+            "inspPriority": this.domain.userData.inspPriority,
+            "businessUnit": this.userData.businessUnit,
             "onlyWithProject": true
         };
         this.updateMRUs();

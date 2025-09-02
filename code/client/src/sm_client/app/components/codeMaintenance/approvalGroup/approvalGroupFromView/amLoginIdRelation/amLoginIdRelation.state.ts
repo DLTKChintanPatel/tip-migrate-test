@@ -8,7 +8,7 @@ import {  AmLoginIdRelationComponent } from './amLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.amloginidrelation",
   url: "/amloginidrelation",
-  component: AmLoginIdRelationComponent,
+  component: AmLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

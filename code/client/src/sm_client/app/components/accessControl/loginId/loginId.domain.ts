@@ -27,7 +27,7 @@ export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
 
 type HeaderDataType = {
     loginid?: string,
-    personelId?: string,
+    personelId?: string
 }
 @Injectable({
     providedIn: 'root'

@@ -29,7 +29,7 @@ export class DetectionControlList extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(detectionControlListService: DetectionControlListService, angularDataService: AngularDataService,
-        detectionControlDomain: DetectionControlDomain, 
+        detectionControlDomain: DetectionControlDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("detectionControlList", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 

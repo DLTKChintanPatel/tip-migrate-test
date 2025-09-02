@@ -62,19 +62,19 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
         let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
-            "exportLicense":          queryDataCopy.exportLicense,
-            "exportLicenseDesc":      queryDataCopy.exportLicenseDesc,
-            "exportAgency":           queryDataCopy.exportAgency,
-            "exportDestCountry":      queryDataCopy.exportDestCountry,
+            "exportLicense": queryDataCopy.exportLicense,
+            "exportLicenseDesc": queryDataCopy.exportLicenseDesc,
+            "exportAgency": queryDataCopy.exportAgency,
+            "exportDestCountry": queryDataCopy.exportDestCountry,
             "exportDatePreparedFrom": queryDataCopy.exportDatePreparedFrom,
-            "exportDatePreparedTo":   queryDataCopy.exportDatePreparedTo,
-            "exportDateValidTo":      queryDataCopy.exportDateValidTo,
-            "exportDateValidFrom":    queryDataCopy.exportDateValidFrom,
-            "exportType":             queryDataCopy.exportType,
-            "pmddtcCode":             queryDataCopy.pmddtcCode,
-            "RStatus":                queryDataCopy.active == true ? "A" : "I",
-            "businessUnit":           this.userData.businessUnit,
-            "includeChildBU":         queryDataCopy.usingChildren,
+            "exportDatePreparedTo": queryDataCopy.exportDatePreparedTo,
+            "exportDateValidTo": queryDataCopy.exportDateValidTo,
+            "exportDateValidFrom": queryDataCopy.exportDateValidFrom,
+            "exportType": queryDataCopy.exportType,
+            "pmddtcCode": queryDataCopy.pmddtcCode,
+            "RStatus":                queryDataCopy.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "includeChildBU": queryDataCopy.usingChildren,
             "exportClassificationUs": queryDataCopy.exportClassificationUs,
             "exportClassificationUk": queryDataCopy.exportClassificationUk
         };

@@ -13,7 +13,7 @@ import { ReceivingInspectionModuleComponent  } from './receivingInspectionModule
     ],
     exports: [
         ReceivingInspectionModuleComponent
-    ],
+    ]
 })
 class ReceivingInspectionModuleModule { }
 export {ReceivingInspectionModuleModule }

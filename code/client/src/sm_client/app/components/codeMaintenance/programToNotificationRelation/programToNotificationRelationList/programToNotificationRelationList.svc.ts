@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProgramToNotificationRelationListService {
     constructor(private angularDataService: AngularDataService) { }
@@ -15,22 +15,22 @@ export class ProgramToNotificationRelationListService {
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang['PROGRAM_CODE']
+                "caption": lang['PROGRAM_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'programDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'useProgramMrbAppr',
-                "caption":   lang['USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM'],
+                "caption": lang['USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

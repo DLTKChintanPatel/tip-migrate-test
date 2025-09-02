@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -30,27 +30,27 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'apqTypeRelApprovalGroupGrid1',
+				"id": 'apqTypeRelApprovalGroupGrid1',
                 "alignment": 'center',
                 "dataField": 'groupId',
                 "caption": lang.APPROVAL_GROUP,
                 "cellTemplate": "groupIdViewTemplate",
                 "editCellTemplate": "groupIdEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
                     }]
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid2',
+				"id": 'apqTypeRelApprovalGroupGrid2',
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption": lang.ASSIGNMENT_ORDER,
                 "dataType": 'number'
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid3',
+				"id": 'apqTypeRelApprovalGroupGrid3',
                 "alignment": 'center',
                 "dataField": 'groupDesc',
                 "caption": lang.DESCRIPTION,
@@ -58,7 +58,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid4',
+				"id": 'apqTypeRelApprovalGroupGrid4',
                 "alignment": 'center',
                 "dataField": 'locateCode',
                 "caption": lang.LOCATION_CODE,
@@ -66,23 +66,23 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly',
                 "cellTemplate": "locateCodeViewTemplate",
                 "editCellTemplate": "locateCodeEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOCATION_CODE
                     }]
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid5',
+				"id": 'apqTypeRelApprovalGroupGrid5',
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption": lang.DATE_REVISED,
-                "dataType":    'date',
+                "dataType": 'date',
                 "allowEditing": false,
                 "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid6',
+				"id": 'apqTypeRelApprovalGroupGrid6',
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption": lang.REVISED_BY,
@@ -90,7 +90,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid7',
+				"id": 'apqTypeRelApprovalGroupGrid7',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
                 "caption": lang.ORIGINATING_BUSINESS_UNIT,
@@ -98,12 +98,12 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelApprovalGroupGrid8',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'apqTypeRelApprovalGroupGrid8',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

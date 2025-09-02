@@ -30,7 +30,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         DispositionCodeFindFormComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -122,8 +122,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
 
     loadSecGrpToDispCdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToDispCdRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToDispCdRelationGridData: ', data);
@@ -147,8 +147,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":     this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
             "gsecToDisCdRelPk": 0
         };
         this.secGrpToDispCdRelationGridData.push(params);
@@ -175,9 +175,9 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToDispCdRelSaveRequestDTO = {
             "secGrpToDispCdRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToDispCdRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToDispCdRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -209,8 +209,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         let data: any[] = [];
         let param = {
             "gsecToDisCdRelPk": 0,
-            "disCode":          this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
-            "businessUnit":     this.selectedRelation.businessUnit
+            "disCode": this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -248,8 +248,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -319,7 +319,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                 if (col.dataField === 'disCode') {
                     col.validationRules = [
                         {
-                            "type":    "required",
+                            "type": "required",
                             "message": self.vari[0].ENTER_VALID_DISP_CD
                         }
     ];
@@ -390,13 +390,13 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
 
         let params: SecGrpToDispCdRelSaveRequestDTO = {
             "secGrpToDispCdRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].disCode) {
                 exists = false;
-                for (var j = 0, j < this.secGrpToDispCdRelationGridData.length; j++) {
+                for (var j = 0; j < this.secGrpToDispCdRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].disCode && (this.gridDataCopyBeforeInserting[j].disCode == data[i].disCode)) {
@@ -410,12 +410,12 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                 if (!exists) {
                     var secGrpToDispCdRel: GSecToDisCdRel = {
                         "gsecToDisCdRelPk": this.oldRecord.gsecToDisCdRelPk ? this.oldRecord.gsecToDisCdRelPk : 0,
-                        "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
-                        "disCode":          data[i].disCode,
-                        "businessUnit":     this.userData.businessUnit,
+                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                        "disCode": data[i].disCode,
+                        "businessUnit": this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     this.getCurrentDate()
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate()
                     };
                     params.secGrpToDispCdRelList.push(secGrpToDispCdRel);
                     params.isDeleting = false;

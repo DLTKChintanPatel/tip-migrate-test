@@ -74,10 +74,10 @@ export class ChangeClassification extends BaseComponentController implements OnI
         let params : ChangeClassificationUpdateRequestDTO = {
             "changeClassificationRecord": {
                 ...this.domain.currentSelectedRecord,
-                "RStatus" : isReactivating ? "A" : "I"
+                "RStatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":                 this.userData.businessUnit,
-            "isReactivating" :              isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating" !: isReactivating;
         };
         this.changeClassificationService.deleteReactiveChangeClassification(params)
             .subscribe(data => {

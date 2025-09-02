@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         ReassigneeFindFormComponent
-    ],
+    ]
     
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -117,13 +117,13 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
         if (this.domain.userData.moduleList && this.domain.userData.moduleList.length > 0) {
             let params : MassDocReassignQueryRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                seqNumber:    this.domain.userData.seqNumber,
-                assignedTo:   this.domain.userData.assignedTo,
-                author:       this.domain.userData.author,
-                supervisor:   this.domain.userData.supervisor,
+                seqNumber: this.domain.userData.seqNumber,
+                assignedTo: this.domain.userData.assignedTo,
+                author: this.domain.userData.author,
+                supervisor: this.domain.userData.supervisor,
                 moduleList:   this.domain.userData.moduleList.map(element => element.value),
-                queryLbu:     this.domain.userData.usingChildren,
-                queryBy:      this.domain.userData.queryBy
+                queryLbu: this.domain.userData.usingChildren,
+                queryBy: this.domain.userData.queryBy
             };
             this.massDocReassignmentQueryService.getMassDocReassignmentQueryList(params).subscribe(data =>{
                 if (data?.message) {

@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ManufacturerSiteListRequestDTO} from "src/sm_client/app/common/dataservice/dto/manufacturerSiteListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ManufacturerSiteQueryService {

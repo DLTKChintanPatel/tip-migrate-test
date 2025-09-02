@@ -8,7 +8,7 @@ import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.apqloginidrelation",
   url: "/apqloginidrelation",
-  component: ApqLoginIdRelationComponent,
+  component: ApqLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

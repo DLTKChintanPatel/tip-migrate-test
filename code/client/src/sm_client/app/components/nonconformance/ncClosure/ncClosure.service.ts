@@ -92,45 +92,45 @@ export class NcClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"]
+                "caption": lang["QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"]
+                "caption": lang["LOT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"]
+                "caption": lang["HEAT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"]
+                "caption": lang["DATE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTransactSn',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             }
         ];
         return columns;
@@ -141,32 +141,32 @@ export class NcClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
 
         ];
@@ -178,32 +178,32 @@ export class NcClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
         ];
         return columns;
@@ -214,12 +214,12 @@ export class NcClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "caption":   lang["SHORT_DESC"]
+                "caption": lang["SHORT_DESC"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }];
         return columns;
     }
@@ -229,39 +229,39 @@ export class NcClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

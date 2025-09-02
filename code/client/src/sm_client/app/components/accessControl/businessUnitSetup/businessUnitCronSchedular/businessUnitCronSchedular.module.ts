@@ -40,7 +40,7 @@ import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegrati
             }
         ])
         // BusinessUnitCronSchedularComponent removed - standalone components don't need wrapper modules
-    ],
+    ]
 })
 
 export class BusinessUnitCronSchedularModule {};

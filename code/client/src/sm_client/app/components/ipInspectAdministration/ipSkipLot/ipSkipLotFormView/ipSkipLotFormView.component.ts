@@ -36,7 +36,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService,
@@ -124,15 +124,15 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     createNewIpSkipLotRecord() {
         this.record = {
-            "qualLotsReq":  1,
-            "rStatus":      "A",
+            "qualLotsReq": 1,
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
 
         let nullableFields = [ "partNumber", "operationCode", "partRevision", "partGroup", "lotsSkipped", "qualLotsCompl", "currentSkipped", "lastInspection", "overrideDays", "lastSkipDate", "revision", "dateModified", "whoModified" ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null,
+            this.record[fieldName] = null
         });
     }
 
@@ -170,9 +170,9 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         }
 
         let params: IpSkipLotSaveUpdateRequestResponseDTO = {
-            "newRecord":       this.domain.newRecord,
+            "newRecord": this.domain.newRecord,
             "ipSkipLotRecord": record ? record : {},
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.ipSkipLotService.saveOrUpdateIpSkipLot(params).subscribe(data => {
@@ -227,8 +227,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     openOperationFindForm() {
         this.operationFindFormParams = {
-            "appliesTo":                [],
-            "unsetAll":                 true
+            "appliesTo": [],
+            "unsetAll": true
         };
         if(this.domain.newRecord) {
             this.operationFindFormComponent.loadComponent().then(component => {
@@ -284,7 +284,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         showModal('#ipSkipLotAuditTrailModal');
 
         let params: IpSkipLotAuditTrailRequestDTO = {
-            "ipSkipLotPk":  this.domain.currentSelectedRecord.ipSkipLotPk,
+            "ipSkipLotPk": this.domain.currentSelectedRecord.ipSkipLotPk,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
@@ -373,7 +373,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -382,8 +382,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

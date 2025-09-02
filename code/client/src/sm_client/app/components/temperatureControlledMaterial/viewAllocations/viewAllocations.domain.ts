@@ -15,7 +15,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED' | 'PRINT_LABEL';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,

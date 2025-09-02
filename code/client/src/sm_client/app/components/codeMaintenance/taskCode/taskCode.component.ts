@@ -123,8 +123,8 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
     deleteOrReactivateSegment(rStatus: string) {
         let params: TaskCodeUpdateRequestDTO = {
-            "isNew":        false,
-            "taskRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "taskRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.taskRecord.RStatus = rStatus;

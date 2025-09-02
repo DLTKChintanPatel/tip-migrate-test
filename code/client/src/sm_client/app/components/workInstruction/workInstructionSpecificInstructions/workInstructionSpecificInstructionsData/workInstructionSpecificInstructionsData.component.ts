@@ -148,57 +148,57 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.htmlElementTemp = "";
         this.visibleAttachSettings = {
-            "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
-            "moduleType":          "SN",
+            "isViewOnly": !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
-            "viewingDoc":          false,
-            "attachmentGrpList":   null,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
+            "viewingDoc": false,
+            "attachmentGrpList": null,
             "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.specificAttachSettings = {
-            "isViewOnly":              !this.canEditOrDeleteSpecificInstruction(),
-            "moduleType":              "SN",
-            "canInsertAttachment":     true,
-            "maxAttachmentSize":       0,
-            "allowProprietary":        false,
-            "canShowProprietary":      false,
-            "businessUnit":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":           this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
-            "viewingDoc":              false,
+            "isViewOnly": !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType": "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp": this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            "viewingDoc": false,
             "requirePagesForPdfFiles": true,
-            "attachmentGrpList":       null
+            "attachmentGrpList": null
         };
 
         this.auditTrailVisibleAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "insertFileOnly":      true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "insertFileOnly": true,
             "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.specificInstructionAuditTrailAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.visibleAttachSettings);
@@ -460,7 +460,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
-                    "operationRecord":       operationRecord
+                    "operationRecord": operationRecord
                 };
                 this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
@@ -470,7 +470,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
             let formParams = {
-                "isFromMfgPlan":   this.isFromMfgPlan,
+                "isFromMfgPlan": this.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
             this.operationUpdateFormComponent.openOperationUpdateForm(formParams);
@@ -483,16 +483,16 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         }
         let operationTimeLapseDataList: any = [];
         let attributes = customDataCaptureView.attributes;
-        for (let i = 0, i < attributes.length; i++) {
+        for (let i = 0; i < attributes.length; i++) {
             let, operationTimeLapseObj: any = {
-                "gOperationPk":              this.domain.workInstructions.selectedOperationStep.goperationPk,
-                "gUiElementPk":              customDataCaptureView.guiElementsPk,
-                "dataSegmentPk":             attributes[i].guiElementsPk,
+                "gOperationPk": this.domain.workInstructions.selectedOperationStep.goperationPk,
+                "gUiElementPk": customDataCaptureView.guiElementsPk,
+                "dataSegmentPk": attributes[i].guiElementsPk,
                 "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
-                "stepOrder":                 attributes[i].stepOrder,
-                "subStepOrder":              attributes[i].subStepOrder,
-                "opCodeRevision":            this.customRecordRev,
-                "modulePk":                  this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk
+                "stepOrder": attributes[i].stepOrder,
+                "subStepOrder": attributes[i].subStepOrder,
+                "opCodeRevision": this.customRecordRev,
+                "modulePk": this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk
             };
             operationTimeLapseDataList.push(operationTimeLapseObj);
         }
@@ -503,8 +503,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         let params = {
-            "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
-            "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
+            "moduleFk": this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
+            "moduleRev": this.domain.workInstructions.specificInstructionsHeader.specInstRev,
             "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
@@ -556,7 +556,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         }
                     });
-                    for (var i = 0, i < data.elements.length; i++) {
+                    for (var i = 0; i < data.elements.length; i++) {
                         if (data.elements[i].elementType === 'timeLapseEvent') {
                             await this.prepareTimeLapseEvent(data.elements[i], false);
                         }
@@ -642,7 +642,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
         let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
 
-        for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
+        for (var i = 0; i < this.customDataCaptureView.length; i++) {
             if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
                 this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
                 this.customDataCaptureView[i].isDataModified = false;
@@ -651,7 +651,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         var isModified = false;
         this.originalTimeLapseEvents.forEach(event => {
-            for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
+            for (var i = 0; i < this.customDataCaptureView.length; i++) {
                 if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
                     isModified = true;
                 }
@@ -679,7 +679,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     async getDataSegments() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         const data = await firstValueFrom(this.angularDataService.findCustomElement(params));//.then(data =>{
@@ -695,10 +695,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     getOperationCodes() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "operationCode": this.domain.workInstructions.specificInstructionsHeader.operationCode,
-            "planNumber":    this.domain.workInstructions.specificInstructionsHeader.planNumber,
-            "planRevision":  this.domain.workInstructions.specificInstructionsHeader.planRevision
+            "planNumber": this.domain.workInstructions.specificInstructionsHeader.planNumber,
+            "planRevision": this.domain.workInstructions.specificInstructionsHeader.planRevision
         };
 
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body))).then(data => {
@@ -730,7 +730,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         const data = await this.getDataSegments();
         //find segments by matching element Id
-        for (var i = 0, i < timeLapseEvent.attributes.length; i++) {
+        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
             let element = timeLapseEvent.attributes[i];
             let segment = data.find(x => x.guiElementsPk === element.elementsPk);
             if ( segment ) {
@@ -780,7 +780,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
                 data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
-                for (let i = 0, i < attributes.length; i++) {
+                for (let i = 0; i < attributes.length; i++) {
                     let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
                     if (segment) {
                         attributes[i].stepOrder = segment.stepOrder;
@@ -793,7 +793,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
 
-                for ( let i = 0, i < this.customDataCaptureView.length ;i++) {
+                for (let i = 0; i < this.customDataCaptureView.length ; i++) {
                     if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
                         this.customDataCaptureView[i] = timeLapseEvent;
                         break;
@@ -808,8 +808,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
-            "modulePk":     specInstPk,
-            "planNumber":   this.domain.workInstructions.specificInstructionsHeader.planNumber,
+            "modulePk": specInstPk,
+            "planNumber": this.domain.workInstructions.specificInstructionsHeader.planNumber,
             "planRevision": this.domain.workInstructions.specificInstructionsHeader.planRevision,
             "businessUnit": this.userData.businessUnit
         };
@@ -847,14 +847,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "visible": false
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            'allowUpdating': true,
+            "mode": 'cell',
+            'allowUpdating'!: true;
         };
         gridConfig.sorting = {
             "mode": "none"
         };
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
         gridConfig.allowColumnReordering = false;
@@ -873,7 +873,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'operationCodeCollectionPk',
+                        "valueExpr": 'operationCodeCollectionPk',
                         "displayExpr": 'operationCode'
                     };
                 } else if (col.dataField === 'operationCodeEvaluated') {
@@ -884,7 +884,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'operationCodeCollectionPk',
+                        "valueExpr": 'operationCodeCollectionPk',
                         "displayExpr": 'operationCode'
                     };
                 }
@@ -1039,7 +1039,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     createHtml(elementToView) {
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
-        for (var n = 0, n < fillElements.length; n++) {
+        for (var n = 0; n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
                 let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
                 if (correspondingElemInCustomArray) {
@@ -1080,13 +1080,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let elementSpecs = this.updateRecordsToElementsRelation();
         let params = {
             "enableDataCapture": true,
-            "moduleFk":          this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
-            "moduleRev":         this.domain.workInstructions.specificInstructionsHeader.specInstRev,
-            "moduleName":        "SNS",
-            "loginId":           this.userData.loginId,
-            "elementSpecData":   elementSpecs,
-            "screenName":        "specificInstructions",
-            "businessUnit":      this.userData.businessUnit
+            "moduleFk": this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
+            "moduleRev": this.domain.workInstructions.specificInstructionsHeader.specInstRev,
+            "moduleName": "SNS",
+            "loginId": this.userData.loginId,
+            "elementSpecData": elementSpecs,
+            "screenName": "specificInstructions",
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body)).subscribe( data => {
             let message = data.message,
@@ -1094,7 +1094,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal( '#generalWorkInstructionDataWarningModal' );
             } else {
-                for ( let i = 0, i < this.customDataCaptureView.length; i++ ) {
+                for (let i = 0; i < this.customDataCaptureView.length; i++) {
                     if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
                         let operationTimeLapseData = [];
                         operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
@@ -1129,7 +1129,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         // TODO: Fix hlog usage - $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
-        for (var i = 0, i < elements.length; i++) {
+        for (var i = 0; i < elements.length; i++) {
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
@@ -1207,14 +1207,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.isAuditTrailGridContentReady = false;
             this.isAuditTrailScreen = true;
             this.mapSource = new DataSource( {
-                "store":    this.specificInstructionAuditTrailListGridData,
+                "store": this.specificInstructionAuditTrailListGridData,
                 "paginate": false
             });
 
             showModal( "#specificInstructionAuditTrailWarningModal" );
             let params = {
-                "businessUnit":       this.domain.workInstructions.specificInstructions.businessUnit,
-                "specInstSn":         this.domain.workInstructions.specificInstructions.specInstSn,
+                "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit,
+                "specInstSn": this.domain.workInstructions.specificInstructions.specInstSn,
                 "includeAllRevision": true
             };
             this.angularDataService.getSpecificInstructionQueryResult( params ).pipe(map(response => response.body)).subscribe( data =>{
@@ -1311,8 +1311,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     async loadCustomElementForAuditTrial() {
         if (this.specificInstructionAuditTrailSelectedRecord) {
             let params = {
-                "moduleFk":   this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
-                "moduleRev":  this.specificInstructionAuditTrailSelectedRecord.specInstRev,
+                "moduleFk": this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
+                "moduleRev": this.specificInstructionAuditTrailSelectedRecord.specInstRev,
                 "moduleName": "SNS",
                 "screenName": "specificInstructions"
             };
@@ -1358,7 +1358,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         }
                     });
-                    for (var i = 0, i < data.elements.length; i++) {
+                    for (var i = 0; i < data.elements.length; i++) {
                         if (data.elements[i].elementType === 'timeLapseEvent') {
                             await this.prepareTimeLapseEvent(data.elements[i], false);
                         }
@@ -1387,10 +1387,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         if (this.specificInstructionAuditTrailSelectedRecord) {
             let self = this;
             let specificInstrucionRequestDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ? 
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
+                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ? ,
                     this.specificInstructionAuditTrailSelectedRecord.businessUnit :
                     this.userData.businessUnit
             };
@@ -1399,7 +1399,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     .subscribe( data => {
                         let numberPattern = /id="\d+"/g,
                         let ids = data.text.match(numberPattern) || [];
-                        for (let i = 0, i < ids.length ;i++) {
+                        for (let i = 0; i < ids.length ; i++) {
                             let negativeId = ids[i].replace('="', '="-');
                             data.text = data.text.replace(ids[i], negativeId);
                         }
@@ -1423,58 +1423,58 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption": lang.DISPLAY_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
     ];
         return columns;
@@ -1511,8 +1511,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "scrollByThumb": true
         };
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'false'
+            "dataSource": 'vm.results',
+            'editing.allowUpdating'!: 'false';
         };
 
         gridConfig['filterRow'] = {
@@ -1528,7 +1528,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
 
@@ -1587,25 +1587,25 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getCustomDataCalcGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment":    'center',
-                "dataField":    'identifier',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'identifier',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.IDENTIFIER
+                "caption": lang.IDENTIFIER
             },
             {
-                "alignment":    'center',
-                "dataField":    'displayOrder',
+                "alignment": 'center',
+                "dataField": 'displayOrder',
                 "allowEditing": true,
-                "caption":      lang.DISPLAY_ORDER
+                "caption": lang.DISPLAY_ORDER
             },
             {
-                "alignment":          'center',
-                "dataField":          'finalChekbox',
-                "dataType":           "boolean",
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "caption":            lang.FINAL,
+                "alignment": 'center',
+                "dataField": 'finalChekbox',
+                "dataType": "boolean",
+                "cssClass": 'readonly',
+                "allowEditing": false,
+                "caption": lang.FINAL,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
@@ -1613,42 +1613,42 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'valueDesc',
-                "caption":   lang.VALUE_DESCRIPTION
+                "caption": lang.VALUE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": "retrievalMethod",
-                "caption":   lang.RETRIEVAL_METHOD,
+                "caption": lang.RETRIEVAL_METHOD,
                 "lookup":    {
-                    "dataSource":  this.retrievalMethods,
-                    "valueExpr":   "method",
+                    "dataSource": this.retrievalMethods,
+                    "valueExpr": "method",
                     "displayExpr": "method"
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'deviceId',
-                "caption":   lang.DEVICE_ID
+                "caption": lang.DEVICE_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceMin',
-                "caption":   lang.TOLERANCE_MIN
+                "caption": lang.TOLERANCE_MIN
             },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceMax',
-                "caption":   lang.TOLERANCE_MAX
+                "caption": lang.TOLERANCE_MAX
             },
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption": lang.FORMULA
             }
         ];
         return columns;
@@ -1657,23 +1657,23 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getRecordAssetGroupsGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment":    'center',
-                "dataField":    'groupName',
+                "alignment": 'center',
+                "dataField": 'groupName',
                 "allowEditing": false,
-                "caption":      lang["GROUP_NAME"]
+                "caption": lang["GROUP_NAME"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'groupNo',
+                "alignment": 'center',
+                "dataField": 'groupNo',
                 "allowEditing": false,
-                "caption":      lang["GROUP"]
+                "caption": lang["GROUP"]
             },
             {
 
-                "alignment":    'center',
-                "dataField":    'assetValue',
+                "alignment": 'center',
+                "dataField": 'assetValue',
                 "allowEditing": !this.domain.screenIsViewOnly,
-                "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
+                "caption": lang["ASSET_NUMBER_TO_CAPTURE"],
                 "cellTemplate": function(){
                         if (!this.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
@@ -1691,14 +1691,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                                 return 'assetFamilyEditTemplate';
                             }
                         }
-                    },
+                    }
             },
             {
-                "alignment":          'center',
-                "dataField":          'isRequired',
-                "dataType":           "boolean",
-                "allowEditing":       false,
-                "caption":            lang["REQUIRED"],
+                "alignment": 'center',
+                "dataField": 'isRequired',
+                "dataType": "boolean",
+                "allowEditing": false,
+                "caption": lang["REQUIRED"],
                 "calculateCellValue": function (data) {
                     let cellvalue = data.isRequired == 'T' ? true : false;
                     return cellvalue;
@@ -1706,7 +1706,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             }
         ];
         return columns;
@@ -1718,8 +1718,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.checkEditOrDeleteSpecificInstruction(vm)'
+            "dataSource": 'vm.results',
+            'editing.allowUpdating'!: '!vm.checkEditOrDeleteSpecificInstruction(vm)';
         };
         gridConfig['editing'] =  { "mode": 'cell' };
         let superOnContentReady = gridConfig.onContentReady;
@@ -1806,7 +1806,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     validateAssetValue(assetValue) {
         let params: any = {
             "businessUnit": this.userData.businessUnit,
-            "elementType":  "recordAsset"
+            "elementType": "recordAsset"
         };
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             params.assetNumber = assetValue;
@@ -1844,7 +1844,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     groupsToShow.push(record);
                 }
             });
-            for (let i = 0, i < groupsToShow.length; i++) {
+            for (let i = 0; i < groupsToShow.length; i++) {
                 let elem = lodash.cloneDeep(elementToView);
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;
@@ -1910,7 +1910,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
             });
-            for (var i = 0, i < tempData.length; i++) {
+            for (var i = 0; i < tempData.length; i++) {
                 if (tempData[i].elementType === 'timeLapseEvent') {
                     this.prepareTimeLapseEvent(tempData[i], false);
                 }
@@ -1940,18 +1940,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     getTimeLapseEventListColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-                "alignment":    'center',
-                "dataField":    'label',
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'label',
+                "cssClass": 'readonly',
                 "allowEditing": false,
-                "caption":      lang.SEGMENT_NAME,
+                "caption": lang.SEGMENT_NAME
             },
             {
-                "alignment":          'center',
-                "dataField":          'elementType',
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "caption":            lang.SEGMENT_TYPE,
+                "alignment": 'center',
+                "dataField": 'elementType',
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "caption": lang.SEGMENT_TYPE,
                 "calculateCellValue": function (data) {
                     let cellvalue = null;
                     if (data.elementType == 'datetime')
@@ -1963,80 +1963,80 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnPriorToFailure',
-                "caption":            lang.WARN_PRIOR_TO_FAILURE,
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'warnPriorToFailure',
+                "caption": lang.WARN_PRIOR_TO_FAILURE,
+                "cssClass": 'readonly',
+                "allowEditing": false,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'warnMinutes',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang.WARN_MINUTES,
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang.WARN_MINUTES,
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.warnMinutes ? data.warnMinutes : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'minDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang.MINIMUM_DURATION,
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang.MINIMUM_DURATION,
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.minDuration ? data.minDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'maxDuration',
-                "dataType":           'number',
-                "cssClass":           'readonly',
-                "caption":            lang.MAXIMUM_DURATION,
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType": 'number',
+                "cssClass": 'readonly',
+                "caption": lang.MAXIMUM_DURATION,
+                "allowEditing": false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.maxDuration ? data.maxDuration : null;
                     return cellvalue;
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeCollectionPk',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'operationCodeCollectionPk',
+                "dataType": 'number',
                 "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
-                "caption":      lang.OPERATION_CODE_COLLECTION,
+                "caption": lang.OPERATION_CODE_COLLECTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType": 'number',
                 "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
-                "caption":      lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'subStepOrder',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType": 'number',
                 "allowEditing": this.checkEditOrDeleteSpecificInstruction(this),
-                "caption":      lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationCodeEvaluated',
-                "dataType":     'string',
-                "cssClass":     'readonly',
-                "caption":      lang.OPERATION_CODE_EVALUATED,
+                "alignment": 'center',
+                "dataField": 'operationCodeEvaluated',
+                "dataType": 'string',
+                "cssClass": 'readonly',
+                "caption": lang.OPERATION_CODE_EVALUATED,
                 "allowEditing": false
             }
         ];

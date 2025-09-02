@@ -37,6 +37,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         CommonCalibrationDetailComponent
-    ],
+    ]
 })
 export class CommonCalibrationDetailModule {}

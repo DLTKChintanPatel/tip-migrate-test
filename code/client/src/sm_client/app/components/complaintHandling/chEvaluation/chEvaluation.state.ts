@@ -10,7 +10,7 @@ import { ChEvaluationComponent } from "./chEvaluation.component";
   url: "/chevaluation",
   component: ChEvaluationComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 

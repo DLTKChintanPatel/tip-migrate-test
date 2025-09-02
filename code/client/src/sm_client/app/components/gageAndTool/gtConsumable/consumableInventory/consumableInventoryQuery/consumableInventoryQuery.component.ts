@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ConsumableItemFindFormComponent,
     StockRoomLocFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
-  ],
+  ]
     
   })
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -85,8 +85,8 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     queryData(){
         let params : GtInventoryListRequestDTO = {
             ...this.domain.userData,
-            rStatus:      this.domain.userData.active ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            rStatus: this.domain.userData.active ? "A" : "I",
+            businessUnit: this.userData.businessUnit
         };
         this.consumableInventoryQueryService.getConsumableInventoryList(params).subscribe(data =>{
             if (data.message) {

@@ -29,7 +29,7 @@ import { DmCategoryFindFormModule } from 'src/sm_client/app/components/common/fi
   }
 ]),
         DmTypeCategoryRelation
-    ],
+    ]
 })
 class DmTypeCategoryRelationModule { }
 

@@ -24,7 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeQueryService: WorkOrderTypeQueryService
+    workOrderTypeQueryService: WorkOrderTypeQueryService,
     angularDataService: AngularDataService,
     domain: WorkOrderTypeDomain,
     messageDialogBoxService: MessageDialogBoxService,
@@ -70,14 +70,14 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : WorkOrderTypeListRequestDTO = {
-            "workOrderType":           this.domain.userData.workOrderType,
-            "workOrderTypeDesc":       this.domain.userData.workOrderTypeDesc,
+            "workOrderType": this.domain.userData.workOrderType,
+            "workOrderTypeDesc": this.domain.userData.workOrderTypeDesc,
             "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.userData, "autoAssignSerialNumbers"),
             "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.userData, "suppressAutoCreateTc"),
             "updateUidOnReassign":     prepareCheckboxParams(this.domain.userData, "updateUidOnReassign"),
-            "rStatus":                 this.domain.active == true ? "A" : "I",
-            "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.userData.usingChildren
+            "rStatus":                 this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.workOrderTypeQueryService.getWorkOrderTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getWorkOrderTypeList: ', data );

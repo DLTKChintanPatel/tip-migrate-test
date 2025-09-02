@@ -31,7 +31,7 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() appliesTo: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findForm: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -59,18 +59,18 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'upperTaskPlanTemplateFindFormGridContainer';
         this.upperGridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getUpperGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
 
         gridContainer = 'lowerTaskPlanTemplateFindFormGridContainer';
         this.lowerGridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getLowerGridColumns(), 
                                             this.multiSelect),
-            "gridData":         []
+            "gridData": []
         }
 
         this.upperGridInfo.gridConfig.onSelectionChanged = (e) => {
@@ -89,17 +89,17 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   this.lang.TASK_PLAN_TEMPLATE
+                "caption": this.lang.TASK_PLAN_TEMPLATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -112,38 +112,38 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   this.lang.TASK_CODE
+                "caption": this.lang.TASK_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   this.lang.TASK_SEQUENCE
+                "caption": this.lang.TASK_SEQUENCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   this.lang.REVISED_BY
+                "caption": this.lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": this.lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignTo',
-                "caption":   this.lang.ASSIGNED_TO
+                "caption": this.lang.ASSIGNED_TO
             }
         ];
 
@@ -167,10 +167,10 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
             "templateName": this.findForm.templateName,
             "templateDesc": this.findForm.templateDesc,
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A',
-            "appliesToDM":  this.findForm.appliesToDm ? 'T' : !this.isNullOrUndefined(this.findForm.appliesToDm) ? 'F' : null,
+            "RStatus": 'A',
+            "appliesToDM": this.findForm.appliesToDm ? 'T' : !this.isNullOrUndefined(this.findForm.appliesToDm) ? 'F' : null,
             "appliesToAPQ": this.findForm.appliesToApq  ? 'T' : !this.isNullOrUndefined(this.findForm.appliesToApq) ? 'F' : null,
-            "appliesToCM": this.findForm.appliesToCm  ? 'T' : !this.isNullOrUndefined(this.findForm.appliesToCm) ? 'F' : null,
+            "appliesToCM": this.findForm.appliesToCm  ? 'T' : !this.isNullOrUndefined(this.findForm.appliesToCm) ? 'F' : null
 
         };
 

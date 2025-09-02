@@ -76,7 +76,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
             this.approvalGroupListGridConfig = this.listGetGridConfig();
         });
         this.mapSource = new DataSource({
-            "store":    this.domain.approvalGroupGridData,
+            "store": this.domain.approvalGroupGridData,
             "paginate": false
         });
     }

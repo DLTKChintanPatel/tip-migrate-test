@@ -179,12 +179,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         let query = this.domain.getQuery();
 
         let params: AmDeleteScheduledAuditRequestDTO = {
-            "amsn":         selectedRow.amsn,
+            "amsn": selectedRow.amsn,
             "businessUnit": selectedRow.businessUnit,
-            "queryType":    query.queryType,
-            "conditions":   query.conditions,
-            "loginID":      this.userData.loginId,
-            "loadOptions":  this.domain.gridStateInfo.loadOptions
+            "queryType": query.queryType,
+            "conditions": query.conditions,
+            "loginID": this.userData.loginId,
+            "loadOptions": this.domain.gridStateInfo.loadOptions
         };
 
         this.auditProcessService.deleteAudit(params).subscribe(data => {
@@ -287,11 +287,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         let query = this.domain.getQuery();
 
         let params: AmReactivateScheduledAuditRequestDTO = {
-            "amsn":         selectedRow.amsn,
+            "amsn": selectedRow.amsn,
             "businessUnit": selectedRow.businessUnit,
-            "queryType":    query.queryType,
-            "conditions":   query.conditions,
-            "rStatus":      query.rStatus
+            "queryType": query.queryType,
+            "conditions": query.conditions,
+            "rStatus": query.rStatus
         };
 
         this.auditProcessService.reactivateAudit(params).subscribe(data => {
@@ -327,7 +327,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     scheduleAudit() {
         this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
         let params: AuditSchedulingTypeRequestDTO = {
-            "loginID":      this.userData.loginId,
+            "loginID": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.auditProcessService.getAuditSchedulingTypeSelect(params).subscribe(data => {
@@ -392,42 +392,42 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         let newAuditParams = {
             "auditDTO": {
-                "amsn":                 null,
-                "assignedTo":           null,
-                "assignedToName":       null,
-                "auditApproved":        null,
-                "auditPerformedBy":     null,
-                "auditStatus":          null,
-                "auditType":            selectedRow[0].auditTypeCode,
-                "auditTypeRev":         selectedRow[0].typeRev,
+                "amsn": null,
+                "assignedTo": null,
+                "assignedToName": null,
+                "auditApproved": null,
+                "auditPerformedBy": null,
+                "auditStatus": null,
+                "auditType": selectedRow[0].auditTypeCode,
+                "auditTypeRev": selectedRow[0].typeRev,
                 "auditperformedByName": null,
-                "businessUnit":         this.userData.businessUnit,
-                "contract":             null,
-                "customerName":         null,
-                "customerNumber":       this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
-                "dateApproved":         null,
-                "dateCompleted":        null,
-                "dateStarted":          null,
-                "factoryCode":          null,
-                "inspBy":               null,
-                "inspByName":           null,
-                "isAuditViewOnly":      false,
-                "location":             null,
-                "passFail":             null,
-                "priorityRating":       null,
-                "programCode":          null,
-                "project":              null,
-                "revision":             0,
-                "scheduleComments":     null,
-                "scheduledDate":        null,
-                "siteCode":             null,
-                "summary":              null,
-                "supplier":             null,
-                "supplierName":         null,
-                "toBeAudited":          null,
-                "toBeAuditedName":      null,
-                "whoModified":          this.userData.loginId,
-                "isNew":                true
+                "businessUnit": this.userData.businessUnit,
+                "contract": null,
+                "customerName": null,
+                "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                "dateApproved": null,
+                "dateCompleted": null,
+                "dateStarted": null,
+                "factoryCode": null,
+                "inspBy": null,
+                "inspByName": null,
+                "isAuditViewOnly": false,
+                "location": null,
+                "passFail": null,
+                "priorityRating": null,
+                "programCode": null,
+                "project": null,
+                "revision": 0,
+                "scheduleComments": null,
+                "scheduledDate": null,
+                "siteCode": null,
+                "summary": null,
+                "supplier": null,
+                "supplierName": null,
+                "toBeAudited": null,
+                "toBeAuditedName": null,
+                "whoModified": this.userData.loginId,
+                "isNew": true
             }
 
         };
@@ -438,12 +438,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         let header = {
             "sequenceNumber": "",
-            "revision":       null,
-            "auditType":      selectedRow[0].auditTypeCode,
-            "auditStatus":    "W",
-            "businessUnit":   this.userData.businessUnit,
-            "assignedTo":     "",
-            "dateAuditDue":   ""
+            "revision": null,
+            "auditType": selectedRow[0].auditTypeCode,
+            "auditStatus": "W",
+            "businessUnit": this.userData.businessUnit,
+            "assignedTo": "",
+            "dateAuditDue": ""
         };
 
         this.setHeaderInfo(header);
@@ -470,10 +470,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     unlockAudit() {
         if (this.domain.selectedListRow.amsn != 0 && !this.domain.lockedByOther) {
             let params = {
-                "amSn":         this.domain.selectedListRow.amsn,
+                "amSn": this.domain.selectedListRow.amsn,
                 "businessUnit": this.domain.getSelectedListRow().businessUnit,
-                "loginId":      this.userData.loginId,
-                "moduleCode":   "AM"
+                "loginId": this.userData.loginId,
+                "moduleCode": "AM"
             };
             this.auditProcessService.unlockAudit(params, false).subscribe(() => {});
             this.updateLockStatus(0, false);
@@ -606,10 +606,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     reverseAudit(input: string) {
         let params: AmReverseAuditRequestDTO = {
-            "amsn":         this.domain.getSelectedListRow().amsn,
+            "amsn": this.domain.getSelectedListRow().amsn,
             "businessUnit": this.domain.getSelectedListRow().businessUnit,
-            "loginId":      this.userData.loginId,
-            "clearReview":  Boolean(input)
+            "loginId": this.userData.loginId,
+            "clearReview": Boolean(input)
         };
 
         this.auditProcessService.reverseAudit(params).subscribe(data => {
@@ -718,10 +718,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     updateSaveAmType() {
         const params: AmTypeUpdateSaveRequestDTO = {
-            "amType":         this.amTypeDomain.currentSelectedRecord,
-            "isDeleting":     false,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.amTypeDomain.memoText,
+            "amType": this.amTypeDomain.currentSelectedRecord,
+            "isDeleting": false,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.amTypeDomain.memoText,
             "memoTextEdited": this.amTypeDomain.memoTextEdited
         };
 
@@ -779,10 +779,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     copyToClipboard(): void {
         const amRecord: AuditListResultDTO = this.domain.getSelectedListRow();
         const params: ClipboardLinkParamsType = {
-            "state"        : "app.auditprocess.auditidentification", // MIGRATION: Replaced UI-Router state with Angular route
-            "snKey"        : "amsn",
-            "snValue"      : amRecord.amsn.toString(),
-            "businessUnit" : amRecord.businessUnit
+            "state"        !: "app.auditprocess.auditidentification", // MIGRATION: Replaced UI-Router state with Angular route;
+            "snKey"        !: "amsn";
+            "snValue"      !: amRecord.amsn.toString();
+            "businessUnit" !: amRecord.businessUnit;
         };
         copyLinkToClipboard(params);
     }
@@ -808,7 +808,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                         if (response.message && response.messageType != "INFO") {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         }else{

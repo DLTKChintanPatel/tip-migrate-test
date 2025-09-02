@@ -30,7 +30,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
-        fmeVoidDomain: FmeVoidDomain, 
+        fmeVoidDomain: FmeVoidDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 

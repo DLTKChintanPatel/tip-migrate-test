@@ -28,7 +28,7 @@ import {DxTextBoxModule} from 'devextreme-angular';
         CommonModule,
         DxTextBoxModule,
         ItemMasterOpportunityCount
-    ],
+    ]
 })
 class ItemMasterOpportunityCountModule {
 }

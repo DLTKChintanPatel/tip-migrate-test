@@ -8,7 +8,7 @@ import { OptionsComponent } from "./options.component";
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync.options',
     url: '/options',
-    component: OptionsComponent,
+    component: OptionsComponent
 }
 
 */

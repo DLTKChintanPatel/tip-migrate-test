@@ -97,7 +97,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.scrolling = {
@@ -113,10 +113,10 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
             if (this.domain.serialNumAssignmentsGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -178,7 +178,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.dataChanged && !transitionInfo.goingToState.includes("serialnumassignments")) {
                     doLogout = false;
@@ -187,14 +187,14 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;

@@ -138,7 +138,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         transactList.forEach(traceElement => {
             if (key == this.getUniqueKeyOfTraceableElement(traceElement)) {
                 let qty = traceElement.qtySn;
-                for (let i = 0, i < qty; i++) {
+                for (let i = 0; i < qty; i++) {
                     let newTraceElement = lodash.cloneDeep(traceElement);
                     newTraceElement.beginningSn = serials[serialIdx].beginningSn;
                     newTraceElement.endingSn = serials[serialIdx].endingSn;

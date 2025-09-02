@@ -65,8 +65,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         if (critRecordCopy && critRecordCopy.critSn > 0) {
             let params: CriteriaUsageListRequestDTO = {
                 "businessUnit": critRecordCopy.businessUnit,
-                "critSn":       critRecordCopy.critSn,
-                "critCode":     critRecordCopy.critCode
+                "critSn": critRecordCopy.critSn,
+                "critCode": critRecordCopy.critCode
             };
             this.specificCriteriaUsageService.getIpCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
@@ -83,8 +83,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaUsageGridContainer);
         gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode:           'cell',
-            allowUpdating:  false
+            mode: 'cell',
+            allowUpdating: false
         };
         gridConfig.stateStoring = this.specificCriteriaUsageGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.specificCriteriaUsageGridHelper.getToolBarConfig(gridConfig.columns)

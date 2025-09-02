@@ -23,7 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
-    workOrderTypeService: WorkOrderTypeService
+    workOrderTypeService: WorkOrderTypeService,
     angularDataService: AngularDataService,
     domain: WorkOrderTypeDomain,
     messageDialogBoxService: MessageDialogBoxService,
@@ -61,8 +61,8 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
     saveData(record) {
         let params : WorkOrderTypeUpdateRequestDTO = {
-            "isNew":        this.domain.newRecord,
-            "workRecord":   record,
+            "isNew": this.domain.newRecord,
+            "workRecord": record,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -123,8 +123,8 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
     deleteSegment() {
         let params : WorkOrderTypeUpdateRequestDTO = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.workRecord.RStatus = "I";
@@ -146,8 +146,8 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : WorkOrderTypeUpdateRequestDTO = {
-                        "isNew":        false,
-                        "workRecord":   this.domain.currentSelectedRecord,
+                        "isNew": false,
+                        "workRecord": this.domain.currentSelectedRecord,
                         "businessUnit": this.userData.businessUnit
                     };
                     params.workRecord.RStatus = "A";

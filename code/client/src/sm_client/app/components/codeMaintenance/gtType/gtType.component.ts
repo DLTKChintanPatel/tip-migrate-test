@@ -83,8 +83,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     getToolFamilyList() {
         let params: GtToolFamilyRequestDTO = {
-            businessUnit:   this.userData.businessUnit,
-            rstatus:        "A",
+            businessUnit: this.userData.businessUnit,
+            rstatus: "A"
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("getToolFamilyList result: ", data);
@@ -99,7 +99,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
-            labelEditEnabled:     this.isUiLabelEditEnabled(),
+            labelEditEnabled: this.isUiLabelEditEnabled(),
             exceptionOccurred:    (message: string) => this.showWarningMessage(message),
             selectingNewLanguage: () => {
                 return this.isSelectingNewLanguageAllowed();

@@ -55,7 +55,7 @@ type TcComponent = TcDetail | ShopFloorExecutionComponent;
 export class TcDetailService {
     nextId: number,
     focusId: string,
-    rowUpdatingResolveFunc: (shouldContinue: boolean) => void,
+    rowUpdatingResolveFunc: (shouldContinue: boolean) => void;
     dataFieldMap: { [key: string]: string } = {
         LOT_CODE: "lotCode",
         DATE_CODE: "dateCode",
@@ -238,44 +238,44 @@ export class TcDetailService {
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
-            "dataSource":    null,
+            "dataSource": null,
             "allowClearing": true
         };
         let lotCodeLookup = {
-            "dataSource":    null,
+            "dataSource": null,
             "allowClearing": true
         };
         let dateCodeLookup = {
-            "dataSource":    null,
+            "dataSource": null,
             "allowClearing": true
         };
         let heatCodeLookup = {
-            "dataSource":    null,
+            "dataSource": null,
             "allowClearing": true
         };
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcDetailGrid1',
-                "alignment":    'center',
-                "dataField":    'ulSerialNumber',
+				"id": 'tcDetailGrid1',
+                "alignment": 'center',
+                "dataField": 'ulSerialNumber',
                 "allowEditing": false,
-                "visible":      massDataEntryActivation,
-                "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER'],
+                "visible": massDataEntryActivation,
+                "caption": lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
-				"id":	'tcDetailGrid2',
-                "alignment":    'center',
-                "dataField":    'llSerialNumber',
+				"id": 'tcDetailGrid2',
+                "alignment": 'center',
+                "dataField": 'llSerialNumber',
                 "allowEditing": userCanEdit,
-                "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
+                "caption": lang['LOWER_LEVEL_SERIAL_NUMBER'],
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup !: undefined;
             },
             {
-				"id":	'tcDetailGrid3',
-                "alignment":    'center',
-                "dataField":    'llPartNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "caption":      lang['LOWER_LEVEL_PART_NUMBER'],
+				"id": 'tcDetailGrid3',
+                "alignment": 'center',
+                "dataField": 'llPartNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T';
+                "caption": lang['LOWER_LEVEL_PART_NUMBER'],
                 "calculateCellValue": function ( data ) {
                     return data?.llPartNumber?.toUpperCase();
                 },
@@ -284,57 +284,57 @@ export class TcDetailService {
                 },
 
                 "editCellTemplate": 'llPartNumberEditTemplate',
-                "cellTemplate": "llPartNumberViewTemplate",
+                "cellTemplate": "llPartNumberViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDesc',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['DESCRIPTION']
+                "visible": !massDataEntryActivation,
+                "caption": lang['DESCRIPTION']
             },
             {
-                "alignment":    'center',
-                "dataType":     'number',
-                "dataField":    'stepOrder',
+                "alignment": 'center',
+                "dataType": 'number',
+                "dataField": 'stepOrder',
                 "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang['STEP_ORDER']
+                "visible": true,
+                "caption": lang['STEP_ORDER']
             },
             {
-                "alignment":    'center',
-                "dataType":     'number',
-                "dataField":    'stepOrderSub',
+                "alignment": 'center',
+                "dataType": 'number',
+                "dataField": 'stepOrderSub',
                 "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang['SUB_STEP_ORDER']
+                "visible": true,
+                "caption": lang['SUB_STEP_ORDER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'partCriticality',
+                "alignment": 'center',
+                "dataField": 'partCriticality',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['PART_CRITICALITY_CODE']
+                "visible": !massDataEntryActivation,
+                "caption": lang['PART_CRITICALITY_CODE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llDesignRevision',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang['LOWER_LEVEL_DESIGN_REVISION']
+                "alignment": 'center',
+                "dataField": 'llDesignRevision',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T';
+                "caption": lang['LOWER_LEVEL_DESIGN_REVISION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llPartRevision',
+                "alignment": 'center',
+                "dataField": 'llPartRevision',
                 "allowEditing": userCanEdit,
-                "caption":      lang['LOWER_LEVEL_BUILD_REVISION']
+                "caption": lang['LOWER_LEVEL_BUILD_REVISION']
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowRevDifference',
-                "allowEditing":       userCanEdit && domain.snPwadmin &&  domain.snPwadmin.allowEditRevDiffInConfig == 'T',
-                "caption":            lang['ALLOW_REVISION_DIFFERENCE'],
-                "visible":            true,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'allowRevDifference',
+                "allowEditing":       userCanEdit && domain.snPwadmin &&  domain.snPwadmin.allowEditRevDiffInConfig == 'T';
+                "caption": lang['ALLOW_REVISION_DIFFERENCE'],
+                "visible": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data?.allowRevDifference == 'T' || data?.allowRevDifference == true ) ? true : false;
                     return cellvalue;
@@ -345,110 +345,110 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'drawingRev',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['LOWER_LEVEL_DRAWING_REVISION']
+                "alignment": 'center',
+                "dataField": 'drawingRev',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['LOWER_LEVEL_DRAWING_REVISION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'drawingNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['LOWER_LEVEL_DRAWING_NUMBER']
+                "alignment": 'center',
+                "dataField": 'drawingNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['LOWER_LEVEL_DRAWING_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llRefDesignator',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "caption":      lang['REFERENCE_DESIGNATOR']
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "caption": lang['REFERENCE_DESIGNATOR']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llOrder',
+                "alignment": 'center',
+                "dataField": 'llOrder',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['DISPLAY_ORDER']
+                "visible": !massDataEntryActivation,
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llQuantity',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "caption":      lang['QUANTITY']
+                "alignment": 'center',
+                "dataField": 'llQuantity',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "caption": lang['QUANTITY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llQtyType',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['QUANTITY_TYPE']
+                "alignment": 'center',
+                "dataField": 'llQtyType',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['QUANTITY_TYPE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'totalQuantity',
+                "alignment": 'center',
+                "dataField": 'totalQuantity',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['TOTAL_QUANTITY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['TOTAL_QUANTITY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'issuedQuantity',
+                "alignment": 'center',
+                "dataField": 'issuedQuantity',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['ISSUED_QUANTITY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['ISSUED_QUANTITY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
+                "alignment": 'center',
+                "dataField": 'lotCode',
                 "allowEditing": userCanEdit,
-                "caption":      !massDataEntryActivation ? lang['LOT_CODE'] : lang['LOWER_LEVEL_LOT_CODE'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
+                "caption": !massDataEntryActivation ? lang['LOT_CODE'] : lang['LOWER_LEVEL_LOT_CODE'],
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup !: undefined;
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCode',
+                "alignment": 'center',
+                "dataField": 'dateCode',
                 "allowEditing": userCanEdit,
-                "caption":      !massDataEntryActivation ? lang['DATE_CODE'] : lang['LOWER_LEVEL_DATE_CODE'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined,
+                "caption": !massDataEntryActivation ? lang['DATE_CODE'] : lang['LOWER_LEVEL_DATE_CODE'],
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup !: undefined;
             },
             {
-                "alignment":    'center',
-                "dataField":    'receiverNumber',
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
                 "allowEditing": userCanEdit,
-                "caption":      !massDataEntryActivation ? lang['RECEIVER_NUMBER']: lang['LOWER_LEVEL_RECEIVER_NUMBER'],
+                "caption": !massDataEntryActivation ? lang['RECEIVER_NUMBER']: lang['LOWER_LEVEL_RECEIVER_NUMBER'],
                 "editCellTemplate": 'receiverNumberEditTemplate',
-                "cellTemplate": "receiverNumberViewTemplate",
+                "cellTemplate": "receiverNumberViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'heatCode',
+                "alignment": 'center',
+                "dataField": 'heatCode',
                 "allowEditing": userCanEdit,
-                "caption":      !massDataEntryActivation ? lang['HEAT_CODE'] : lang['keys'],
-                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined,
+                "caption": !massDataEntryActivation ? lang['HEAT_CODE'] : lang['keys'],
+                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup !: undefined;
             },
             {
-                "alignment":    'center',
-                "dataField":    'traceCode',
+                "alignment": 'center',
+                "dataField": 'traceCode',
                 "allowEditing": userCanEdit,
-                "caption":      !massDataEntryActivation ? lang['TRACE_CODE'] : lang['LOWER_LEVEL_TRACE_CODE'],
+                "caption": !massDataEntryActivation ? lang['TRACE_CODE'] : lang['LOWER_LEVEL_TRACE_CODE'],
                 "editCellTemplate": 'traceCodeEditTemplate',
-                "cellTemplate": "traceCodeViewTemplate",
+                "cellTemplate": "traceCodeViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
+                "alignment": 'center',
+                "dataField": 'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":      lang['LOWER_LEVEL_WORK_ORDER'],
+                "caption": lang['LOWER_LEVEL_WORK_ORDER'],
                 "editCellTemplate": 'workOrderEditTemplate',
-                "cellTemplate": "workOrderViewTemplate",
+                "cellTemplate": "workOrderViewTemplate"
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceBySerialNumber',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_SERIAL_NUMBER'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceBySerialNumber',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_SERIAL_NUMBER'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data?.traceBySerialNumber == 'T' || data?.traceBySerialNumber == true ) ? true : false;
                     return cellvalue;
@@ -459,11 +459,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByLotCode',
-                "dataType":           'boolean',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_LOT_CODE'],
+                "alignment": 'center',
+                "dataField": 'traceByLotCode',
+                "dataType": 'boolean',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_LOT_CODE'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data?.traceByLotCode == 'T' ||  data?.traceByLotCode == true ) ? true : false;
                     return cellvalue;
@@ -474,11 +474,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByDateCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_DATE_CODE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByDateCode',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_DATE_CODE'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByDateCode == 'T' ||  data?.traceByDateCode == true ) ? true : false;
                     return cellvalue;
@@ -489,11 +489,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByReceiverNumber',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_RECEIVER_NUMBER'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByReceiverNumber',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_RECEIVER_NUMBER'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByReceiverNumber == 'T' ||  data?.traceByReceiverNumber == true ) ? true : false;
                     return cellvalue;
@@ -504,11 +504,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByHeatCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_HEAT_CODE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByHeatCode',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_HEAT_CODE'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByHeatCode == 'T' ||  data?.traceByHeatCode == true ) ? true : false;
                     return cellvalue;
@@ -519,11 +519,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByTraceCode',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_TRACE_CODE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByTraceCode',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_TRACE_CODE'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByTraceCode == 'T' ||  data?.traceByTraceCode == true ) ? true : false;
                     return cellvalue;
@@ -534,11 +534,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByWorkOrder',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_WORK_ORDER'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByWorkOrder',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_WORK_ORDER'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByWorkOrder == 'T' ||  data?.traceByWorkOrder == true ) ? true : false;
                     return cellvalue;
@@ -549,11 +549,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByUid',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_UID'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByUid',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_UID'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByUid == 'T' ||  data?.traceByUid == true ) ? true : false;
                     return cellvalue;
@@ -564,12 +564,12 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByShelfLife',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['TRACE_BY_SHELF_LIFE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'traceByShelfLife',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['TRACE_BY_SHELF_LIFE'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data?.traceByShelfLife == 'T' ||  data?.traceByShelfLife == true ) ? true : false;
                     return cellvalue;
@@ -580,11 +580,11 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByInventoryItemNumber',
-                "dataType":           'boolean',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
+                "alignment": 'center',
+                "dataField": 'traceByInventoryItemNumber',
+                "dataType": 'boolean',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T';
+                "caption": lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.traceByInventoryItemNumber == 'T' ||  data?.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
@@ -595,25 +595,25 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'llUlsn',
+                "alignment": 'center',
+                "dataField": 'llUlsn',
                 "allowEditing": false,
-                "visible":      massDataEntryActivation,
-                "caption":      lang['LL_ULSN //MDA']
+                "visible": massDataEntryActivation,
+                "caption": lang['LL_ULSN //MDA']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llsn',
+                "alignment": 'center',
+                "dataField": 'llsn',
                 "allowEditing": false,
-                "visible":      massDataEntryActivation,
-                "caption":      lang['LLSN //MDA']
+                "visible": massDataEntryActivation,
+                "caption": lang['LLSN //MDA']
             },
             {
-                "alignment":          'center',
-                "dataField":          'softwareRequired',
-                "allowEditing":       false,
-                "caption":            lang['SOFTWARE_REQUIRED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'softwareRequired',
+                "allowEditing": false,
+                "caption": lang['SOFTWARE_REQUIRED'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.softwareRequired == 'T' ||  data?.softwareRequired == true ) ? true : false;
                     return cellvalue;
@@ -624,57 +624,57 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'softwareType',
+                "alignment": 'center',
+                "dataField": 'softwareType',
                 "allowEditing": false,
-                "caption":      lang['SOFTWARE_TYPE']
+                "caption": lang['SOFTWARE_TYPE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'softwareCscName',
+                "alignment": 'center',
+                "dataField": 'softwareCscName',
                 "allowEditing": userCanEdit,
-                "caption":      lang['SOFTWARE_NAME']
+                "caption": lang['SOFTWARE_NAME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'softwareVersion',
+                "alignment": 'center',
+                "dataField": 'softwareVersion',
                 "allowEditing": userCanEdit,
-                "caption":      lang['SOFTWARE_VERSION']
+                "caption": lang['SOFTWARE_VERSION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'itemType',
+                "alignment": 'center',
+                "dataField": 'itemType',
                 "allowEditing": false,
-                "caption":      lang['ITEM_TYPE']
+                "caption": lang['ITEM_TYPE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llComponentFindNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_FIND_NUMBER']
+                "alignment": 'center',
+                "dataField": 'llComponentFindNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_FIND_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llComponentLnNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_LINE_NUMBER']
+                "alignment": 'center',
+                "dataField": 'llComponentLnNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_LINE_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llComponentType',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_TYPE']
+                "alignment": 'center',
+                "dataField": 'llComponentType',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_TYPE']
             },
             {
-                "alignment":          'center',
-                "dataField":          'llComponentRelease',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['COMPONENT_RELEASED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'llComponentRelease',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_RELEASED'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.llComponentRelease == 'T' ||  data?.llComponentRelease == true ) ? true : false;
                     return cellvalue;
@@ -685,73 +685,73 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llComponentReleaseDate',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llComponentReleaseDate',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_RELEASE_DATE']
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_RELEASE_DATE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llComponentBomConfigId',
+                "alignment": 'center',
+                "dataField": 'llComponentBomConfigId',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['BOM_CONFIGURATION_ID']
+                "visible": !massDataEntryActivation,
+                "caption": lang['BOM_CONFIGURATION_ID']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llMakeBuy',
+                "alignment": 'center',
+                "dataField": 'llMakeBuy',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['MAKE_OR_BUY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['MAKE_OR_BUY']
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llEffectStartDate',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llEffectStartDate',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_EFFECTIVE_START_DATE']
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_EFFECTIVE_START_DATE']
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llEffectEndDate',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llEffectEndDate',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_EFFECTIVE_END_DATE']
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_EFFECTIVE_END_DATE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'storedUid',
+                "alignment": 'center',
+                "dataField": 'storedUid',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['STORED_UID'],
+                "visible": !massDataEntryActivation,
+                "caption": lang['STORED_UID'],
                 "editCellTemplate": 'storedUidEditTemplate',
-                "cellTemplate": "storedUidViewTemplate",
+                "cellTemplate": "storedUidViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'concatenatedUid',
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['CONCATENATED_UID']
+                "visible": !massDataEntryActivation,
+                "caption": lang['CONCATENATED_UID']
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeCycleDuration',
+                "alignment": 'center',
+                "dataField": 'lifeCycleDuration',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['LIFE_CYCLE_DURATION']
+                "visible": !massDataEntryActivation,
+                "caption": lang['LIFE_CYCLE_DURATION']
             },
             {
-                "alignment":          'center',
-                "dataField":          'timeControlledItem',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['TIME_CONTROLLED_ITEM'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'timeControlledItem',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['TIME_CONTROLLED_ITEM'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.timeControlledItem == 'T' ||  data?.timeControlledItem == true ) ? true : false;
                     return cellvalue;
@@ -762,12 +762,12 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'lineReplaceableUnit',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['LINE_REPLACEABLE_UNIT'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'lineReplaceableUnit',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['LINE_REPLACEABLE_UNIT'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.lineReplaceableUnit == 'T' ||  data?.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
@@ -778,12 +778,12 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'customerReportable',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['CUSTOMER_REPORTABLE'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'customerReportable',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['CUSTOMER_REPORTABLE'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.customerReportable == 'T' ||  data?.customerReportable == true ) ? true : false;
                     return cellvalue;
@@ -794,26 +794,26 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'llCustCode',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['CUSTOMER_CODE']
+                "alignment": 'center',
+                "dataField": 'llCustCode',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['CUSTOMER_CODE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'rawUid',
+                "alignment": 'center',
+                "dataField": 'rawUid',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['RAW_UID']
+                "visible": !massDataEntryActivation,
+                "caption": lang['RAW_UID']
             },
             {
-                "alignment":          'center',
-                "dataField":          'uidConfirmed',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['UID_CONFIRMED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'uidConfirmed',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['UID_CONFIRMED'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.uidConfirmed == 'T' ||  data?.uidConfirmed == true ) ? true : false;
                     return cellvalue;
@@ -824,85 +824,85 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateConfirmed',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateConfirmed',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['DATE_UID_CONFIRMED']
+                "visible": !massDataEntryActivation,
+                "caption": lang['DATE_UID_CONFIRMED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoConfirmed',
+                "alignment": 'center',
+                "dataField": 'whoConfirmed',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['UID_CONFIRMED_BY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['UID_CONFIRMED_BY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'buildComment',
+                "alignment": 'center',
+                "dataField": 'buildComment',
                 "allowEditing": userCanEdit,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['BUILD_COMMENT']
+                "visible": !massDataEntryActivation,
+                "caption": lang['BUILD_COMMENT']
             },
             {
-                "alignment":    'center',
-                "dataField":    'componentRev',
+                "alignment": 'center',
+                "dataField": 'componentRev',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['COMPONENT_REVISION']
+                "visible": !massDataEntryActivation,
+                "caption": lang['COMPONENT_REVISION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['REVISED_BY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['REVISED_BY']
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['DATE_REVISED']
+                "visible": !massDataEntryActivation,
+                "caption": lang['DATE_REVISED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'qaConfirmed',
+                "alignment": 'center',
+                "dataField": 'qaConfirmed',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['CONFIRMED']
+                "visible": !massDataEntryActivation,
+                "caption": lang['CONFIRMED']
             },
             {
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateQaConfirmed',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateQaConfirmed',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['DATE_CONFIRMED']
+                "visible": !massDataEntryActivation,
+                "caption": lang['DATE_CONFIRMED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoQaConfirmed',
+                "alignment": 'center',
+                "dataField": 'whoQaConfirmed',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['CONFIRMED_BY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['CONFIRMED_BY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplier',
+                "alignment": 'center',
+                "dataField": 'supplier',
                 "allowEditing": userCanEdit,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['SUPPLIER']
+                "visible": !massDataEntryActivation,
+                "caption": lang['SUPPLIER']
             },
             {
-                "alignment":          'center',
-                "dataField":          'externallyManaged',
-                "allowEditing":       false,
-                "visible":            !massDataEntryActivation,
-                "caption":            lang['EXTERNALLY_MANAGED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'externallyManaged',
+                "allowEditing": false,
+                "visible": !massDataEntryActivation,
+                "caption": lang['EXTERNALLY_MANAGED'],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = (  data?.externallyManaged == 'T' ||  data?.externallyManaged == true ) ? true : false;
                     return cellvalue;
@@ -913,47 +913,47 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'faiNumber',
+                "alignment": 'center',
+                "dataField": 'faiNumber',
                 "allowEditing": userCanEdit,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['FAI_NUMBER']
+                "visible": !massDataEntryActivation,
+                "caption": lang['FAI_NUMBER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llPartPlanner',
+                "alignment": 'center',
+                "dataField": 'llPartPlanner',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['PART_PLANNER']
+                "visible": !massDataEntryActivation,
+                "caption": lang['PART_PLANNER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'phantomNextAssembly',
+                "alignment": 'center',
+                "dataField": 'phantomNextAssembly',
                 "allowEditing": false,
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['PHANTOM_NEXT_ASSEMBLY']
+                "visible": !massDataEntryActivation,
+                "caption": lang['PHANTOM_NEXT_ASSEMBLY']
             },
             {
-                "alignment":    'center',
-                "dataField":    'ecpNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "visible":      !massDataEntryActivation,
-                "caption":      lang['ECP_NUMBER']
+                "alignment": 'center',
+                "dataField": 'ecpNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T';
+                "visible": !massDataEntryActivation,
+                "caption": lang['ECP_NUMBER']
             },
 
             {
-                "alignment":    'center',
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataType": 'date',
                 "allowEditing": userCanEdit,
-                "dataField":    'shelfLifeExpiration',
-                "caption":      lang['SHELF_LIFE_EXPIRATION'],
+                "dataField": 'shelfLifeExpiration',
+                "caption": lang['SHELF_LIFE_EXPIRATION']
             },
             {
-                "alignment":    'center',
-                "dataType":     'datetime',
+                "alignment": 'center',
+                "dataType": 'datetime',
                 "allowEditing": userCanEdit,
-                "dataField":    'shelfLifeWipExpiration',
-                "caption":      lang['SHELF_LIFE_WIP_EXPIRATION'],
+                "dataField": 'shelfLifeWipExpiration',
+                "caption": lang['SHELF_LIFE_WIP_EXPIRATION'],
                 "setCellValue": function (rowData, value, currentRowData) {
                     let dateObj = new Date(value);
                     let formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
@@ -961,52 +961,52 @@ export class TcDetailService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ulRev',
+                "alignment": 'center',
+                "dataField": 'ulRev',
                 "allowEditing": false,
-                "visible":      massDataEntryActivation,
-                "caption":      lang['REVISION //MDA']
+                "visible": massDataEntryActivation,
+                "caption": lang['REVISION //MDA']
             },
             {
-                "alignment":    'center',
-                "dataField":    'container',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang['CONTAINER'],
+                "alignment": 'center',
+                "dataField": 'container',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T';
+                "caption": lang['CONTAINER'],
                 "editCellTemplate": 'containerEditTemplate',
-                "cellTemplate": "containerViewTemplate",
+                "cellTemplate": "containerViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'inventoryItemNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang['INVENTORY_ITEM_NUMBER'],
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T';
+                "caption": lang['INVENTORY_ITEM_NUMBER'],
                 "editCellTemplate": 'inventoryItemNumberEditTemplate',
-                "cellTemplate": "inventoryItemNumberViewTemplate",
+                "cellTemplate": "inventoryItemNumberViewTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'cureStepOrder',
+                "alignment": 'center',
+                "dataField": 'cureStepOrder',
                 "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang['CURE_STEP_ORDER']
+                "visible": true,
+                "caption": lang['CURE_STEP_ORDER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'cureSubStepOrder',
+                "alignment": 'center',
+                "dataField": 'cureSubStepOrder',
                 "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang['CURE_SUB_STEP_ORDER']
+                "visible": true,
+                "caption": lang['CURE_SUB_STEP_ORDER']
             },
             {
-                "alignment":    'center',
-                "dataField":    'llSupplyType',
-                "caption":      lang['SUPPLY_TYPE'],
+                "alignment": 'center',
+                "dataField": 'llSupplyType',
+                "caption": lang['SUPPLY_TYPE'],
                 "allowEditing": false
             },
             {
-                "type":    'buttons',
-                "buttons": [ 'edit', 'save', 'cancel' ],
-                "name":    'myButtons',
+                "type": 'buttons',
+                "buttons": [ 'edit', 'save', 'cancel' ];
+                "name": 'myButtons',
                 "visible": false,
                 "caption": lang['BUTTONS']
             }
@@ -1018,63 +1018,63 @@ export class TcDetailService {
     getTccTop(self?: IpInspectResultComponent): TipQaUiElement[] {
         let tccTopView: TipQaUiElement[] = [
             {
-                "id":               "tccOperationCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "OPERATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "dataSource":       self.tccData,
-                "bindValue":        "operationCode",
+                "id": "tccOperationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "dataSource": self.tccData,
+                "bindValue": "operationCode",
                 "ngClickEvent":     self.openOperationFind.bind(self);
             },
             {
-                "id":               "tccWorkOrder",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "tccData",
-                "dataSource":       self.tccData,
-                "bindValue":        "workOrder",
+                "id": "tccWorkOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSourceName": "tccData",
+                "dataSource": self.tccData,
+                "bindValue": "workOrder"
             },
             {
-                "id":               "tccPartNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSource":       self.tccData,
-                "bindValue":        "partNumber",
+                "id": "tccPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "partNumber"
             },
             {
-                "id":             "tccPartRevision",
-                "elementType":    "input",
+                "id": "tccPartRevision",
+                "elementType": "input",
                 "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     true,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "maxlength":      20,
-                "bindValue":      "partRevision"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "maxlength": 20,
+                "bindValue": "partRevision"
             },
             {
-                "id":             "tccSerialNumber",
-                "elementType":    "input",
+                "id": "tccSerialNumber",
+                "elementType": "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      false,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "serialNumber"
+                "isVisible": false,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "serialNumber"
             }
         ];
         return tccTopView;
@@ -1083,70 +1083,70 @@ export class TcDetailService {
     getTccMiddle(self?: IpInspectResultComponent, fromIp?: boolean): TipQaUiElement[] {
         let tccMiddleView: TipQaUiElement[] = [
             {
-                "id":             "tccQuantity",
-                "elementType":    "number",
+                "id": "tccQuantity",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "quantity"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "quantity"
             },
             {
-                "id":             "tccLotCode",
-                "elementType":    "input",
+                "id": "tccLotCode",
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "lotCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "lotCode"
             },
             {
-                "id":             "tccDateCode",
-                "elementType":    "input",
+                "id": "tccDateCode",
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "dateCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "dateCode"
             },
             {
-                "id":             "tccHeatCode",
-                "elementType":    "input",
+                "id": "tccHeatCode",
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "heatCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "heatCode"
             },
             {
-                "id":             "tccTraceCode",
-                "elementType":    "input",
+                "id": "tccTraceCode",
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "traceCode"
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "traceCode"
             },
             {
-                "id":             "tccReceiverNum",
-                "elementType":    "input",
+                "id": "tccReceiverNum",
+                "elementType": "input",
                 "displayLabelID": "RECEIVER_NUMBER",
-                "isVisible":      fromIp ? false : true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "receiverNum"
+                "isVisible": fromIp ? false : true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "receiverNum"
             }
         ];
         return tccMiddleView;
@@ -1155,37 +1155,37 @@ export class TcDetailService {
     getTccBottom(self?: IpInspectResultComponent): TipQaUiElement[] {
         let tccBottomView: TipQaUiElement[] = [
             {
-                "id":             "useTraceBom",
-                "elementType":    "uicheckbox",
+                "id": "useTraceBom",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_TRACE_BOM",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "useTraceBom"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "useTraceBom"
             },
             {
-                "id":             "usePickList",
-                "elementType":    "uicheckbox",
+                "id": "usePickList",
+                "elementType": "uicheckbox",
                 "displayLabelID": "USE_WO_PICK_LIST",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "usePickList"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "usePickList"
             },
             {
-                "id":             "ulComments",
-                "elementType":    "textarea",
+                "id": "ulComments",
+                "elementType": "textarea",
                 "displayLabelID": "UPPER_LEVEL_COMMENTS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     self.tccData,
-                "bindValue":      "ulComments"
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "ulComments"
             }
         ];
         return tccBottomView;
@@ -1194,231 +1194,231 @@ export class TcDetailService {
     getUpperLevelGridColumns ( lang: Map<string, string>, substPartRev, displayRStatus = false ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcDetailGrid4',
-                "alignment":    'center',
-                "dataField":    'ulSerialNumber',
+				"id": 'tcDetailGrid4',
+                "alignment": 'center',
+                "dataField": 'ulSerialNumber',
                 "allowEditing": false,
-                "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER']
+                "caption": lang['UPPER_LEVEL_SERIAL_NUMBER']
             },
             {
-				"id":	'tcDetailGrid5',
-                "alignment":    'center',
-                "dataField":    'lotCode',
+				"id": 'tcDetailGrid5',
+                "alignment": 'center',
+                "dataField": 'lotCode',
                 "allowEditing": false,
-                "caption":      lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
-				"id":	'tcDetailGrid6',
-                "alignment":    'center',
-                "dataField":    'ulOperation',
+				"id": 'tcDetailGrid6',
+                "alignment": 'center',
+                "dataField": 'ulOperation',
                 "allowEditing": false,
-                "caption":      lang['OPERATION_CODE']
+                "caption": lang['OPERATION_CODE']
             },
             {
-				"id":	'tcDetailGrid7',
-                "alignment":    'center',
-                "dataField":    'isConfigComplete',
+				"id": 'tcDetailGrid7',
+                "alignment": 'center',
+                "dataField": 'isConfigComplete',
                 "allowEditing": false,
-                "caption":      lang['CONFIGURATION_COMPLETE']
+                "caption": lang['CONFIGURATION_COMPLETE']
             },
             {
-				"id":	'tcDetailGrid8',
-                "alignment":    'center',
-                "dataField":    'deviceApproved',
+				"id": 'tcDetailGrid8',
+                "alignment": 'center',
+                "dataField": 'deviceApproved',
                 "allowEditing": false,
-                "caption":      lang['DEVICE_APPROVED']
+                "caption": lang['DEVICE_APPROVED']
             },
             {
-				"id":	'tcDetailGrid9',
-                "alignment":    'center',
-                "dataField":    'dateModified',
+				"id": 'tcDetailGrid9',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "dataType":     'date',
-                "caption":      lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'tcDetailGrid10',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'tcDetailGrid10',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'tcDetailGrid11',
-                "alignment":    'center',
-                "dataField":    'ulPartNumber',
+				"id": 'tcDetailGrid11',
+                "alignment": 'center',
+                "dataField": 'ulPartNumber',
                 "allowEditing": false,
-                "caption":      lang['UPPER_LEVEL_PART_NUMBER']
+                "caption": lang['UPPER_LEVEL_PART_NUMBER']
             },
             {
-				"id":	'tcDetailGrid12',
-                "alignment":    'center',
-                "dataField":    'partDescription',
+				"id": 'tcDetailGrid12',
+                "alignment": 'center',
+                "dataField": 'partDescription',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'tcDetailGrid13',
-                "alignment":    'center',
-                "dataField":    'partCriticality',
+				"id": 'tcDetailGrid13',
+                "alignment": 'center',
+                "dataField": 'partCriticality',
                 "allowEditing": false,
-                "caption":      lang['PART_CRITICALITY_CODE']
+                "caption": lang['PART_CRITICALITY_CODE']
             },
             {
-				"id":	'tcDetailGrid14',
-                "alignment":          'center',
-                "dataField":          'ulPartRev',
-                "allowEditing":       false,
-                "caption":            lang['PART_REVISION'],
+				"id": 'tcDetailGrid14',
+                "alignment": 'center',
+                "dataField": 'ulPartRev',
+                "allowEditing": false,
+                "caption": lang['PART_REVISION'],
                 "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
-				"id":	'tcDetailGrid15',
-                "alignment":    'center',
-                "dataField":    'workOrder',
+				"id": 'tcDetailGrid15',
+                "alignment": 'center',
+                "dataField": 'workOrder',
                 "allowEditing": false,
-                "caption":      lang['UPPER_LEVEL_WORK_ORDER']
+                "caption": lang['UPPER_LEVEL_WORK_ORDER']
             },
             {
-				"id":	'tcDetailGrid16',
-                "alignment":    'center',
-                "dataField":    'ulReceiverNumber',
+				"id": 'tcDetailGrid16',
+                "alignment": 'center',
+                "dataField": 'ulReceiverNumber',
                 "allowEditing": false,
-                "caption":      lang['UPPER_LEVEL_RECEIVER_NUMBER']
+                "caption": lang['UPPER_LEVEL_RECEIVER_NUMBER']
             },
             {
-				"id":	'tcDetailGrid17',
-                "alignment":    'center',
-                "dataField":    'externallyManaged',
+				"id": 'tcDetailGrid17',
+                "alignment": 'center',
+                "dataField": 'externallyManaged',
                 "allowEditing": false,
-                "caption":      lang['EXTERNALLY_MANAGED']
+                "caption": lang['EXTERNALLY_MANAGED']
             },
             {
-				"id":	'tcDetailGrid18',
-                "alignment":    'center',
-                "dataField":    'customerSerialNumber',
+				"id": 'tcDetailGrid18',
+                "alignment": 'center',
+                "dataField": 'customerSerialNumber',
                 "allowEditing": false,
-                "caption":      lang['CUSTOMER_SERIAL_NUMBER']
+                "caption": lang['CUSTOMER_SERIAL_NUMBER']
             },
             {
-				"id":	'tcDetailGrid19',
-                "alignment":    'center',
-                "dataField":    'ulRev',
+				"id": 'tcDetailGrid19',
+                "alignment": 'center',
+                "dataField": 'ulRev',
                 "allowEditing": false,
-                "caption":      lang['CONFIGURATION_REVISION']
+                "caption": lang['CONFIGURATION_REVISION']
             },
             {
-				"id":	'tcDetailGrid20',
-                "alignment":    'center',
-                "dataField":    'ulQuantity',
+				"id": 'tcDetailGrid20',
+                "alignment": 'center',
+                "dataField": 'ulQuantity',
                 "allowEditing": false,
-                "caption":      lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
-				"id":	'tcDetailGrid21',
-                "alignment":    'center',
-                "dataField":    'ulDateCode',
+				"id": 'tcDetailGrid21',
+                "alignment": 'center',
+                "dataField": 'ulDateCode',
                 "allowEditing": false,
-                "caption":      lang['DATE_CODE']
+                "caption": lang['DATE_CODE']
             },
             {
-				"id":	'tcDetailGrid22',
-                "alignment":    'center',
-                "dataField":    'ulHeatCode',
+				"id": 'tcDetailGrid22',
+                "alignment": 'center',
+                "dataField": 'ulHeatCode',
                 "allowEditing": false,
-                "caption":      lang['HEAT_CODE']
+                "caption": lang['HEAT_CODE']
             },
             {
-				"id":	'tcDetailGrid23',
-                "alignment":    'center',
-                "dataField":    'ulTraceCode',
+				"id": 'tcDetailGrid23',
+                "alignment": 'center',
+                "dataField": 'ulTraceCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_CODE']
+                "caption": lang['TRACE_CODE']
             },
             {
-				"id":	'tcDetailGrid24',
-                "alignment":    'center',
-                "dataField":    'configEffDate',
+				"id": 'tcDetailGrid24',
+                "alignment": 'center',
+                "dataField": 'configEffDate',
                 "allowEditing": false,
-                "caption":      lang['DATE_CONFIGURATION_EFFECTIVE']
+                "caption": lang['DATE_CONFIGURATION_EFFECTIVE']
             },
             {
-				"id":	'tcDetailGrid25',
-                "alignment":    'center',
-                "dataField":    'configEffDate',
+				"id": 'tcDetailGrid25',
+                "alignment": 'center',
+                "dataField": 'configEffDate',
                 "allowEditing": false,
-                "caption":      lang['DATE_CONFIGURATION_EFFECTIVE']
+                "caption": lang['DATE_CONFIGURATION_EFFECTIVE']
             },
             {
-				"id":	'tcDetailGrid26',
-                "alignment":    'center',
-                "dataField":    'storedUid',
+				"id": 'tcDetailGrid26',
+                "alignment": 'center',
+                "dataField": 'storedUid',
                 "allowEditing": false,
-                "caption":      lang['STORED_UID']
+                "caption": lang['STORED_UID']
             },
             {
-				"id":	'tcDetailGrid27',
-                "alignment":    'center',
-                "dataField":    'concatenatedUid',
+				"id": 'tcDetailGrid27',
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
                 "allowEditing": false,
-                "caption":      lang['CONCATENATED_UID']
+                "caption": lang['CONCATENATED_UID']
             },
             {
-				"id":	'tcDetailGrid28',
-                "alignment":    'center',
-                "dataField":    'drawingRev',
+				"id": 'tcDetailGrid28',
+                "alignment": 'center',
+                "dataField": 'drawingRev',
                 "allowEditing": false,
-                "caption":      lang['DRAWING_REVISION']
+                "caption": lang['DRAWING_REVISION']
             },
             {
-				"id":	'tcDetailGrid29',
-                "alignment":    'center',
-                "dataField":    'drawingNumber',
+				"id": 'tcDetailGrid29',
+                "alignment": 'center',
+                "dataField": 'drawingNumber',
                 "allowEditing": false,
-                "caption":      lang['DRAWING_NUMBER']
+                "caption": lang['DRAWING_NUMBER']
             },
             {
-				"id":	'tcDetailGrid30',
-                "alignment":    'center',
-                "dataField":    'systemVersion',
+				"id": 'tcDetailGrid30',
+                "alignment": 'center',
+                "dataField": 'systemVersion',
                 "allowEditing": false,
-                "caption":      lang['SYSTEM_VERSION']
+                "caption": lang['SYSTEM_VERSION']
             },
             {
-				"id":	'tcDetailGrid31',
-                "alignment":    'center',
-                "dataField":    'systemRevision',
+				"id": 'tcDetailGrid31',
+                "alignment": 'center',
+                "dataField": 'systemRevision',
                 "allowEditing": false,
-                "caption":      lang['SYSTEM_REVISION']
+                "caption": lang['SYSTEM_REVISION']
             },
             {
-				"id":	'tcDetailGrid32',
-                "alignment":    'center',
-                "dataField":    'lineReplaceableUnit',
+				"id": 'tcDetailGrid32',
+                "alignment": 'center',
+                "dataField": 'lineReplaceableUnit',
                 "allowEditing": false,
-                "caption":      lang['LINE_REPLACEABLE_UNIT']
+                "caption": lang['LINE_REPLACEABLE_UNIT']
             },
             {
-				"id":	'tcDetailGrid33',
-                "alignment":    'center',
-                "dataField":    'customerReportable',
+				"id": 'tcDetailGrid33',
+                "alignment": 'center',
+                "dataField": 'customerReportable',
                 "allowEditing": false,
-                "caption":      lang['CUSTOMER_REPORTABLE']
+                "caption": lang['CUSTOMER_REPORTABLE']
             },
             {
-				"id":	'tcDetailGrid34',
-                "alignment":    'center',
-                "dataField":    'ulPartPlanner',
+				"id": 'tcDetailGrid34',
+                "alignment": 'center',
+                "dataField": 'ulPartPlanner',
                 "allowEditing": false,
-                "caption":      lang['PART_PLANNER']
+                "caption": lang['PART_PLANNER']
             }
         ];
         if (displayRStatus) {
             columns.push({
-                "alignment":    'center',
-                "dataField":    'rstatus',
+                "alignment": 'center',
+                "dataField": 'rstatus',
                 "allowEditing": false,
-                "caption":      lang['R_STATUS']
+                "caption": lang['R_STATUS']
             });
         }
         return columns;
@@ -1427,473 +1427,473 @@ export class TcDetailService {
     getLowerLevelAuditGridColumns ( lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'tcDetailGrid35',
-                "alignment":    'center',
-                "dataField":    'llSerialNumber',
+				"id": 'tcDetailGrid35',
+                "alignment": 'center',
+                "dataField": 'llSerialNumber',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER']
+                "caption": lang['LOWER_LEVEL_SERIAL_NUMBER']
             },
             {
-				"id":	'tcDetailGrid36',
-                "alignment":    'center',
-                "dataField":    'llPartNumber',
+				"id": 'tcDetailGrid36',
+                "alignment": 'center',
+                "dataField": 'llPartNumber',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_PART_NUMBER']
+                "caption": lang['LOWER_LEVEL_PART_NUMBER']
             },
             {
-				"id":	'tcDetailGrid37',
-                "alignment":    'center',
-                "dataField":    'partDesc',
+				"id": 'tcDetailGrid37',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'tcDetailGrid38',
-                "alignment":    'center',
-                "dataField":    'partCriticality',
+				"id": 'tcDetailGrid38',
+                "alignment": 'center',
+                "dataField": 'partCriticality',
                 "allowEditing": false,
-                "caption":      lang['PART_CRITICALITY_CODE']
+                "caption": lang['PART_CRITICALITY_CODE']
             },
             {
-				"id":	'tcDetailGrid39',
-                "alignment":    'center',
-                "dataField":    'llDesignRevision',
+				"id": 'tcDetailGrid39',
+                "alignment": 'center',
+                "dataField": 'llDesignRevision',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_DESIGN_REVISION']
+                "caption": lang['LOWER_LEVEL_DESIGN_REVISION']
             },
             {
-				"id":	'tcDetailGrid40',
-                "alignment":    'center',
-                "dataField":    'llPartRevision',
+				"id": 'tcDetailGrid40',
+                "alignment": 'center',
+                "dataField": 'llPartRevision',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_BUILD_REVISION']
+                "caption": lang['LOWER_LEVEL_BUILD_REVISION']
             },
             {
-				"id":	'tcDetailGrid41',
-                "alignment":    'center',
-                "dataField":    'allowRevDifference',
+				"id": 'tcDetailGrid41',
+                "alignment": 'center',
+                "dataField": 'allowRevDifference',
                 "allowEditing": false,
-                "caption":      lang['ALLOW_REVISION_DIFFERENCE']
+                "caption": lang['ALLOW_REVISION_DIFFERENCE']
             },
             {
-				"id":	'tcDetailGrid42',
-                "alignment":    'center',
-                "dataField":    'drawingRev',
+				"id": 'tcDetailGrid42',
+                "alignment": 'center',
+                "dataField": 'drawingRev',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_DRAWING_REVISION']
+                "caption": lang['LOWER_LEVEL_DRAWING_REVISION']
             },
             {
-				"id":	'tcDetailGrid43',
-                "alignment":    'center',
-                "dataField":    'drawingNumber',
+				"id": 'tcDetailGrid43',
+                "alignment": 'center',
+                "dataField": 'drawingNumber',
                 "allowEditing": false,
-                "caption":      lang['LOWER_LEVEL_DRAWING_NUMBER']
+                "caption": lang['LOWER_LEVEL_DRAWING_NUMBER']
             },
             {
-				"id":	'tcDetailGrid44',
-                "alignment":    'center',
-                "dataField":    'llRefDesignator',
+				"id": 'tcDetailGrid44',
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
                 "allowEditing": false,
-                "caption":      lang['REFERENCE_DESIGNATOR']
+                "caption": lang['REFERENCE_DESIGNATOR']
             },
             {
-				"id":	'tcDetailGrid45',
-                "alignment":    'center',
-                "dataField":    'llOrder',
+				"id": 'tcDetailGrid45',
+                "alignment": 'center',
+                "dataField": 'llOrder',
                 "allowEditing": false,
-                "caption":      lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'tcDetailGrid46',
-                "alignment":    'center',
-                "dataField":    'llQuantity',
+				"id": 'tcDetailGrid46',
+                "alignment": 'center',
+                "dataField": 'llQuantity',
                 "allowEditing": false,
-                "caption":      lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
-				"id":	'tcDetailGrid47',
-                "alignment":    'center',
-                "dataField":    'llQtyType',
+				"id": 'tcDetailGrid47',
+                "alignment": 'center',
+                "dataField": 'llQtyType',
                 "allowEditing": false,
-                "caption":      lang['QUANTITY_TYPE']
+                "caption": lang['QUANTITY_TYPE']
             },
             {
-				"id":	'tcDetailGrid48',
-                "alignment":    'center',
-                "dataField":    'totalQuantity',
+				"id": 'tcDetailGrid48',
+                "alignment": 'center',
+                "dataField": 'totalQuantity',
                 "allowEditing": false,
-                "caption":      lang['TOTAL_QUANTITY']
+                "caption": lang['TOTAL_QUANTITY']
             },
             {
-				"id":	'tcDetailGrid49',
-                "alignment":    'center',
-                "dataField":    'issuedQuantity',
+				"id": 'tcDetailGrid49',
+                "alignment": 'center',
+                "dataField": 'issuedQuantity',
                 "allowEditing": false,
-                "caption":      lang['ISSUED_QUANTITY']
+                "caption": lang['ISSUED_QUANTITY']
             },
             {
-				"id":	'tcDetailGrid50',
-                "alignment":    'center',
-                "dataField":    'lotCode',
+				"id": 'tcDetailGrid50',
+                "alignment": 'center',
+                "dataField": 'lotCode',
                 "allowEditing": false,
-                "caption":      lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
-				"id":	'tcDetailGrid51',
-                "alignment":    'center',
-                "dataField":    'dateCode',
+				"id": 'tcDetailGrid51',
+                "alignment": 'center',
+                "dataField": 'dateCode',
                 "allowEditing": false,
-                "caption":      lang['DATE_CODE']
+                "caption": lang['DATE_CODE']
             },
             {
-				"id":	'tcDetailGrid52',
-                "alignment":    'center',
-                "dataField":    'receiverNumber',
+				"id": 'tcDetailGrid52',
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
                 "allowEditing": false,
-                "caption":      lang['RECEIVER_NUMBER']
+                "caption": lang['RECEIVER_NUMBER']
             },
             {
-				"id":	'tcDetailGrid53',
-                "alignment":    'center',
-                "dataField":    'heatCode',
+				"id": 'tcDetailGrid53',
+                "alignment": 'center',
+                "dataField": 'heatCode',
                 "allowEditing": false,
-                "caption":      lang['HEAT_CODE']
+                "caption": lang['HEAT_CODE']
             },
             {
-				"id":	'tcDetailGrid54',
-                "alignment":    'center',
-                "dataField":    'traceCode',
+				"id": 'tcDetailGrid54',
+                "alignment": 'center',
+                "dataField": 'traceCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_CODE']
+                "caption": lang['TRACE_CODE']
             },
             {
-				"id":	'tcDetailGrid55',
-                "alignment":    'center',
-                "dataField":    'workOrder',
+				"id": 'tcDetailGrid55',
+                "alignment": 'center',
+                "dataField": 'workOrder',
                 "allowEditing": false,
-                "caption":      lang['WORK_ORDER']
+                "caption": lang['WORK_ORDER']
             },
             {
-				"id":	'tcDetailGrid56',
-                "alignment":    'center',
-                "dataField":    'traceBySerialNumber',
+				"id": 'tcDetailGrid56',
+                "alignment": 'center',
+                "dataField": 'traceBySerialNumber',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_SERIAL_NUMBER']
+                "caption": lang['TRACE_BY_SERIAL_NUMBER']
             },
             {
-				"id":	'tcDetailGrid57',
-                "alignment":    'center',
-                "dataField":    'traceByLotCode',
+				"id": 'tcDetailGrid57',
+                "alignment": 'center',
+                "dataField": 'traceByLotCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_LOT_CODE']
+                "caption": lang['TRACE_BY_LOT_CODE']
             },
             {
-				"id":	'tcDetailGrid58',
-                "alignment":    'center',
-                "dataField":    'traceByDateCode',
+				"id": 'tcDetailGrid58',
+                "alignment": 'center',
+                "dataField": 'traceByDateCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_DATE_CODE']
+                "caption": lang['TRACE_BY_DATE_CODE']
             },
             {
-				"id":	'tcDetailGrid59',
-                "alignment":    'center',
-                "dataField":    'traceByReceiverNumber',
+				"id": 'tcDetailGrid59',
+                "alignment": 'center',
+                "dataField": 'traceByReceiverNumber',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_RECEIVER_NUMBER']
+                "caption": lang['TRACE_BY_RECEIVER_NUMBER']
             },
             {
-				"id":	'tcDetailGrid60',
-                "alignment":    'center',
-                "dataField":    'traceByHeatCode',
+				"id": 'tcDetailGrid60',
+                "alignment": 'center',
+                "dataField": 'traceByHeatCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_HEAT_CODE']
+                "caption": lang['TRACE_BY_HEAT_CODE']
             },
             {
-				"id":	'tcDetailGrid61',
-                "alignment":    'center',
-                "dataField":    'traceByTraceCode',
+				"id": 'tcDetailGrid61',
+                "alignment": 'center',
+                "dataField": 'traceByTraceCode',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_TRACE_CODE']
+                "caption": lang['TRACE_BY_TRACE_CODE']
             },
             {
-				"id":	'tcDetailGrid62',
-                "alignment":    'center',
-                "dataField":    'traceByWorkOrder',
+				"id": 'tcDetailGrid62',
+                "alignment": 'center',
+                "dataField": 'traceByWorkOrder',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_WORK_ORDER']
+                "caption": lang['TRACE_BY_WORK_ORDER']
             },
             {
-				"id":	'tcDetailGrid63',
-                "alignment":    'center',
-                "dataField":    'traceByUid',
+				"id": 'tcDetailGrid63',
+                "alignment": 'center',
+                "dataField": 'traceByUid',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_UID']
+                "caption": lang['TRACE_BY_UID']
             },
             {
-				"id":	'tcDetailGrid64',
-                "alignment":    'center',
-                "dataField":    'traceByShelfLife',
+				"id": 'tcDetailGrid64',
+                "alignment": 'center',
+                "dataField": 'traceByShelfLife',
                 "allowEditing": false,
-                "caption":      lang['TRACE_BY_SHELF_LIFE']
+                "caption": lang['TRACE_BY_SHELF_LIFE']
             },
             {
-				"id":	'tcDetailGrid65',
-                "alignment":    'center',
-                "dataField":    'softwareRequired',
+				"id": 'tcDetailGrid65',
+                "alignment": 'center',
+                "dataField": 'softwareRequired',
                 "allowEditing": false,
-                "caption":      lang['SOFTWARE_REQUIRED']
+                "caption": lang['SOFTWARE_REQUIRED']
             },
             {
-				"id":	'tcDetailGrid66',
-                "alignment":    'center',
-                "dataField":    'softwareType',
+				"id": 'tcDetailGrid66',
+                "alignment": 'center',
+                "dataField": 'softwareType',
                 "allowEditing": false,
-                "caption":      lang['SOFTWARE_TYPE']
+                "caption": lang['SOFTWARE_TYPE']
             },
             {
-				"id":	'tcDetailGrid67',
-                "alignment":    'center',
-                "dataField":    'softwareCscName',
+				"id": 'tcDetailGrid67',
+                "alignment": 'center',
+                "dataField": 'softwareCscName',
                 "allowEditing": false,
-                "caption":      lang['SOFTWARE_NAME']
+                "caption": lang['SOFTWARE_NAME']
             },
             {
-				"id":	'tcDetailGrid68',
-                "alignment":    'center',
-                "dataField":    'softwareVersion',
+				"id": 'tcDetailGrid68',
+                "alignment": 'center',
+                "dataField": 'softwareVersion',
                 "allowEditing": false,
-                "caption":      lang['SOFTWARE_VERSION']
+                "caption": lang['SOFTWARE_VERSION']
             },
             {
-				"id":	'tcDetailGrid69',
-                "alignment":    'center',
-                "dataField":    'itemType',
+				"id": 'tcDetailGrid69',
+                "alignment": 'center',
+                "dataField": 'itemType',
                 "allowEditing": false,
-                "caption":      lang['ITEM_TYPE']
+                "caption": lang['ITEM_TYPE']
             },
             {
-				"id":	'tcDetailGrid70',
-                "alignment":    'center',
-                "dataField":    'llComponentFindNumber',
+				"id": 'tcDetailGrid70',
+                "alignment": 'center',
+                "dataField": 'llComponentFindNumber',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_FIND_NUMBER']
+                "caption": lang['COMPONENT_FIND_NUMBER']
             },
             {
-				"id":	'tcDetailGrid71',
-                "alignment":    'center',
-                "dataField":    'llComponentLnNumber',
+				"id": 'tcDetailGrid71',
+                "alignment": 'center',
+                "dataField": 'llComponentLnNumber',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_LINE_NUMBER']
+                "caption": lang['COMPONENT_LINE_NUMBER']
             },
             {
-				"id":	'tcDetailGrid72',
-                "alignment":    'center',
-                "dataField":    'llComponentType',
+				"id": 'tcDetailGrid72',
+                "alignment": 'center',
+                "dataField": 'llComponentType',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_TYPE']
+                "caption": lang['COMPONENT_TYPE']
             },
             {
-				"id":	'tcDetailGrid73',
-                "alignment":    'center',
-                "dataField":    'llComponentRelease',
+				"id": 'tcDetailGrid73',
+                "alignment": 'center',
+                "dataField": 'llComponentRelease',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_RELEASED']
+                "caption": lang['COMPONENT_RELEASED']
             },
             {
-				"id":	'tcDetailGrid74',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llComponentReleaseDate',
+				"id": 'tcDetailGrid74',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llComponentReleaseDate',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_RELEASE_DATE']
+                "caption": lang['COMPONENT_RELEASE_DATE']
             },
             {
-				"id":	'tcDetailGrid75',
-                "alignment":    'center',
-                "dataField":    'llComponentBomConfigId',
+				"id": 'tcDetailGrid75',
+                "alignment": 'center',
+                "dataField": 'llComponentBomConfigId',
                 "allowEditing": false,
-                "caption":      lang['BOM_CONFIGURATION_ID']
+                "caption": lang['BOM_CONFIGURATION_ID']
             },
             {
-				"id":	'tcDetailGrid76',
-                "alignment":    'center',
-                "dataField":    'llMakeBuy',
+				"id": 'tcDetailGrid76',
+                "alignment": 'center',
+                "dataField": 'llMakeBuy',
                 "allowEditing": false,
-                "caption":      lang['MAKE_OR_BUY']
+                "caption": lang['MAKE_OR_BUY']
             },
             {
-				"id":	'tcDetailGrid77',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llEffectStartDate',
+				"id": 'tcDetailGrid77',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llEffectStartDate',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_EFFECTIVE_START_DATE']
+                "caption": lang['COMPONENT_EFFECTIVE_START_DATE']
             },
             {
-				"id":	'tcDetailGrid78',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'llEffectEndDate',
+				"id": 'tcDetailGrid78',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'llEffectEndDate',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_EFFECTIVE_END_DATE']
+                "caption": lang['COMPONENT_EFFECTIVE_END_DATE']
             },
             {
-				"id":	'tcDetailGrid79',
-                "alignment":    'center',
-                "dataField":    'storedUid',
+				"id": 'tcDetailGrid79',
+                "alignment": 'center',
+                "dataField": 'storedUid',
                 "allowEditing": false,
-                "caption":      lang['STORED_UID']
+                "caption": lang['STORED_UID']
             },
             {
-				"id":	'tcDetailGrid80',
-                "alignment":    'center',
-                "dataField":    'concatenatedUid',
+				"id": 'tcDetailGrid80',
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
                 "allowEditing": false,
-                "caption":      lang['CONCATENATED_UID']
+                "caption": lang['CONCATENATED_UID']
             },
             {
-				"id":	'tcDetailGrid81',
-                "alignment":    'center',
-                "dataField":    'lifeCycleDuration',
+				"id": 'tcDetailGrid81',
+                "alignment": 'center',
+                "dataField": 'lifeCycleDuration',
                 "allowEditing": false,
-                "caption":      lang['LIFE_CYCLE_DURATION']
+                "caption": lang['LIFE_CYCLE_DURATION']
             },
             {
-				"id":	'tcDetailGrid82',
-                "alignment":    'center',
-                "dataField":    'timeControlledItem',
+				"id": 'tcDetailGrid82',
+                "alignment": 'center',
+                "dataField": 'timeControlledItem',
                 "allowEditing": false,
-                "caption":      lang['TIME_CONTROLLED_ITEM'],
+                "caption": lang['TIME_CONTROLLED_ITEM']
 
             },
             {
-				"id":	'tcDetailGrid83',
-                "alignment":    'center',
-                "dataField":    'lineReplaceableUnit',
+				"id": 'tcDetailGrid83',
+                "alignment": 'center',
+                "dataField": 'lineReplaceableUnit',
                 "allowEditing": false,
-                "caption":      lang['LINE_REPLACEABLE_UNIT']
+                "caption": lang['LINE_REPLACEABLE_UNIT']
             },
             {
-				"id":	'tcDetailGrid84',
-                "alignment":    'center',
-                "dataField":    'customerReportable',
+				"id": 'tcDetailGrid84',
+                "alignment": 'center',
+                "dataField": 'customerReportable',
                 "allowEditing": false,
-                "caption":      lang['CUSTOMER_REPORTABLE']
+                "caption": lang['CUSTOMER_REPORTABLE']
             },
             {
-				"id":	'tcDetailGrid85',
-                "alignment":    'center',
-                "dataField":    'llCustCode',
+				"id": 'tcDetailGrid85',
+                "alignment": 'center',
+                "dataField": 'llCustCode',
                 "allowEditing": false,
-                "caption":      lang['CUSTOMER_CODE']
+                "caption": lang['CUSTOMER_CODE']
             },
             {
-				"id":	'tcDetailGrid86',
-                "alignment":    'center',
-                "dataField":    'rawUid',
+				"id": 'tcDetailGrid86',
+                "alignment": 'center',
+                "dataField": 'rawUid',
                 "allowEditing": false,
-                "caption":      lang['RAW_UID']
+                "caption": lang['RAW_UID']
             },
             {
-				"id":	'tcDetailGrid87',
-                "alignment":    'center',
-                "dataField":    'uidConfirmed',
+				"id": 'tcDetailGrid87',
+                "alignment": 'center',
+                "dataField": 'uidConfirmed',
                 "allowEditing": false,
-                "caption":      lang['UID_CONFIRMED']
+                "caption": lang['UID_CONFIRMED']
             },
             {
-				"id":	'tcDetailGrid88',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateConfirmed',
+				"id": 'tcDetailGrid88',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateConfirmed',
                 "allowEditing": false,
-                "caption":      lang['DATE_UID_CONFIRMED']
+                "caption": lang['DATE_UID_CONFIRMED']
             },
             {
-				"id":	'tcDetailGrid89',
-                "alignment":    'center',
-                "dataField":    'whoConfirmed',
+				"id": 'tcDetailGrid89',
+                "alignment": 'center',
+                "dataField": 'whoConfirmed',
                 "allowEditing": false,
-                "caption":      lang['UID_CONFIRMED_BY']
+                "caption": lang['UID_CONFIRMED_BY']
             },
             {
-				"id":	'tcDetailGrid90',
-                "alignment":    'center',
-                "dataField":    'buildComment',
+				"id": 'tcDetailGrid90',
+                "alignment": 'center',
+                "dataField": 'buildComment',
                 "allowEditing": false,
-                "caption":      lang['BUILD_COMMENT']
+                "caption": lang['BUILD_COMMENT']
             },
             {
-				"id":	'tcDetailGrid91',
-                "alignment":    'center',
-                "dataField":    'componentRev',
+				"id": 'tcDetailGrid91',
+                "alignment": 'center',
+                "dataField": 'componentRev',
                 "allowEditing": false,
-                "caption":      lang['COMPONENT_REVISION']
+                "caption": lang['COMPONENT_REVISION']
             },
             {
-				"id":	'tcDetailGrid92',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'tcDetailGrid92',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'tcDetailGrid93',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateModified',
+				"id": 'tcDetailGrid93',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'tcDetailGrid94',
-                "alignment":    'center',
-                "dataField":    'qaConfirmed',
+				"id": 'tcDetailGrid94',
+                "alignment": 'center',
+                "dataField": 'qaConfirmed',
                 "allowEditing": false,
-                "caption":      lang['CONFIRMED']
+                "caption": lang['CONFIRMED']
             },
             {
-				"id":	'tcDetailGrid95',
-                "alignment":    'center',
-                "dataType":     "date",
-                "dataField":    'dateQaConfirmed',
+				"id": 'tcDetailGrid95',
+                "alignment": 'center',
+                "dataType": "date",
+                "dataField": 'dateQaConfirmed',
                 "allowEditing": false,
-                "caption":      lang['DATE_CONFIRMED']
+                "caption": lang['DATE_CONFIRMED']
             },
             {
-				"id":	'tcDetailGrid96',
-                "alignment":    'center',
-                "dataField":    'whoQaConfirmed',
+				"id": 'tcDetailGrid96',
+                "alignment": 'center',
+                "dataField": 'whoQaConfirmed',
                 "allowEditing": false,
-                "caption":      lang['CONFIRMED_BY']
+                "caption": lang['CONFIRMED_BY']
             },
             {
-				"id":	'tcDetailGrid97',
-                "alignment":    'center',
-                "dataField":    'supplier',
+				"id": 'tcDetailGrid97',
+                "alignment": 'center',
+                "dataField": 'supplier',
                 "allowEditing": false,
-                "caption":      lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
-				"id":	'tcDetailGrid98',
-                "alignment":    'center',
-                "dataField":    'externallyManaged',
+				"id": 'tcDetailGrid98',
+                "alignment": 'center',
+                "dataField": 'externallyManaged',
                 "allowEditing": false,
-                "caption":      lang['EXTERNALLY_MANAGED']
+                "caption": lang['EXTERNALLY_MANAGED']
             },
             {
-				"id":	'tcDetailGrid99',
-                "alignment":    'center',
-                "dataField":    'faiNumber',
+				"id": 'tcDetailGrid99',
+                "alignment": 'center',
+                "dataField": 'faiNumber',
                 "allowEditing": false,
-                "caption":      lang['FAI_NUMBER']
+                "caption": lang['FAI_NUMBER']
             },
             {
-				"id":	'tcDetailGrid100',
-                "alignment":    'center',
-                "dataField":    'llPartPlanner',
+				"id": 'tcDetailGrid100',
+                "alignment": 'center',
+                "dataField": 'llPartPlanner',
                 "allowEditing": false,
-                "caption":      lang['PART_PLANNER']
+                "caption": lang['PART_PLANNER']
             }
 
         ];
@@ -1914,14 +1914,14 @@ export class TcDetailService {
         for ( let item of resultList ) {
             for ( let snLowerLevel of item.lowerConfigurationList ) {
                 let entry = {
-                    "ulSerialNumber":        item.snUpperLevel.ulSerialNumber,
-                    "ulLotCode":             item.snUpperLevel.ulLotCode,
-                    "ulPartNumber":          item.snUpperLevel.ulPartNumber,
-                    "partDescription":       item.snUpperLevel.partDescription,
-                    "ulQuantity":            item.snUpperLevel.ulQuantity,
-                    "isConfigComplete":      item.snUpperLevel.isConfigComplete as TipBooleanType,
+                    "ulSerialNumber": item.snUpperLevel.ulSerialNumber,
+                    "ulLotCode": item.snUpperLevel.ulLotCode,
+                    "ulPartNumber": item.snUpperLevel.ulPartNumber,
+                    "partDescription": item.snUpperLevel.partDescription,
+                    "ulQuantity": item.snUpperLevel.ulQuantity,
+                    "isConfigComplete": item.snUpperLevel.isConfigComplete as TipBooleanType,
                     "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber,
-                    "ulWorkOrder":           item.snUpperLevel.workOrder
+                    "ulWorkOrder": item.snUpperLevel.workOrder
                 };
                 for ( let key in snLowerLevel ) {
                     entry[key] = (key !== "customElementDataMap") ? snLowerLevel[key] : new Map(Object.entries(snLowerLevel[key]).map(([key, value]) => [Number(key); value]));
@@ -2167,7 +2167,7 @@ export class TcDetailService {
     updateTraceByFields (row) {
         if (row.llPartNumber) {
             let params = {
-                "partNumber":   row.llPartNumber,
+                "partNumber": row.llPartNumber,
                 "businessUnit": row.businessUnit ? row.businessUnit : this.angularDataService.getUser().getUserData().businessUnit
             };
             return firstValueFrom(this.getItemMaster(params, true)).then(data => {
@@ -2359,10 +2359,10 @@ export class TcDetailService {
 
     async checkSnCharsAndDuplicates(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<boolean> {
         let rowData: TcLowerLevel = {
-            businessUnit:   e.oldData.businessUnit,
-            llUlsn:         e.oldData.llUlsn,
-            id:             e.oldData.id,
-            llPartNumber:   e.newData.llPartNumber,
+            businessUnit: e.oldData.businessUnit,
+            llUlsn: e.oldData.llUlsn,
+            id: e.oldData.id,
+            llPartNumber: e.newData.llPartNumber,
             llSerialNumber: e.newData.llSerialNumber
         }
         if (e.newData.validateSerialNumber && e.newData.llSerialNumber) {
@@ -2385,7 +2385,7 @@ export class TcDetailService {
         }
 
         let params: ItemMasterRequestDTO = {
-            "partNumber":   rowData.llPartNumber,
+            "partNumber": rowData.llPartNumber,
             "businessUnit": rowData.businessUnit ?? thisScope.userData.businessUnit
         };
         const data = await firstValueFrom(this.getItemMaster(params, true));
@@ -2407,14 +2407,14 @@ export class TcDetailService {
     checkDoubles(rowdData: TcLowerLevel): Promise<UlLlDupCheckResponseDTO> {
         const qryParms: TraceableConfigurationGetRequestDTO = {
             businessUnit: rowdData.businessUnit,
-            ulsn:         rowdData.llUlsn,
-            partNumber:   rowdData.llPartNumber,
+            ulsn: rowdData.llUlsn,
+            partNumber: rowdData.llPartNumber,
             serialNumber: rowdData.llSerialNumber
         }
         return firstValueFrom(this.checkTcLlDups(qryParms));
     }
 
-    async checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, 
+    async checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel,
         thisScope: TcComponent, rowUpdating?: boolean): Promise<boolean> {
         let duplicates = thisScope.domain.tcLowerLevelList.filter(lower => 
             lower.llSerialNumber == rowdData.llSerialNumber && lower.llPartNumber == rowdData.llPartNumber);
@@ -2859,9 +2859,9 @@ export class TcDetailService {
             }
         }
         let upperLevel = {
-            "loginId":                this.angularDataService.getUser().getUserData().loginId,
-            "businessUnit":           businessUnit,
-            "ulsn":                   ulsn,
+            "loginId": this.angularDataService.getUser().getUserData().loginId,
+            "businessUnit": businessUnit,
+            "ulsn": ulsn,
             "ulRev":                  ulRev;
             "lowerConfigurationList": []
         };
@@ -2872,23 +2872,23 @@ export class TcDetailService {
     getBomPartRevListColumns ( lang: Map<string, string>, substPartRev, substWorkOrder) {
         let columns: Array<TipGridColumn> =  [
             {
-				"id":	'tcDetailGrid101',
+				"id": 'tcDetailGrid101',
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'tcDetailGrid102',
-                "alignment":          "center",
-                "dataField":          'ulPartRev',
-                "caption":            lang['PART_REVISION'],
+				"id": 'tcDetailGrid102',
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption": lang['PART_REVISION'],
                 "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
-				"id":	'tcDetailGrid103',
-                "alignment":          "center",
-                "dataField":          'workOrder',
-                "caption":            lang['WORK_ORDER'],
+				"id": 'tcDetailGrid103',
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption": lang['WORK_ORDER'],
                 "calculateCellValue": (data) => data?.workOrder ? data?.workOrder : substWorkOrder
             }
 

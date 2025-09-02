@@ -8,7 +8,7 @@ import { NcApprovalsComponent } from "../../../nonconformance/ncApprovals/ncAppr
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencapprovals',
   url:  '/sfencapprovals',
-  component: NcApprovalsComponent,
+  component: NcApprovalsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

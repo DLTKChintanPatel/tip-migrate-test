@@ -25,7 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -114,8 +114,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToCaTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToCaTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToCaTypeRelationGridData: ', data);
@@ -139,14 +139,14 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
-            "allowClose":     "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToCaTypePk": 0
         };
         this.secGrpToCaTypeRelationGridData.push(params);
@@ -173,9 +173,9 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToCaTypeRelSaveRequestDTO = {
             "secGrpToCaTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToCaTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToCaTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -243,8 +243,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -387,7 +387,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -403,7 +403,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.caTypeList.length ; i++) {
+        for (var i = 0; i < this.caTypeList.length ; i++) {
             if (row.caType == this.caTypeList[i].type) {
                 row.caTypeDesc = this.caTypeList[i].typeDesc;
                 break;
@@ -418,14 +418,14 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToCaTypeRelSaveRequestDTO = {
             "secGrpToCaTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].caType) {
                  exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].caType && (this.gridDataCopyBeforeInserting[j].caType == data[i].caType) && this.relationNewRecord) {
@@ -487,8 +487,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
     getCaTypeList() {
         let params = {
-            "typeIdentifier": "CaType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "CaType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );

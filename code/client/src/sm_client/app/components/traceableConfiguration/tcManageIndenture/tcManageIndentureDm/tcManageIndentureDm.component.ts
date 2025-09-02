@@ -22,8 +22,8 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
     ],})
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureDmService : TcManageIndentureDmService,
-    domain : TraceableConfigurationDomain,
+    tcManageIndentureDmService !: TcManageIndentureDmService;
+    domain !: TraceableConfigurationDomain;
     gridContainer: string,
     gridGenericName: string,
     gridConfig: TipGridConfig<any>,

@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {AssetStatusRequestDTO} from "src/sm_client/app/common/dataservice/dto/assetStatusRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AssetStatusService {

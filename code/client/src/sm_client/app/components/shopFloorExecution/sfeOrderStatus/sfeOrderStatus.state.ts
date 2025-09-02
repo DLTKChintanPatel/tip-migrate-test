@@ -8,7 +8,7 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 
   name: 'app.shopfloorexecution.sfeorderstatus',
   url:  '/sfeorderstatus',
-  component: SfeOrderStatusComponent,
+  component: SfeOrderStatusComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

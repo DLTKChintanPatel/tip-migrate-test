@@ -21,7 +21,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         GenericCodeMaintenanceFormViewModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        AuditObjectiveCommentsFormView],
+        AuditObjectiveCommentsFormView]
 })
 class AuditObjectiveCommentsFormViewModule { }
 

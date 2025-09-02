@@ -26,10 +26,10 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
     ipSelectRow: IpInspectRecordType,
     ipMaintenanceListGridData: IpInspectRecordType[],
     currentIpGridResults: IpInspectRecordType[],
-    flagChange : boolean,
-    createIP : boolean,
-    readOnly : boolean,
-    inactiveList : boolean,
+    flagChange !: boolean;
+    createIP !: boolean;
+    readOnly !: boolean;
+    inactiveList !: boolean;
     queryCheckBoxData: {waitingInspection?: boolean, startedInspection?: boolean, completedInspection?: boolean};
     ipMapSource: DataSource,
     currentIpRecordIndex: number,
@@ -72,7 +72,7 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
   
     createMapSource() {
         this.ipMapSource = new DataSource({
-            "store":    this.ipMaintenanceListGridData,
+            "store": this.ipMaintenanceListGridData,
             "paginate": false
         });
     }

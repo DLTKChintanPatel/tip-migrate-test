@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface {
@@ -31,36 +31,36 @@ export class CaTypeRelFactoryCodeService implements RelationTabServiceInterface 
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelFactoryCodeGrid1',
+				"id": 'caTypeRelFactoryCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE,
+                "caption": lang.FACTORY_CODE,
                 "cellTemplate": "factoryCodeViewTemplate",
-                "editCellTemplate": "factoryCodeEditTemplate",
+                "editCellTemplate": "factoryCodeEditTemplate"
             },
             {
-				"id":	'caTypeRelFactoryCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'factoryDesc',
-                "caption":      lang.DESCRIPTION,
+				"id": 'caTypeRelFactoryCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelFactoryCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'caTypeRelFactoryCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelFactoryCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelFactoryCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

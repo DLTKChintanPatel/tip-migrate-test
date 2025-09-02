@@ -148,7 +148,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         }
         i++;
         this.ScheduleTime = '' + (hh < 10 ? '0' : '') + hh + ':' +
-                            (mm < 10 ? '0' : '') + mm + ':' +
+                            (mm < 10 ? '0' !: '') + mm + ':' +;
                             (ss < 10 ? '0' : '') + ss;
                             
         // this.ScheduleTime.setHours(hh, mm, ss, 0);
@@ -166,13 +166,13 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         const seconds = detailedTime.getSeconds();
         const suffix = (detailedTime.getHours() > 11) ? 'PM' : 'AM';
         return '' +
-            (hours < 10 ? '0' : '') +
+            (hours < 10 ? '0' !: '') +;
             hours +
-            ':' +
-            (minutes < 10 ? '0' : '') +
+            '!: ' +;
+            (minutes < 10 ? '0' !: '') +;
             minutes +
-            ':' +
-            (seconds < 10 ? '0' : '') +
+            '!: ' +;
+            (seconds < 10 ? '0' !: '') +;
             seconds +
             '' +
             suffix;
@@ -180,8 +180,8 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
 
     getAgentDetailRiWarningSchedule() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "agentType":     "RIWARNING",
+            "businessUnit": this.userData.businessUnit,
+            "agentType": "RIWARNING",
             "interfaceType": "REPORTS"
         };
 
@@ -208,12 +208,12 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         agentOptionsJson["TRIWarningOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.userData.agentServer
+            "updateOptions": false,
+            "agentServer": this.userData.agentServer
         };
         this.riWarningScheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
@@ -239,10 +239,10 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
     triggerRunOnce() {
         if (this.userData && this.userData.agentType) {
             let params = {
-                "mrpType":       this.userData.mrpType,
-                "agentType":     this.userData.agentType,
+                "mrpType": this.userData.mrpType,
+                "agentType": this.userData.agentType,
                 "interfaceType": this.userData.interfaceType,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params).subscribe(data => {
                     if (data.messageType == 'ERROR' && data.message) {
@@ -257,12 +257,12 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
 
     changeAgentStatus() {
         let params = {
-            "agentStatusPk":    this.queryData.agentStatusPk,
-            "status":           this.queryData.agentStatus == "Stopped" ? "Active" : "Stopped",
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "status":           this.queryData.agentStatus == "Stopped" ? "Active" !: "Stopped";
             "scheduleInterval": this.tRIWarningOptions.ScheduleInterval,
-            "scheduleType":     this.tRIWarningOptions.ScheduleType,
-            "businessUnit":     this.queryData.businessUnit,
-            "mrpType":          this.queryData.mrpType
+            "scheduleType": this.tRIWarningOptions.ScheduleType,
+            "businessUnit": this.queryData.businessUnit,
+            "mrpType": this.queryData.mrpType
         };
         this.riWarningScheduleService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {

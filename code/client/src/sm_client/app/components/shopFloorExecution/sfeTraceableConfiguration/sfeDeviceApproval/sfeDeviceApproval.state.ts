@@ -8,7 +8,7 @@ import { DeviceApproval } from "../../../traceableConfiguration/deviceApproval/d
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval',
   url:  '/sfedeviceapproval',
-  component: DeviceApproval,
+  component: DeviceApproval
 };*/
 
 // Angular Router equivalent configured in routing modules

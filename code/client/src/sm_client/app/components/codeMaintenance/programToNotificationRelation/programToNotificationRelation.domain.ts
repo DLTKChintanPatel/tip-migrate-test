@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProgramToNotificationRelationDomainEventTypes = DomainEventTypes | 'PROGRAM_CODE_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProgramToNotificationRelationDomain extends EventQueueService<ProgramToNotificationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProgramCode, ProgramToNotificationRelationDomainEventTypes> {
     businessUnit: string,
@@ -155,12 +155,12 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
 
     clearQueryData(){
         this.queryData = {
-            programCode:   '',
-            programDesc:   ''
+            programCode: '',
+            programDesc: ''
         };
         this.userData = {
-            programCode:   '',
-            programDesc:   ''
+            programCode: '',
+            programDesc: ''
         };
     }
 }

@@ -38,10 +38,10 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
         this.dataSegmentExportGridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
         this.dataSegmentExportListGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME;
         this.domain.queryArg = {
-            "queryType":        'SFE_DS_EXP',
-            "accessName":       '',
-            "useDefault":       true,
-            "autoLoad":         false,
+            "queryType": 'SFE_DS_EXP',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": false,
             "disableQuickFind": true
         };
     }
@@ -163,7 +163,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
             populateMethod = this.populateSpcSpecificFields;
         }
 
-        for (let i = 0, i < gridRows.length; i++) {
+        for (let i = 0; i < gridRows.length; i++) {
             let row = gridRows[i];
             if (i > 0) {
                 //repeating the various data elements in the list if a Data segment contains more than one row
@@ -251,13 +251,13 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
 
     convertSpecificDataFieldsToGridField(dataField: string) {
         switch (dataField) {
-            case 'datetimeDate':
+            case 'datetimeDate':;
                 dataField = 'datetimewithstampDate';
                 break;
-            case 'textareaTxt':
+            case 'textareaTxt':;
                 dataField = 'inputTxt';
                 break;
-            case 'attachmentbarWithTextareaTxt':
+            case 'attachmentbarWithTextareaTxt':;
                 dataField = 'inputTxt';
                 break;
         }

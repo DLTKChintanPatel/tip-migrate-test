@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTypeSetupCauseCodeRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -38,11 +38,11 @@ export class NcTypeSetupCauseCodeRelationService implements RelationTabServiceIn
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupCauseCodeRelationGrid1',
-                "alignment":    'center',
-                "dataField":    'causeCode',
+				"id": 'ncTypeSetupCauseCodeRelationGrid1',
+                "alignment": 'center',
+                "dataField": 'causeCode',
                 "allowEditing": true,
-                "caption":      lang.CAUSE_CODE,
+                "caption": lang.CAUSE_CODE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -50,45 +50,45 @@ export class NcTypeSetupCauseCodeRelationService implements RelationTabServiceIn
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'causeCode',
+                    "valueExpr": 'causeCode',
                     "displayExpr": 'causeCode'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'description',
+                "alignment": 'center',
+                "dataField": 'description',
                 "allowEditing": false,
-                "caption":      lang.DESCRIPTION,
-                "cssClass":     'readonly'
+                "caption": lang.DESCRIPTION,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
                 "allowEditing": false,
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
-                "cssClass":     'readonly',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang.WHO_MODIFIED,
-                "cssClass":     'readonly',
+                "caption": lang.WHO_MODIFIED,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "dataType":     "date",
-                "caption":      lang.DATE_MODIFIED,
-                "cssClass":     'readonly',
+                "dataType": "date",
+                "caption": lang.DATE_MODIFIED,
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

@@ -202,7 +202,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             "dmTypeToCatRelPk": 0,
             "dmTypeCode":       this.domain.dmType.dmTypeCode,
             "businessUnit":     this.domain.dmType.businessUnit,
-            "dmCategory":       "",
+            "dmCategory":       ""
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -239,7 +239,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         let params: DmTypeToCatRelRequestDTO = {
             "dmTypeCode":         this.domain.dmType.dmTypeCode,
             "businessUnit":       this.domain.dmType.businessUnit,
-            "dmTypeToCatRelList": [this.selectedRelation],
+            "dmTypeToCatRelList": [this.selectedRelation]
         };
 
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {

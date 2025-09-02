@@ -26,6 +26,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipZoomMemoFormModule,
         DxHtmlEditorModule,
         ChProcessReportTypeIntroduction
-    ],
+    ]
 })
 export class ChProcessReportTypeIntroductionModule { }

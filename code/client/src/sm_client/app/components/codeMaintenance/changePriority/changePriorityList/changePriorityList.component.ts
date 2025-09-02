@@ -30,7 +30,7 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(changePriorityListService: ChangePriorityListService, angularDataService: AngularDataService,
-        changePriorityDomain: ChangePriorityDomain, 
+        changePriorityDomain: ChangePriorityDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changePriorityList", angularDataService, navigationService, changePriorityDomain, tipSharedService);
 

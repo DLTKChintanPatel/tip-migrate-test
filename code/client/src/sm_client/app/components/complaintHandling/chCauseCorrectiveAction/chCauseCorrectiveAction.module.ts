@@ -40,6 +40,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChCauseCorrectiveActionComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ChCauseCorrectiveActionModule{}

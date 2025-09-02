@@ -83,27 +83,27 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.convertDataForServer(queryDateCopy);
         let params: RepairOrderListRequestDTO = {
             "repairOrder": {
-                "repairNumber":         queryDateCopy.repairNumber,
-                "partNumber":           queryDateCopy.partNumber,
-                "partRevision":         queryDateCopy.partRevision,
-                "serialNumber":         queryDateCopy.serialNumber,
-                "problemDescription":   queryDateCopy.problemDescription,
-                "customerNumber":       queryDateCopy.customerNumber,
+                "repairNumber": queryDateCopy.repairNumber,
+                "partNumber": queryDateCopy.partNumber,
+                "partRevision": queryDateCopy.partRevision,
+                "serialNumber": queryDateCopy.serialNumber,
+                "problemDescription": queryDateCopy.problemDescription,
+                "customerNumber": queryDateCopy.customerNumber,
                 "serviceRequestNumber": queryDateCopy.serviceRequestNumber,
-                "requestType":          queryDateCopy.requestType,
-                "dateCreated":          queryDateCopy.dateCreated,
-                "dateClosed":           queryDateCopy.dateClosed,
-                "resolveByDate":        queryDateCopy.resolveByDate,
-                "promiseDate":          queryDateCopy.promiseDate,
-                "unitOfMeasure":        queryDateCopy.unitOfMeasure,
-                "quantity":             queryDateCopy.quantity,
-                "qtyReceived":          queryDateCopy.qtyReceived,
-                "qtyShipped":           queryDateCopy.qtyShipped,
-                "qtyInWip":             queryDateCopy.qtyInWip,
+                "requestType": queryDateCopy.requestType,
+                "dateCreated": queryDateCopy.dateCreated,
+                "dateClosed": queryDateCopy.dateClosed,
+                "resolveByDate": queryDateCopy.resolveByDate,
+                "promiseDate": queryDateCopy.promiseDate,
+                "unitOfMeasure": queryDateCopy.unitOfMeasure,
+                "quantity": queryDateCopy.quantity,
+                "qtyReceived": queryDateCopy.qtyReceived,
+                "qtyShipped": queryDateCopy.qtyShipped,
+                "qtyInWip": queryDateCopy.qtyInWip
             },
-            "rStatus":              this.domain.userData.active ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "rStatus": this.domain.userData.active ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.repairOrderQueryService.getRepairOrderList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getRepairOrderList: ', data );

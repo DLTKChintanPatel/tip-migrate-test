@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy {
     apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService,

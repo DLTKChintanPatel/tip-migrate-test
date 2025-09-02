@@ -8,7 +8,7 @@ import { CaLoginIdRelationComponent } from './caLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.caloginidrelation",
   url: "/caloginidrelation",
-  component: CaLoginIdRelationComponent,
+  component: CaLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

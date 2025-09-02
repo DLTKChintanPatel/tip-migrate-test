@@ -32,7 +32,7 @@ import { FormsModule } from "@angular/forms";
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ProgramToNcrApprovalRelation
-    ],
+    ]
 })
 class ProgramToNcrApprovalRelationModule { }
 

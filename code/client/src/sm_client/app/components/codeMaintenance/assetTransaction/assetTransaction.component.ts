@@ -149,11 +149,11 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.currentSelectedRecord.category,
+            "category": this.domain.currentSelectedRecord.category,
             "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
-            "status":       "I"
+            "status": "I"
         };
 
         this.deleteAssetTransaction(params).then(data => {
@@ -189,11 +189,11 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     reactivateSegment() {
         let params = {
-            "isNew":        false,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.currentSelectedRecord.category,
+            "category": this.domain.currentSelectedRecord.category,
             "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
-            "status":       "A"
+            "status": "A"
         };
         this.deleteAssetTransaction(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);

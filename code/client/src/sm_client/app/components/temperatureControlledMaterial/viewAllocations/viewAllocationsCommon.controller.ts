@@ -56,7 +56,7 @@ export class ViewAllocationsCommonController extends BaseComponentController {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'TCM'
+            "moduleType": 'TCM'
         };
 
         this.viewAllocationsService.getModuleSetupData(params).subscribe(data => {

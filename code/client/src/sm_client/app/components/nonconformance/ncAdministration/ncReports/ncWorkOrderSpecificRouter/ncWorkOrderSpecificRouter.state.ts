@@ -8,7 +8,7 @@ import {NcWorkOrderSpecificRouter} from './ncWorkOrderSpecificRouter.component';
 
   name: "app.ncreports.ncworkorderspecificrouter",
   url: "/ncworkorderspecificrouter",
-  component: NcWorkOrderSpecificRouter,
+  component: NcWorkOrderSpecificRouter
 };*/
 
 // Angular Router equivalent configured in routing modules

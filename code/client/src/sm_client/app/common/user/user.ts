@@ -155,5 +155,5 @@ export interface GtData {
     gtPwadmin?: GtPwadmin,
     stockRoomDesc?: string,
     gtTypeDesc?: string,
-    stockRoomList?: AcGtAccess[],
+    stockRoomList?: AcGtAccess[]
 }

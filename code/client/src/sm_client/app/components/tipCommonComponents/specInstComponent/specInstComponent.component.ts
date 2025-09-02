@@ -17,16 +17,16 @@ let specInstComponentScope: any;
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpecInstComponent implements OnInit {
 
     instructionHtml: string; 
     @Input() screenName: string;
     @Input() parentScope: any;
-    specInstWithDsComponents: SpecInstWithDataSegmentsComponent[] = [],
+    specInstWithDsComponents: SpecInstWithDataSegmentsComponent[] = [];
     customDataCaptureInstView: SfeTipQaUiElement[],
-    customDataCalInstDataGrids: GridComponent[] = [],
+    customDataCalInstDataGrids: GridComponent[] = [];
     timeLapseInstDataGrids: GridComponent[] = [];
 
     @ViewChild("instDiv", {read: ViewContainerRef}) instDivViewContainerRef: ViewContainerRef;

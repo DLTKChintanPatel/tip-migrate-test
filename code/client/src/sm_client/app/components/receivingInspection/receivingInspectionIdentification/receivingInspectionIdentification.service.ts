@@ -12,7 +12,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { FindFormPartCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ReceivingInspectionIdentificationService {
     constructor(private angularDataService: AngularDataService) {
@@ -50,29 +50,29 @@ export class ReceivingInspectionIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":   lang["LOT_QUANTITY"]
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'scheduleDate',
-                "dataType":  'date',
-                "caption":   lang["DATE_SCHEDULED"]
+                "dataType": 'date',
+                "caption": lang["DATE_SCHEDULED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateOrgPromised',
-                "dataType":  'date',
-                "caption":   lang["DATE_ORIGINALLY_PROMISED"]
+                "dataType": 'date',
+                "caption": lang["DATE_ORIGINALLY_PROMISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrderNumber',
-                "caption":   lang["HOST_ORDER_NUMBER"]
+                "caption": lang["HOST_ORDER_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'shipmentNum',
-                "caption":   lang["SHIPMENT_NUMBER"]
+                "caption": lang["SHIPMENT_NUMBER"]
             }];
         return columns;
     }

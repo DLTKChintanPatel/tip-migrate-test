@@ -30,7 +30,7 @@ export class StockRoomLocationList extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(stockRoomLocationListService: StockRoomLocationListService, angularDataService: AngularDataService,
-        stockRoomLocationDomain: StockRoomLocationDomain, 
+        stockRoomLocationDomain: StockRoomLocationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockRoomLocationList", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
 

@@ -5,7 +5,7 @@ import { ChangeDispositionUpdateRequestDTO } from 'src/sm_client/app/common/data
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChangeDispositionFormViewService {
     angularDataService: AngularDataService;

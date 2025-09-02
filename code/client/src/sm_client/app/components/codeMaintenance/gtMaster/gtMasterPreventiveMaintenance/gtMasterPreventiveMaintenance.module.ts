@@ -26,7 +26,7 @@ import { MaintenanceDetailsModule } from '../../../gageAndTool/common/maintenanc
         DxTextBoxModule,
         MaintenanceDetailsModule,
         GtMasterPreventiveMaintenanceComponent
-    ],
+    ]
 })
 class GtMasterPreventiveMaintenanceModule {};
 export { GtMasterPreventiveMaintenanceModule };

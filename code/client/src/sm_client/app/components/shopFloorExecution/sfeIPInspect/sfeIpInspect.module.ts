@@ -78,7 +78,7 @@ import { SfeIpInspectResultModule } from './sfeIPInspectResult/sfeIpInspectResul
         SfeIpInspectResultModule,
         TipSfeClockModule,
         TipAttributeDirectivesModule
-    ],
+    ]
 })
 
 export class SfeIpInspectModule {};

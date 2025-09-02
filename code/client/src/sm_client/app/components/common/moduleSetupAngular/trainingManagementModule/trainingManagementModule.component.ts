@@ -56,9 +56,9 @@ export class TrainingManagementModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup:  this.securityGroup,
-            businessUnit:   this.userData.businessUnit,
-            moduleType:     this.selectedModule,
+            securityGroup: this.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: this.selectedModule
         }
         return firstValueFrom(this.trainingManagementModuleService.getModuleSetupData(params)).then(data => {
             if (data) {
@@ -73,7 +73,7 @@ export class TrainingManagementModuleComponent {
 
     performUpdate() {
         let params: SaveTrainingManagementModuleDTO = {
-            tmPwAdmin: this.trainingManagement,
+            tmPwAdmin: this.trainingManagement
         }
         params.tmPwAdmin.businessUnit = this.userData.businessUnit;
         params.tmPwAdmin.securityGroup = this.securityGroup;

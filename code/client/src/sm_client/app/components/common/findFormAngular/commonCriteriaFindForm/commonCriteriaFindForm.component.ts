@@ -35,7 +35,7 @@ import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCr
 export class CommonCriteriaFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CommonCriteriaFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -64,10 +64,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'commonCriteriaFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -76,32 +76,32 @@ export class CommonCriteriaFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   this.lang.COMMON_CRITERIA_CODE,
+                "caption": this.lang.COMMON_CRITERIA_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   this.lang.CRITERIA_REVISION
+                "caption": this.lang.CRITERIA_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   this.lang.CLASSIFICATION_CODE
+                "caption": this.lang.CLASSIFICATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -115,10 +115,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
         }
         if (this.moduleType == "RI" ) {
             let params : RiCommonCritQueryRequestDTO = {
-                "critCode":       this.findFormData.critCode,
-                "critDesc":       this.findFormData.critDesc,
+                "critCode": this.findFormData.critCode,
+                "critDesc": this.findFormData.critDesc,
                 "classification": this.findFormData.classification,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             this.angularDataService.getRiCommonCriteriaList(params).subscribe(data => {
@@ -131,8 +131,8 @@ export class CommonCriteriaFindFormComponent implements OnInit {
             } );
         } else if (this.moduleType == "AM" ) {
             let params : FindFormCommonCriteriaRequestDTO = {
-                "critCode":     this.findFormData.critCode,
-                "critDesc":     this.findFormData.critDesc,
+                "critCode": this.findFormData.critCode,
+                "critDesc": this.findFormData.critDesc,
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.findCommonCriteriaAmList( params ).subscribe( data =>{
@@ -148,10 +148,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
                 this.angularDataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
             }
             let params : FindFormIpCommonCriteriaRequestDTO = {
-                "critCode":       this.findFormData.critCode,
-                "critDesc":       this.findFormData.critDesc,
+                "critCode": this.findFormData.critCode,
+                "critDesc": this.findFormData.critDesc,
                 "classification": this.findFormData.classification,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             this.angularDataService.findCommonCriteriaIpList( params ).subscribe( data =>{
@@ -167,10 +167,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
                 this.angularDataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
             }
             let params : GtCommCritRequestDTO = {
-                "critCode":       this.findFormData.critCode,
-                "critDesc":       this.findFormData.critDesc,
+                "critCode": this.findFormData.critCode,
+                "critDesc": this.findFormData.critDesc,
                 "classification": this.findFormData.classification,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             this.angularDataService.findCommonCriteriaList( params ).subscribe( data =>{

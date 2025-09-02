@@ -26,7 +26,7 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService,
@@ -103,8 +103,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToCmTypeRelationGridData() {
         let params: SecGrpRelListRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.acSecurityGroupCmTypeRelService.getSecGrpToCmTypeRelList(params).subscribe(data => {
             if (data.message) {
@@ -122,14 +122,14 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: SecGrpToCmTypeRelDTO = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToCmTypePk": 0
         };
         this.secGrpToCmTypeRelationGridData.push(params);
@@ -151,9 +151,9 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToCmTypeRelSaveRequestDTO = {
             "secGrpToCmTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToCmTypeRelList.push(this.selectedRelation);
         this.acSecurityGroupCmTypeRelService.updateSecGrpToCmTypeRel(params).subscribe(data => {
@@ -202,8 +202,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -330,7 +330,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -354,11 +354,11 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         this.newRec = this.selectedRelationIndex;
         let params: SecGrpToCmTypeRelSaveRequestDTO = {
             "secGrpToCmTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         let exists = false;
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (data[i].cmType) {
                 exists = this.gridDataCopyBeforeInserting.some(x => x.cmType && x.cmType == data[i].cmType && this.relationNewRecord);
                 if (!exists) {
@@ -405,7 +405,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     getCmTypeList() {
         let params: GetActiveTypeListRequestDTO = {
             "typeIdentifier": "CmType",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.acSecurityGroupCmTypeRelService.getActiveTypeList(params)).then(data => {
             if (data.message) {
@@ -433,8 +433,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
         
             let params:SecGrpToCmTypeRelSaveRequestDTO = {
                 "secGrpToCmTypeRelList": this.secGrpToCmTypeRelationGridData,
-                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-                "businessUnit":           this.userData.businessUnit
+                "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit": this.userData.businessUnit
             };
 
             this.acSecurityGroupCmTypeRelService.updateSecGrpToCmTypeRel(params).subscribe(data => {

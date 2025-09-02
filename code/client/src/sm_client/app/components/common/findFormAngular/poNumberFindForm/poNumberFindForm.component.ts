@@ -31,7 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -82,9 +82,9 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     prepareGridInfo() {
 		let gridContainer = 'poNumberFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       this.getGridConfig(gridContainer),
-            "gridData":         this.poCustomStore
+            "gridContainer": gridContainer,
+            "gridConfig": this.getGridConfig(gridContainer),
+            "gridData": this.poCustomStore
         }
     }
     
@@ -99,7 +99,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         return {
             "isListGrid": false,
             "dataSource": this.poCustomStore,
-            "gridContainer": gridContainer,
+            "gridContainer": gridContainer
         } as TipGridConfigPreparationParams;
     }
 
@@ -108,47 +108,47 @@ export class PoNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption": this.lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   this.lang.RELEASE_NUMBER
+                "caption": this.lang.RELEASE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption": this.lang.PO_LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption": this.lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   this.lang.SUPPLIER
+                "caption": this.lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   this.lang.SITE_CODE
+                "caption": this.lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'commodity',
-                "caption":   this.lang.COMMODITY_CODE
+                "caption": this.lang.COMMODITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   this.lang.PART_GROUP
+                "caption": this.lang.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -198,18 +198,18 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     
     getPoNumberQueryParams(): FindFormPoListRequestDTO {
         const params: FindFormPoListRequestDTO = {
-            "poNumber":            this.findFormData.poNumber,
-            "releaseNumber":       this.findFormData.releaseNumber,
-            "poLineNumber":        this.findFormData.poLineNumber,
-            "partNumber":          this.findFormData.partNumber,
-            "supplier":            this.findFormData.supplier,
-            "partGroup":           this.findFormData.partGroup,
-            "commodityCode":       this.findFormData.commodityCode,
-            "siteCode":            this.findFormData.siteCode,
-            "businessUnit":        this.userData.businessUnit,
+            "poNumber": this.findFormData.poNumber,
+            "releaseNumber": this.findFormData.releaseNumber,
+            "poLineNumber": this.findFormData.poLineNumber,
+            "partNumber": this.findFormData.partNumber,
+            "supplier": this.findFormData.supplier,
+            "partGroup": this.findFormData.partGroup,
+            "commodityCode": this.findFormData.commodityCode,
+            "siteCode": this.findFormData.siteCode,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
-            "exportingData":       this.isExporting,
-            "requireTotalCount":   true
+            "exportingData": this.isExporting,
+            "requireTotalCount": true
         };
 
         return params;
@@ -236,7 +236,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         let useParamsFilter = true;
         const customStore = new CustomStore({
             // Define composite key as an [] of fields
-            "key": ["poNumber", "releaseNum", "poLine"],
+            "key": ["poNumber", "releaseNum", "poLine"];
             "load": (loadOptions) => {
                 // 2025-06-05: Enhanced to use same validation logic as setupCustomStoreForQuery
                 // This fixes export and selection issues by using proper load options processing
@@ -276,14 +276,14 @@ export class PoNumberFindFormComponent implements AfterViewInit {
             }
 
             return Promise.resolve({
-                "data":       data.poLineItemList || [],
+                "data": data.poLineItemList || [],
                 "totalCount": data.totalCount || 0
             });
             
         }).catch(err => {
             this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
             return Promise.resolve({
-                "data":       [],
+                "data": [],
                 "totalCount": 0
             });
         });  
@@ -345,7 +345,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
             return false;
         }
-        return this.userData.suppliers.length > 1 ? true :
+        return this.userData.suppliers.length > 1 ? true :;
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1);
     }
 }

@@ -72,8 +72,8 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
         }
         let params : ManufacturerSiteUpdateRequestDTO = {
             "manufacturerSite": this.record,
-            "isNew":            this.domain.newRecord,
-            "businessUnit":     this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
         this.manufacturerSiteFormViewService.saveManufacturerSite(params).subscribe(data => {
                 if (data.message) {
@@ -102,7 +102,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -111,8 +111,8 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

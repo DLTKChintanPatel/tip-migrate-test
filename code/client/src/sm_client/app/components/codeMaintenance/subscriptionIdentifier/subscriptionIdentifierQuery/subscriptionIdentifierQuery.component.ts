@@ -54,7 +54,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         this.domain.userData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
     }
 
@@ -63,9 +63,9 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         let params = {
             subscriptionIdent: this.domain.userData.subscriptionIdent,
             subscriptionDesc: this.domain.userData.subscriptionDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.userData.includeChild,
+            includeChild: this.domain.userData.includeChild
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)
             .subscribe(data => {

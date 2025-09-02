@@ -30,7 +30,7 @@ export class StandardTextList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(standardTextListService: StandardTextListService, angularDataService: AngularDataService,
-        standardTextDomain: StandardTextDomain, 
+        standardTextDomain: StandardTextDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardTextList", angularDataService, navigationService, standardTextDomain, tipSharedService);
 

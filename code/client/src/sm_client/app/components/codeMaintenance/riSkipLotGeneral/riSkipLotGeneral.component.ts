@@ -70,7 +70,7 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let params: RiSkipLotTmplUpdateRequestDTO = {
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "riSkipLotTmplRecord": {
                 ...this.domain.currentSelectedRecord
             },

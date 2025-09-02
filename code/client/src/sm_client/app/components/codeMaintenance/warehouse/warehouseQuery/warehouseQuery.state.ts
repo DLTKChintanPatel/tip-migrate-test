@@ -8,7 +8,7 @@ import { WarehouseQuery } from "./warehouseQuery.component";
 
     name: 'app.codemaintenance.warehouse.warehousequery',
     url: '/warehousequery',
-    component: WarehouseQuery,
+    component: WarehouseQuery
 }*/
 
 // Angular Router equivalent configured in routing modules

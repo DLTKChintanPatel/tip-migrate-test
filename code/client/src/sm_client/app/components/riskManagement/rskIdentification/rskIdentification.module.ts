@@ -56,6 +56,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
   }
 ]),
         RskIdentificationComponent
-    ],
+    ]
 })
 export class RskIdentificationModule {}

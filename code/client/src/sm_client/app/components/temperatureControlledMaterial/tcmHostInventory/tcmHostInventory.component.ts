@@ -14,7 +14,7 @@ import { TcmHostInventoryCommonController } from './tcmHostInventoryCommon.contr
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TcmHostInventory extends TcmHostInventoryCommonController {
     constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService) {

@@ -30,7 +30,7 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(costWorkTypeListService: CostWorkTypeListService, angularDataService: AngularDataService,
-        costWorkTypeDomain: CostWorkTypeDomain, 
+        costWorkTypeDomain: CostWorkTypeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("costWorkTypeList", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
 

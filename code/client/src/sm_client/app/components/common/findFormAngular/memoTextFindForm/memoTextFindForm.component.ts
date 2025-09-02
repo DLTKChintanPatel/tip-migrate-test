@@ -43,7 +43,7 @@ export class MemoTextFindFormComponent implements OnInit {
     @Input() isStandardText: boolean = false;
     @Input() moduleType: string | undefined;
     @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     copyToAttachmentDTO: AttachmentRequestDTO,
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
@@ -93,10 +93,10 @@ export class MemoTextFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'memoTextFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.memoTextGridClickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -106,12 +106,12 @@ export class MemoTextFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'shortDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -122,9 +122,9 @@ export class MemoTextFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            description:  this.findFormData.description,
+            description: this.findFormData.description,
             businessUnit: this.userData.businessUnit,
-            moduleType: this.moduleType,
+            moduleType: this.moduleType
         };
         if (this.moduleType == 'AM') {
             params.moduleType = undefined;
@@ -153,7 +153,7 @@ export class MemoTextFindFormComponent implements OnInit {
     getMemoText(memoTextRowData) {
         let params : MemoRequestDTO = {
             businessUnit: memoTextRowData.businessUnit,
-            rStatus:      "A",
+            rStatus: "A"
         };
         //Memo Text related to module AM
         if (this.moduleType == 'AM') {
@@ -181,7 +181,7 @@ export class MemoTextFindFormComponent implements OnInit {
         let response: MemoTextFindFormResponse = {
             memoText: this.memoText,
             attachmentGrp: await this.copyAttachments(),
-            textAction: this.textAction,
+            textAction: this.textAction
         }
 
         this.onOkClicked.emit(response);
@@ -197,13 +197,13 @@ export class MemoTextFindFormComponent implements OnInit {
         }
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType:            this.attachmentSettings.moduleType,
-                rStatus:               'A',
-                businessUnit:          this.attachmentSettings.businessUnit,
-                attachmentGrp:         this.attachmentSettings.attachmentGrp,
+                moduleType: this.attachmentSettings.moduleType,
+                rStatus: 'A',
+                businessUnit: this.attachmentSettings.businessUnit,
+                attachmentGrp: this.attachmentSettings.attachmentGrp,
                 attachmentGrpTemplate: this.attachmentGrpTemplate
             },
-            "copyToAttachmentDTO":   this.copyToAttachmentDTO
+            "copyToAttachmentDTO": this.copyToAttachmentDTO
         };
         return firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO));
     }

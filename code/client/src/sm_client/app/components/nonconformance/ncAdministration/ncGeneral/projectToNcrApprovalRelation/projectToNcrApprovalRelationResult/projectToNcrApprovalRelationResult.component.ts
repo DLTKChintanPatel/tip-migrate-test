@@ -36,7 +36,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
 })
 export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -129,7 +129,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -138,8 +138,8 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -154,9 +154,9 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     loadProjectToNcrApprovalData() : void {
         let params : ProjectListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "project":      this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "project": this.domain.currentSelectedRecord.project,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);
@@ -180,8 +180,8 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "ncProLogPk":       0
+            "businessUnit": this.userData.businessUnit,
+            "ncProLogPk": 0
         };
         this.projectToNcrApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.projectToNcrApprovalRelationGridData.length - 1;
@@ -206,10 +206,10 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     deleteRelation() {
         let params : ProjectNcrApprovalRelDeleteRequestDTO = {
-            "ncProLogPk":   this.selectedRelation.ncProLogPk,
-            "ncProject":    this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.userData.usingChildren,
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "ncProLogPk": this.selectedRelation.ncProLogPk,
+            "ncProject": this.domain.currentSelectedRecord.project,
+            "queryLbu": this.domain.userData.usingChildren,
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
 
         };
         this.projectToNcrApprovalRelationResultService.deleteProjectToNcrApprovalCode(params).subscribe(data => {
@@ -238,8 +238,8 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     saveLoginIdRelation() {
         let data = [];
         let param = {
-            "ncProLogPk":   this.selectedRelation.ncProLogPk,
-            "loginid":      this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
+            "ncProLogPk": this.selectedRelation.ncProLogPk,
+            "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
             "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
@@ -278,8 +278,8 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -402,16 +402,16 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
         let params : any = {
             "ncProjectToLoginRel": [],
-            "ncProject":           null
+            "ncProject": null
         };
 
         let exists = false;
 
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].loginId ? data[i].loginId : data[i].loginid) {
                 exists = false;
                 let loginId = data[i].loginId ? data[i].loginId : data[i].loginid;
-                for (var j = 0, j < this.projectToNcrApprovalRelationGridData.length; j++) {
+                for (var j = 0; j < this.projectToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
@@ -424,13 +424,13 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                 }
                 if (!exists) {
                     let ProjectNcrApprovalRel = {
-                        "ncProLogPk":       data[i].ncProLogPk ? data[i].ncProLogPk : 0,
-                        "ncProject":        this.domain.currentSelectedRecord.project,
-                        "loginid":          loginId,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     this.userData.businessUnit,
-                        "origBusinessUnit": this.userData.businessUnit,
+                        "ncProLogPk": data[i].ncProLogPk ? data[i].ncProLogPk : 0,
+                        "ncProject": this.domain.currentSelectedRecord.project,
+                        "loginid": loginId,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": this.userData.businessUnit
                     };
                     params.ncProjectToLoginRel.push(ProjectNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProLogPk ? this.oldRecord.ncProLogPk : 0;
@@ -495,9 +495,9 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     getProjectData(projectData) {
         let params : ProjectListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
-            "project":      projectData.project,
-            "queryLbu":     this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit !: this.userData.businessUnit;
+            "project": projectData.project,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);

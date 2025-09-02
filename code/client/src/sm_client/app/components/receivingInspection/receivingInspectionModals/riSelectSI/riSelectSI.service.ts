@@ -7,7 +7,7 @@ import { SelectSiRecordRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiSelectSIService {
 
@@ -19,64 +19,64 @@ export class RiSelectSIService {
     getRiSelectSIGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'riSelectSIGrid1',
+				"id": 'riSelectSIGrid1',
                 "alignment": 'center',
                 "dataField": 'receiverNum',
-                "caption":  lang['RECEIVER_NUMBER']
+                "caption": lang['RECEIVER_NUMBER']
             },
             {
-				"id":	'riSelectSIGrid2',
+				"id": 'riSelectSIGrid2',
                 "alignment": 'center',
                 "dataField": 'risn',
-                "caption":  lang['RISN']
+                "caption": lang['RISN']
             },
             {
-				"id":	'riSelectSIGrid3',
+				"id": 'riSelectSIGrid3',
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":  lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
-				"id":	'riSelectSIGrid4',
+				"id": 'riSelectSIGrid4',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":  lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'riSelectSIGrid5',
+				"id": 'riSelectSIGrid5',
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":  lang['PO_NUMBER']
+                "caption": lang['PO_NUMBER']
             },
             {
-				"id":	'riSelectSIGrid6',
+				"id": 'riSelectSIGrid6',
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":  lang['RELEASE_NUMBER']
+                "caption": lang['RELEASE_NUMBER']
             },
             {
-				"id":	'riSelectSIGrid7',
+				"id": 'riSelectSIGrid7',
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":  lang['PO_LINE_NUMBER']
+                "caption": lang['PO_LINE_NUMBER']
             },
             {
-				"id":	'riSelectSIGrid8',
+				"id": 'riSelectSIGrid8',
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":  lang['LOT_QTY']
+                "caption": lang['LOT_QTY']
             },
             {
-				"id":	'riSelectSIGrid9',
+				"id": 'riSelectSIGrid9',
                 "alignment": 'center',
                 "dataField": 'srcTotalQtyRcvd',
-                "caption":  lang['TOTAL_QUANTITY_RECEIVED']
+                "caption": lang['TOTAL_QUANTITY_RECEIVED']
             },
             {
-				"id":	'riSelectSIGrid10',
+				"id": 'riSelectSIGrid10',
                 "alignment": 'center',
                 "dataField": 'srcRmainQtyAcpt',
-                "caption":  lang['REMAINING_QUANTITY_ACCEPTED']
+                "caption": lang['REMAINING_QUANTITY_ACCEPTED']
             }
         ];
         return columns;

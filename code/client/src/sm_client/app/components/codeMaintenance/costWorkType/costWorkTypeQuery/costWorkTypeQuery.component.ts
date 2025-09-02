@@ -45,7 +45,7 @@ export class CostWorkTypeQuery extends BaseComponentController {
                 costWorkType: this.domain.userData.costWorkType,
                 costWorkTypeDesc: this.domain.userData.costWorkTypeDesc,
                 businessUnit: this.userData.businessUnit
-            } : undefined,
+            } !: undefined;
             businessUnit: this.userData.businessUnit
         };
 

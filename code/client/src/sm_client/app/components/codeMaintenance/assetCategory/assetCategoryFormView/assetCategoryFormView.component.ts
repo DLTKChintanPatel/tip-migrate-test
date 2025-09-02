@@ -59,11 +59,11 @@ export class AssetCategoryFormView extends BaseComponentController implements On
             return;
         }
         let params = {
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.record.category,
+            "category": this.record.category,
             "categoryDesc": this.record.categoryDesc || "",
-            "status":       "A"
+            "status": "A"
         };
         this.assetCategoryFormViewService.saveUpdateAssetCategory(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCategory: ', data);
@@ -84,7 +84,7 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -93,8 +93,8 @@ export class AssetCategoryFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

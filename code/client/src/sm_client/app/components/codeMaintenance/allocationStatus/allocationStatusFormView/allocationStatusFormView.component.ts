@@ -48,9 +48,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
     reasonCodeGridConfig: TipGridConfig<any>,
     reasonCodeGridHelper: GridHelper,
-    reasonCodeGridData: TCMAllocationStatusReasonCode[] = [],
+    reasonCodeGridData: TCMAllocationStatusReasonCode[] = [];
 	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[],
-	reasonCodeModified: boolean = false,
+	reasonCodeModified: boolean = false;
 	selectedReasonCodeRecord: TCMAllocationStatusReasonCode,
     selectedDataIndex: number;
 
@@ -144,7 +144,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     saveData(reactiveWhenDuplicate?: boolean) {
         let params = {
             ...this.record,
-            "active":                this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active,
+            "active": this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active,
             "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F'
         };
 
@@ -197,7 +197,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -206,8 +206,8 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -229,9 +229,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
     createReasonCode() {
         if (this.canCreateReasonCode()) {
             let reasonCodeRecord: TCMAllocationStatusReasonCode = {
-                "allocationStatus":   this.record.allocStatus,
-                "reasonCode":         "",
-                "businessUnit":       this.userData.businessUnit
+                "allocationStatus": this.record.allocStatus,
+                "reasonCode": "",
+                "businessUnit": this.userData.businessUnit
             };
             this.reasonCodeGridData.push(reasonCodeRecord);
             this.reasonCodeModified = true;
@@ -273,7 +273,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             let reasonCodeList = [];
             reasonCodeList.push(record);
             let params: AllocationStatusReasonCodeListDTO = {
-                "isDeleting":                    true,
+                "isDeleting": true,
                 "allocationStatusReasonCodeList": reasonCodeList
             } 
             this.allocationStatusFormViewService.saveOrUpdateReasonCode(params).subscribe(data => {
@@ -320,7 +320,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             if (this.record.allocStatus && this.selectedReasonCodeRecord.reasonCode && this.selectedReasonCodeRecord.reasonCode.trim().length > 0) {
                 var exists = false;
                 var existsCount = 0;
-                for (var i = 0, i < this.reasonCodeGridData.length; i++) {
+                for (var i = 0; i < this.reasonCodeGridData.length; i++) {
                     exists = false;
                     if (this.reasonCodeGridData[i].reasonCode && (this.reasonCodeGridData[i].reasonCode.toUpperCase() == this.selectedReasonCodeRecord.reasonCode.toUpperCase())) {
                         existsCount++;
@@ -393,7 +393,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             "visible": false
         };
         gridConfig.columnChooser = {
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.export = {
             "enabled": false

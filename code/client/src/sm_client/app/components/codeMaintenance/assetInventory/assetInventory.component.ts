@@ -151,9 +151,9 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     openToolNumberFindForm() {
         let gtData = {
-            "readOnly":      true,
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "readOnly": true,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);

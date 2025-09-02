@@ -72,18 +72,18 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
             return;
         }
         let params : AssetStatusRequestDTO = {
-            "isNew":                  this.domain.newRecord,
-            "businessUnit":           this.userData.businessUnit,
-            "gtStatusCode":           this.record.gtStatusCode,
-            "statusDesc":             this.record.statusDesc,
-            "status":                 "A",
-            "preventModUsage":        this.record.preventModUsage,
-            "preventTransChkOut":     this.record.preventTransChkOut,
-            "recalcCalDueChkOutEmp":  this.record.recalcCalDueChkOutEmp,
-            "recalcCalDueChkOutSup":  this.record.recalcCalDueChkOutSup,
-            "recalcCalDueTransOut":   this.record.recalcCalDueTransOut,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "gtStatusCode": this.record.gtStatusCode,
+            "statusDesc": this.record.statusDesc,
+            "status": "A",
+            "preventModUsage": this.record.preventModUsage,
+            "preventTransChkOut": this.record.preventTransChkOut,
+            "recalcCalDueChkOutEmp": this.record.recalcCalDueChkOutEmp,
+            "recalcCalDueChkOutSup": this.record.recalcCalDueChkOutSup,
+            "recalcCalDueTransOut": this.record.recalcCalDueTransOut,
             "preventToolsFromReport": this.record.preventToolsFromReport,
-            "preventCalib":           this.record.preventCalib
+            "preventCalib": this.record.preventCalib
         };
 
         this.assetStatusFormViewService.saveUpdateAssetStatus( params ).subscribe( data => {
@@ -114,7 +114,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -123,8 +123,8 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -7,7 +7,7 @@ import { SecurityGroupListRequestDTO } from 'src/sm_client/app/common/dataservic
 import { CopyMenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyMenuItemAccessRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SecurityGroupListService {
     constructor(private angularDataService: AngularDataService) {
@@ -18,12 +18,12 @@ export class SecurityGroupListService {
             "alignment": 'center',
             "dataField": 'securityGroup',
             "cellTemplate": 'downloadModuleTypeSettingsTemplate',
-            "caption":   lang.SECURITY_GROUP
+            "caption": lang.SECURITY_GROUP
         },
         {
             "alignment": 'center',
             "dataField": 'securityDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         }];
         return columns;
     }

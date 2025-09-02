@@ -8,7 +8,7 @@ import { GetAmCommodityCodeToCommonCritListRequestDTO } from "src/sm_client/app/
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmCommodityToCommonCritService {
     angularDataService: AngularDataService;
@@ -20,7 +20,7 @@ export class AmCommodityToCommonCritService {
     getCommodityToCommonCritListGridColumns(lang: Map<string, string>){
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'amCommodityToCommonCritGrid1',
+				"id": 'amCommodityToCommonCritGrid1',
                 alignment: 'center',
                 dataField: 'critCode',
                 caption: lang['COMMON_CRITERIA_CODE'],
@@ -28,34 +28,34 @@ export class AmCommodityToCommonCritService {
                 editCellTemplate: "critCodeEditTemplate"
             }, 
             {
-				"id":	'amCommodityToCommonCritGrid2',
+				"id": 'amCommodityToCommonCritGrid2',
                 alignment: 'center',
                 dataField: 'critDesc',
                 caption: lang['DESCRIPTION'],
                 allowEditing: false
             }, 
             {
-				"id":	'amCommodityToCommonCritGrid3',
+				"id": 'amCommodityToCommonCritGrid3',
                 alignment: 'center',
                 dataField: 'critCodeOrder',
-                caption: lang['DISPLAY_ORDER'],
+                caption: lang['DISPLAY_ORDER']
             }, 
             {
-				"id":	'amCommodityToCommonCritGrid4',
+				"id": 'amCommodityToCommonCritGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
-				"id":	'amCommodityToCommonCritGrid5',
+				"id": 'amCommodityToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
-				"id":	'amCommodityToCommonCritGrid6',
+				"id": 'amCommodityToCommonCritGrid6',
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang['DATE_REVISED'],
@@ -64,7 +64,7 @@ export class AmCommodityToCommonCritService {
                 allowEditing: false
             },
             {
-				"id":	'amCommodityToCommonCritGrid7',
+				"id": 'amCommodityToCommonCritGrid7',
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang['REVISED_BY'],

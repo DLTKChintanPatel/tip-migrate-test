@@ -67,7 +67,7 @@ export interface IPInspectRecordExtended extends IPInspectRecord {
     enumTypes?: BasicDropdownElement[],
     remarksUpdated?: boolean,
     loginId?: string,
-    eventScope?: string,
+    eventScope?: string
 }
 
 export interface IpCritRequiredToolsExtended extends IpCritRequiredTools {
@@ -79,7 +79,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
     ipRec?: IPInspectRecordExtended,
     isFromUpdateTcModal?: boolean,
     isFromIpMaintainance?: boolean,
-    critRequiredTools?: IpCritRequiredToolsExtended[],
+    critRequiredTools?: IpCritRequiredToolsExtended[]
 }
 @Injectable({
     providedIn: "root"
@@ -88,7 +88,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     stateToReturn: string,
     sessionSn: number,
     ipsn: number,
-    defaultIptype:BasicDropdownElement[],
+    defaultIptype: BasicDropdownElement[],
     externalDomain: ShopFloorExecutionDomain,
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean,
@@ -110,33 +110,33 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     ncHoldStatusWorkflow: boolean,
     validationMap: Map<string, any>;
     processCodeByOperationStep: any,
-    recordLockStatusMessage:string,
-    currentIpInspectInspectionGridData:InspectionSaveCritDTO[],
+    recordLockStatusMessage: string,
+    currentIpInspectInspectionGridData: InspectionSaveCritDTO[],
     selectedCriteria: InspectionSaveCritDTO,
     selectedRowIndex: number,
     ipInspectInspectionGridData: InspectionSaveCritDTO[],
     displayLabelID: {
-        "workOrder":         string,
-        "ncRecNum":          string,
-        "ncPn":              string,
-        "ncFactoryCode":     string,
-        "operationCode":     string,
-        "ncLocation":        string,
-        "ncProgramcode":     string,
+        "workOrder": string,
+        "ncRecNum": string,
+        "ncPn": string,
+        "ncFactoryCode": string,
+        "operationCode": string,
+        "ncLocation": string,
+        "ncProgramcode": string,
         "ncPartCriticality": string,
-        "workCenter":        string,
-        "ncContract":        string,
-        "manufacturer":      string,
-        "customerNumber":    string,
-        "workSupervisor":    string,
-        "processCode":       string,
-        "partFamily":        string,
-        "ncToolNum":         string,
-        "binLocationCode":   string,
-        "ncPo":              string,
-        "ncProject":         string,
-        "ncSupplier":        string,
-        "siteCode":          string
+        "workCenter": string,
+        "ncContract": string,
+        "manufacturer": string,
+        "customerNumber": string,
+        "workSupervisor": string,
+        "processCode": string,
+        "partFamily": string,
+        "ncToolNum": string,
+        "binLocationCode": string,
+        "ncPo": string,
+        "ncProject": string,
+        "ncSupplier": string,
+        "siteCode": string
     };
 
     isStateFromCaUIConfig: boolean,
@@ -210,14 +210,14 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     dataGrid: GridComponent,
     gridSettings: any,
     ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
-    createElementComponentList!: QueryList<TipQaUiComponent>;
-    ipTraceGrid: GridComponent
+    createElementComponentList: QueryList<TipQaUiComponent>,
+    ipTraceGrid: GridComponent,
     editClosedComment: string,
     stepQty: number,
     ipStatus: Map<string, string> = new Map();
-    topicSubscribers: any[] = [],
-    isRecordRefreshing: boolean = false,
-    wasRecordLockedByOther: boolean = false,
+    topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    wasRecordLockedByOther: boolean = false;
     ipListForDownload: IPInspectRecord[];
 
     constructor () {
@@ -245,27 +245,27 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
         this.allAttachmentBars = [];
         this.woInfo = {};
         this.displayLabelID = {
-            "workOrder":         'WORK_ORDER',
-            "ncRecNum":          'RECEIVER_NUMBER',
-            "ncPn":              'PART_NUMBER',
-            "ncFactoryCode":     'FACTORY_CODE',
-            "operationCode":     'OPERATION_CODE',
-            "ncLocation":        'LOCATION',
-            "ncProgramcode":     'PROGRAM_CODE',
+            "workOrder": 'WORK_ORDER',
+            "ncRecNum": 'RECEIVER_NUMBER',
+            "ncPn": 'PART_NUMBER',
+            "ncFactoryCode": 'FACTORY_CODE',
+            "operationCode": 'OPERATION_CODE',
+            "ncLocation": 'LOCATION',
+            "ncProgramcode": 'PROGRAM_CODE',
             "ncPartCriticality": 'PART_CRITICALITY',
-            "workCenter":        'WORK_CENTER',
-            "ncContract":        'CONTRACT',
-            "manufacturer":      'MANUFACTURER',
-            "customerNumber":    'CUSTOMER_NUMBER',
-            "workSupervisor":    'WORK_SUPERVISOR',
-            "processCode":       'PROCESS_CODE',
-            "partFamily":        'PART_FAMILY',
-            "ncToolNum":         'TOOL_NUMBER',
-            "binLocationCode":   'BIN_LOCATION',
-            "ncPo":              'PO',
-            "ncProject":         'PROJECT',
-            "ncSupplier":        'SUPPLIER',
-            "siteCode":          'SITE_CODE'
+            "workCenter": 'WORK_CENTER',
+            "ncContract": 'CONTRACT',
+            "manufacturer": 'MANUFACTURER',
+            "customerNumber": 'CUSTOMER_NUMBER',
+            "workSupervisor": 'WORK_SUPERVISOR',
+            "processCode": 'PROCESS_CODE',
+            "partFamily": 'PART_FAMILY',
+            "ncToolNum": 'TOOL_NUMBER',
+            "binLocationCode": 'BIN_LOCATION',
+            "ncPo": 'PO',
+            "ncProject": 'PROJECT',
+            "ncSupplier": 'SUPPLIER',
+            "siteCode": 'SITE_CODE'
         };
         this.inspectDetails = { "ipRec": {} };
         this.ipPwadmin = {};

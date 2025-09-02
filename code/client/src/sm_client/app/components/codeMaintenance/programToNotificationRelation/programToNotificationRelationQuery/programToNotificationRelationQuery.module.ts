@@ -26,7 +26,7 @@ import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findF
         GenericCodeMaintenanceQueryModule, GenericCodeMaintenanceQueryButtonRowModule,
         ProgramFindFormModule,
         ProgramToNotificationRelationQueryComponent
-    ],
+    ]
 })
 
 class ProgramToNotificationRelationQueryModule { }

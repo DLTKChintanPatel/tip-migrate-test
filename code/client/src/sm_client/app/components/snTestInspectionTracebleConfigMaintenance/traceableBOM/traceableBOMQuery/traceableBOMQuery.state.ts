@@ -9,7 +9,7 @@ import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 
   name: "app.traceablebom.traceablebomquery",
   url: "/traceablebomquery",
-  component: TraceableBOMQueryComponent,
+  component: TraceableBOMQueryComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

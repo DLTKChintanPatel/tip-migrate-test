@@ -31,7 +31,7 @@ import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUt
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
-    closureComment?: string,
+    closureComment?: string
 }
 
 @Component({
@@ -43,11 +43,11 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         FormsModule,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord,
-    generalView: TipQaUiElement[] = [],
+    generalView: TipQaUiElement[] = [];
     receiving: boolean,
     updating: boolean,
     closureAttachSettings: TipAttachmentSettings,
@@ -141,15 +141,15 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     initAttachmentBars(): void {
         this.closureAttachSettings = {
-            "isViewOnly":          this.isClosureViewOnly(),
-            "moduleType":          "APQ",
+            "isViewOnly": this.isClosureViewOnly(),
+            "moduleType": "APQ",
             "canInsertAttachment": !this.isClosureViewOnly(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.closureAttachSettings );
@@ -198,7 +198,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     loadMemoTextOfClosureTab(): void {
         this.apqRecord.closureComment = null;
         this.getMemoTextByMtsn(this.apqRecord.closureMtsn).then(data => {
-            this.apqRecord.closureComment = data.text,
+            this.apqRecord.closureComment = data.text
         });
     }
 
@@ -275,7 +275,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     getRemovableFieldsFromAdminDrawer() {
         return {
-            'apqDocumentCompleted': 'generalView'
+            'apqDocumentCompleted'!: 'generalView';
         };
     }
 
@@ -285,10 +285,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getApqType().type,
-                    "typeRev":      this.domain.getApqType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getApqType().type,
+                    "typeRev": this.domain.getApqType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -346,10 +346,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getApqType().type,
-            "typeRev":      this.domain.getApqType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getApqType().type,
+            "typeRev": this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -374,10 +374,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             this.infoDrillDownComponent
                 .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
                     },
                     element.showInfoDrilldown(caption, params);
                 })
@@ -403,14 +403,14 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         }
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
-            "apqRecord":               this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":              this.domain.isApqCreating,
-            "isUpdating":              this.domain.isApqUpdating,
-            "isDeleting":              false,
+            "apqRecord": this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
+            "isCreating": this.domain.isApqCreating,
+            "isUpdating": this.domain.isApqUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "closureCommentText":      this.apqRecord.closureComment
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "closureCommentText": this.apqRecord.closureComment
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 
@@ -461,75 +461,75 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.apqRecord,
-                "bindValue":               "whoModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.apqRecord,
+                "bindValue": "whoModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.apqRecord,
-                "bindValue":               "dateModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.apqRecord,
+                "bindValue": "dateModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "apqDocumentCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.apqRecord,
-                "bindValue":               "apqDocumentCompleted",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqDocumentCompleted",
+                "elementType": "checkbox",
+                "displayLabelID": "APQP_DOCUMENT_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqDocumentCompleted",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "APQP_DOCUMENT_COMPLETE"
+                "helpdoc_key": "APQP_DOCUMENT_COMPLETE"
             },
             {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isClosureViewOnly(),
-                "attachmentSettings":      this.closureAttachSettings,
-                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":              this.apqRecord,
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateClosureComment.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isClosureViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "closureComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLOSURE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isClosureViewOnly(),
+                "attachmentSettings": this.closureAttachSettings,
+                "attachmentSaveEvent": this.saveClosureAttachments.bind(this),
+                "dataSource": this.apqRecord,
+                "bindValue": "closureComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateClosureComment.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isClosureViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {

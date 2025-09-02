@@ -68,7 +68,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
             deptCode: this.domain.userData.deptCode,
             deptNumber: this.domain.userData.deptNumber,
             deptName: this.domain.userData.deptName,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.includeChild
         };

@@ -27,7 +27,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 export class JobCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findForm: JobCodeFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -51,10 +51,10 @@ export class JobCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'jobCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickJobCodeOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class JobCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'jobCode',
-                "caption":   this.lang.JOB_CODE
+                "caption": this.lang.JOB_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'jobCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -85,9 +85,9 @@ export class JobCodeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "jobCode":      this.findForm.jobCode ? this.findForm.jobCode : null,
+            "jobCode": this.findForm.jobCode ? this.findForm.jobCode : null,
             "businessUnit": this.userData.businessUnit,
-            "jobCodeDesc":  this.findForm.jobCodeDesc ? this.findForm.jobCodeDesc : null
+            "jobCodeDesc": this.findForm.jobCodeDesc ? this.findForm.jobCodeDesc : null
         };
 
         this.angularDataService.getTmJobCodeList(params).subscribe(data => {

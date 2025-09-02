@@ -63,9 +63,9 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 
     prepareGridInfo() {
         this.gridInfo = {
-            "gridContainer" : 'fedSupplyCodeFindFormGridContainer',
+            "gridContainer" !: 'fedSupplyCodeFindFormGridContainer';
             "gridConfig"    : new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), this.multiSelect, this.clickOK.bind(this)),
-            "gridData"      : []
+            "gridData"      !: [];
         }
     }
 
@@ -74,17 +74,17 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCode',
-                "caption":   this.lang.FEDERAL_SUPPLY_CODE
+                "caption": this.lang.FEDERAL_SUPPLY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -94,9 +94,9 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params: GtFedSupplyCodeRequestDTO = {
-            "fedSupplyCode":     this.findFormData.fedSupplyCode,
+            "fedSupplyCode": this.findFormData.fedSupplyCode,
             "fedSupplyCodeDesc": this.findFormData.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.listFederalSupplyCode(params);
             .pipe(map(response => response.body)).subscribe(data => {
@@ -141,7 +141,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
         ($('#fedSupplyCodeFindFormQuery').find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
         $('#fedSupplyCodeFindFormQuery').on('show.bs.modal', ()=>{
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
         $('#fedSupplyCodeFindFormQuery').on('shown.bs.modal', ()=>{

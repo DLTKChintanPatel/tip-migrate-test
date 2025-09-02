@@ -24,7 +24,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-11 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div"
             },
             {
                 "id":                   "ncPredispPopup4Serial",
@@ -38,7 +38,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "bindValue":            "serialNmbr",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-6 width-percentage-55",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup4DateCode",
@@ -53,7 +53,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup4IsNcrPriorInwardRI",
@@ -69,7 +69,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "cssStyle":             {'width': '4%'},
                 "cssClassLabel":        "col-sm-7",
                 "cssStyleLabel":        {'width': '72%'},
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup4WorkCenter",
@@ -84,7 +84,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div"
             },
             {
                 "id":                   "ncPredispPopup4RefDoc",
@@ -99,7 +99,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "maxlength":            12,
                 "cssClass":             "col-sm-5 tip-pop-up-box-3 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div"
             },
             {
                 "id":                   "ncPredispPopup4Preproduction",
@@ -113,7 +113,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "bindValue":            "expire",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div",
+                "cssClassParent":       "col-sm-8 tip-pop-up-parent-div"
             },
             {
                 "id":                   "ncPredispPopup4InspCmplt",
@@ -127,7 +127,7 @@ export const ncPredispPopup4: TipPopupUiElement = {
                 "bindValue":            "inspComp",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }
         ]
     }

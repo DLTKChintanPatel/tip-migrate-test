@@ -72,9 +72,9 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
        let record: GRepairOrders = lodash.cloneDeep(this.domain.currentSelectedRecord);
        this.convertDataForServer(record);
         let params: RepairOrderUpdateRequestDTO = {
-            "isNew":             false,
+            "isNew": false,
             "repairOrderRecord": record,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.repairOrderRecord.RStatus = isReactivating ? "A" : "I";
         this.repairOrderService.saveUpdateRepairOrder(params).subscribe(data => {

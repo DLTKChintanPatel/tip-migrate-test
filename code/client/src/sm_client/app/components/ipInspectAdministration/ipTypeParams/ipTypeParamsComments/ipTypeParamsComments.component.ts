@@ -21,7 +21,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         CommonModule,
         DxHtmlEditorModule,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class IpTypeParamsComments extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain,
@@ -70,15 +70,15 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
 
     initAttachmentBars () {
         this.ipTypeAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "attachmentGrp":       this.domain.selectedListRow.attachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.selectedListRow.businessUnit,
+            "attachmentGrp": this.domain.selectedListRow.attachmentGrp,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.ipTypeAttachmentSettings );
@@ -91,9 +91,9 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
             this.ipTypeAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipTypeAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "IP",
-                "rStatus":      this.domain.selectedListRow.rstatus,
-                "mtsn":         this.domain.selectedListRow.commentsMtsn,
+                "moduleType": "IP",
+                "rStatus": this.domain.selectedListRow.rstatus,
+                "mtsn": this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 

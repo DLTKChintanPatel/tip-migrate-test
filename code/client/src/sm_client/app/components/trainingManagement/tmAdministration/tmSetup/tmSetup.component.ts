@@ -22,7 +22,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         FormsModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{
@@ -350,27 +350,27 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     createNewRecord() {
         this.domain.currentSelectedRecord = {
-            "tmsetupSn":              0,
-            "businessUnit":           this.userData.businessUnit,
-            "requireTestScore":       "N",
-            "requireDateTested":      "N",
-            "requireTestResult":      "N",
-            "escSentTo":              "B",
-            "attachmentGrp":          0,
-            "deptValidate":           "O",
-            "workCenterValidate":     "O",
-            "jobCodeValidate":        "O",
-            "locationValidate":       "O",
-            "supervisorValidate":     "O",
-            "personnelTypeValidate":  "O",
+            "tmsetupSn": 0,
+            "businessUnit": this.userData.businessUnit,
+            "requireTestScore": "N",
+            "requireDateTested": "N",
+            "requireTestResult": "N",
+            "escSentTo": "B",
+            "attachmentGrp": 0,
+            "deptValidate": "O",
+            "workCenterValidate": "O",
+            "jobCodeValidate": "O",
+            "locationValidate": "O",
+            "supervisorValidate": "O",
+            "personnelTypeValidate": "O",
             "personnelClassValidate": "O",
-            "trainingTypeValidate":   "O",
-            "workShiftValidate":      "O",
+            "trainingTypeValidate": "O",
+            "workShiftValidate": "O",
             "trainingMethodValidate": "O",
-            "roomSetupValidate":      "O",
-            "surveyFreqValidate":     "O",
-            "absenceNotificationTo":  "B",
-            "skillClassValidate":     "O",
+            "roomSetupValidate": "O",
+            "surveyFreqValidate": "O",
+            "absenceNotificationTo": "B",
+            "skillClassValidate": "O"
         };
         this.dataChanged();
         this.navToValidationTab();
@@ -414,7 +414,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 this.domain.currentSelectedRecord.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentsText);
                 let params = {
                     "tmSetupRecord": this.domain.currentSelectedRecord,
-                    "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.tmSetupService.updateTmSetup(params).subscribe(data =>{
                     if (data.message) {

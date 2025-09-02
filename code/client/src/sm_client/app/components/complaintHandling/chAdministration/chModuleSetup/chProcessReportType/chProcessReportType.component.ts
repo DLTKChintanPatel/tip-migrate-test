@@ -22,7 +22,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
     chProcessReportTypeService: ChProcessReportTypeService,
@@ -32,7 +32,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(chProcessReportTypeService: ChProcessReportTypeService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -108,8 +108,8 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {
@@ -158,8 +158,8 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
     deleteSegment() {
         let params: ChProcessReportUpdateSaveRequestDTO = {
             "chProcessReport": this.domain.currentSelectedRecord,
-            "isDeleting":      true,
-            "businessUnit":    this.domain.currentSelectedRecord.businessUnit
+            "isDeleting": true,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {

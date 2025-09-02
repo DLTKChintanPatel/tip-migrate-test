@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmTrainingMethodDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmTrainingMethod, TmTrainingMethodDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     currentSelectedRecord: TmTrainingMethod,
     originalGridData: (TmTrainingMethod) [],
     newRecord: boolean,
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    queryData: QueryType; //Add properties, or create a separate type for queryData;
     userData: QueryType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -162,11 +162,11 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

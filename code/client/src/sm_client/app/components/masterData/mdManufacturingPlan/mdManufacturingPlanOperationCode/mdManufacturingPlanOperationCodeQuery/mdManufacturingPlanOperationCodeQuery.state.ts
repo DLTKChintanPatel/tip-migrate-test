@@ -8,7 +8,7 @@ import { OperationCodeQueryComponent } from "src/sm_client/app/components/codeMa
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
   url: "/mdmanufacturingplanoperationcodequery",
-  component: OperationCodeQueryComponent,
+  component: OperationCodeQueryComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

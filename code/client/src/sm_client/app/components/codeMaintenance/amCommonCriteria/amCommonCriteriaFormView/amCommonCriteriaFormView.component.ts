@@ -62,7 +62,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     dmTemplateAttachmentSettings: TipAttachmentSettings,
     instructionAttachSettings: TipAttachmentSettings,
     auditTextAttachSettings: TipAttachmentSettings,
-    memoLoading: boolean = false,
+    memoLoading: boolean = false;
     skillLevelElementArrayList: string[],
     isToolNumberDisable: boolean,
     critDate: string,
@@ -107,9 +107,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     prepareGridInfo() {
         this.gridInfo = {
-            "gridContainer":    'amCommCriteriaHistoryGridContainer',
+            "gridContainer": 'amCommCriteriaHistoryGridContainer',
             "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.vari[0])),
-            "gridData":         []
+            "gridData": []
         }
     }
     getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean) {
@@ -170,11 +170,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
             let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.record,
-                "businessUnit":        this.userData.businessUnit,
-                "memoText":            this.domain.memoText,
-                "memoTextEdited":      this.domain.memoTextEdited,
-                "isDeleting":          false,
-                "histReactivate":      this.domain.histReactivate
+                "businessUnit": this.userData.businessUnit,
+                "memoText": this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+                "isDeleting": false,
+                "histReactivate": this.domain.histReactivate
             };
             this.amCommonCriteriaFormViewService.saveAmCommonCriteria( params ).subscribe( data =>{
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
@@ -298,7 +298,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
         }
@@ -309,41 +309,41 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     getAttachmentSettings() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          this.readOnly,
-            "moduleType":          "AM",
+            "isViewOnly": this.readOnly,
+            "moduleType": "AM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
         this.instructionAttachSettings = {
-            "isViewOnly":          this.readOnly,
-            "moduleType":          "AM",
+            "isViewOnly": this.readOnly,
+            "moduleType": "AM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
         this.auditTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AM",
+            "isViewOnly": true,
+            "moduleType": "AM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
@@ -366,9 +366,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     loadInstructionMemoText () {
         // crit instruction
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "AM",
-            "rStatus":      "A",
-            "mtsn":         this.record.instMtsn,
+            "moduleType": "AM",
+            "rStatus": "A",
+            "mtsn": this.record.instMtsn,
             "businessUnit": this.record.businessUnit
         };
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -386,9 +386,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     loadAuditInstructionMemoText (rowData: AmCommCrit) {
         let memoTextReqDto: MemoRequestDTO ={
-            "moduleType":   "AM",
-            "rStatus":      "A",
-            "mtsn":         rowData.instMtsn,
+            "moduleType": "AM",
+            "rStatus": "A",
+            "mtsn": rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
@@ -485,7 +485,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.gridInfo.gridData = [];
         if ( this.record && this.record.critCode ) {
             let params: AmCommonCriteriaHistRequestDTO = {
-                "critSn":       this.record.critSn,
+                "critSn": this.record.critSn,
                 "businessUnit": this.record.businessUnit
             };
             this.amCommonCriteriaFormViewService.getAmCommonCriteriaHistory( params ).subscribe( data =>{
@@ -503,7 +503,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -512,8 +512,8 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -545,7 +545,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp,
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;

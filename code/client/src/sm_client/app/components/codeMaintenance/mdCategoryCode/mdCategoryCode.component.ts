@@ -56,7 +56,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
 
     getLoginIdRelationByModule(allRelations, module) {
         let relationForModule = allRelations.filter(relation => {
-            return relation.appliesToModule == module,
+            return relation.appliesToModule == module
         });
         return relationForModule;
     }

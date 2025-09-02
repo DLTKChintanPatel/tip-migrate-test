@@ -8,7 +8,7 @@ import { IpMainListComponent } from "./ipMainList.component";
 
     name: 'app.ipmain.ipmainlist',
     url: '/ipmainlist',
-    component: IpMainListComponent,
+    component: IpMainListComponent
 }
 
 */

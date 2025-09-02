@@ -66,7 +66,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
@@ -85,8 +85,8 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                     }
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

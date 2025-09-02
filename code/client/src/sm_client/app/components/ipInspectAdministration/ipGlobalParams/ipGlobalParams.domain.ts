@@ -17,7 +17,7 @@ export interface IpSetupMod extends Omit<IpSetup, "aqlDflt"> {
 export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventType ,any> implements DomainInterface {
 
     newQueryExecuted: boolean,
-    saveDataDisable : boolean,
+    saveDataDisable !: boolean;
     dataChanged: boolean,
     isDefaultListsLoaded: boolean,
     isAqlListDataLoaded: boolean,
@@ -25,11 +25,11 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
     mapSource: DataSource,
     globalParamsGridData: IpSetup[],
     selectedListRow: IpSetup,
-    originalRecord : IpSetup,
+    originalRecord !: IpSetup;
     currentIpGlobalParamsRecordIndex: number,
     currentRecordIndex: number,
     currentGridResults: IpSetup[],
-    allAttachmentBarComponents : TipAttachmentBarComponent[],
+    allAttachmentBarComponents !: TipAttachmentBarComponent[];
     gridSettings: any,
     aqlArrayList: aqlType[],
     classCodeElementArrayList: string[],

@@ -30,7 +30,7 @@ export class ApprovalIdsComponent implements OnInit {
     @Input() fromModuleScreen: string;
     @Input() isApproval: boolean;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -58,10 +58,10 @@ export class ApprovalIdsComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'approvalIdsGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.approvalIdsOkClick.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -71,42 +71,42 @@ export class ApprovalIdsComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   this.lang.LOGIN_ID,
+                "caption": this.lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   this.lang.FIRST_NAME,
+                "caption": this.lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   this.lang.LAST_NAME,
+                "caption": this.lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitle',
-                "caption":   this.lang.PERSONNEL_TITLE,
+                "caption": this.lang.PERSONNEL_TITLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   this.lang.TELEPHONE_NUMBER,
+                "caption": this.lang.TELEPHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   this.lang.TELEPHONE_NUMBER_EXTENSION,
+                "caption": this.lang.TELEPHONE_NUMBER_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   this.lang.EMAIL,
+                "caption": this.lang.EMAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -116,10 +116,10 @@ export class ApprovalIdsComponent implements OnInit {
     getModuleForScreenName(moduleScreenName) {
         let result = "";
         switch (moduleScreenName) {
-            case "NC_TYPE_FIELD":
+            case "NC_TYPE_FIELD":;
                 result = 'NC';
                 break;
-            default:
+            default:;
                 result = moduleScreenName;
         }
         return result;
@@ -132,9 +132,9 @@ export class ApprovalIdsComponent implements OnInit {
 
             let params = {
                 "approvalGroup": this.appGroup.approvalGroup,
-                "businessUnit":  this.userData.businessUnit,
-                "module":        this.getModuleForScreenName(this.fromModuleScreen),
-                "approval":      this.isApproval
+                "businessUnit": this.userData.businessUnit,
+                "module": this.getModuleForScreenName(this.fromModuleScreen),
+                "approval": this.isApproval
             };
             this.angularDataService.getApprGroupsIds(params).subscribe(data => {
                 if (data.message) {

@@ -25,7 +25,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class CaTypeRelReportType extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

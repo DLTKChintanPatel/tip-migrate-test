@@ -7,7 +7,7 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ViewMonthlyResultsDomainEventTypes = DomainEventTypes | 'SELECTED_SUPPLIER_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResultsDomainEventTypes, any> implements DomainInterface{
     businessUnit: string,
@@ -24,29 +24,29 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
     getTabSettings() {
         return [
             {
-                name:   "vmrQueryBuild",
-                url:    "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
-                title:  "QUERY"
+                name: "vmrQueryBuild",
+                url: "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
+                title: "QUERY"
             },
             {
-                name:   "supplierGridView",
-                url:    "app.suppliermanagement.viewmonthlyresults.suppliergridview",
-                title:  "SUPPLIER_LIST"
+                name: "supplierGridView",
+                url: "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+                title: "SUPPLIER_LIST"
             },
             {
-                name:   "bySupplier",
-                url:    "app.suppliermanagement.viewmonthlyresults.bysupplier",
-                title:  "BY_SUPPLIER"
+                name: "bySupplier",
+                url: "app.suppliermanagement.viewmonthlyresults.bysupplier",
+                title: "BY_SUPPLIER"
             },
             {
-                name:   "byPartNumber",
-                url:    "app.suppliermanagement.viewmonthlyresults.bypartnumber",
-                title:  "BY_PART_NUMBER"
+                name: "byPartNumber",
+                url: "app.suppliermanagement.viewmonthlyresults.bypartnumber",
+                title: "BY_PART_NUMBER"
             },
             {
-                name:   "byCommodityCode",
-                url:    "app.suppliermanagement.viewmonthlyresults.bycommoditycode",
-                title:  "BY_COMMODITY_CODE"
+                name: "byCommodityCode",
+                url: "app.suppliermanagement.viewmonthlyresults.bycommoditycode",
+                title: "BY_COMMODITY_CODE"
             }
          ];
     }

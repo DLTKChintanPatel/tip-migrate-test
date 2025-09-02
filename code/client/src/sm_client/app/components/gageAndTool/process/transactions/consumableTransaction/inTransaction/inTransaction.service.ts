@@ -6,7 +6,7 @@ import { ConsumableTransactionRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class InTransactionService {
@@ -25,22 +25,22 @@ export class InTransactionService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'inTransactionGrid1',
+				"id": 'inTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   lang["CONSUMABLE_ITEM"]
+                "caption": lang["CONSUMABLE_ITEM"]
             },
             {
-				"id":	'inTransactionGrid2',
+				"id": 'inTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'inTransactionGrid3',
+				"id": 'inTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'transQty',
-                "caption":   lang["TRANSACTION_QUANTITY"]
+                "caption": lang["TRANSACTION_QUANTITY"]
             }
         ];
         return columns;

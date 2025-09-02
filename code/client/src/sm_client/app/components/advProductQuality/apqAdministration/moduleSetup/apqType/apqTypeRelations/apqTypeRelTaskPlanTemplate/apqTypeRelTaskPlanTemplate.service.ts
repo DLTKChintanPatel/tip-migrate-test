@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -31,36 +31,36 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'apqTypeRelTaskPlanTemplateGrid1',
+				"id": 'apqTypeRelTaskPlanTemplateGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATE_NAME,
+                "caption": lang.TASK_PLAN_TEMPLATE_NAME,
                 "cellTemplate": "templateNameViewTemplate",
-                "editCellTemplate": "templateNameEditTemplate",
+                "editCellTemplate": "templateNameEditTemplate"
             },
             {
-				"id":	'apqTypeRelTaskPlanTemplateGrid2',
-                "alignment":    'center',
-                "dataField":    'templateDesc',
-                "caption":      lang.DESCRIPTION,
+				"id": 'apqTypeRelTaskPlanTemplateGrid2',
+                "alignment": 'center',
+                "dataField": 'templateDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelTaskPlanTemplateGrid3',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'apqTypeRelTaskPlanTemplateGrid3',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'apqTypeRelTaskPlanTemplateGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'apqTypeRelTaskPlanTemplateGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

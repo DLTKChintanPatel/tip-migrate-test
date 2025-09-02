@@ -33,7 +33,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         ProcessToCommonCriteria
-    ],
+    ]
 })
 class ProcessToCommonCriteriaModule { }
 

@@ -8,7 +8,7 @@ import { NcIdentificationComponent } from 'src/sm_client/app/components/nonconfo
 
   name: "app.nctypesetup.nctypesetupuiconfig.identification",
   url: "/identification",
-  component: NcIdentificationComponent,
+  component: NcIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

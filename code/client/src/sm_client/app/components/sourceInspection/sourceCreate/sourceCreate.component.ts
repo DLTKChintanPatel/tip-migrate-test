@@ -205,7 +205,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     getPwadmin() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -458,12 +458,12 @@ export class SourceCreateComponent extends BaseComponentController implements On
     countPOQty() {
         let poQty = [];
         if ( this.shipmentList ) {
-            for (let i = 0, i < this.shipmentList.length; i++) {
+            for (let i = 0; i < this.shipmentList.length; i++) {
                 poQty.push(this.shipmentList[i].shipmentQty);
             }
         }
         let shipmentQty = 0;
-        for (let j = 0, j < poQty.length; j++) {
+        for (let j = 0; j < poQty.length; j++) {
             shipmentQty = shipmentQty + poQty[j];
         }
         this.shipmentQty = shipmentQty;
@@ -841,7 +841,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
         let params = {
             "poNumber":     this.poNumber,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.sourceCreateService.getPoNumberList( params ).subscribe( data =>{
             if ( !data.message && data.poLineItemList && data.poLineItemList.length > 0) {

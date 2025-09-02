@@ -241,9 +241,9 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         };
         if (params.fmeTypeApprGroupRelRecord.groupId) {
             if (this.gridData.map(item => {
-                return item.groupId,
+                return item.groupId
             }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
-                return item.groupId,
+                return item.groupId
             }).lastIndexOf(this.selectedRelation.groupId)) {
                 let warningMessage = this.vari[0].DUPLICATE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

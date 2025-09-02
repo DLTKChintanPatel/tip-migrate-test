@@ -63,7 +63,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
         let params: WorkShiftListRequestDTO = {
             workShift: this.domain.userData.workShift,
             workShiftDesc: this.domain.userData.workShiftDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.userData.usingChildren
         };

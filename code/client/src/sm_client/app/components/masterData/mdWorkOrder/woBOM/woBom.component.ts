@@ -122,9 +122,9 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
     getWoBOM(): void {
         if (this.domain.selectedListRow) {
             let request: WoBOMRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.domain.selectedListRow.partNumber
+                "partNumber": this.domain.selectedListRow.partNumber
             };
 
             this.woBOMService.getWoBOM(request).subscribe(data => {

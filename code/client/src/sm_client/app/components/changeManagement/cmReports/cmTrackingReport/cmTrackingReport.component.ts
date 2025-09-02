@@ -77,16 +77,16 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
         FormsModule,
         TipProcessSubscriptionComponent,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{
     record: QueryValues,
-    cmTypes: string[] = [],
-    cmStatuses: (CmStatus)[] = [],
-    siteCodeList: string[] = [],
-    changeClassificationList: string[] = [],
-    changeDispositionList: string[] = [],
+    cmTypes: string[] = [];
+    cmStatuses: (CmStatus)[] = [];
+    siteCodeList: string[] = [];
+    changeClassificationList: string[] = [];
+    changeDispositionList: string[] = [];
     changePriorityList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -213,7 +213,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
 
     validate() {
         let result = {
-            "success":  true,
+            "success": true,
             "messages": []
         };
 
@@ -261,12 +261,12 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
         ];
 
         let params: CmTrackingReportRequestDTO = {
-            "cmStatusList":       this.record.cmStatus,
-            "cmTypeList":         this.record.cmType,
-            "owner":               this.record.owner ? this.record.owner : null,
-            "poLine":              this.record.poLine ? this.record.poLine : null,
-            "groupBy":             this.record.groupBy,
-            "businessUnit":        this.userData.businessUnit,
+            "cmStatusList": this.record.cmStatus,
+            "cmTypeList": this.record.cmType,
+            "owner": this.record.owner ? this.record.owner : null,
+            "poLine": this.record.poLine ? this.record.poLine : null,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -286,7 +286,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null,
+            this.record[fieldName] = null
         });
 
         this.record.groupBy = "cmType";
@@ -313,10 +313,10 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     getSiteCodeList() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplierNumber
+            "supplier": this.record.supplierNumber
         };
         this.cmTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -333,7 +333,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     getCmChangeInfoForReport() {
         let params : BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A"
+            "rStatus": "A"
         };
         this.cmTrackingReportService.getCmChangeInfoForReport(params).subscribe(data => {
             if (data.message) {
@@ -506,11 +506,11 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     loadPartNumberDetails(partNumber: string): void {
         if (lodash.size(partNumber)) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
            this.cmTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer,
+                this.record.partBuyer = data?.itemMaster?.partBuyer
             });
         }
     }

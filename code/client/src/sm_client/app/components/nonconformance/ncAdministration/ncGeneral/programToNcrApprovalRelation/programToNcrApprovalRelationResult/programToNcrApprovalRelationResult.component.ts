@@ -41,7 +41,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
@@ -61,7 +61,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     disableDeleteButton: boolean,
     multiSelectloginidFindForm: boolean,
     newRec: number,
-    gridDataCopyBeforeInserting: ProgramLoginRelDTO[]
+    gridDataCopyBeforeInserting: ProgramLoginRelDTO[],
     oldRecord: ProgramLoginRelDTO,
     selectedRelationCopy: ProgramLoginRelDTO,
     LocationGridkey: any,
@@ -134,8 +134,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     loadProgramToNcrApprovalData() : void {
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);
@@ -158,8 +158,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params : ProgramLoginRelDTO = {
-            "origBusinessUnit":   this.userData.businessUnit,
-            "businessUnit":       this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "ncProgramToLoginPk": 0
         };
         this.programToNcrApprovalRelationGridData.push(params);
@@ -186,9 +186,9 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     deleteRelation() : void {
         let params : ProgramNcrApprovalRelDeleteRequestDTO = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "programCode":        this.domain.currentSelectedRecord.programCode,
-            "queryLbu":           this.domain.userData.usingChildren,
-            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "queryLbu": this.domain.userData.usingChildren,
+            "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
 
         };
         this.programToNcrApprovalRelationResultService.deleteProgramToNcrApprovalCode(params).subscribe(data => {
@@ -218,8 +218,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let data : any[] = [];
         let param : any = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
-            "loginId":            this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
-            "businessUnit":       this.selectedRelation.businessUnit
+            "loginId": this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectloginidFindForm) {
@@ -257,8 +257,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -366,16 +366,16 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
         let params : ProgramNcrApprovalRelSaveRequestDTO = {
             "ncProgramToLoginRel": [],
-            "programCode":         null
+            "programCode": null
         };
 
         let exists = false;
 
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].loginId ? data[i].loginId : data[i].loginId) {
                 exists = false;
                 let loginid = data[i].loginId ? data[i].loginId : data[i].loginId;
-                for (var j = 0, j < this.programToNcrApprovalRelationGridData.length; j++) {
+                for (var j = 0; j < this.programToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectloginidFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginid)) {
@@ -389,12 +389,12 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                 if (!exists) {
                     var ProgramNcrApprovalRel = {
                         "ncProgramToLoginPk": data[i].ncProgramToLoginPk ? data[i].ncProgramToLoginPk : 0,
-                        "programCode":        this.domain.currentSelectedRecord.programCode,
-                        "loginid":            loginid,
-                        "whoModified":        this.userData.loginId,
-                        "dateModified":       this.getCurrentDate(),
-                        "businessUnit":       this.userData.businessUnit,
-                        "origBusinessUnit":   this.userData.businessUnit,
+                        "programCode": this.domain.currentSelectedRecord.programCode,
+                        "loginid": loginid,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": this.userData.businessUnit
                     };
                     params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
@@ -454,7 +454,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -463,8 +463,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -485,9 +485,9 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
     getProgramData(programData) {
         let params : ProgramListRequestDTO = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
-            "programCode":  programData.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit !: this.userData.businessUnit;
+            "programCode": programData.programCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);

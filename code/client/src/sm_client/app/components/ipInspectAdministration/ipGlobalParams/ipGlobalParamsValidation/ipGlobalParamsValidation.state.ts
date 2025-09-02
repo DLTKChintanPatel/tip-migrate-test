@@ -8,7 +8,7 @@ import { IpGlobalParamsValidation } from "./ipGlobalParamsValidation.component";
 
     name: "app.ipglobalparams.ipglobalparamsvalidation",
     url: "/ipglobalparamsvalidation",
-    component: IpGlobalParamsValidation,
+    component: IpGlobalParamsValidation
   };*/
 
 // Angular Router equivalent configured in routing modules

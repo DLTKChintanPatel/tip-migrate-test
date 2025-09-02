@@ -28,7 +28,7 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     gridListHelper: GridHelper,
-    gridListConfig:  TipGridConfig<any>,
+    gridListConfig: TipGridConfig<any>,
     ipCommonCriteriaListService: IpCommonCriteriaListService,
     ipCommonCriteriaDomain: IpCommonCriteriaDomain,
     ipCommonCriteriaList: any[],

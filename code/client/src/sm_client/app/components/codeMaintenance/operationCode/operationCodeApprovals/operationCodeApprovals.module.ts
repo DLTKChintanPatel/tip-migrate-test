@@ -30,7 +30,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
   }
 ]),
         OperationCodeApprovalsComponent
-    ],
+    ]
 })
 
 class OperationCodeApprovalsModule { }

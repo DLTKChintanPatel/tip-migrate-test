@@ -101,7 +101,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         this.loadApprovalGroupSupplierAccess();
 
         this.mapSource = new DataSource({
-            "store":    this.approvalGroupSupplierAccessGridData.slice(),
+            "store": this.approvalGroupSupplierAccessGridData.slice(),
             "paginate": false
         });
     }
@@ -176,7 +176,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.approvalGroup) {
             let params: ApprovalGroupSuppRelRequestDTO = {
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             return firstValueFrom(this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params)).then(data => {
@@ -214,8 +214,8 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.approvalGroupSupplierAccessGridData.splice(deletedRowIndex, 1);
                 this.addOrDeleteSupplierAccessData.push({
                     "gApprGrpSuppRelPk": this.currentSelectedSupplierAccessRecord.gApprGrpSuppRelPk,
-                    "deleted":           true,
-                    "businessUnit":      this.userData.businessUnit
+                    "deleted": true,
+                    "businessUnit": this.userData.businessUnit
                 });
                 deletedRowIndex--;
             }
@@ -243,21 +243,21 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
             } else if (data && data.supplierNumber) {
                 let newSupplierAccess: any = {
                     "supplierNumber": data.supplierNumber,
-                    "supplierName":   data.vName,
-                    "whoModified":    this.angularDataService.getUser().getUserData().loginId,
-                    "dateModified":   result.currentDate,
-                    "siteCode":       this.activateBySiteCode ? data.siteCode : 'N/A',
-                    "deleted":        false,
-                    "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,
-                    "businessUnit":   this.userData.businessUnit
+                    "supplierName": data.vName,
+                    "whoModified": this.angularDataService.getUser().getUserData().loginId,
+                    "dateModified": result.currentDate,
+                    "siteCode": this.activateBySiteCode ? data.siteCode : 'N/A',
+                    "deleted": false,
+                    "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+                    "businessUnit": this.userData.businessUnit
                 };
 
                 this.addOrDeleteSupplierAccessData.push({
-                    "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,
+                    "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
                     "supplierNumber": data.supplierNumber,
-                    "siteCode":       this.activateBySiteCode ? data.siteCode : 'N/A',
-                    "deleted":        false,
-                    "businessUnit":   this.userData.businessUnit
+                    "siteCode": this.activateBySiteCode ? data.siteCode : 'N/A',
+                    "deleted": false,
+                    "businessUnit": this.userData.businessUnit
                 });
                 this.currentSelectedSupplierAccessRecord = newSupplierAccess;
                 this.changeSelectedRow();
@@ -288,7 +288,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
         let params: ApprovalGroupSuppRelRequestDTO = {
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.supplierHistoryData = [];
         this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessAuditList(params).subscribe(data => {
@@ -309,8 +309,8 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     saveChanges() {
         let params: ApprGrSuppRelAddDeleteRequestDTO = {
             "apprGrSuppRelRecordList": this.addOrDeleteSupplierAccessData,
-            "businessUnit":            this.userData.businessUnit,
-            "approvalGroup":           this.domain.currentSelectedRecord.approvalGroup
+            "businessUnit": this.userData.businessUnit,
+            "approvalGroup": this.domain.currentSelectedRecord.approvalGroup
         };
         this.approvalGroupSupplierAccessService.addOrDeleteApprGrSuppRel(params).subscribe(data => {
             let message = this.getVariMessage(data.message);
@@ -361,7 +361,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -370,8 +370,8 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

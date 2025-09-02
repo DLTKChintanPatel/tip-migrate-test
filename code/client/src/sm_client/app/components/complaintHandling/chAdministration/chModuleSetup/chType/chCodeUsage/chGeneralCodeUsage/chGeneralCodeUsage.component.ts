@@ -17,7 +17,7 @@ import { ChGeneralCodeUsageService } from './chGeneralCodeUsage.service';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChGeneralCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     constructor(public chGeneralCodeUsageService: ChGeneralCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {

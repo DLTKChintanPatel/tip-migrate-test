@@ -155,29 +155,29 @@ export class AuditIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   lang.PROCESS_CODE
+                "caption": lang.PROCESS_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.PROCESS_CODE_DESCRIPTION
+                "caption": lang.PROCESS_CODE_DESCRIPTION
             }, {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             }, {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }, {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption":   lang.ORIGINATING_BUSINESS_UNIT
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
@@ -188,29 +188,29 @@ export class AuditIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang.COMMODITY_CODE
+                "caption": lang.COMMODITY_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.COMMODITY_CODE_DESCRIPTION
+                "caption": lang.COMMODITY_CODE_DESCRIPTION
             }, {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             }, {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }, {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption":   lang.ORIGINATING_BUSINESS_UNIT
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
@@ -221,29 +221,29 @@ export class AuditIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang.PART_GROUP
+                "caption": lang.PART_GROUP
             }, {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.PART_GROUP_DESCRIPTION
+                "caption": lang.PART_GROUP_DESCRIPTION
             }, {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             }, {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }, {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption":   lang.ORIGINATING_BUSINESS_UNIT
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
@@ -254,29 +254,29 @@ export class AuditIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.PART_NUMBER_DESCRIPTION
+                "caption": lang.PART_NUMBER_DESCRIPTION
             }, {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             }, {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             }, {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }, {
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption":   lang.ORIGINATING_BUSINESS_UNIT
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
@@ -286,45 +286,45 @@ export class AuditIdentificationService {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.critCode',
-                "caption":      lang.CRITERIA_CODE
+                "alignment": 'center',
+                "dataField": 'amResult.critCode',
+                "caption": lang.CRITERIA_CODE
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption": lang.DESCRIPTION
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'minScore',
-                "caption":      lang.MINIMUM
+                "alignment": 'center',
+                "dataField": 'minScore',
+                "caption": lang.MINIMUM
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'maxScore',
-                "caption":      lang.MAXIMUM
+                "alignment": 'center',
+                "dataField": 'maxScore',
+                "caption": lang.MAXIMUM
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'weight',
-                "caption":      lang.WEIGHT
+                "alignment": 'center',
+                "dataField": 'weight',
+                "caption": lang.WEIGHT
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.score',
-                "caption":      lang.SCORE
+                "alignment": 'center',
+                "dataField": 'amResult.score',
+                "caption": lang.SCORE
             },
             {
-                "allowEditing":       false,
-                "alignment":          'center',
-                "dataField":          'weightedScore',
-                "caption":            lang.WEIGHTED_SCORE,
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'weightedScore',
+                "caption": lang.WEIGHTED_SCORE,
                 "calculateCellValue": (row) => {
                     let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
                     let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
@@ -335,95 +335,95 @@ export class AuditIdentificationService {
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.pfCode',
-                "caption":      lang.PASS_OR_FAIL
+                "alignment": 'center',
+                "dataField": 'amResult.pfCode',
+                "caption": lang.PASS_OR_FAIL
             },
             {
-                "allowEditing":       false,
-                "alignment":          'center',
-                "dataField":          'amResult.caRequired',
-                "caption":            lang.CA_REQUIRED,
-                "dataType":           'boolean',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'amResult.caRequired',
+                "caption": lang.CA_REQUIRED,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.operationStatus',
-                "caption":      lang.CRITERIA_STATUS
+                "alignment": 'center',
+                "dataField": 'amResult.operationStatus',
+                "caption": lang.CRITERIA_STATUS
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.caNumber',
-                "caption":      lang.CA_NUMBER
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.caNumber',
+                "caption": lang.CA_NUMBER
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.skillLevel',
-                "caption":      lang.SKILL_LEVEL
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.skillLevel',
+                "caption": lang.SKILL_LEVEL
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.critRev',
-                "caption":      lang.CRITERIA_REV
+                "alignment": 'center',
+                "dataField": 'amResult.critRev',
+                "caption": lang.CRITERIA_REV
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.critType',
-                "caption":      lang.CRITERIA_TYPE
+                "alignment": 'center',
+                "dataField": 'amResult.critType',
+                "caption": lang.CRITERIA_TYPE
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.revision',
-                "caption":      lang.REVISION
+                "alignment": 'center',
+                "dataField": 'amResult.revision',
+                "caption": lang.REVISION
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.whoModified',
-                "caption":      lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'amResult.whoModified',
+                "caption": lang.REVISED_BY
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.revisionDate',
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date'
+                "alignment": 'center',
+                "dataField": 'amResult.revisionDate',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.businessUnit',
-                "caption":      lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'amResult.businessUnit',
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'amResult.origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'amResult.origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'processCode',
-                "caption":      lang.PROCESS_CODE
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption": lang.PROCESS_CODE
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'rowOrder',
-                "caption":      lang.ROW_ORDER
+                "alignment": 'center',
+                "dataField": 'rowOrder',
+                "caption": lang.ROW_ORDER
             }];
         return columns;
     }

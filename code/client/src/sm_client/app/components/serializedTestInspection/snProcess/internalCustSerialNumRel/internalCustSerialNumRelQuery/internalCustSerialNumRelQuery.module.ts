@@ -41,7 +41,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormModule,
         CustomerFindFormModule,
         InternalCustSerialNumRelQuery
-    ],
+    ]
 })
 class InternalCustSerialNumRelQueryModule { }
 

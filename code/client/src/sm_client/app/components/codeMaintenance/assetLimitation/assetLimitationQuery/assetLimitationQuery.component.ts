@@ -56,9 +56,9 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
         let params = {
             "toolLimitationCode": this.domain.userData.toolLimitationCode,
             "toolLimitationDesc": this.domain.userData.toolLimitationDesc,
-            "rstatus":             this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.userData.usingChildren
+            "rstatus":             this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
 
         };
         this.assetLimitationQueryService.getAssetLimitationList(params).subscribe( data => {

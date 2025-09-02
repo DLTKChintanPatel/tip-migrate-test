@@ -30,7 +30,7 @@ export class AmPartGroupList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amPartGroupListService: AmPartGroupListService, angularDataService: AngularDataService,
-        partGroupToCommonCritDomain: PartGroupToCommonCritDomain, 
+        partGroupToCommonCritDomain: PartGroupToCommonCritDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPartGroupList", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 

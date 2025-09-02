@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { RiskAssessmentLevelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class RiskAssessmentLevelQueryService {
     angularDataService: AngularDataService;

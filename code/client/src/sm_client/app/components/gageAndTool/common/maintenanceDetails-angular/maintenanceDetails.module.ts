@@ -13,7 +13,7 @@ import { MaintenanceDetailsComponent  } from './maintenanceDetails.component';
     ],
     exports: [
         MaintenanceDetailsComponent
-    ],
+    ]
 })
 class MaintenanceDetailsModule { }
 

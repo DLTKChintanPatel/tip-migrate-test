@@ -229,26 +229,26 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     initAttachmentBars () {
         this.processingCommentAttachSettings = {
-            "isViewOnly":          this.isProcessingViewOnly(),
-            "moduleType":          "APQ",
+            "isViewOnly": this.isProcessingViewOnly(),
+            "moduleType": "APQ",
             "canInsertAttachment": !this.isProcessingViewOnly(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.riskAssessmentAttachSettings = {
-            "isViewOnly":          this.isViewOnlyForNewStatus(),
-            "moduleType":          "APQ",
+            "isViewOnly": this.isViewOnlyForNewStatus(),
+            "moduleType": "APQ",
             "canInsertAttachment": !this.isViewOnlyForNewStatus(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.processingCommentAttachSettings );
@@ -301,10 +301,10 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         if (!objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getApqType().type,
-                    "typeRev":      this.domain.getApqType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getApqType().type,
+                    "typeRev": this.domain.getApqType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -352,10 +352,10 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getApqType().type,
-            "typeRev":      this.domain.getApqType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getApqType().type,
+            "typeRev": this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -431,23 +431,23 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     getScheduleStatusList() {
         this.apqRecord.scheduleStatusList = [
             {
-                "id":       'Green',
-                "name":     'Green',
+                "id": 'Green',
+                "name": 'Green',
                 "disabled": this.domain.getApqType() && this.domain.getApqType().scheduleAutomation == "A"
             },
             {
-                "id":       'Red',
-                "name":     'Red',
+                "id": 'Red',
+                "name": 'Red',
                 "disabled": this.domain.getApqType() && this.domain.getApqType().scheduleAutomation == "A"
             },
             {
-                "id":       'Suspended',
-                "name":     'Suspended',
+                "id": 'Suspended',
+                "name": 'Suspended',
                 "disabled": false
             },
             {
-                "id":       'Yellow',
-                "name":     'Yellow',
+                "id": 'Yellow',
+                "name": 'Yellow',
                 "disabled": false
             }
         ];
@@ -456,7 +456,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     getCategoryList() {
         this.apqRecord.categoryList = this.domain.getCategoryList();
             .map(item => ({
-                "id":   item.category,
+                "id": item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
             }))
             .sort((item1, item2) => item1.name.localeCompare(item2.name));
@@ -473,11 +473,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.apqRecord.processingComment = null;
         this.apqRecord.riskAssessmentComment = null;
         this.getMemoTextByMtsn(this.apqRecord.processingMtsn).then(data => {
-            this.apqRecord.processingComment = data.text,
+            this.apqRecord.processingComment = data.text
         });
 
         this.getMemoTextByMtsn(this.apqRecord.riskMtsn).then(data => {
-            this.apqRecord.riskAssessmentComment = data.text,
+            this.apqRecord.riskAssessmentComment = data.text
         });
     }
 
@@ -496,14 +496,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         }
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
-            "apqRecord":                 this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":                this.domain.isApqCreating,
-            "isUpdating":                this.domain.isApqUpdating,
-            "isDeleting":                false,
-            "userAcceptedAllWarnings":   userAcceptedAllWarnings,
-            "businessUnit":              this.userData.businessUnit,
-            "conditions":                this.getListQueryConditions(),
-            "processingCommentText":     this.apqRecord.processingComment,
+            "apqRecord": this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
+            "isCreating": this.domain.isApqCreating,
+            "isUpdating": this.domain.isApqUpdating,
+            "isDeleting": false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "processingCommentText": this.apqRecord.processingComment,
             "riskAssessmentCommentText": this.apqRecord.riskAssessmentComment
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
@@ -590,19 +590,19 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     setBackgroundColorForScheduleStatus() {
         let key = this.apqRecord ? this.apqRecord.scheduleStatus : null;
         switch (key) {
-            case 'Green':
+            case 'Green':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-green-background apq-schedule-status';
                 break;
-            case 'Yellow':
+            case 'Yellow':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-yellow-background apq-schedule-status';
                 break;
-            case 'Red':
+            case 'Red':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-red-background-dropdown apq-schedule-status';
                 break;
-            case 'Suspended':
+            case 'Suspended':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-orange-background-dropdown apq-schedule-status';
                 break;
-            default:
+            default:;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'apq-schedule-status';
                 break;
         }
@@ -629,9 +629,9 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     getRemovableFieldsFromAdminDrawer() {
         return {
-            'dueDate':             'standardView',
-            'category':            'standardView',
-            'riskAssessmentLevel': 'riskAssessmentView'
+            'dueDate'!: 'standardView';
+            'category'!: 'standardView';
+            'riskAssessmentLevel'!: 'riskAssessmentView';
         };
     }
 
@@ -654,11 +654,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     getApqTaskPlanList() {
         let params: ApqTaskPlanListRequestDTO = {
-            "apqsn":        this.apqRecord.apqsn,
+            "apqsn": this.apqRecord.apqsn,
             "businessUnit": this.apqRecord.businessUnit
         };
         return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params)).then(data => {
-                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [],
+                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList !: [];
             });
     }
 
@@ -714,10 +714,10 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.infoDrillDownComponent
                 .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
                     },
                     element.showInfoDrilldown(caption, params);
                 })
@@ -732,248 +732,248 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.adminDrawerView = [];
         this.standardView = [
             {
-                "id":                      "dueDate",
-                "elementType":             "tipDate",
-                "displayLabelID":          "DATE_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           true,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "tipDate",
+                "displayLabelID": "DATE_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.apqRecord,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
-                "id":                      "apqExtension",
-                "elementType":             "tipDate",
-                "displayLabelID":          "DATE_EXTENDED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "apqExtension",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "apqExtension",
+                "elementType": "tipDate",
+                "displayLabelID": "DATE_EXTENDED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "apqExtension",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENSION"
+                "helpdoc_key": "DATE_EXTENSION"
             },
             {
-                "id":                      "scheduleStatus",
-                "elementType":             "dropdownWithDisabledOptions",
-                "displayLabelID":          "SCHEDULE_STATUS",
-                "isVisible":               true,
-                "isRequired":              false,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "scheduleStatus",
-                "dropdownselection":       "scheduleStatusList",
-                "ngChangeEvent":       this.scheduleStatusChanged.bind(this),
-                "cssClass":                "apq-schedule-status",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "scheduleStatus",
+                "elementType": "dropdownWithDisabledOptions",
+                "displayLabelID": "SCHEDULE_STATUS",
+                "isVisible": true,
+                "isRequired": false,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "scheduleStatus",
+                "dropdownselection": "scheduleStatusList",
+                "ngChangeEvent": this.scheduleStatusChanged.bind(this),
+                "cssClass": "apq-schedule-status",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SCHEDULE_STATUS"
+                "helpdoc_key": "SCHEDULE_STATUS"
             },
             {
-                "id":                      "category",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CATEGORY_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "category",
-                "dropdownselection":       "categoryList",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "category",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CATEGORY_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "category",
+                "dropdownselection": "categoryList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CATEGORY_CODE"
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "owner",
-                "elementType":             "lowercasesearchableinput",
-                "displayLabelID":          "OWNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "owner",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngClickEvent":        this.openPersonApprovalGroupModal.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "owner",
+                "elementType": "lowercasesearchableinput",
+                "displayLabelID": "OWNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "owner",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openPersonApprovalGroupModal.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "OWNER"
+                "helpdoc_key": "OWNER"
             },
             {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":  this.processingCommentAttachSettings,
+                "id": "processingComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isProcessingViewOnly(),
+                "attachmentSettings": this.processingCommentAttachSettings,
                 "attachmentSaveEvent": this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":          this.apqRecord,
-                "bindValue":               "processingComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":       this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "dataSource": this.apqRecord,
+                "bindValue": "processingComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isProcessingViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
         this.riskAssessmentView = [
             {
-                "id":                      "riskAssessmentComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "attachmentSettings":  this.riskAssessmentAttachSettings,
+                "id": "riskAssessmentComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "RISK_ASSESSMENT_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isViewOnlyForNewStatus(),
+                "attachmentSettings": this.riskAssessmentAttachSettings,
                 "attachmentSaveEvent": this.saveRiskAssessCommentAttachments.bind(this),
-                "dataSource":          this.apqRecord,
-                "bindValue":               "riskAssessmentComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":       this.updateRiskAssessCommentText.bind(this),
-                "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isViewOnlyForNewStatus(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "dataSource": this.apqRecord,
+                "bindValue": "riskAssessmentComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateRiskAssessCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isViewOnlyForNewStatus(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
-                "id":                      "riskCompletedBy",
-                "elementType":             "input",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.29
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "riskCompletedBy",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "riskCompletedBy",
+                "elementType": "input",
+                "displayLabelID": "RISK_ASSESSMENT_COMPLETED_BY",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0009.29,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "riskCompletedBy",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMPLETED_BY"
+                "helpdoc_key": "COMPLETED_BY"
             },
             {
-                "id":                      "riskAssessmentLevel",
-                "elementType":             "dropdown",
-                "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
-                "isVisible":               true,
-                "isRequired":              this.isApqStatusWp(),
-                "isReadOnly":              !this.isApqStatusWp(),
-                "dataSource":          this.apqRecord,
-                "bindValue":               "riskAssessmentLevel",
-                "dropdownselection":       "riskAssessmentLevelList",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "riskAssessmentLevel",
+                "elementType": "dropdown",
+                "displayLabelID": "RISK_ASSESSMENT_LEVEL",
+                "isVisible": true,
+                "isRequired": this.isApqStatusWp(),
+                "isReadOnly": !this.isApqStatusWp(),
+                "dataSource": this.apqRecord,
+                "bindValue": "riskAssessmentLevel",
+                "dropdownselection": "riskAssessmentLevelList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_LEVEL"
+                "helpdoc_key": "RISK_ASSESSMENT_LEVEL"
             },
             {
-                "id":                      "dateRiskCompleted",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0009.30
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
-                "bindValue":               "dateRiskCompleted",
-                "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateRiskCompleted",
+                "elementType": "date",
+                "displayLabelID": "DATE_RISK_ASSESSMENT_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0009.30,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.apqRecord,
+                "bindValue": "dateRiskCompleted",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_COMPLETED"
+                "helpdoc_key": "DATE_COMPLETED"
             },
             {
-                "id":                      "riskCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
-                "isVisible":               true,
-                "isReadOnly":              !this.isApqStatusWp(),
-                "isRequired":              this.isApqStatusWp(),
-                "dataSource":          this.apqRecord,
-                "bindValue":               "riskCompleted",
-                "ngChangeEvent":       this.setResetRiskAssessment.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "riskCompleted",
+                "elementType": "checkbox",
+                "displayLabelID": "RISK_ASSESSMENT_COMPLETED",
+                "isVisible": true,
+                "isReadOnly": !this.isApqStatusWp(),
+                "isRequired": this.isApqStatusWp(),
+                "dataSource": this.apqRecord,
+                "bindValue": "riskCompleted",
+                "ngChangeEvent": this.setResetRiskAssessment.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
+                "helpdoc_key": "RISK_ASSESSMENT_COMPLETED"
             }
     ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {

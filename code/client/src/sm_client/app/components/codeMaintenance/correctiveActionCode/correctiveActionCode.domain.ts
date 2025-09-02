@@ -9,7 +9,7 @@ export type CorrectiveActionCodeDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActionCodeDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -68,7 +68,7 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
             appliesToFracas: null,
             caTrace: null,
             chTrace: null,
-            ncTrace: null,
+            ncTrace: null
         };
         this.userData = {
             usingChildren: false,
@@ -77,7 +77,7 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
             appliesToFracas: null,
             caTrace: null,
             chTrace: null,
-            ncTrace: null,
+            ncTrace: null
         };
         this.recordEdited = false;
         this.newRecord = false;

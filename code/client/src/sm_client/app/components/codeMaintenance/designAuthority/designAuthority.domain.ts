@@ -10,7 +10,7 @@ export type DesignAuthorityDomainEventTypes = 'RECORD_CHANGED' | 'DELETE_DATA' |
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDomainEventTypes, any> implements DomainInterface {
     mapSource: any[],

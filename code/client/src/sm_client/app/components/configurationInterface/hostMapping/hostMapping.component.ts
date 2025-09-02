@@ -88,22 +88,22 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     getMappingKeyForOptions(agent: AgentInfoDTO) {
         this.mrpType = agent.mrpType;
         switch (agent.mrpType) {
-            case 'ORACLE':
+            case 'ORACLE':;
                 this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
                 this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
                 break;
-            case 'DELTEK':
+            case 'DELTEK':;
                 this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
                 this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
                 break;
-            case 'SAP':
+            case 'SAP':;
                 this.inboundOptionsDataKey = 'TSAPOptions.Data';
                 break;
-            case 'D365':
+            case 'D365':;
                 this.inboundOptionsDataKey = 'TD365ToQAOptions.Data';
                 this.outboundOptionsDataKey = 'TQAToD365Options.Data';
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -165,22 +165,22 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         agentOption.Organizations = this.organizationList.map(row => {
             return {
                 "FilterField": row.FilterField,
-                "RSTATUS":     'A',
-            },
+                "RSTATUS": 'A'
+            }
         });
         agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
         agentOption.Warehouses = this.warehouseList.map(row => {
             return {
                 "FilterField": row.FilterField,
-                "RSTATUS":     'A',
-            },
+                "RSTATUS": 'A'
+            }
         });
         agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
         agentOption.CompanyID = this.CompanyID;
         agentOption.NLCharsForOrgFilter = this.NLCharsForOrgFilter;
 
         return {
-            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsPk": agent.interfaceOptionsPk,
             "interfaceOptionsString": JSON.stringify(agentOptionsJson)
         };
     }
@@ -197,7 +197,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         }
 
         return {
-            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsPk": agent.interfaceOptionsPk,
             "interfaceOptionsString": JSON.stringify(agentOptionsJson)
         };
     }
@@ -215,22 +215,22 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         agentOption.Organizations = this.organizationList.map(row => {
             return {
                 "FilterField": row.FilterField,
-                "RSTATUS":     'A',
-            },
+                "RSTATUS": 'A'
+            }
         });
         agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
         agentOption.Warehouses = this.warehouseList.map(row => {
             return {
                 "FilterField": row.FilterField,
-                "RSTATUS":     'A',
-            },
+                "RSTATUS": 'A'
+            }
         });
         agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
         agentOption.CompanyID = this.CompanyID;
         agentOption.NLCharsForOrgFilter = this.NLCharsForOrgFilter;
 
         return {
-            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsPk": agent.interfaceOptionsPk,
             "interfaceOptionsString": JSON.stringify(agentOptionsJson)
         };
     }
@@ -240,7 +240,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson["TSAPOptions.Data"].plantCodes = this.plantCodes;
         return {
-            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsPk": agent.interfaceOptionsPk,
             "interfaceOptionsString": JSON.stringify(agentOptionsJson)
         };
     }
@@ -250,9 +250,9 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         gridConfig.columns = [ { "dataField": 'FilterField', "caption": this.vari[0].ORGANIZATION_ID } ];
         gridConfig.height = 200;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.screenIsViewOnly,
-            "allowAdding":   !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly
         };
         gridConfig.onRowInserted = () => {
@@ -271,13 +271,13 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentWarehouseIdContainer);
         gridConfig.columns = [ {
             "dataField": 'FilterField',
-            "caption":   this.vari[0].WAREHOUSE_ID
+            "caption": this.vari[0].WAREHOUSE_ID
         } ];
         gridConfig.height = 200;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.screenIsViewOnly,
-            "allowAdding":   !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly
         };
         gridConfig.onRowInserted = () => {
@@ -295,15 +295,15 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     saveOrganizationId() {
         let paramList = this.domain.originalGridData.map(agent => {
             switch (this.mrpType) {
-                case 'ORACLE':
+                case 'ORACLE':;
                     return this.setDataForOracle(agent);
-                case 'DELTEK':
+                case 'DELTEK':;
                     return this.setDataForDeltek(agent);
-                case 'SAP':
+                case 'SAP':;
                     return this.setDataForSAP(agent);
-                case 'D365':
+                case 'D365':;
                     return this.setDataForD365(agent);
-                default:
+                default:;
                     break;
             }
         });
@@ -319,9 +319,9 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         });
 
         let params: UpdateHostOrganizationRequestDTO = {
-            "agentList":    paramList,
+            "agentList": paramList,
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-            "serviceType":  this.domain.originalGridDataFromInterface.mrpType
+            "serviceType": this.domain.originalGridDataFromInterface.mrpType
         };
         return this.hostMappingService.updateHostOrganizationForAgents(params).subscribe(data => {
                 if (data.message) {

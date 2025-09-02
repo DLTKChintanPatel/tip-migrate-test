@@ -7,7 +7,7 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiAuditTrailService {
     constructor(public angularDataService: AngularDataService) {}
@@ -30,416 +30,416 @@ export class RiAuditTrailService {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'receiverNum',
-            "caption":   lang['RECEIVER_NUMBER']
+            "caption": lang['RECEIVER_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid1',
+				"id": 'RiAuditTrailGrid1',
             "alignment": 'center',
             "dataField": 'risn',
-            "caption":   lang['RISN']
+            "caption": lang['RISN']
         },
         {
-				"id":	'RiAuditTrailGrid2',
+				"id": 'RiAuditTrailGrid2',
             "alignment": 'center',
             "dataField": 'inspOrigin',
-            "caption":   lang['INSPECTION_ORIGIN']
+            "caption": lang['INSPECTION_ORIGIN']
         },
         {
-				"id":	'RiAuditTrailGrid3',
+				"id": 'RiAuditTrailGrid3',
             "alignment": 'center',
             "dataField": 'inspStatus',
-            "caption":   lang['INSPECTION_STATUS']
+            "caption": lang['INSPECTION_STATUS']
         },
         {
-				"id":	'RiAuditTrailGrid4',
+				"id": 'RiAuditTrailGrid4',
             "alignment": 'center',
             "dataField": 'inspPriority',
-            "caption":   lang['PRIORITY']
+            "caption": lang['PRIORITY']
         },
         {
-				"id":	'RiAuditTrailGrid5',
+				"id": 'RiAuditTrailGrid5',
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang['PART_NUMBER']
+            "caption": lang['PART_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid6',
+				"id": 'RiAuditTrailGrid6',
             "alignment": 'center',
             "dataField": 'lotQty',
-            "caption":   lang['LOT_QUANTITY']
+            "caption": lang['LOT_QUANTITY']
         },
         {
-				"id":	'RiAuditTrailGrid7',
+				"id": 'RiAuditTrailGrid7',
             "alignment": 'center',
             "dataField": 'partCriticalityCode',
-            "caption":   lang['PART_CRITICALITY_CODE']
+            "caption": lang['PART_CRITICALITY_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid8',
+				"id": 'RiAuditTrailGrid8',
             "alignment": 'center',
             "dataField": 'partFamily',
-            "caption":   lang['PART_FAMILY']
+            "caption": lang['PART_FAMILY']
         },
         {
-				"id":	'RiAuditTrailGrid9',
+				"id": 'RiAuditTrailGrid9',
             "alignment": 'center',
             "dataField": 'supplier',
-            "caption":   lang['SUPPLIER']
+            "caption": lang['SUPPLIER']
         },
         {
-				"id":	'RiAuditTrailGrid10',
+				"id": 'RiAuditTrailGrid10',
             "alignment": 'center',
             "dataField": 'siteCode',
-            "caption":   lang['SITE_CODE']
+            "caption": lang['SITE_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid11',
+				"id": 'RiAuditTrailGrid11',
             "alignment": 'center',
             "dataField": 'supplierPartNumber',
-            "caption":   lang['SUPPLIER_PART_NUMBER']
+            "caption": lang['SUPPLIER_PART_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid12',
+				"id": 'RiAuditTrailGrid12',
             "alignment": 'center',
             "dataField": 'manufacturer',
-            "caption":   lang['MANUFACTURER']
+            "caption": lang['MANUFACTURER']
         },
         {
-				"id":	'RiAuditTrailGrid13',
+				"id": 'RiAuditTrailGrid13',
             "alignment": 'center',
             "dataField": 'mfgPartNumber',
-            "caption":   lang['MANUFACTURER_PART_NUMBER']
+            "caption": lang['MANUFACTURER_PART_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid14',
+				"id": 'RiAuditTrailGrid14',
             "alignment": 'center',
             "dataField": 'mfgCageCode',
-            "caption":   lang['MANUFACTURER_CAGE_CODE']
+            "caption": lang['MANUFACTURER_CAGE_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid15',
+				"id": 'RiAuditTrailGrid15',
             "alignment": 'center',
             "dataField": 'dueDate',
-            "dataType":  'date',
-            "caption":   lang['DATE_MRP_NEEDED']
+            "dataType": 'date',
+            "caption": lang['DATE_MRP_NEEDED']
         },
         {
-				"id":	'RiAuditTrailGrid16',
+				"id": 'RiAuditTrailGrid16',
             "alignment": 'center',
             "dataField": 'unitOfMeasure',
-            "caption":   lang['UNIT_OF_MEASURE']
+            "caption": lang['UNIT_OF_MEASURE']
         },
         {
-				"id":	'RiAuditTrailGrid17',
+				"id": 'RiAuditTrailGrid17',
             "alignment": 'center',
             "dataField": 'poNumber',
-            "caption":   lang['PO_NUMBER']
+            "caption": lang['PO_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid18',
+				"id": 'RiAuditTrailGrid18',
             "alignment": 'center',
             "dataField": 'releaseNum',
-            "caption":   lang['RELEASE_NUMBER']
+            "caption": lang['RELEASE_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid19',
+				"id": 'RiAuditTrailGrid19',
             "alignment": 'center',
             "dataField": 'lineNumber',
-            "caption":   lang['PO_LINE_NUMBER']
+            "caption": lang['PO_LINE_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid20',
+				"id": 'RiAuditTrailGrid20',
             "alignment": 'center',
             "dataField": 'purchPrice',
-            "caption":   lang['PO_UNIT_COST']
+            "caption": lang['PO_UNIT_COST']
         },
         {
-				"id":	'RiAuditTrailGrid21',
+				"id": 'RiAuditTrailGrid21',
             "alignment": 'center',
             "dataField": 'receiptLine',
-            "caption":   lang['RECEIPT_LINE']
+            "caption": lang['RECEIPT_LINE']
         },
         {
-				"id":	'RiAuditTrailGrid22',
+				"id": 'RiAuditTrailGrid22',
             "alignment": 'center',
             "dataField": 'inspBy',
-            "caption":   lang['INSPECTED_BY']
+            "caption": lang['INSPECTED_BY']
         },
         {
-				"id":	'RiAuditTrailGrid23',
+				"id": 'RiAuditTrailGrid23',
             "alignment": 'center',
             "dataField": 'dateInsp',
-            "dataType":  'datetime',
-            "caption":   lang['DATE_INSPECTION_STARTED']
+            "dataType": 'datetime',
+            "caption": lang['DATE_INSPECTION_STARTED']
         },
         {
-				"id":	'RiAuditTrailGrid24',
+				"id": 'RiAuditTrailGrid24',
             "alignment": 'center',
             "dataField": 'qtyAccepted',
-            "caption":   lang['QUANTITY_ACCEPTED']
+            "caption": lang['QUANTITY_ACCEPTED']
         },
         {
-				"id":	'RiAuditTrailGrid25',
+				"id": 'RiAuditTrailGrid25',
             "alignment": 'center',
             "dataField": 'qtyRejected',
-            "caption":   lang['QUANTITY_RTV']
+            "caption": lang['QUANTITY_RTV']
         },
         {
-				"id":	'RiAuditTrailGrid26',
+				"id": 'RiAuditTrailGrid26',
             "alignment": 'center',
             "dataField": 'qtyMrb',
-            "caption":   lang['QUANTITY_NCR']
+            "caption": lang['QUANTITY_NCR']
         },
         {
-				"id":	'RiAuditTrailGrid27',
+				"id": 'RiAuditTrailGrid27',
             "alignment": 'center',
             "dataField": 'qtyScrap',
-            "caption":   lang['QUANTITY_SCRAPPED']
+            "caption": lang['QUANTITY_SCRAPPED']
         },
         {
-				"id":	'RiAuditTrailGrid28',
+				"id": 'RiAuditTrailGrid28',
             "alignment": 'center',
             "dataField": 'qtyDestroyed',
-            "caption":   lang['QUANTITY_DESTROYED_IN_TEST']
+            "caption": lang['QUANTITY_DESTROYED_IN_TEST']
         },
         {
-				"id":	'RiAuditTrailGrid29',
+				"id": 'RiAuditTrailGrid29',
             "alignment": 'center',
             "dataField": 'factoryCode',
-            "caption":   lang['FACTORY_CODE']
+            "caption": lang['FACTORY_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid30',
+				"id": 'RiAuditTrailGrid30',
             "alignment": 'center',
             "dataField": 'country',
-            "caption":   lang['COUNTRY_OF_ORIGIN']
+            "caption": lang['COUNTRY_OF_ORIGIN']
         },
         {
-				"id":	'RiAuditTrailGrid31',
+				"id": 'RiAuditTrailGrid31',
             "alignment": 'center',
             "dataField": 'countryOfMelt',
-            "caption":   lang['COUNTRY_OF_MELT']
+            "caption": lang['COUNTRY_OF_MELT']
         },
         {
-				"id":	'RiAuditTrailGrid32',
+				"id": 'RiAuditTrailGrid32',
             "alignment": 'center',
             "dataField": 'workOrder',
-            "caption":   lang['WORK_ORDER']
+            "caption": lang['WORK_ORDER']
         },
         {
-				"id":	'RiAuditTrailGrid33',
+				"id": 'RiAuditTrailGrid33',
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang['OPERATION_STEP_ORDER']
+            "caption": lang['OPERATION_STEP_ORDER']
         },
         {
-				"id":	'RiAuditTrailGrid34',
+				"id": 'RiAuditTrailGrid34',
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
-            "caption":   lang['OPERATION_STEP_ORDER_DESCRIPTION']
+            "caption": lang['OPERATION_STEP_ORDER_DESCRIPTION']
         },
         {
-				"id":	'RiAuditTrailGrid35',
+				"id": 'RiAuditTrailGrid35',
             "alignment": 'center',
             "dataField": 'location',
-            "caption":   lang['LOCATION_CODE']
+            "caption": lang['LOCATION_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid36',
+				"id": 'RiAuditTrailGrid36',
             "alignment": 'center',
             "dataField": 'partBuyer',
-            "caption":   lang['BUYER']
+            "caption": lang['BUYER']
         },
         {
-				"id":	'RiAuditTrailGrid37',
+				"id": 'RiAuditTrailGrid37',
             "alignment": 'center',
             "dataField": 'warehouse',
-            "caption":   lang['WAREHOUSE']
+            "caption": lang['WAREHOUSE']
         },
         {
-				"id":	'RiAuditTrailGrid38',
+				"id": 'RiAuditTrailGrid38',
             "alignment": 'center',
             "dataField": 'dateCompleted',
-            "dataType":  'datetime',
-            "caption":   lang['DATE_COMPLETED']
+            "dataType": 'datetime',
+            "caption": lang['DATE_COMPLETED']
         },
         {
-				"id":	'RiAuditTrailGrid39',
+				"id": 'RiAuditTrailGrid39',
             "alignment": 'center',
             "dataField": 'wdsProject',
-            "caption":   lang['PROJECT']
+            "caption": lang['PROJECT']
         },
         {
-				"id":	'RiAuditTrailGrid40',
+				"id": 'RiAuditTrailGrid40',
             "alignment": 'center',
             "dataField": 'contract',
-            "caption":   lang['CONTRACT']
+            "caption": lang['CONTRACT']
         },
         {
-				"id":	'RiAuditTrailGrid41',
+				"id": 'RiAuditTrailGrid41',
             "alignment": 'center',
             "dataField": 'partRevision',
-            "caption":   lang['PART_REVISION']
+            "caption": lang['PART_REVISION']
         },
         {
-				"id":	'RiAuditTrailGrid42',
+				"id": 'RiAuditTrailGrid42',
             "alignment": 'center',
             "dataField": 'qtyOpen',
-            "caption":   lang['QUANTITY_OPEN']
+            "caption": lang['QUANTITY_OPEN']
         },
         {
-				"id":	'RiAuditTrailGrid43',
+				"id": 'RiAuditTrailGrid43',
             "alignment": 'center',
             "dataField": 'inspRequired',
-            "caption":   lang['INSPECTION_REQUIRED']
+            "caption": lang['INSPECTION_REQUIRED']
         },
         {
-				"id":	'RiAuditTrailGrid44',
+				"id": 'RiAuditTrailGrid44',
             "alignment": 'center',
             "dataField": 'dateRec',
-            "dataType":  'date',
-            "caption":   lang['DATE_RECEIVED']
+            "dataType": 'date',
+            "caption": lang['DATE_RECEIVED']
         },
         {
-				"id":	'RiAuditTrailGrid45',
+				"id": 'RiAuditTrailGrid45',
             "alignment": 'center',
             "dataField": 'timeSpent',
-            "caption":   lang['TIME_SPENT']
+            "caption": lang['TIME_SPENT']
         },
         {
-				"id":	'RiAuditTrailGrid46',
+				"id": 'RiAuditTrailGrid46',
             "alignment": 'center',
             "dataField": 'commRefNum',
-            "caption":   lang['COMMODITY_CODE']
+            "caption": lang['COMMODITY_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid47',
+				"id": 'RiAuditTrailGrid47',
             "alignment": 'center',
             "dataField": 'partGroup',
-            "caption":   lang['PART_GROUP']
+            "caption": lang['PART_GROUP']
         },
         {
-				"id":	'RiAuditTrailGrid48',
+				"id": 'RiAuditTrailGrid48',
             "alignment": 'center',
             "dataField": 'currentOperation',
-            "caption":   lang['CURRENT_OPERATION']
+            "caption": lang['CURRENT_OPERATION']
         },
         {
-				"id":	'RiAuditTrailGrid49',
+				"id": 'RiAuditTrailGrid49',
             "alignment": 'center',
             "dataField": 'currentOperDesc',
-            "caption":   lang['CURRENT_OPERATION_DESCRIPTION']
+            "caption": lang['CURRENT_OPERATION_DESCRIPTION']
         },
         {
-				"id":	'RiAuditTrailGrid50',
+				"id": 'RiAuditTrailGrid50',
             "alignment": 'center',
             "dataField": 'hostOrderNumber',
-            "caption":   lang['HOST_ORDER_NUMBER']
+            "caption": lang['HOST_ORDER_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid51',
+				"id": 'RiAuditTrailGrid51',
             "alignment": 'center',
             "dataField": 'isSerialized',
-            "caption":   lang['SERIALIZED_RECEIPT']
+            "caption": lang['SERIALIZED_RECEIPT']
         },
         {
-				"id":	'RiAuditTrailGrid52',
+				"id": 'RiAuditTrailGrid52',
             "alignment": 'center',
             "dataField": 'srcDateInserted',
-            "dataType":  'date',
-            "caption":   lang['DATE_SOURCE_INSERTED']
+            "dataType": 'date',
+            "caption": lang['DATE_SOURCE_INSERTED']
         },
         {
-				"id":	'RiAuditTrailGrid53',
+				"id": 'RiAuditTrailGrid53',
             "alignment": 'center',
             "dataField": 'iitype',
-            "caption":   lang['INSPECTION_TYPE']
+            "caption": lang['INSPECTION_TYPE']
         },
         {
-				"id":	'RiAuditTrailGrid54',
+				"id": 'RiAuditTrailGrid54',
             "alignment": 'center',
             "dataField": 'startedBy',
-            "caption":   lang['STARTED_BY']
+            "caption": lang['STARTED_BY']
         },
         {
-				"id":	'RiAuditTrailGrid55',
+				"id": 'RiAuditTrailGrid55',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'RiAuditTrailGrid56',
+				"id": 'RiAuditTrailGrid56',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "dataType":  'datetime',
-            "caption":   lang['DATE_REVISED']
+            "dataType": 'datetime',
+            "caption": lang['DATE_REVISED']
         },
         {
-				"id":	'RiAuditTrailGrid57',
+				"id": 'RiAuditTrailGrid57',
             "alignment": 'center',
             "dataField": 'autoReceiver',
-            "caption":   lang['AUTOMATED_RECEIVER']
+            "caption": lang['AUTOMATED_RECEIVER']
         },
         {
-				"id":	'RiAuditTrailGrid58',
+				"id": 'RiAuditTrailGrid58',
             "alignment": 'center',
             "dataField": 'programCode',
-            "caption":   lang['PROGRAM_CODE']
+            "caption": lang['PROGRAM_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid59',
+				"id": 'RiAuditTrailGrid59',
             "alignment": 'center',
             "dataField": 'reinspect',
-            "caption":   lang['REINSPECTION']
+            "caption": lang['REINSPECTION']
         },
         {
-				"id":	'RiAuditTrailGrid60',
+				"id": 'RiAuditTrailGrid60',
             "alignment": 'center',
             "dataField": 'hasInspectorAttach',
-            "caption":   lang['HAS_INSPECTORS_REMARK_ATTACHMENT']
+            "caption": lang['HAS_INSPECTORS_REMARK_ATTACHMENT']
         },
         {
-				"id":	'RiAuditTrailGrid61',
+				"id": 'RiAuditTrailGrid61',
             "alignment": 'center',
             "dataField": 'ardNumber',
-            "caption":   lang['ALTERNATE_REJECTION_DOCUMENT']
+            "caption": lang['ALTERNATE_REJECTION_DOCUMENT']
         },
         {
-				"id":	'RiAuditTrailGrid62',
+				"id": 'RiAuditTrailGrid62',
             "alignment": 'center',
             "dataField": 'dateCreated',
-            "dataType":  'date',
-            "caption":   lang['DATE_CREATED']
+            "dataType": 'date',
+            "caption": lang['DATE_CREATED']
         },
         {
-				"id":	'RiAuditTrailGrid63',
+				"id": 'RiAuditTrailGrid63',
             "alignment": 'center',
             "dataField": 'salesOrderNumber',
-            "caption":   lang['SALES_ORDER_NUMBER']
+            "caption": lang['SALES_ORDER_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid64',
+				"id": 'RiAuditTrailGrid64',
             "alignment": 'center',
             "dataField": 'salesOrderLineNumber',
-            "caption":   lang['SALES_ORDER_LINE_NUMBER']
+            "caption": lang['SALES_ORDER_LINE_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid65',
+				"id": 'RiAuditTrailGrid65',
             "alignment": 'center',
             "dataField": 'customerNumber',
-            "caption":   lang['CUSTOMER']
+            "caption": lang['CUSTOMER']
         },
         {
-				"id":	'RiAuditTrailGrid66',
+				"id": 'RiAuditTrailGrid66',
             "alignment": 'center',
             "dataField": 'hostOrganization',
-            "caption":   lang['HOST_ORGANIZATION']
+            "caption": lang['HOST_ORGANIZATION']
         },
         {
             "alignment": 'center',
             "dataField": 'receiptNum',
-            "dataType":  'string',
-            "caption":   lang["RECEIPT_NUMBER"]
+            "dataType": 'string',
+            "caption": lang["RECEIPT_NUMBER"]
         }
         ];
         return columns;
@@ -449,144 +449,144 @@ export class RiAuditTrailService {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'unknown',
-            "caption":   lang['CONFIGURATION_CREATED']
+            "caption": lang['CONFIGURATION_CREATED']
         },
         {
-				"id":	'RiAuditTrailGrid67',
+				"id": 'RiAuditTrailGrid67',
             "alignment": 'center',
             "dataField": 'beginningSn',
-            "caption":   lang['SERIAL_NUMBER']
+            "caption": lang['SERIAL_NUMBER']
         },
         {
-				"id":	'RiAuditTrailGrid68',
-            "name":      'qtySn',
+				"id": 'RiAuditTrailGrid68',
+            "name": 'qtySn',
             "alignment": 'center',
             "dataField": 'qtySn',
-            "caption":   lang['QUANTITY']
+            "caption": lang['QUANTITY']
         }, {
             "alignment": 'center',
             "dataField": 'lotCode',
-            "caption":   lang['LOT_CODE']
+            "caption": lang['LOT_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid69',
+				"id": 'RiAuditTrailGrid69',
             "alignment": 'center',
             "dataField": 'dateCode',
-            "caption":   lang['DATE_CODE']
+            "caption": lang['DATE_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid70',
+				"id": 'RiAuditTrailGrid70',
             "alignment": 'center',
             "dataField": 'heatCode',
-            "caption":   lang['HEAT_CODE']
+            "caption": lang['HEAT_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid71',
+				"id": 'RiAuditTrailGrid71',
             "alignment": 'center',
             "dataField": 'traceCode',
-            "caption":   lang['TRACE_CODE']
+            "caption": lang['TRACE_CODE']
         },
         {
-				"id":	'RiAuditTrailGrid72',
-            "alignment":          'center',
-            "dataField":          'shelfLifeExpire',
-            "caption":            lang['SHELF_LIFE_EXPIRATION'],
+				"id": 'RiAuditTrailGrid72',
+            "alignment": 'center',
+            "dataField": 'shelfLifeExpire',
+            "caption": lang['SHELF_LIFE_EXPIRATION'],
             "calculateCellValue": (data) => {
                 let cellValue = (data) ? dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
                 return cellValue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'manufacturer',
-            "caption":   lang['MANUFACTURER']
+            "caption": lang['MANUFACTURER']
         },
         {
             "alignment": 'center',
             "dataField": 'manufacturerDesc',
-            "caption":   lang['MANUFACTURER_DESCRIPTION']
+            "caption": lang['MANUFACTURER_DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'systemLot',
-            "caption":   lang['SYSTEM_LOT']
+            "caption": lang['SYSTEM_LOT']
         },
         {
             "alignment": 'center',
             "dataField": 'action',
-            "caption":   lang['DISPOSITION_CODE']
+            "caption": lang['DISPOSITION_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierSn',
-            "caption":   lang['SUPPLIER_SERIAL_NUMBER']
+            "caption": lang['SUPPLIER_SERIAL_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'riNcsn',
-            "caption":   lang['NC_NUMBER']
+            "caption": lang['NC_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'unknown',
-            "caption":   lang['STATUS']
+            "caption": lang['STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrderNumber',
-            "caption":   lang['HOST_ORDER_NUMBER']
+            "caption": lang['HOST_ORDER_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'whoResp',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
             "alignment": 'center',
             "dataField": 'dateTransact',
-            "dataType":  'datetime',
-            "caption":   lang['DATE_TRANSACTED']
+            "dataType": 'datetime',
+            "caption": lang['DATE_TRANSACTED']
         },
         {
             "alignment": 'center',
             "dataField": 'storedUid',
-            "caption":   lang['STORED_UID']
+            "caption": lang['STORED_UID']
         },
         {
             "alignment": 'center',
             "dataField": 'concatenatedUid',
-            "caption":   lang['CONCATENATED_UID']
+            "caption": lang['CONCATENATED_UID']
         },
         {
             "alignment": 'center',
             "dataField": 'uidConfirmed',
-            "caption":   lang['UID_CONFIRMED']
+            "caption": lang['UID_CONFIRMED']
         },
         {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
-            "caption":   lang['INVENTORY_ITEM_NUMBER']
+            "caption": lang['INVENTORY_ITEM_NUMBER']
         }];
 
         if (riSetup) {
           columns = columns.concat([
             {
               "id": "custom1",
-              "alignment":    "center",
-              "dataField":    "custom1",
-              "caption":      riSetup.custom1Label || lang['CUSTOM1_LABEL']
+              "alignment": "center",
+              "dataField": "custom1",
+              "caption": riSetup.custom1Label || lang['CUSTOM1_LABEL']
             },
             {
               "id": "custom2",
-              "alignment":    "center",
-              "dataField":    "custom2",
-              "caption":      riSetup.custom2Label || lang['CUSTOM2_LABEL']
+              "alignment": "center",
+              "dataField": "custom2",
+              "caption": riSetup.custom2Label || lang['CUSTOM2_LABEL']
             },
             {
               "id": "custom3",
-              "alignment":    "center",
-              "dataField":    "custom3",
-              "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
+              "alignment": "center",
+              "dataField": "custom3",
+              "caption": riSetup.custom3Label || lang['CUSTOM3_LABEL']
             } 
           ]);
         }

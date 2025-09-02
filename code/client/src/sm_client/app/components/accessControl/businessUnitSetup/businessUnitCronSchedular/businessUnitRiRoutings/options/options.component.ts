@@ -20,7 +20,7 @@ import { OptionsService } from "./options.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
@@ -81,8 +81,8 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
 
     testConnection() {
         const params = {
-            "dbConnUrl":      this.userData.DbConnUrl,
-            "schemaName":     this.userData.SchemaName,
+            "dbConnUrl": this.userData.DbConnUrl,
+            "schemaName": this.userData.SchemaName,
             "schemaPassword": this.userData.SchemaPassword
         };
 
@@ -117,11 +117,11 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.domain.agentData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.domain.agentData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
 
         this.optionsService.saveAgentsInfo(params).subscribe(data => {

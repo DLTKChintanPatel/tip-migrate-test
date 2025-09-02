@@ -16,7 +16,7 @@ import { BusinessUnitEmailIntegrationCommonController } from "./businessUnitEmai
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitEmailIntegrationComponent extends BusinessUnitEmailIntegrationCommonController 
 implements OnInit, OnDestroy {

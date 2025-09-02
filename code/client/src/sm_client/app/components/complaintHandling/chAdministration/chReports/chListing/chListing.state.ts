@@ -8,7 +8,7 @@ import { ChListing } from "./chListing.component";
 
   name: "app.chreports.chlisting",
   url: "/chlisting",
-  component: ChListing,
+  component: ChListing
 };*/
 
 // Angular Router equivalent configured in routing modules

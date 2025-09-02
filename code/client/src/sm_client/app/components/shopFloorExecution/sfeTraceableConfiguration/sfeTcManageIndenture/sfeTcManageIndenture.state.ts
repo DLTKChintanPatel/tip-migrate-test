@@ -10,7 +10,7 @@ import {
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture',
   url:  '/sfetcmanageindenture',
-  component: TcManageIndentureComponent,
+  component: TcManageIndentureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

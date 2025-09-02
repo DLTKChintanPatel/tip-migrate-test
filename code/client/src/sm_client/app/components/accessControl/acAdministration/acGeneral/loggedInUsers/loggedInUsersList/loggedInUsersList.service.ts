@@ -10,7 +10,7 @@ import { LoggedInUsersResponseDTO } from 'src/sm_client/app/common/dataservice/d
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LoggedInUsersListService {
@@ -36,49 +36,49 @@ export class LoggedInUsersListService {
     getLoggedInUsersColumns(lang: Map<string, string>): Array<TipGridColumn>  {
         let columns:  Array<TipGridColumn> = [
             {
-                "id":        'loginId',
+                "id": 'loginId',
                 "alignment": "center",
                 "dataField": 'loginId',
                 "caption": lang["LOGIN_ID"]
             },
             {
-                "id":        'firstName',
+                "id": 'firstName',
                 "alignment": "center",
                 "dataField": 'firstName',
                 "caption": lang["FIRST_NAME"]
             },
             {
-                "id":        'lastName',
+                "id": 'lastName',
                 "alignment": "center",
                 "dataField": 'lastName',
                 "caption": lang["LAST_NAME"]
             },
             {
-                "id":        'machine',
+                "id": 'machine',
                 "alignment": "center",
                 "dataField": 'machine',
                 "caption": lang["MACHINE"]
             },
             {
-                "id":        'workflow',
+                "id": 'workflow',
                 "alignment": "center",
                 "dataField": "workflow",
                 "caption": lang["WORKFLOW"]
             },
             {
-                "id":        'readOnly',
+                "id": 'readOnly',
                 "alignment": "center",
                 "dataField": "readOnly",
                 "caption": lang["READ_ONLY"]
             },
             {
-                "id":        'businessUnit',
+                "id": 'businessUnit',
                 "alignment": "center",
                 "dataField": "businessUnit",
                 "caption": lang["BUSINESS_UNIT"]
             },
             {
-                "id":        'connectTime',
+                "id": 'connectTime',
                 "alignment": "center",
                 "dataField": 'connectTime',
                 "dataType": "date",
@@ -86,7 +86,7 @@ export class LoggedInUsersListService {
                 "caption": lang["CONNECT_TIME"]
             },
             {
-                "id":        'lastActive',
+                "id": 'lastActive',
                 "alignment": "center",
                 "dataField": "lastActive",
                 "dataType": "date",

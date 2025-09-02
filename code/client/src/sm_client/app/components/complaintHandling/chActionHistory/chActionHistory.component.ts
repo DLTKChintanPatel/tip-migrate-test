@@ -39,7 +39,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         LanguageOptionsComponent,
         GenericHistory
-    ],    
+    ]    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService,
@@ -137,7 +137,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             this.checkRecordLockStatus(this.domain.chData.chRecord.chsn);
             this.getActionHistoryAttachmentSetting();
             let params: ChBaseDTO = {
-                "chsn":         this.domain.chData.chRecord.chsn,
+                "chsn": this.domain.chData.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.chActionHistoryService.getActionHistoryList( params ).subscribe( data =>{
@@ -190,15 +190,15 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
     getActionHistoryAttachmentSetting(record?: ChType): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CH",
+            "isViewOnly": true,
+            "moduleType": "CH",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc": false
         };
 
     }
@@ -227,7 +227,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout: boolean = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
@@ -237,10 +237,10 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                     super.unlockCh( this.domain.chData.chRecord.chsn );
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.domain.chData?.chRecord?.chsn > 0 ) {
                     super.unlockCh(this.domain.chData.chRecord.chsn, true);
@@ -256,7 +256,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         editorConfig.height = 350;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'currentActionHistoryComments',
+            "value": 'currentActionHistoryComments',
             "readOnly": 'true',
             "disabled": 'false'
         };

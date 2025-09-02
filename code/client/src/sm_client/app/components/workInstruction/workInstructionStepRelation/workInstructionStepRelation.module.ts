@@ -27,7 +27,7 @@ import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStep
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkInstructionStepRelationComponent
-    ],
+    ]
 })
 class WorkInstructionStepRelationModule {};
 

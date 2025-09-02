@@ -18,7 +18,7 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
   })
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
@@ -50,7 +50,7 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "personnelClass": '',
-            "personnelClassDesc":''
+            "personnelClassDesc": ''
         }
         this.domain.active = true;
         this.domain.usingChildren = false;
@@ -59,11 +59,11 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "personnelClass":     this.domain.userData.personnelClass,
+            "personnelClass": this.domain.userData.personnelClass,
             "personnelClassDesc": this.domain.userData.personnelClassDesc,
-            "rStatus":            this.domain.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.usingChildren
+            "rStatus":            this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.usingChildren
         };
         this.tmPersonnelClassQueryService.getTmPersonnelClassList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmPersonnelClassList: ', data );

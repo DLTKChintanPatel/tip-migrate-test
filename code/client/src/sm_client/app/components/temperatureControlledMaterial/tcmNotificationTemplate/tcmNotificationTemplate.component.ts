@@ -15,7 +15,7 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
         CommonModule,
         FormsModule,
         GenericNotificationTemplate
-    ],    
+    ]    
 })
 export class TcmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

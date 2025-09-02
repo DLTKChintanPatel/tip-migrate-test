@@ -33,7 +33,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
     currentWoRecordIndex: number,
     active: boolean,
     alreadyCreated: boolean,
-    sfeWorkOrderPriorityList:any,
+    sfeWorkOrderPriorityList: any,
     loadPriorityList: boolean,
     allAttachmentBarComponents: TipAttachmentBarComponent[],
     screenIsViewOnly: boolean,
@@ -163,7 +163,7 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
 
 type WoDataType = {
     isWoCreating?: boolean,
-    isWoUpdating?: boolean,
+    isWoUpdating?: boolean
 }
 
 export type QueryType = {

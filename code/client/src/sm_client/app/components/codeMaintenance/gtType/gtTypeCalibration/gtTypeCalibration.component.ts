@@ -29,33 +29,33 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
 			super("gtTypeCalibration", domain, tipSharedService, gtTypeService);
             this.domain = domain;
             this.validationTypes = [ {
-                "id":   'T',
+                "id": 'T',
                 "name": 'Today'
             }, {
-                "id":   'C',
+                "id": 'C',
                 "name": 'Current Calibration/PM Due Date'
             }, {
-                "id":   'D',
+                "id": 'D',
                 "name": 'Date Completed'
             } ];
             this.nmpOptions = [ {
-                "id":   'N',
+                "id": 'N',
                 "name": this.vari[0]['NMP_NO_MESSAGE']
             }, {
-                "id":   'M',
+                "id": 'M',
                 "name": this.vari[0]['NMP_MESSAGE']
             }, {
-                "id":   'P',
+                "id": 'P',
                 "name": this.vari[0]['NMP_PREVENT']
             } ];
             this.cdbOptions = [ {
-                "id":   'I',
+                "id": 'I',
                 "name": 'Inspections'
             }, {
-                "id":   'T',
+                "id": 'T',
                 "name": 'Transaction'
             }, {
-                "id":   'B',
+                "id": 'B',
                 "name": 'Both'
             } ];
     }
@@ -90,9 +90,9 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     loadCommentData(gtType: ExtendedGtType): void {
         if (gtType && gtType.certReportMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         gtType.certReportMtsn,
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": gtType.certReportMtsn,
                 "businessUnit": gtType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {

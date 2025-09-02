@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FactoryToDefectRelationDomainEventTypes = DomainEventTypes | "FACTORY_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDefectRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -20,7 +20,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     currentSelectedRecord: NcGeneralFactoryDataDTO,
     originalGridData: (NcGeneralFactoryDataDTO) [],
     newRecord: boolean,
-    queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData
+    queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData;
     userData: { usingChildren: boolean, factoryCode: string;};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -169,19 +169,19 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "defectcode",
+                "title": formViewTitle
             }
         ];
     }

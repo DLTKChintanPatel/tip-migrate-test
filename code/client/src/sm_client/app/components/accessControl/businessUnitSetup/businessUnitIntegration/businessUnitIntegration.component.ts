@@ -23,7 +23,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         FormsModule,
         LoginIdFindFormModule,
         SkillLevelFindFormModule
-    ],    
+    ]    
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
@@ -66,13 +66,13 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
         this.loadData();
      
         this.contractTypeArray = [ {
-            "id":   'O',
+            "id": 'O',
             "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
-            "id":   'L',
+            "id": 'L',
             "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
         }, {
-            "id":   'V',
+            "id": 'V',
             "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
         } ];
         this.limitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
@@ -163,7 +163,7 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -172,8 +172,8 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

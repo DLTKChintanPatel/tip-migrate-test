@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class LocationCodeListService {
@@ -14,126 +14,126 @@ export class LocationCodeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'locationCodeListGrid1',
+				"id": 'locationCodeListGrid1',
             "alignment": 'center',
             "dataField": 'locateCode',
-            "caption":   lang['LOCATION_CODE']
+            "caption": lang['LOCATION_CODE']
         },
         {
-				"id":	'locationCodeListGrid2',
+				"id": 'locationCodeListGrid2',
             "alignment": 'center',
             "dataField": 'locateCodeDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         },
         {
-				"id":	'locationCodeListGrid3',
+				"id": 'locationCodeListGrid3',
             "alignment": 'center',
             "dataField": 'appliesToAm',
-            "caption":   lang['APPLIES_TO_AM']
+            "caption": lang['APPLIES_TO_AM']
         },
         {
-				"id":	'locationCodeListGrid4',
+				"id": 'locationCodeListGrid4',
             "alignment": 'center',
             "dataField": 'appliesToCa',
-            "caption":   lang['APPLIES_TO_CA']
+            "caption": lang['APPLIES_TO_CA']
         },
         {
-				"id":	'locationCodeListGrid5',
+				"id": 'locationCodeListGrid5',
             "alignment": 'center',
             "dataField": 'appliesToCh',
-            "caption":   lang['APPLIES_TO_CH']
+            "caption": lang['APPLIES_TO_CH']
         },
         {
-				"id":	'locationCodeListGrid6',
+				"id": 'locationCodeListGrid6',
             "alignment": 'center',
             "dataField": 'appliesToDm',
-            "caption":   lang['APPLIES_TO_DM']
+            "caption": lang['APPLIES_TO_DM']
         },
         {
-				"id":	'locationCodeListGrid7',
+				"id": 'locationCodeListGrid7',
             "alignment": 'center',
             "dataField": 'appliesToGt',
-            "caption":   lang['APPLIES_TO_GT']
+            "caption": lang['APPLIES_TO_GT']
         },
         {
-				"id":	'locationCodeListGrid8',
+				"id": 'locationCodeListGrid8',
             "alignment": 'center',
             "dataField": 'appliesToIp',
-            "caption":   lang['APPLIES_TO_IP']
+            "caption": lang['APPLIES_TO_IP']
         },
         {
-				"id":	'locationCodeListGrid9',
+				"id": 'locationCodeListGrid9',
             "alignment": 'center',
             "dataField": 'appliesToNc',
-            "caption":   lang['APPLIES_TO_NC']
+            "caption": lang['APPLIES_TO_NC']
         },
         {
-				"id":	'locationCodeListGrid10',
+				"id": 'locationCodeListGrid10',
             "alignment": 'center',
             "dataField": 'appliesToRi',
-            "caption":   lang['APPLIES_TO_RI']
+            "caption": lang['APPLIES_TO_RI']
         },
         {
-				"id":	'locationCodeListGrid11',
+				"id": 'locationCodeListGrid11',
             "alignment": 'center',
             "dataField": 'appliesToSn',
-            "caption":   lang['APPLIES_TO_SN']
+            "caption": lang['APPLIES_TO_SN']
         },
         {
-				"id":	'locationCodeListGrid12',
+				"id": 'locationCodeListGrid12',
             "alignment": 'center',
             "dataField": 'appliesToTm',
-            "caption":   lang['APPLIES_TO_TM']
+            "caption": lang['APPLIES_TO_TM']
         },
         {
-				"id":	'locationCodeListGrid13',
+				"id": 'locationCodeListGrid13',
             "alignment": 'center',
             "dataField": 'appliesToIm',
-            "caption":   lang['APPLIES_TO_TCM']
+            "caption": lang['APPLIES_TO_TCM']
         },
         {
-				"id":	'locationCodeListGrid14',
+				"id": 'locationCodeListGrid14',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         },
         {
-				"id":	'locationCodeListGrid15',
+				"id": 'locationCodeListGrid15',
             "alignment": 'center',
             "dataField": 'useLocToBinLocRel',
-            "caption":   lang['USE_LOCATION_TO_BIN_LOCATION']
+            "caption": lang['USE_LOCATION_TO_BIN_LOCATION']
         },
         {
-				"id":	'locationCodeListGrid16',
+				"id": 'locationCodeListGrid16',
             "alignment": 'center',
             "dataField": 'primaryLocationContact',
-            "caption":   lang['PRIMARY_LOCATION']
+            "caption": lang['PRIMARY_LOCATION']
         },
         {
-				"id":	'locationCodeListGrid17',
+				"id": 'locationCodeListGrid17',
             "alignment": 'center',
             "dataField": 'secondaryLocationContact',
-            "caption":   lang['SECONDARY_LOCATION']
+            "caption": lang['SECONDARY_LOCATION']
         },
         {
-				"id":	'locationCodeListGrid18',
+				"id": 'locationCodeListGrid18',
             "alignment": 'center',
             "dataField": 'alternateLocationContact',
-            "caption":   lang['ALTERNATE_CONTRACT']
+            "caption": lang['ALTERNATE_CONTRACT']
         },
         {
-				"id":	'locationCodeListGrid19',
+				"id": 'locationCodeListGrid19',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'locationCodeListGrid20',
+				"id": 'locationCodeListGrid20',
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
-            "caption":   lang['DATE_REVISED']
+            "format": 'MM/dd/yyyy HH:mm:ss',
+            "caption": lang['DATE_REVISED']
         }
         ]
         return columns;

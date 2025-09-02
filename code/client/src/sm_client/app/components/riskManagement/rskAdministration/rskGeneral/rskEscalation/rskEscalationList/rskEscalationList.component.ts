@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'rsk-escalation-list',
 	templateUrl: './rskEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,7 +31,7 @@ export class RskEscalationList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
-        rskEscalationDomain: RskEscalationDomain, 
+        rskEscalationDomain: RskEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskEscalationList", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 

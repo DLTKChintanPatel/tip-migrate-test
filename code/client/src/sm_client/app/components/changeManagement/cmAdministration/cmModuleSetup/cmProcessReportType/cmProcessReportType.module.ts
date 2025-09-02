@@ -27,6 +27,6 @@ import { FormsModule } from '@angular/forms';
         CmProcessReportTypeGeneralModule,
         CmProcessReportTypeBodyAndClosingModule,
         CmProcessReportType
-    ],
+    ]
 })
 export class CmProcessReportTypeModule { }

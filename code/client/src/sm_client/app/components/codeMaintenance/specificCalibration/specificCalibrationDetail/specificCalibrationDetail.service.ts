@@ -18,7 +18,7 @@ import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoRe
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class SpecificCalibrationDetailService {
@@ -66,14 +66,14 @@ export class SpecificCalibrationDetailService {
             {
                 "alignment": 'center',
                 "dataField": 'assetName',
-                "caption":   lang['ASSET_NUMBER_ASSET_FAMILY'],
-                "editCellTemplate": 'assetNameFieldTemplate',
+                "caption": lang['ASSET_NUMBER_ASSET_FAMILY'],
+                "editCellTemplate": 'assetNameFieldTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    'assetType',
+                "alignment": 'center',
+                "dataField": 'assetType',
                 "allowEditing": false,
-                "caption":      lang['ASSET_TYPE']
+                "caption": lang['ASSET_TYPE']
             }
         ];
         return columns;
@@ -84,139 +84,139 @@ export class SpecificCalibrationDetailService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang['ASSET_NUMBER']
+                "caption": lang['ASSET_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRIT_CODE']
+                "caption": lang['SPECIFIC_CRIT_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'measurementReq',
-                "caption":   lang['MEASUREMENT_REQURED']
+                "caption": lang['MEASUREMENT_REQURED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'minimumDecimalPrecision',
-                "caption":   lang['MINIMUM_DECIMAL_PRECISION']
+                "caption": lang['MINIMUM_DECIMAL_PRECISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'specMin',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
                 "alignment": 'center',
                 "dataField": 'specMax',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
                 "alignment": 'center',
                 "dataField": 'target',
-                "caption":   lang['TARGET']
+                "caption": lang['TARGET']
             },
             {
                 "alignment": 'center',
                 "dataField": 'negativeTolerance',
-                "caption":   lang['NEGATIVE_TOLERANCE']
+                "caption": lang['NEGATIVE_TOLERANCE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'bilateralTolerance',
-                "caption":   lang['BILETERAL_TOLERANCE']
+                "caption": lang['BILETERAL_TOLERANCE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'positiveTolerance',
-                "caption":   lang['POSITIVE_TOLERANCE']
+                "caption": lang['POSITIVE_TOLERANCE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'measurementType',
-                "caption":   lang['ATTRIBUTE_VARIABLE']
+                "caption": lang['ATTRIBUTE_VARIABLE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'units2',
-                "caption":   lang['UNIT_OF_MEASURE']
+                "caption": lang['UNIT_OF_MEASURE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   lang['CLASSIFICATION_CODE']
+                "caption": lang['CLASSIFICATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'passFailRequired',
-                "caption":   lang['PASS_OR_FAIL_REQUIRED']
+                "caption": lang['PASS_OR_FAIL_REQUIRED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceType',
-                "caption":   lang['TOLERANCE_CONTROL']
+                "caption": lang['TOLERANCE_CONTROL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'preloadQtyType',
-                "caption":   lang['PRELOAD_DATA_CAPTURE_GRID']
+                "caption": lang['PRELOAD_DATA_CAPTURE_GRID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumbersRequired',
-                "caption":   lang['REQUIRE_TOOL_NUMBER_ENTRY']
+                "caption": lang['REQUIRE_TOOL_NUMBER_ENTRY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'minimumNumberToolsRequired',
-                "caption":   lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
+                "caption": lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'showMeasurementLimits',
-                "caption":   lang['SHOW_MEASUREMENT_LIMITS']
+                "caption": lang['SHOW_MEASUREMENT_LIMITS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
-                "caption":   lang['GDT']
+                "caption": lang['GDT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'gdtDescription',
-                "caption":   lang['GDT_DESC']
+                "caption": lang['GDT_DESC']
             }
         ];
         return columns;

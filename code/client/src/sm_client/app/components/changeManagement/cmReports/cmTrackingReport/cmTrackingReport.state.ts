@@ -8,7 +8,7 @@ import { CmTrackingReport } from "./cmTrackingReport.component";
 
     name: 'app.cmreports.cmtrackingreport',
     url: '/cmtrackingreport',
-    component: CmTrackingReport,
+    component: CmTrackingReport
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -28,10 +28,10 @@ export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
 const OC = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEventTypes, any> implements DomainInterface, RecordLock{
-    operationCodeGridData : GOperation[],
+    operationCodeGridData !: GOperation[];
     currentSelectedOperationRecord: GOperation,
     currentRecordIndex: number,
     currentOperationCodeGridResults: GOperation[],
@@ -44,11 +44,11 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     alwEditRouteInspStepOnly: boolean,
     allowedOperationMethods: string[],
     sfeSetup: SfePwadmin,
-    commonOperationCheckbox : boolean,
+    commonOperationCheckbox !: boolean;
     createNewDisable: boolean,
     gridSettings: any,
     recordAssetGroupsGridData: any,
-    riskAssessmentLevelList: any
+    riskAssessmentLevelList: any,
     dmTemplateAttachmentBarComponent: TipAttachmentBarComponent,
     lockedSn: number,
     recordLockStatusMessage: string,

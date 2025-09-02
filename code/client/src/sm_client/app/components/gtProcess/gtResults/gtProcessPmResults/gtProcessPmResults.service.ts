@@ -16,7 +16,7 @@ import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoRe
 import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservice/dto/standardToolUsedResponseList.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GtProcessPmResultsService {

@@ -194,8 +194,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         let record = newHeader ? this.domain.record : this.domain.record;
         if (this.domain.ipSetup.ignorePartRev != 'T') {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   record.partNumber,
-                "businessUnit": this.userData.businessUnit,
+                "partNumber": record.partNumber,
+                "businessUnit": this.userData.businessUnit
             };
             this.specificCriteriaService.getItemMaster(params).subscribe(data => {
                 if (!data.message && data.itemMaster) {
@@ -219,9 +219,9 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     validateDeletePermission () {
         let validateDeleteParams: ValidatePermissionToDeleteRequestDTO = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         'IP',
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": 'IP',
             "validApprovalGroup": this.domain.ipSetup.approvalGroup
         };
         this.specificCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
@@ -240,7 +240,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     deleteRecord() {
         let params: IpCriteriaBaseRequestDTO = {
-            "critSn":       this.domain.currentSelectedRecord.critSn,
+            "critSn": this.domain.currentSelectedRecord.critSn,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.specificCriteriaService.deleteIpCriteria(params).subscribe(data => {
@@ -285,12 +285,12 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         }
         let params: IpSpecificCriteriaRequestDTO = {
             "operationCode": this.domain.copyWizQuery.operationCode ? this.domain.copyWizQuery.operationCode.toUpperCase() : "",
-            "stepOrderSub":  this.domain.copyWizQuery.stepOrderSub,
-            "partNumber":    this.domain.copyWizQuery.partNumber ? this.domain.copyWizQuery.partNumber.toUpperCase() : "",
-            "stepOrder":     this.domain.copyWizQuery.stepOrder,
-            "processCode":   this.domain.copyWizQuery.processCode ? this.domain.copyWizQuery.processCode.toUpperCase() : "",
-            "partRevision":  this.domain.copyWizQuery.partRevision ? this.domain.copyWizQuery.partRevision.toUpperCase() : "",
-            "businessUnit":  this.userData.businessUnit
+            "stepOrderSub": this.domain.copyWizQuery.stepOrderSub,
+            "partNumber": this.domain.copyWizQuery.partNumber ? this.domain.copyWizQuery.partNumber.toUpperCase() : "",
+            "stepOrder": this.domain.copyWizQuery.stepOrder,
+            "processCode": this.domain.copyWizQuery.processCode ? this.domain.copyWizQuery.processCode.toUpperCase() : "",
+            "partRevision": this.domain.copyWizQuery.partRevision ? this.domain.copyWizQuery.partRevision.toUpperCase() : "",
+            "businessUnit": this.userData.businessUnit
         };
         this.specificCriteriaService.getSpecificCriteriaList(params).subscribe(data =>{
             if (data.message) {
@@ -330,7 +330,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
-            "mode":               'multiple',
+            "mode": 'multiple',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.height = window.innerHeight - 205;
@@ -413,9 +413,9 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     validateNewCritEntries(){
         this.mergeNewHeaderWithSelectedCritRows();
         let params: SaveMultipleIpSpecCritRequestDTO = {
-            "ipCritList":   this.selectedCritCopyFromList,
+            "ipCritList": this.selectedCritCopyFromList,
             "businessUnit": this.userData.businessUnit,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+            "userAcceptedWarnings": this.domain.userAcceptedWarnings
             
         };
         this.specificCriteriaService.validateIpSpecCritList(params).subscribe(data =>{
@@ -457,7 +457,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
-            for (let i = 0,i < this.selectedCritCopyFromList.length;i++) {
+            for (let i = 0; i < this.selectedCritCopyFromList.length; i++) {
                 this.selectedCritCopyFromList[i].partNumber = this.domain.newHeaderObj.partNumber ? this.domain.newHeaderObj.partNumber : this.selectedCritCopyFromList[i].partNumber;
                 this.selectedCritCopyFromList[i].operationCode = this.domain.newHeaderObj.operationCode ? this.domain.newHeaderObj.operationCode : this.selectedCritCopyFromList[i].operationCode;
                 this.selectedCritCopyFromList[i].partRevision = this.domain.newHeaderObj.partRevision ? this.domain.newHeaderObj.partRevision : this.selectedCritCopyFromList[i].partRevision;
@@ -536,8 +536,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             let xmlData = e.target.result;
             let params: QIFUploadDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "xmlString":    xmlData as string,
+                "loginId": this.userData.loginId,
+                "xmlString": xmlData as string
             };
             this.specificCriteriaService.uploadIpCriteria(params).subscribe( data => {
                 if ( data.message ) {

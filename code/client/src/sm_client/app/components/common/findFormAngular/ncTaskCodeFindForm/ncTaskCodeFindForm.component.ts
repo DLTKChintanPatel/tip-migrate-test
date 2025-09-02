@@ -33,7 +33,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<NcTaskCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: NcTaskCodeFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
@@ -57,15 +57,15 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "taskCodeListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getNcTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.ncTaskCodeGridClickOK.bind(this),
                 this.getMemoTextAndAttachment.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -80,22 +80,22 @@ export class NcTaskCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   this.lang.TASK_CODE
+                "caption": this.lang.TASK_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -105,10 +105,10 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     findNcTaskCode() {
         this.gridInfo.gridData = [];
         let params = {
-            "taskCode":     this.findFormData.taskCode,
-            "taskDesc":     this.findFormData.taskDesc,
+            "taskCode": this.findFormData.taskCode,
+            "taskDesc": this.findFormData.taskDesc,
             "businessUnit": this.userData.businessUnit,
-            "skillLevel":   this.findFormData.skillLevel
+            "skillLevel": this.findFormData.skillLevel
         };
         this.angularDataService.findTaskCodeList(params).subscribe(data =>{
                 if (data.message) {

@@ -22,7 +22,7 @@ import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHi
   }
 ]),
         ChActionHistoryComponent
-    ],
+    ]
 })
 
 export class ChActionHistoryModule {  }

@@ -32,7 +32,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     ProgramFindFormComponent
-  ],
+  ]
     
   })
 export class ProgramToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -69,11 +69,11 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
 
     queryData(){
         let params : ProgramListRequestDTO = {
-            "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
-            "programDesc":       this.domain.userData.programDesc ? this.domain.userData.programDesc : "",
-            "useProgramMrbAppr": this.domain.userData.useProgramMrbAppr == true ? 'T' : (this.domain.userData.useProgramMrbAppr == false ? 'F' : this.domain.userData.useProgramMrbAppr),
-            "queryLbu":          this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "programCode": this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
+            "programDesc": this.domain.userData.programDesc ? this.domain.userData.programDesc : "",
+            "useProgramMrbAppr": this.domain.userData.useProgramMrbAppr == true ? 'T' : (this.domain.userData.useProgramMrbAppr == false ? 'F' !: this.domain.userData.useProgramMrbAppr);
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToNcrApprovalRelationQueryService.getNCProgramList(params).subscribe( data => {
                 if (data.message) {

@@ -8,7 +8,7 @@
 
   name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query",
   url: "/query",
-  component: ItemMasterQuery,
+  component: ItemMasterQuery
 };
 */
 

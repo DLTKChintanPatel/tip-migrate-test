@@ -21,8 +21,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class BusinessUnitComponent implements OnInit {
     @Input() scope: AppComponent;
-    selectBuGridContainer: string = "selectBuGridContainer",
-    detailBuGridContainer: string = "detailBuGridContainer",
+    selectBuGridContainer: string = "selectBuGridContainer";
+    detailBuGridContainer: string = "detailBuGridContainer";
     selectBuGridConfig: TipGridConfig<MasterBUDTO>,
     detailBuGridConfig: TipGridConfig<ChildBUDTO>,
     firstLoad: boolean = true;
@@ -52,7 +52,7 @@ export class BusinessUnitComponent implements OnInit {
                 } else {
                     this.scope.updateBU(e.data.businessUnit);
                     let detailGrids = $("#gridContainerBU").find(".internal-grid");
-                    for (let i = 0, i < detailGrids.length; i++) {
+                    for (let i = 0; i < detailGrids.length; i++) {
                         e.component.clearSelection();
                     }
                     console.log("CliCKED");

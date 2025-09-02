@@ -25,7 +25,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
         RouterModule,
         NotificationTemplateFindFormModule,
         NcTypeSetupEscalation
-    ],
+    ]
 })
 class NcTypeSetupEscalationModule { }
 

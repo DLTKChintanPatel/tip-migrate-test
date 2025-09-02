@@ -26,6 +26,6 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         DmSecondaryDocumentComponent
-    ],
+    ]
 })
 export class DmSecondaryDocumentModule {}

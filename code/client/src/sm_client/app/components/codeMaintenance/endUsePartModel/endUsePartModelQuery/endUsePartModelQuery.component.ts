@@ -54,12 +54,12 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "modelNumber":  this.domain.userData.modelNumber,
-            "modelDesc":    this.domain.userData.modelDesc,
-            "loginid":      this.domain.userData.loginid,
-            "rStatus":      this.domain.userData.active == true ? "A" : "I",
+            "modelNumber": this.domain.userData.modelNumber,
+            "modelDesc": this.domain.userData.modelDesc,
+            "loginid": this.domain.userData.loginid,
+            "rStatus":      this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.endUsePartModelQueryService.getEndUsePartModelList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('endUsePartModelList: ', data);

@@ -31,7 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -180,10 +180,10 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     loadSMCommodityGrid(): void {
         let commodityRequestDTO: SrCommodityStatusRequestDTO = {
-            "businessUnit":             this.domain.supplierBusinessUnit,
-            "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
         };
         
         this.smCommodityService.getCommodityStatusList(commodityRequestDTO).subscribe(data => {
@@ -204,11 +204,11 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     async loadSupplierStatusList(): Promise<void> {
         let baseSupplierRequestDTO: CodeRequestDTO = {
-            "loginId":            this.userData.loginId,
-            "statusCodeType":     STATUS_CODE_TYPE.SUPPLIER,
-            "businessUnit":       this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "statusCodeType": STATUS_CODE_TYPE.SUPPLIER,
+            "businessUnit": this.userData.businessUnit,
             "appliesToCommodity": 'T',
-            "RStatus":            'A'
+            "RStatus": 'A'
         };
         const data = await firstValueFrom(this.smCommodityService.getSupplierStatusList(baseSupplierRequestDTO));
          // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -222,7 +222,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     async loadCommCodeList(): Promise<void> {
         let codeRequestDTO: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smCommodityService.getCommCodeList(codeRequestDTO));
@@ -244,7 +244,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         gridConfig.columns = this.smCommodityService.getListGridColumns(this.vari[0], this);
         gridConfig.selection =  { "mode": 'multiple' };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.isGridEditable.bind(this);
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -375,9 +375,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     deleteGridRows(rowToDelete: SrCommodityStatusResponseDTO): void {
         let commodityDeleteRequestDTO: SrCommodityStatusSaveRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "commRefNum":     rowToDelete.commRefNum,
-            "siteCode":       rowToDelete.siteCode,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": rowToDelete.commRefNum,
+            "siteCode": rowToDelete.siteCode,
             "supplierNumber": rowToDelete.supplierNumber
         };
         this.smCommodityService.deleteCommodityStatus(commodityDeleteRequestDTO).subscribe(data => {
@@ -399,16 +399,16 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             if (rowData) {
                 rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
                 let request: SrCommodityStatusSaveRequestDTO = {
-                    "srCommodityStatusPk":      rowData.srCommodityStatusPk,
-                    "supplierNumber":           this.suppliermasterSelectedRow.supplier,
-                    "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                    "businessUnit":             this.userData.businessUnit,
-                    "commRefNum":               rowData.commRefNum,
-                    "supplierStatus":           rowData.supplierStatus,
-                    "dateModified":             rowData.dateModified,
-                    "whoModified":              rowData.whoModified,
-                    "isSmUpdating":             'T',
-                    "isSmCreating":             'F'
+                    "srCommodityStatusPk": rowData.srCommodityStatusPk,
+                    "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                    "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+                    "businessUnit": this.userData.businessUnit,
+                    "commRefNum": rowData.commRefNum,
+                    "supplierStatus": rowData.supplierStatus,
+                    "dateModified": rowData.dateModified,
+                    "whoModified": rowData.whoModified,
+                    "isSmUpdating": 'T',
+                    "isSmCreating": 'F'
                 };
                 return this.smCommodityService.saveCommodityStatus(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);

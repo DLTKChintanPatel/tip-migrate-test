@@ -70,7 +70,7 @@ interface TcmInventoryExtenedType extends TcmInventory {
         FormsModule,
         PoNumberFindFormComponent,
         TipInfoDrilldownComponent
-    ],    
+    ]    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoEdited: boolean,
@@ -93,7 +93,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     reasonForAdjustmentText: string,
     adjustmentQty: number,
     newRemainingContainerQty: number,
-    updateRemQtyFromAdjustModal: boolean = false,
+    updateRemQtyFromAdjustModal: boolean = false;
 	isCommentModified: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -303,9 +303,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.memoEdited = false;
         if (this.record.commentMtsn && this.record.commentMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      'A',
-                "mtsn":         this.record.commentMtsn,
-                "moduleType":   'TCM',
+                "rStatus": 'A',
+                "mtsn": this.record.commentMtsn,
+                "moduleType": 'TCM',
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryMasterService.getMemo(params).subscribe(data => {
@@ -336,9 +336,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     getAdditionalPartData(): Promise<void> {
         this.dataChanged();
         const params: TCMInventoryPartDataDTO = {
-            "partNumber":   this.record.partNumber,
+            "partNumber": this.record.partNumber,
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         return firstValueFrom(this.inventoryService.getAdditionalPartData(params)).then(data => {
                 this.record.partBuyer = data.partBuyer,
@@ -530,15 +530,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.disableEditRecord(),
-            'moduleType':          'TCM',
-            'canInsertAttachment': true,
-            'maxAttachmentSize':   1,
-            'allowProprietary':    false,
-            'canShowProprietary':  true,
-            'businessUnit':        '',
-            'attachmentGrp':       0,
-            'viewingDoc':          false
+            'isViewOnly'!: this.disableEditRecord();
+            'moduleType'!: 'TCM';
+            'canInsertAttachment'!: true;
+            'maxAttachmentSize'!: 1;
+            'allowProprietary'!: false;
+            'canShowProprietary'!: true;
+            'businessUnit'!: '';
+            'attachmentGrp'!: 0;
+            'viewingDoc'!: false;
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
@@ -614,7 +614,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "inventory": {
                 ...this.record,
                 "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
-                "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
+                "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
                 "initialContainerQty": this.getInventoryParamsContainerQty("initialContainerQty"),
                 "remainingContainerQty": this.getInventoryParamsContainerQty("remainingContainerQty"),
                 "dateOfInventory": dateToFrmtDateDetailed(new Date(this.record.dateOfInventory)),
@@ -622,16 +622,16 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "poReleaseNum": this.record.poReleaseNum as number,
                 "lifeLimitExpDate": dateToFrmtDate(this.record.lifeLimitExpDate),
                 "manufactureDate": dateToFrmtDate(this.record.manufactureDate),
-                "storageLifeExpirationDate": dateToFrmtDate(this.record.storageLifeExpirationDate),
+                "storageLifeExpirationDate": dateToFrmtDate(this.record.storageLifeExpirationDate)
             },
-            "businessUnit":            this.userData.businessUnit,
-            "commentUpdated":          this.isCommentModified || this.domain.copyRecordWIP,
-            "commentText":             this.removeHeadAndBodyTagsFromHTML(this.memoText),
-            "isNew":                   this.domain.newRecord,
-            "validationSuppress":      validationSuppress ? true : false,
-            "acceptedWarn":            acceptedWarn ? true : false,
-            "numberOfCopies":          this.domain.numberOfCopies,
-            "copyInventoryRecordList": this.domain.copyRecordGenerateList,
+            "businessUnit": this.userData.businessUnit,
+            "commentUpdated": this.isCommentModified || this.domain.copyRecordWIP,
+            "commentText": this.removeHeadAndBodyTagsFromHTML(this.memoText),
+            "isNew": this.domain.newRecord,
+            "validationSuppress": validationSuppress ? true : false,
+            "acceptedWarn": acceptedWarn ? true : false,
+            "numberOfCopies": this.domain.numberOfCopies,
+            "copyInventoryRecordList": this.domain.copyRecordGenerateList
         };
 
         if (this.updateRemQtyFromAdjustModal) {
@@ -849,9 +849,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             });
         }
         let params: StockRoomValidationRequestDTO = {
-            "toolNum":           this.record.toolNum,
-            "businessUnit":      this.userData.businessUnit,
-            'stockRoomLocation': this.record.stockRoomLocation
+            "toolNum": this.record.toolNum,
+            "businessUnit": this.userData.businessUnit,
+            'stockRoomLocation'!: this.record.stockRoomLocation;
         };
         return firstValueFrom(this.inventoryService.validateStockRoomLocation(params)).then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
@@ -930,15 +930,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     continueValidateBeforeSave (inventory: TcmInventoryRecordType, resolve: any, reject: any) {
         if (!inventory.workOrder && !inventory.receiverNumber && !this.domain.partNumberOnly) {
             const poValidationParam: TCMInventoryPoValidationDTO = {
-                "poLine":     inventory.poLine,
+                "poLine": inventory.poLine,
                 "releaseNum": inventory.poReleaseNum as number,
-                "poNumber":   inventory.poNumber
+                "poNumber": inventory.poNumber
             };
 
             firstValueFrom (this.inventoryService.validatePoData(poValidationParam)).then(data => {
                     if (data.validData === true) {
                         return firstValueFrom(this.inventoryService.toolNumLookUp({
-                            "toolNum":      inventory.toolNum,
+                            "toolNum": inventory.toolNum,
                             "businessUnit": this.userData.businessUnit
                         });
                     } else {
@@ -975,7 +975,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 });
         } else {
             this.inventoryService.toolNumLookUp({
-                "toolNum":      inventory.toolNum,
+                "toolNum": inventory.toolNum,
                 "businessUnit": this.userData.businessUnit
             }).subscribe(data =>{
                 if (data.valid === false) {
@@ -1009,7 +1009,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     warningOverdueFreezerOrCoolerCalibrations(inventory: TcmInventoryRecordType) {
         let params: GtToolNumRequestDTO = {
-            "toolNum":      inventory.toolNum,
+            "toolNum": inventory.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.inventoryService.tcmWarningOverdueFreezerOrCoolerCalibrations(params)).then(data => {
@@ -1036,9 +1036,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":     this.domain.imSetup.gtype,
+            "gtype": this.domain.imSetup.gtype,
             "stockRoom": this.domain.imSetup.stockRoom,
-            "readOnly":  false
+            "readOnly": false
         };
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);
@@ -1076,7 +1076,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         if (gtMaster.useAssetStockLocRel === "T") {
             let params: GtAssetToStockRoomDTO = {
                 "businessUnit": gtMaster.businessUnit,
-                "toolNum":      gtMaster.toolNum
+                "toolNum": gtMaster.toolNum
             };
             this.inventoryService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
@@ -1143,10 +1143,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             return;
         }
         let params: FindFormPoListRequestDTO = {
-            "poNumber":      this.record.poNumber.toUpperCase(),
+            "poNumber": this.record.poNumber.toUpperCase(),
             "releaseNumber": this.record.poReleaseNum as number,
-            "poLineNumber":  this.record.poLine,
-            "businessUnit":  this.userData.businessUnit,
+            "poLineNumber": this.record.poLine,
+            "businessUnit": this.userData.businessUnit
         };
         this.tipSharedService.angularDataService
             .getPoNumberList(params).subscribe(data => {
@@ -1209,7 +1209,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     "moduleType": null,
                     "rStatus": null,
                     "businessUnit": null,
-                    "attachmentGrp": null,
+                    "attachmentGrp": null
                 }
             };
             copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'TCM';
@@ -1237,10 +1237,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     queryCurrentReceiverNumber(onQuerySuccess: any) {
         if (!this.receiverNumberList) {
             let receiverQueryParams: FindFormReceiverRequestDTO = {
-                "receiverNumber":  "",
-                "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
-                "isNotTraceble":   false,
-                "isSerialized":    false,
+                "receiverNumber": "",
+                "businessUnit": this.record.businessUnit || this.userData.businessUnit,
+                "isNotTraceble": false,
+                "isSerialized": false,
                 "isLotControlled": false
             };
 
@@ -1332,7 +1332,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     findWoOnBlur() {
         if (this.record && this.record.workOrder) {
             let params: WorkOrderRequestDTO = {
-                "workOrder":    this.record.workOrder,
+                "workOrder": this.record.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryService.getWorkOrder(params).subscribe(data => {
@@ -1353,7 +1353,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     findPartNumberOnBlur() {
         if (this.record && this.record.partNumber) {
             let params: FindPartNumberRequestDTO = {
-                "partNumber":   this.record.partNumber,
+                "partNumber": this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getPartNumberList(params).subscribe(data => {
@@ -1377,7 +1377,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
         if (this.record && this.record.toolNum) {
             let params: FindFormAssetNumberRequestDTO = {
-                "toolNum":      this.record.toolNum,
+                "toolNum": this.record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findAssetNumberList(params).subscribe(data => {
@@ -1453,32 +1453,32 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         let type = null;
         let value = null;
         switch (fieldName) {
-            case "PLANNER":
+            case "PLANNER":;
                 value = this.record.partPlanner;
                 caption = this.vari[0].PLANNER;
                 type = this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
                 break;
-            case "BUYER":
+            case "BUYER":;
                 value = this.record.partBuyer;
                 caption = this.vari[0].BUYER;
                 type = this.enums.INFO_DRILLDOWN_TYPE.BUYER;
                 break;
-            case "RECEIVED_BY":
+            case "RECEIVED_BY":;
                 value = this.record.receivedBy;
                 caption = this.vari[0].RECEIVED_BY;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
-            case "INSPECTED_BY":
+            case "INSPECTED_BY":;
                 value = this.record.inspectedBy;
                 caption = this.vari[0].INSPECTED_BY;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
-            case "REVISED_BY":
+            case "REVISED_BY":;
                 value = this.record.revisedBy;
                 caption = this.vari[0].ASSIGNED_TO;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
-            default:
+            default:;
                 break;
         }
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -1490,10 +1490,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         if (supplier) {
             let params:SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     supplier
+                "supplier": supplier
             };
             this.inventoryService.getSupplierName(params).subscribe(data =>{
-                this.record.supplierName = data.supplierName,
+                this.record.supplierName = data.supplierName
             });
         }
     }
@@ -1501,7 +1501,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     getPartNumberInfo () {
         if (this.record && this.record.partNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   this.record.partNumber,
+                "partNumber": this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryService.getItemMaster(params).subscribe(data => {
@@ -1589,7 +1589,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     validateInitContainerQty(value: number) {
         let validateResult = {
-            "validation":     true,
+            "validation": true,
             "warningMessage": ""
         };
         let minNumber = 0, maxNumber = 10000000000;
@@ -1633,7 +1633,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     getNextContainerValue() {
         super.getNextContainerVal(this.record.lotCode, this.record.partNumber).then(container => {
-            this.record.container = container,
+            this.record.container = container
         });
     }
 
@@ -1652,7 +1652,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     getLocationCodesList () {
         let params: FindFormLocationCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType": 'IM',
+            "moduleType": 'IM'
         };
         this.inventoryService.getLocationCodeList(params).subscribe(data => {
             if(data.message) {
@@ -1695,10 +1695,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
                     attachmentGrp: inventory.attachmentGrp ?? 0,
                     prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp,
-                    moduleType:    this.inventoryMasterAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.inventoryMasterAttachmentComponent.settings.businessUnit,
-                    seqSuppNum:    inventory.inventoryItemNumber,
-                    partAssetNum:  inventory.partNumber,
+                    moduleType: this.inventoryMasterAttachmentComponent.settings.moduleType,
+                    businessUnit: this.inventoryMasterAttachmentComponent.settings.businessUnit,
+                    seqSuppNum: inventory.inventoryItemNumber,
+                    partAssetNum: inventory.partNumber,
                     attachBarName: "Inventory Master Comments"
                 });
             }
@@ -1761,7 +1761,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     printSheetList(transactionSnList: number[]) {
         let params = {
             "transactionSnList": transactionSnList,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return this.tipDownloadFileComponent
                    .downloadFileFromServer({method: 'PUT', name: 'label/printBondingMaterialLabel', fields: params});

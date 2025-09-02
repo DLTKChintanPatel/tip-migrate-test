@@ -13,7 +13,7 @@ import { NcClosureComponent } from "./ncClosure.component";
     "reverse":           false,
     "currentNumber":     null,
     "validationMessage": null,
-    "autoDisplayPopup84": false,
+    "autoDisplayPopup84": false
   }
 };*/
 

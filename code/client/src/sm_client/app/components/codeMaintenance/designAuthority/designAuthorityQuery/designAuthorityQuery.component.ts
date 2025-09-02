@@ -56,7 +56,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         this.domain.userData = {
             designAuthority: null,
             description: null,
-            usingChildren: false,
+            usingChildren: false
         };
         this.domain.active = true;
     }
@@ -65,10 +65,10 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "designAuthority": this.domain.userData.designAuthority,
-            "description":     this.domain.userData.description,
-            "rStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "description": this.domain.userData.description,
+            "rStatus":         this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getDesignAuthorityList: ', data );

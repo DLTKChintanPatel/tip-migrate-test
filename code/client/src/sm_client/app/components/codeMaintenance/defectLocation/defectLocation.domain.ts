@@ -14,7 +14,7 @@ export type CountryCodeDomainEventTypes =
     'VALIDATE_SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
 
@@ -55,10 +55,10 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
-            usingChildren : false
+            usingChildren !: false;
         };
         this.recordEdited = false;
         this.newRecord = false;

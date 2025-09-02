@@ -55,27 +55,27 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    gtDataReadOnly: boolean = false,
-    isForTransfer: boolean = false,
+    gtDataReadOnly: boolean = false;
+    isForTransfer: boolean = false;
     toggleBtn: number,
     clearObject: ClearObjectDataType,
     statusCodeGridContainer: string,
     statusCodeGridConfig: TipGridConfig<any>,
-    assetNumberTreeListConfig: TipTreeListConfig<any>
+    assetNumberTreeListConfig: TipTreeListConfig<any>,
     statusCodeList: GtStatus[],
     fixedStatusList: string[],
     selectedRows: GtMaster[] | GtTransUseInfoObj[],
     partNumberMRUValues: string[],
     supplierMRUValues: string[],
     customerMRUValues: string[],
-    isToolRecording: boolean = false,
+    isToolRecording: boolean = false;
     findFormLoaded: FindFormLoadedType,
     assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[],
     assetNumberListGridContainer: string,
@@ -113,13 +113,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             customerFindForm: false,
             partNumberFindForm: false,
             stockRoomLocFindForm: false,
-            supplierFindForm: false,
+            supplierFindForm: false
         }
     }
 
     initialize() {
         this.clearObject = {
-            "stockRoomList" : this.clearObject?.stockRoomList || null,
+            "stockRoomList" !: this.clearObject?.stockRoomList || null;
             "gtype": this.clearObject?.gtype || null,
             "stockRoom": this.clearObject?.stockRoom || null,
             "calStandard": this.clearObject?.calStandard || null,
@@ -146,8 +146,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
     getAssetStatusList() {
         let params: GetAssetStatusListRequestDTO = {
-            businessUnit:  this.userData.businessUnit,
-            isToolRecording: this.isToolRecording,
+            businessUnit: this.userData.businessUnit,
+            isToolRecording: this.isToolRecording
         };
         this.angularDataService.getAssetStatusList(params).subscribe(data => {
             if (data.message) {
@@ -159,7 +159,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                     this.statusCodeList = this.statusCodeList.filter(row => this.fixedStatusList.includes(row.gtStatusCode));
                     if (this.statusCodeList.length == 0) {
                         this.statusCodeList = this.fixedStatusList.map(row => {
-                            return { "gtStatusCode": row },
+                            return { "gtStatusCode": row }
                         });
                     }
                 }
@@ -176,166 +176,166 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'left',
                 "dataField": 'toolNum',
-                "minWidth":  150,
-                "caption":   this.lang.ASSET_NUMBER
+                "minWidth": 150,
+                "caption": this.lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   this.lang.STOCK_ROOM
+                "caption": this.lang.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   this.lang.ASSET_TYPE
+                "caption": this.lang.ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption": this.lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption": this.lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption": this.lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_LAST_CALIBRATION
+                "dataType": 'date',
+                "caption": this.lang.DATE_LAST_CALIBRATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_NEXT_CALIBRATION_DUE
+                "dataType": 'date',
+                "caption": this.lang.DATE_NEXT_CALIBRATION_DUE
             }, {
                 "alignment": 'center',
                 "dataField": 'totalNumUses',
-                "caption":   this.lang.TOTAL_NUMBER_USES
+                "caption": this.lang.TOTAL_NUMBER_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calUses',
-                "caption":   this.lang.CALIBRATION_USES
+                "caption": this.lang.CALIBRATION_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
-                "caption":   this.lang.INTERNAL_OR_EXTERNAL
+                "caption": this.lang.INTERNAL_OR_EXTERNAL
             }, {
                 "alignment": 'center',
                 "dataField": 'calStandard',
-                "caption":   this.lang.STANDARD_TOOL_NUMBER
+                "caption": this.lang.STANDARD_TOOL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'manufacturerSn',
-                "caption":   this.lang.MANUFACTURER_SERIAL_NUMBER
+                "caption": this.lang.MANUFACTURER_SERIAL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption": this.lang.STATUS_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   this.lang.STATUS_REVISED_BY
+                "caption": this.lang.STATUS_REVISED_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'lastCalBy',
-                "caption":   this.lang.LAST_CALIBRATION_BY
+                "caption": this.lang.LAST_CALIBRATION_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption": this.lang.PART_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION
+                "caption": this.lang.PART_REVISION
             }, {
                 "alignment": 'center',
                 "dataField": 'fixedAssetNumber',
-                "caption":   this.lang.FIXED_ASSET_NUMBER
+                "caption": this.lang.FIXED_ASSET_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption": this.lang.PO_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption": this.lang.PO_LINE_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'calStatus',
-                "caption":   this.lang.CALIBRATION_STATUS
+                "caption": this.lang.CALIBRATION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAsTstStation',
-                "caption":   this.lang.USE_AS_A_TEST_STATION
+                "caption": this.lang.USE_AS_A_TEST_STATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'vnumber',
-                "caption":   this.lang.CALIBRATION_SUPPLIER
+                "caption": this.lang.CALIBRATION_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningOrganization',
-                "caption":   this.lang.CUSTOMER
+                "caption": this.lang.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY
+                "caption": this.lang.ASSET_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningDepartment',
-                "caption":   this.lang.OWNING_DEPARTMENT
+                "caption": this.lang.OWNING_DEPARTMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   this.lang.OWNING_CONTACT
+                "caption": this.lang.OWNING_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   this.lang.CUSTODIAN
+                "caption": this.lang.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption": this.lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   this.lang.LOCATION_COMMENTS
+                "caption": this.lang.LOCATION_COMMENTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNum',
-                "caption":   this.lang.MODEL_NUMBER
+                "caption": this.lang.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'rangeNum',
-                "caption":   this.lang.RANGE
+                "caption": this.lang.RANGE
             }
         ];
 
@@ -349,9 +349,9 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.height = 300;
         gridConfig.selection = {
-            "mode":               'multiple',
-            "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
+            "mode": 'multiple',
+            "allowSelectAll": false,
+            "selectAllMode": 'allPages',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.groupPanel = {
@@ -365,12 +365,12 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption": this.lang.STATUS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             }
     ];
         return columns;
@@ -413,7 +413,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                     this.assetNumberListGridData = data.gtMasterList || [];
                 } else {
                     this.assetNumberListGridData = data.transactionList || [];
-                    for (let i = 0, i < this.assetNumberListGridData.length; i++) {
+                    for (let i = 0; i < this.assetNumberListGridData.length; i++) {
                         let item = this.assetNumberListGridData[i] as GtTransUseInfoObj;
                         item.gtype = item.inToolType;
                         item.stockRoom = item.inStockRoom;
@@ -595,161 +595,161 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'left',
                 "dataField": 'toolNum',
-                "minWidth":  150,
-                "caption":   this.lang.ASSET_NUMBER
+                "minWidth": 150,
+                "caption": this.lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   this.lang.STOCK_ROOM
+                "caption": this.lang.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   this.lang.ASSET_TYPE
+                "caption": this.lang.ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption": this.lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption": this.lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_LAST_CALIBRATION
+                "dataType": 'date',
+                "caption": this.lang.DATE_LAST_CALIBRATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_NEXT_CALIBRATION_DUE
+                "dataType": 'date',
+                "caption": this.lang.DATE_NEXT_CALIBRATION_DUE
             }, {
                 "alignment": 'center',
                 "dataField": 'totalNumUses',
-                "caption":   this.lang.TOTAL_NUMBER_USES
+                "caption": this.lang.TOTAL_NUMBER_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calUses',
-                "caption":   this.lang.CALIBRATION_USES
+                "caption": this.lang.CALIBRATION_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
-                "caption":   this.lang.INTERNAL_OR_EXTERNAL
+                "caption": this.lang.INTERNAL_OR_EXTERNAL
             }, {
                 "alignment": 'center',
                 "dataField": 'calStandard',
-                "caption":   this.lang.STANDARD_TOOL_NUMBER
+                "caption": this.lang.STANDARD_TOOL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'manufacturerSn',
-                "caption":   this.lang.MANUFACTURER_SERIAL_NUMBER
+                "caption": this.lang.MANUFACTURER_SERIAL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption": this.lang.STATUS_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   this.lang.STATUS_REVISED_BY
+                "caption": this.lang.STATUS_REVISED_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'lastCalBy',
-                "caption":   this.lang.LAST_CALIBRATION_BY
+                "caption": this.lang.LAST_CALIBRATION_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption": this.lang.PART_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION
+                "caption": this.lang.PART_REVISION
             }, {
                 "alignment": 'center',
                 "dataField": 'fixedAssetNumber',
-                "caption":   this.lang.FIXED_ASSET_NUMBER
+                "caption": this.lang.FIXED_ASSET_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption": this.lang.PO_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption": this.lang.PO_LINE_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'calStatus',
-                "caption":   this.lang.CALIBRATION_STATUS
+                "caption": this.lang.CALIBRATION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAsTstStation',
-                "caption":   this.lang.USE_AS_A_TEST_STATION
+                "caption": this.lang.USE_AS_A_TEST_STATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'vnumber',
-                "caption":   this.lang.CALIBRATION_SUPPLIER
+                "caption": this.lang.CALIBRATION_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningOrganization',
-                "caption":   this.lang.CUSTOMER
+                "caption": this.lang.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY
+                "caption": this.lang.ASSET_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningDepartment',
-                "caption":   this.lang.OWNING_DEPARTMENT
+                "caption": this.lang.OWNING_DEPARTMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   this.lang.OWNING_CONTACT
+                "caption": this.lang.OWNING_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   this.lang.CUSTODIAN
+                "caption": this.lang.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption": this.lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   this.lang.LOCATION_COMMENTS
+                "caption": this.lang.LOCATION_COMMENTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNum',
-                "caption":   this.lang.MODEL_NUMBER
+                "caption": this.lang.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'rangeNum',
-                "caption":   this.lang.RANGE
+                "caption": this.lang.RANGE
             }
         ];
         return columns;
@@ -884,6 +884,6 @@ type FindFormLoadedType = {
 
 export type AssetNumberFindFormResponseType = {
     selectedRows: GtMaster[] | GtTransUseInfoObj[],
-    multiSelect: boolean,
+    multiSelect: boolean
 }
 

@@ -114,7 +114,7 @@ export class IpMainCommonController extends BaseComponentController {
 
     deleteOrReactivateIP(): void {
         let params: IpRecordDeleteRequestDTO = {
-            "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+            "ipsn": this.domain.inspectDetails.ipRec.ipsn,
             "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
         };
         this.ipMainService.deleteIpRecord(params).subscribe(data => {
@@ -208,13 +208,13 @@ export class IpMainCommonController extends BaseComponentController {
         });
         if (this.domain.inspectDetails.ipRec.workOrder) {
             let params: IPWorkOrderSerialListRequestDTO = {
-                "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
-                "businessUnit":  this.userData.businessUnit,
-                "partNumber":    this.domain.inspectDetails.ipRec.partNumber,
+                "workOrder": this.domain.inspectDetails.ipRec.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "partNumber": this.domain.inspectDetails.ipRec.partNumber,
                 "operationCode": this.domain.inspectDetails.ipRec.operationCode,
-                "stepOrder":     this.domain.inspectDetails.ipRec.stepOrder,
-                "stepOrderSub":  this.domain.inspectDetails.ipRec.stepOrderSub,
-                "reinspect":     this.domain.inspectDetails.ipRec.reinspect
+                "stepOrder": this.domain.inspectDetails.ipRec.stepOrder,
+                "stepOrderSub": this.domain.inspectDetails.ipRec.stepOrderSub,
+                "reinspect": this.domain.inspectDetails.ipRec.reinspect
             };
             this.ipMainService.getWorkOrderSerialList(params).subscribe(data => {
                 if (data.message) {
@@ -259,8 +259,8 @@ export class IpMainCommonController extends BaseComponentController {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             let params: IpReverseRequestDTO = {
                 "ipRecordNewStatus": ipStatusChange,
-                "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
+                "ipsn": this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
             };
             this.ipMainService.reverseInspectionRecord(params).subscribe(data =>{
                 if (data.message) {

@@ -194,7 +194,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         }
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber ) {
             let params = {
-                "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
+                "modelNumber": this.domain.currentSelectedRecord.modelNumber,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.endUsePartModelLoginIdRelationService.getEndUsePartModelLoginIdRelationList(params).subscribe( data =>{
@@ -243,8 +243,8 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber) {
             let entry = {
-                "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
-                "loginId":      '',
+                "modelNumber": this.domain.currentSelectedRecord.modelNumber,
+                "loginId": '',
                 "businessUnit": this.userData.businessUnit
             };
             this.endUsePartModelLoginIdRelationListData.push(entry);
@@ -267,7 +267,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
                     });
                 } else {
                     let params = {
-                        "loginId":      keyData.loginId,
+                        "loginId": keyData.loginId,
                         "businessUnit": this.userData.businessUnit
                     };
                     this.endUsePartModelLoginIdRelationService.getLoginIdList(params).subscribe(data => {
@@ -295,14 +295,14 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
             let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    "newRelation":          this.newRelation,
-                    "updateRelation":       !this.newRelation,
-                    "deleteRelation":       false,
-                    "modelNumber":          this.domain.currentSelectedRecord.modelNumber,
+                    "newRelation": this.newRelation,
+                    "updateRelation": !this.newRelation,
+                    "deleteRelation": false,
+                    "modelNumber": this.domain.currentSelectedRecord.modelNumber,
                     "GModelToLoginidRelPk": keyData.gmodelToLoginidRelPk,
-                    "loginId":              keyData.loginId,
-                    "emailRecipient":       keyData.emailRecipient != null ? keyData.emailRecipient : "F",
-                    "businessUnit":         this.userData.businessUnit
+                    "loginId": keyData.loginId,
+                    "emailRecipient":       keyData.emailRecipient != null ? keyData.emailRecipient !: "F";
+                    "businessUnit": this.userData.businessUnit
                 },
                 this.endUsePartModelLoginIdRelationService.saveEndUsePartModelLoginIdRelation(params).subscribe(data => {
                     if (data.message) {
@@ -345,13 +345,13 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     deleteRelation (record) {
         if (!this.domain.recordEdited) {
             let params = {
-                "newRelation":    false,
+                "newRelation": false,
                 "updateRelation": false,
                 "deleteRelation": true,
-                "modelNumber":    this.domain.currentSelectedRecord.modelNumber,
-                "loginId":        record.loginId,
-                "emailRecipient": record.emailRecipient != null ? record.emailRecipient : "F",
-                "businessUnit":   this.userData.businessUnit
+                "modelNumber": this.domain.currentSelectedRecord.modelNumber,
+                "loginId": record.loginId,
+                "emailRecipient": record.emailRecipient != null ? record.emailRecipient !: "F";
+                "businessUnit": this.userData.businessUnit
             };
             this.endUsePartModelLoginIdRelationService.saveEndUsePartModelLoginIdRelation(params).subscribe(data => {
                 if (data.message) {

@@ -30,7 +30,7 @@ import { IpMainSerialModule } from './ipMainSerial/ipMainSerial.module';
   }
 ]),
         IpMainComponent
-    ],
+    ]
 })
 
 export class IpMainModule {};

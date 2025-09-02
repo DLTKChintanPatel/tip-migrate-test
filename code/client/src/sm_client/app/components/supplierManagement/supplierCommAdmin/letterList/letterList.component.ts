@@ -93,10 +93,10 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -130,7 +130,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
     loadData() {
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         };
         this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params).subscribe(data => {
                 if (data.message) {

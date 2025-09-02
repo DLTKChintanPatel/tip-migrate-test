@@ -10,7 +10,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmReportsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmReportsDomain extends EventQueueService<TmReportsDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,
@@ -19,7 +19,7 @@ export class TmReportsDomain extends EventQueueService<TmReportsDomainEventTypes
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    userData: { active: boolean;, usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean;, usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,

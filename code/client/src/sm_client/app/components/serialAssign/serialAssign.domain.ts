@@ -3,7 +3,7 @@ import { EventQueueService } from '../../appEvent/event.queue.service';
 import { DomainInterface } from "../../interfaces/domain.interface";
 export type SerialAssignDomainType = "UPDATE_LANG";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SerialAssignDomain extends EventQueueService<SerialAssignDomainType, any> implements DomainInterface{
     userData: any;

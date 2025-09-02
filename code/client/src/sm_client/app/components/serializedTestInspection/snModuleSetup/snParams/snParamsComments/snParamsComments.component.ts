@@ -58,15 +58,15 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
 
     initAttachmentBars (): void {
         this.snParamsAttachmentSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly,
-            "moduleType":          "SN",
+            "isViewOnly": this.domain.screenIsViewOnly,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.snParamsAttachmentSettings );
@@ -85,9 +85,9 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
             }
 
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.commentsMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {

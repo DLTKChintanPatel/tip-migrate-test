@@ -42,6 +42,6 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         ApqTaskPlanComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ApqTaskPlanModule {}

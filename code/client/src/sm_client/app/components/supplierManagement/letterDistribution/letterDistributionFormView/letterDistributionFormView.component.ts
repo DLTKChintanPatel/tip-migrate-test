@@ -273,7 +273,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         if (this.record && this.record.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.record.supplier
+                "supplier": this.record.supplier
             };
             this.letterDistributionFormViewService.getSupplierSites(params).subscribe(data=>{
                 if (data.siteCodeList && data.siteCodeList.length > 0) {
@@ -292,11 +292,11 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         let params: SaveOrUpdateSrLetterDistributionRequestDTO = {
             "srLetterDistributionRecord": {
                 ...letterDistributionRecord,
-                "businessUnit":           this.userData.businessUnit,
-                "automateDistribution":   this.record.automateDistribution,
-                "distributionName":       this.record.distributionName,
-                "distributionDesc":       this.record.distributionDesc,
-                "rStatus":                this.domain.newRecord ? "A" : this.record.rStatus,
+                "businessUnit": this.userData.businessUnit,
+                "automateDistribution": this.record.automateDistribution,
+                "distributionName": this.record.distributionName,
+                "distributionDesc": this.record.distributionDesc,
+                "rStatus": this.domain.newRecord ? "A" : this.record.rStatus,
                 "srLetterDistributionPk": this.domain.newRecord ? 0 : this.record.srLetterDistributionPk
             },
             "isNew": this.domain.newRecord
@@ -372,7 +372,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSetupTypeDropdown(configName: string) {
         let setupTypeObj = this.domain.letterSetupTypeList.find(letterSetupType => {
-            return letterSetupType.configName == configName,
+            return letterSetupType.configName == configName
         }) || {};
 
         return setupTypeObj;
@@ -380,7 +380,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSupplierTypeDropdown(supplierType: string) {
         let supplierTypeItem = this.domain.supplierTypeList.find(supplierTypeObj => {
-            return supplierTypeObj.vendorType == supplierType,
+            return supplierTypeObj.vendorType == supplierType
         }) || {};
 
         return supplierTypeItem;
@@ -388,7 +388,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSrCategoryDropdown(srCategory: string) {
         let srCategoryItem = this.domain.srCategoryList.find(srCategoryObj => {
-            return srCategoryObj.srCategory == srCategory,
+            return srCategoryObj.srCategory == srCategory
         }) || {};
 
         return srCategoryItem;
@@ -397,7 +397,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -406,8 +406,8 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

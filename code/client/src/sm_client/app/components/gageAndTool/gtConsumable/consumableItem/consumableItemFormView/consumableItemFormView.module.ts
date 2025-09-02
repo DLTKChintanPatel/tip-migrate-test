@@ -30,7 +30,7 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ConsumableItemFormView
-    ],
+    ]
 })
 class ConsumableItemFormViewModule { }
 

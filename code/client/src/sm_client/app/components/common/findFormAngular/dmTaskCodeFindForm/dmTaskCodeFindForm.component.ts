@@ -35,7 +35,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DmTaskCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: DmTaskCodeFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<GTaskCode> = {};
@@ -61,15 +61,15 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     prepareGridInfo(): void {
 		let gridContainer = "taskCodeListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getDmTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.dmTaskCodeGridClickOK.bind(this),
                 this.getMemoTextAndAttachment.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -112,47 +112,47 @@ export class DmTaskCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'taskCode',
-                caption:   this.lang.TASK_CODE
+                caption: this.lang.TASK_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'taskDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToDM',
-                caption:   this.lang.APPLIES_TO_DM
+                caption: this.lang.APPLIES_TO_DM
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToAPQ',
-                caption:   this.lang.APPLIES_TO_APQ
+                caption: this.lang.APPLIES_TO_APQ
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCM',
-                caption:   this.lang.APPLIES_TO_CM
+                caption: this.lang.APPLIES_TO_CM
             },
             {
-                alignment:          'center',
-                dataField:          'header',
-                caption:            this.lang.HEADER,
-                dataType:           'boolean',
+                alignment: 'center',
+                dataField: 'header',
+                caption: this.lang.HEADER,
+                dataType: 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.header == 'T') ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 alignment: 'center',
                 dataField: 'taskPlanCompletion',
-                caption:   this.lang.TASK_COMPLETION
+                caption: this.lang.TASK_COMPLETION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
         return columns;
@@ -161,14 +161,14 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     findDmTaskCode() {
         this.gridInfo.gridData = [];
         let params = {
-            "taskCode":     this.findFormData.dmTaskCode,
-            "taskDesc":     this.findFormData.taskDesc,
-            "rStatus":      "A",
+            "taskCode": this.findFormData.dmTaskCode,
+            "taskDesc": this.findFormData.taskDesc,
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit,
             "header":       prepareCheckboxParams(this.findFormData, "header"),
             "appliesToDM":  prepareCheckboxParams(this.findFormData, "appliesToDM"),
             "appliesToAPQ": prepareCheckboxParams(this.findFormData, "appliesToAPQ"),
-            "appliesToCM":  prepareCheckboxParams(this.findFormData, "appliesToCM"),
+            "appliesToCM":  prepareCheckboxParams(this.findFormData, "appliesToCM")
         };
         this.angularDataService.getMDTaskCode(params).subscribe(data =>{
                 if (data.message) {

@@ -151,8 +151,8 @@ export class CharManagement extends CharManagementCommonController implements On
 
         Tesseract.createWorker({
             "workerPath": './scripts/worker.min.js',
-            "corePath":   './scripts/tesseract-core.wasm.js',
-            "gzip":       false,
+            "corePath": './scripts/tesseract-core.wasm.js',
+            "gzip": false,
             "logger":     m => console.log(m);
         }).then(worker => {
             this.domain.tesseractWorker = worker,

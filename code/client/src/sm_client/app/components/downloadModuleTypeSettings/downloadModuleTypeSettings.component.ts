@@ -63,7 +63,7 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
             businessUnit: businessUnit,
             module: this.module,
             type: this.type,
-            selectedExportOption: this.selectedExportOption,
+            selectedExportOption: this.selectedExportOption
 
         }
 
@@ -115,143 +115,143 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
         let dto: ExportBuSettingsRequestDTO;
         
         switch(this.module) {
-            case "AC_GLOBAL":
+            case "AC_GLOBAL":;
                 dto = {
                     exportAcParameters: "T",
                     acParamsList: [this.type]
                 };
                 break;
-            case "AC_BU":
+            case "AC_BU":;
                 dto = {
                     exportAcBusinessUnits: "T",
                     acBusinessUnitList: [this.type]
                 };
                 break;
-            case "APQ":
+            case "APQ":;
                 dto = {
                     exportApqType: "T",
                     apqTypeList: [this.type]
                 };
                 break;
-            case "AM":
+            case "AM":;
                 dto = {
                     exportAmType: "T",
                     amTypeList: [this.type]
                 }
                 break;
-            case "CM":
+            case "CM":;
                 dto = {
                     exportCmType: "T",
                     cmTypeList: [this.type]
                 };
                 break;
-            case "DM": 
+            case "DM":  ,
                 dto = {
                     exportDmType: "T",
                     dmTypeList: [this.type]
                 };
                 break;
-            case "GT":
+            case "GT":;
                 dto = {
                     exportGtType: "T",
                     gtTypeList: [this.type]
                 };
                 break;
-            case "CH":
+            case "CH":;
                 dto = {
                     exportChType: "T",
                     chTypeList: [this.type]
                 };
                 break;
-            case "CA":
+            case "CA":;
                 dto = {
                     exportCaType: "T",
                     caTypeList: [this.type]
                 };
                 break;
-            case "FME":
+            case "FME":;
                 dto = {
                     exportFmeType: "T",
                     fmeTypeList: [this.type]
                 };
                 break;
-            case "IP_GLOBAL":
+            case "IP_GLOBAL":;
                 dto = {
                     exportIpParameters: "T",
                     ipParamsList: [this.type]
                 };
                 break;
-            case "IP_TYPE":
+            case "IP_TYPE":;
                 dto = {
                     exportIpType: "T",
                     ipTypeList: [this.type]
                 };
                 break;
-            case "NC":
+            case "NC":;
                 dto = {
                     exportNcType: "T",
                     ncTypeList: [this.type]
                 };
                 break;
-            case "RI":
+            case "RI":;
                 dto = {
                     exportRiParameters: "T",
                     riTypeList: [this.type]
                 };
                 break;
-            case "RSK":
+            case "RSK":;
                 dto = {
                     exportRskType: "T",
                     rskTypeList: [this.type]
                 };
                 break;
-            case "SN":
+            case "SN":;
                 dto = {
                     exportSnParameters: "T",
                     snTypeList: [this.type]
                 };
                 break;
-            case "SPC":
+            case "SPC":;
                 dto = {
                     exportSpcParameters: "T",
                     spcTypeList: [this.type]
                 };
                 break;
-            case "SR":
+            case "SR":;
                 dto = {
                     exportSrCategory: "T",
                     srCategoryList: [this.type]
                 };
                 break;
-            case "TCM":
+            case "TCM":;
                 dto = {
                     exportTcmParameters: "T",
                     tcmParamsList: [this.type]
                 };
                 break;
-            case "TM":
+            case "TM":;
                 dto = {
                     exportTmParameters: "T",
                     tmParamsList: [this.type]
                 };
                 break;
-            case "AC_APPR": 
+            case "AC_APPR":  ,
                 dto = {
                     approvalGroupList: [this.type]
                 };
                 break;
-            case "SEC_GRP": 
+            case "SEC_GRP":  ,
                 dto = {
                     securityGroupList: [this.type]
                 };
                 break;
-            case "MENU_ITEM_ACCESS": 
+            case "MENU_ITEM_ACCESS":  ,
                 dto = {
-                    menuItemAccessRequestDTO: this.menuItemAccessRequestDTO,
+                    menuItemAccessRequestDTO: this.menuItemAccessRequestDTO
                 };
                 break;
                 
-            default:
+            default:;
                 dto = {};
         }
 

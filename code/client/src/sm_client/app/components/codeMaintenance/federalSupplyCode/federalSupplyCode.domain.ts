@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FederalSupplyCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtFedSupplyCodeResponseDTO, FederalSupplyCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,7 +118,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

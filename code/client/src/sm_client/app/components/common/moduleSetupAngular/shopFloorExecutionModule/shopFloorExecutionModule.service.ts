@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ShopFloorExecutionModuleService {
 

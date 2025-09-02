@@ -20,7 +20,7 @@ import {CommentsService} from "./comments.service";
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain,
@@ -69,7 +69,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             "canShowProprietary": false,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp": this.domain.currentSelectedRecord.commentsAttachmentGrp,
-            "viewingDoc": false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];

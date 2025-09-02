@@ -81,9 +81,9 @@ import * as lodash from 'lodash'
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            "classCode":      this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          false,
+            "classCode": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
             "isReactivating": rStatus == "A" ? true : false
         };
 

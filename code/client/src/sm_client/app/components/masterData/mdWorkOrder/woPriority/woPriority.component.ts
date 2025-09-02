@@ -90,8 +90,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     loadSfePriority(): void {
         let params: GetSfePriorityRequestDTO = {
-            "workOrder":    this.workOrderData.workOrder,
-            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.workOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
         };
         this.woPriorityService.getSfePriority(params).subscribe(data=> {
                 if (data.message) {
@@ -104,12 +104,12 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     addNewSfeWoPriority(): void {
         this.sfePriority = {
-            "prioritySn":   null,
-            "dateAdded":    "",
-            "addedBy":      "",
+            "prioritySn": null,
+            "dateAdded": "",
+            "addedBy": "",
             "dateModified": "",
-            "whoModified":  "",
-            "priority":     ""
+            "whoModified": "",
+            "priority": ""
         };
         this.prioritySequence = null;
         this.dataChanged();
@@ -151,9 +151,9 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     saveSfePriorityRecord(): void {
         let params: UpdateOrSaveSfePriorityRequestDTO = {
-            "workOrder":    this.workOrderData.workOrder,
+            "workOrder": this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "priority":     this.sfePriority.priority
+            "priority": this.sfePriority.priority
         };
         this.woPriorityService.updateSaveSfePriority(params).subscribe(data => {
                 if (data.message) {
@@ -180,8 +180,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     deleteSfePriority(): void {
         let params: UpdateOrSaveSfePriorityRequestDTO = {
-            "workOrder":    this.workOrderData.workOrder,
-            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.workOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
         };
         this.woPriorityService.deleteSfePriority(params).subscribe(data => {
                 if (data.message) {
@@ -213,8 +213,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     saveRecord(): void {
         let params: SaveWorkOrderDataRequestDTO = {
-            "businessUnit":    this.userData.businessUnit,
-            "workOrderRecord": this.convertDatesForServer(this.workOrderData),
+            "businessUnit": this.userData.businessUnit,
+            "workOrderRecord": this.convertDatesForServer(this.workOrderData)
         };
         this.woPriorityService.updateWorkOrder(params).subscribe(data => {
             if (data.message) {
@@ -242,7 +242,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     getProjectData(isProjectChanged: boolean): void {
         if (!isNullOrEmpty(this.workOrderData.project)) {
             let params = {
-                "project":      this.workOrderData.project,
+                "project": this.workOrderData.project,
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getProjectList(params).subscribe(data => {

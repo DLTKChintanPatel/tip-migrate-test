@@ -18,7 +18,7 @@ import { CaTypeIntegrationService } from './integration.service';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaTypeIntegration extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeIntegrationService: CaTypeIntegrationService,

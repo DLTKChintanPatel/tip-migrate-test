@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmCriteria, AmSpecificCriteriaDomainEventTypes> {
     currentRecordIndex: number,
@@ -129,23 +129,23 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     getNewRecord(userData: any): AmCriteria {
         return {
-            critCode:               '',
-            critDesc:               '',
-            skillLevel:             '',
-            critCodeOrder:          null,
-            passFailRequired:       'F',
-            minScore:               null,
-            maxScore:               null,
-            weight:                 null,
-            auditType:              '',
-            location:               '',
-            supplier:               '',
-            siteCode:               '',
-            partNumber:             '',
-            businessUnit:           userData.businessUnit,
-            instMtsn:               0,
-            attachmentGrp:          0,
-            attachmentGrpTemplate:  0,
+            critCode: '',
+            critDesc: '',
+            skillLevel: '',
+            critCodeOrder: null,
+            passFailRequired: 'F',
+            minScore: null,
+            maxScore: null,
+            weight: null,
+            auditType: '',
+            location: '',
+            supplier: '',
+            siteCode: '',
+            partNumber: '',
+            businessUnit: userData.businessUnit,
+            instMtsn: 0,
+            attachmentGrp: 0,
+            attachmentGrpTemplate: 0
         };
     }
 

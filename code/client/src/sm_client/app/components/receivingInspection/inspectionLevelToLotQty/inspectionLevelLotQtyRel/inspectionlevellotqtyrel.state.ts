@@ -8,7 +8,7 @@ import { Inspectionlevellotqtyrel } from "./inspectionlevellotqtyrel.component";
 
     name: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
     url: '/inspectionlevellotqtyrel',
-    component: Inspectionlevellotqtyrel,
+    component: Inspectionlevellotqtyrel
 }*/
 
 // Angular Router equivalent configured in routing modules

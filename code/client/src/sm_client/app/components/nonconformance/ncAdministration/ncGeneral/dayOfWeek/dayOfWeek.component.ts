@@ -21,7 +21,7 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
@@ -42,9 +42,9 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     objectData: {
         currentSelectedData: GAgeHours,
         currentSelectedDay: { 
-            day?: string,
-            dow?: number,
-        },
+            day?!: string;
+            dow?!: number;
+        }
     };
     dayOfWeekListData: any,
     dayOfWeekListDataInDb: any,
@@ -105,9 +105,9 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 h21: "",
                 h23: "",
                 h24: "",
-                hrs:0
+                hrs: 0
             },
-            currentSelectedDay: {},
+            currentSelectedDay!: {};
         };
         this.dayOfWeekListData = [];
         this.loadDayOfWeek();
@@ -140,17 +140,17 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         this.tempDayArray = [ 1, 2, 3, 4, 5, 6, 7 ];
         this.availableDays = [];
         if (this.copyListOfDays.length > 0) {
-            for (var i = 0, i < this.copyListOfDays.length; i++) {
+            for (var i = 0; i < this.copyListOfDays.length; i++) {
                 this.tempDayArray = this.remove(this.tempDayArray, this.copyListOfDays[i].dow);
             }
             this.availableDays = this.tempDayArray;
-            for (var j = 0, j < this.availableDays.length; j++) {
+            for (var j = 0; j < this.availableDays.length; j++) {
                 let day;
                 day = this.getWeekDay(this.availableDays[j]);
                 this.listOfDays.push(day);
             }
         } else {
-            for (var k = 0, k < this.tempDayArray.length; k++) {
+            for (var k = 0; k < this.tempDayArray.length; k++) {
                 let day;
                 day = this.getWeekDay(this.tempDayArray[k]);
                 this.listOfDays.push(day);
@@ -181,7 +181,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 this.objectData.currentSelectedData.gageHoursPk = 0;
             }
             let params = {
-                "gAgeHours":    this.objectData.currentSelectedData,
+                "gAgeHours": this.objectData.currentSelectedData,
                 "businessUnit": this.userData.businessUnit
             };
             this.dayOfWeekService.saveDayData(params).subscribe(data => {
@@ -203,7 +203,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     deleteDayData() {
         let params = {
-            "dow":          this.objectData.currentSelectedData.dow,
+            "dow": this.objectData.currentSelectedData.dow,
             "businessUnit": this.userData.businessUnit
         };
         this.dayOfWeekService.deleteDayData(params).subscribe(data => {
@@ -219,7 +219,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekOffDays() {
         this.listOfDays = [];
-        for (var i = 0, i < this.dayOfWeekListData.length; i++) {
+        for (var i = 0; i < this.dayOfWeekListData.length; i++) {
             let day;
             day = this.getWeekDay(this.dayOfWeekListData[i].dow);
             this.listOfDays.push(day);
@@ -264,25 +264,25 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     setDow(currentSelectedDay) {
         switch(currentSelectedDay.day) {
-            case this.vari[0].SUNDAY:
+            case this.vari[0].SUNDAY:;
                 currentSelectedDay.dow = 1;
                 break;
-            case this.vari[0].MONDAY:
+            case this.vari[0].MONDAY:;
                 currentSelectedDay.dow = 2;
                 break;
-            case this.vari[0].TUESDAY:
+            case this.vari[0].TUESDAY:;
                 currentSelectedDay.dow = 3;
                 break;
-            case this.vari[0].WEDNESDAY:
+            case this.vari[0].WEDNESDAY:;
                 currentSelectedDay.dow = 4;
                 break;
-            case this.vari[0].THURSDAY:
+            case this.vari[0].THURSDAY:;
                 currentSelectedDay.dow = 5;
                 break;
-            case this.vari[0].FRIDAY:
+            case this.vari[0].FRIDAY:;
                 currentSelectedDay.dow = 6;
                 break;
-            case this.vari[0].SATURDAY:
+            case this.vari[0].SATURDAY:;
                 currentSelectedDay.dow = 7;
                 break;
         }
@@ -291,34 +291,34 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     getWeekDay(dow) {
         let data = {
             day: null,
-            dow: null,
+            dow: null
         };
         switch (dow) {
-            case 1:
+            case 1:;
                 data.day = this.vari[0].SUNDAY;
                 data.dow = dow;
                 break;
-            case 2:
+            case 2:;
                 data.day = this.vari[0].MONDAY;
                 data.dow = dow;
                 break;
-            case 3:
+            case 3:;
                 data.day = this.vari[0].TUESDAY;
                 data.dow = dow;
                 break;
-            case 4:
+            case 4:;
                 data.day = this.vari[0].WEDNESDAY;
                 data.dow = dow;
                 break;
-            case 5:
+            case 5:;
                 data.day = this.vari[0].THURSDAY;
                 data.dow = dow;
                 break;
-            case 6:
+            case 6:;
                 data.day = this.vari[0].FRIDAY;
                 data.dow = dow;
                 break;
-            case 7:
+            case 7:;
                 data.day = this.vari[0].SATURDAY;
                 data.dow = dow;
         }

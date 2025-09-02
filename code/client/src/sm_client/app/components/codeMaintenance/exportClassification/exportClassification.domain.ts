@@ -15,7 +15,7 @@ export type ExportClassificationDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ExportClassificationDomain extends EventQueueService<ExportClassificationDomainEventTypes, any> implements DomainInterface{

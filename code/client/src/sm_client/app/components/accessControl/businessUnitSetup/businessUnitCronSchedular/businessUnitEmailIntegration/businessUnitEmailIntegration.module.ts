@@ -28,6 +28,6 @@ import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpC
             }
         ])
         // BusinessUnitEmailIntegrationComponent removed - standalone components don't need wrapper modules
-    ],
+    ]
 })
 export class BusinessUnitEmailIntegrationModule {};

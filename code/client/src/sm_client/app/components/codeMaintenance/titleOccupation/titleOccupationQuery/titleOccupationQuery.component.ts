@@ -31,7 +31,7 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
     titleOccupationQuery: any;
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
-        titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
@@ -63,11 +63,11 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
 
     performQuery() {
         let params: TitleOccupationQueryRequestDTO = {
-            "personnelTitle":     this.titleOccupationQuery.personnelTitle,
+            "personnelTitle": this.titleOccupationQuery.personnelTitle,
             "personnelTitleDesc": this.titleOccupationQuery.personnelTitleDesc,
             "rStatus":            this.domain.active == true
                 ? "A"
-                : (this.domain.active == false ? "I" : this.domain.active),
+                : (this.domain.active == false ? "I" !: this.domain.active);
             "includeChildBU": this.titleOccupationQuery.includeChildBU
         };
 

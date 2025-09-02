@@ -70,9 +70,9 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         if (this.userData.interfaceType) {
             let params: GetAgentOverwriteSettingsRequestDTO = {
                 "interfaceType": this.userData.interfaceType,
-                "agentType":     this.userData.agentType,
-                "businessUnit":  this.userData.businessUnit,
-                "mrpType":       this.userData.mrpType
+                "agentType": this.userData.agentType,
+                "businessUnit": this.userData.businessUnit,
+                "mrpType": this.userData.mrpType
             };
             this.overwriteSettingsService.getAgentOverwriteSettings(params).subscribe(data => {
                     if (data.message) {
@@ -89,8 +89,8 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentOverwriteSettingsContainer);
         gridConfig.columns = this.overwriteSettingsService.getGridAgentOverwriteSettingsColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent,
+            "mode": 'cell',
+            "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent
         };
         gridConfig.onRowUpdated = () => {
             this.domain.recordEdited = true;
@@ -107,10 +107,10 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
        
         let params: GetAgentOverwriteSettingsResponseDTO = {
             "overwriteSettings": this.overwriteSettings,
-            "interfaceType":     this.userData.interfaceType,
-            "agentType":         this.userData.agentType,
-            "businessUnit":      this.userData.businessUnit,
-            "mrpType":           this.userData.mrpType
+            "interfaceType": this.userData.interfaceType,
+            "agentType": this.userData.agentType,
+            "businessUnit": this.userData.businessUnit,
+            "mrpType": this.userData.mrpType
         };
         return this.overwriteSettingsService.saveAgentOverwriteSettings(params).subscribe(data => {
                 if (data.message) {

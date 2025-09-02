@@ -64,10 +64,10 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
     saveData(record) {
         let params : ProductSubgroupUpdateRequestDTO = {
-            "isNew":                 this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "productSubgroupRecord": record,
-            "businessUnit":          this.userData.businessUnit,
-            "isReactivating":        false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.productSubgroupService.saveUpdateProductSubgroup( params ).subscribe( data => {
@@ -128,10 +128,10 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
     deleteSegment() {
         let params : ProductSubgroupUpdateRequestDTO = {
-            "isNew":                 false,
+            "isNew": false,
             "productSubgroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":          this.userData.businessUnit,
-            "isReactivating":        false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
         params.productSubgroupRecord.rstatus = "I";
 
@@ -153,10 +153,10 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : ProductSubgroupUpdateRequestDTO = {
-                        "isNew":                 false,
+                        "isNew": false,
                         "productSubgroupRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":          this.userData.businessUnit,
-                        "isReactivating":        true
+                        "businessUnit": this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.productSubgroupRecord.rstatus = "A";
 

@@ -31,6 +31,6 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         DmApprovals
-    ],
+    ]
 })
 export class DmApprovalsModule {}

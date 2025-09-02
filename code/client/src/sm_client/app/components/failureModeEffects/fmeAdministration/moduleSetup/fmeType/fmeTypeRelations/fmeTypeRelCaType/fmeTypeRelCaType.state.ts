@@ -8,7 +8,7 @@ import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
 
   name: "app.fmetype.fmetyperelations.fmetyperelcatype",
   url: "/fmetyperelcatype",
-  component: FmeTypeRelCaTypeComponent,
+  component: FmeTypeRelCaTypeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         // GenericCodeMaintenanceTabsModule // Commented out due to incorrect import
         ,
         SourceCode
-    ],
+    ]
 })
 class SourceCodeModule { }
 

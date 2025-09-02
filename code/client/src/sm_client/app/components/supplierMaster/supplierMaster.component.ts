@@ -32,7 +32,7 @@ enum reportOptionEnum {
     SELECTED_CUR_SM = 'selectedCurSm',
     ALL_SELECTED_SM = 'allSelectedSm',
     ALL_SM_IN_CQ = 'allSmInCq',
-    LIST_OF_ALL_SM = 'listOfAllSm',
+    LIST_OF_ALL_SM = 'listOfAllSm'
 }
 
 @Component({
@@ -44,7 +44,7 @@ enum reportOptionEnum {
         RouterModule,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -95,7 +95,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (confirmed) {
             let params: BaseSupplierRequestDTO = {
                 "supplierNumber": this.domain.getCurrentSupplier().supplier,
-                "businessUnit":   this.domain.getCurrentSupplier().businessUnit
+                "businessUnit": this.domain.getCurrentSupplier().businessUnit
             };
             this.supplierMasterService.reactivateSupplier(params).subscribe(data => {
                 if (data.message) {
@@ -113,7 +113,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     getPwadmin (): void {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -149,7 +149,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     async setSrSetupAndPreserveOrigSrSetupRecord(): Promise<any> {
         this.domain.setOriginalSrSetup(this.domain.srSetup);
         let categoryInfo = {
-            "srCategory":   this.domain.selectedSrCategoryForNewSmRecord,
+            "srCategory": this.domain.selectedSrCategoryForNewSmRecord,
             "businessUnit": this.userData.businessUnit
         };
         return this.getSrSetupRecord(categoryInfo).then(data => {
@@ -191,7 +191,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     deleteSegment(): void {
         let params: BaseSupplierRequestDTO = {
             "supplierNumber": this.domain.currentSupplier.supplier,
-            "businessUnit":   this.domain.currentSupplier.businessUnit
+            "businessUnit": this.domain.currentSupplier.businessUnit
         };
         this.supplierMasterService.deleteSmRecord(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -222,9 +222,9 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption':            reportOptionEnum.SELECTED_CUR_SM,
-            'includeRatingHistory':    false,
-            'includeAllInOneReport':   false
+            'reportOption'!: reportOptionEnum.SELECTED_CUR_SM;
+            'includeRatingHistory'!: false;
+            'includeAllInOneReport'!: false;
         };
         showModal("#processReport")
     }
@@ -277,7 +277,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     prepParamsForReport(): GVendorRequestDTO {
         let params: GVendorRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         params.vnumber = this.domain.currentSupplier.supplier;
         if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ || params.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
@@ -285,13 +285,13 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
             const smDetailList = lodash.uniqBy(
                 this.smListForReport.map(s => ({
-                    supplier:       s.supplier,
-                    supplierName:   s.supplierName,
+                    supplier: s.supplier,
+                    supplierName: s.supplierName,
                     supplierStatus: s.supplierStatus,
-                    siteCode:       s.siteCode,
-                    quality3Month:  s.quality3Month,
+                    siteCode: s.siteCode,
+                    quality3Month: s.quality3Month,
                     delivery3Month: s.delivery3Month,
-                    lastReceipt:    s.lastReceipt
+                    lastReceipt: s.lastReceipt
                 })),
                 item => JSON.stringify(item)
             );

@@ -58,11 +58,11 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
     }
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":        false,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.domain.getCurrentSelectedRecord().category,
+            "category": this.domain.getCurrentSelectedRecord().category,
             "categoryDesc": this.domain.getCurrentSelectedRecord().categoryDesc,
-            "status":       isReactivating ? "A" : "I",
+            "status": isReactivating ? "A" : "I"
         };
         this.assetCategoryService.deleteAssetCategory(params).subscribe(data => {
                 if (data.message) {

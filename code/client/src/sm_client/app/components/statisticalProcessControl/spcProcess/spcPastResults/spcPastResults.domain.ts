@@ -9,7 +9,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SpcPastResultsGroupEventTypes= "LANGUAGE_READY" | "UPDATE_LANG" | "SPC_PAST_RESULTS_RECORD_CHANGED";
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupEventTypes, any> implements DomainInterface{
     currentSelectedRecord: SpcSubgroupDTO,

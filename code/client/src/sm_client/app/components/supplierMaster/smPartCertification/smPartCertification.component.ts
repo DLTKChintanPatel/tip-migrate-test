@@ -48,7 +48,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
         DxHtmlEditorModule,
         GridComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -209,15 +209,15 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SR",
+            "isViewOnly": true,
+            "moduleType": "SR",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         super.setupAttachBars(this.commentAttachSettings);
     }
@@ -230,12 +230,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     loadSupplierCertification(): void {
         let params: BaseSupplierRequestDTO = {
-            "loginId":                     this.userData.loginId,
-            "supplierNumber":              this.domain.currentSupplierNumber,
-            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "businessUnit":                this.domain.supplierBusinessUnit,
-            "masterBusinessUnit":          this.userData.masterBusinessUnit,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "loginId": this.userData.loginId,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
@@ -260,13 +260,13 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             return;
         }
         let request: SrCategoryRequestDTO = {
-            "loginId":                     this.userData.loginId,
-            "supplierCategory":            this.suppliermasterSelectedRow.srCategory,
-            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "businessUnit":                this.userData.businessUnit,
-            "masterBusinessUnit":          this.userData.masterBusinessUnit,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "loginId": this.userData.loginId,
+            "supplierCategory": this.suppliermasterSelectedRow.srCategory,
+            "supplierNumber": this.suppliermasterSelectedRow.supplier,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         
@@ -284,7 +284,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     async loadHostOrganizationList(): Promise<void> {
         this.hostOrganizationList = [];
         let codeRequestDTO: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartCertificationService.getHostOrganizationList(codeRequestDTO));
@@ -319,7 +319,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         let gridConfig: TipGridConfig<SupplierPartCertificationDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smPartCertificationService.getListGridColumns(this.vari[0], this.hostOrganizationList);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.isGridEditable.bind(this);
         };
 
@@ -422,9 +422,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             e.cancel = true;
             if ((e.oldData.mfgPartNumber != e.newData.mfgPartNumber)) {
                 let params: PartValidateRequestDTO = {
-                    "partNumber":    e.oldData.partNumber,
+                    "partNumber": e.oldData.partNumber,
                     "mfgPartNumber": e.newData.mfgPartNumber,
-                    "businessUnit":  this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.smPartCertificationService.validatePartNumber(params, true).subscribe(data => {
                     if (data.message) {
@@ -455,12 +455,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             defer.reject(this.warningMessage);
         } else {
             let params: PartValidateRequestDTO = {
-                "partNumber":    e.data.partNumber,
+                "partNumber": e.data.partNumber,
                 "mfgPartNumber": e.data.mfgPartNumber,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.smPartCertificationService.validatePartNumber(params, true).subscribe(data => {
-                let message: string = data.message,
+                let message: string = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -493,14 +493,14 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     updateMemoText(rowData: SupplierPartCertificationDTO): void {
         let commentTextReqDto: MemoRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         rowData.pnCertMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": rowData.pnCertMtsn,
             "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto).subscribe(data => {
-                this.commentText = data.text,
+                this.commentText = data.text
             });
         } else {
             this.commentText = '';
@@ -556,18 +556,18 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     async savePartCertification(hideLoadPanel?: boolean): Promise<void> {
         // TODO: Fix hlog usage - $log.info('savePartCertification');
         let request: SupplierPartCertificationListDTO = {
-            "loginId":                     this.userData.loginId,
-            "businessUnit":                this.userData.businessUnit,
-            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "supplierNumber": this.suppliermasterSelectedRow.supplier,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
-            "partCertifications":          this.smPartCertificationGridData,
-            "useInSkipLot":                this.pnCertParams.useInSkipLot,
-            "skipLotUseSupplier":          this.pnCertParams.skipLotUseSupplier,
-            "skipFrequency":               this.pnCertParams.skipFrequency,
-            "qualLotsReq":                 this.pnCertParams.qualLotsReq,
-            "overrideDays":                this.pnCertParams.overrideDays
+            "partCertifications": this.smPartCertificationGridData,
+            "useInSkipLot": this.pnCertParams.useInSkipLot,
+            "skipLotUseSupplier": this.pnCertParams.skipLotUseSupplier,
+            "skipFrequency": this.pnCertParams.skipFrequency,
+            "qualLotsReq": this.pnCertParams.qualLotsReq,
+            "overrideDays": this.pnCertParams.overrideDays
         };
         const data = await firstValueFrom(this.smPartCertificationService.savePartCertification(request, hideLoadPanel));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -674,21 +674,21 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     initNewRow(rowData: GItemMaster): void {
         let newRow: SupplierPartCertificationDTO = {
-            "partNumber":        rowData.partNumber,
-            "partDescription":   rowData.partDesc,
-            "businessUnit":      this.userData.businessUnit,
-            "loginId":           this.userData.loginId,
-            "supplierNumber":    this.suppliermasterSelectedRow.supplier,
-            "siteCode":          this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "skipLotApproved":   'F',
+            "partNumber": rowData.partNumber,
+            "partDescription": rowData.partDesc,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "supplierNumber": this.suppliermasterSelectedRow.supplier,
+            "siteCode":          this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "skipLotApproved": 'F',
             "certificationFlag": this.selectedCertFlag ? this.selectedCertFlag : 'F',
-            "pnCertRevCode":     this.clearExistingCertRev ? null : (this.certRevCode ? this.certRevCode : null),
+            "pnCertRevCode": this.clearExistingCertRev ? null : (this.certRevCode ? this.certRevCode : null),
             "hostOrganization":  this.hostOrganizationList.length == 1 ? this.hostOrganizationList[0].name : this.selectedHostOrganization
         };
         // check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
         let isAlreadyExist: boolean = this.smPartCertificationGridData.some(row => {
             //Based on comment in TWJ-9923 we are removing MfgPartNumber portion
-            return newRow.partNumber == row.partNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization,
+            return newRow.partNumber == row.partNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization
         });
         if (isAlreadyExist) {
             this.showMessageBox('DUPLICATE_PART_CERTIFICATION', MESSAGE_DIALOG_BOX.OK);
@@ -700,7 +700,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.dataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -716,8 +716,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -744,9 +744,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.pnCertAttachmentGrp : 0,
                     attachmentGrp: savedRow.pnCertAttachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    moduleType: this.commentAttachment.settings.moduleType,
+                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    ...additionalDmWhereUsedData
                 });
             }
         }

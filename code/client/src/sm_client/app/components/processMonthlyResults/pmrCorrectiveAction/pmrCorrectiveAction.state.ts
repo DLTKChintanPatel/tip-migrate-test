@@ -8,7 +8,7 @@ import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 
     name: "app.processmonthlyresults.pmrcorrectiveaction",
     url: "/pmrcorrectiveaction",
-    component: PmrCorrectiveAction,
+    component: PmrCorrectiveAction
 };
 */
 

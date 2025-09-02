@@ -14,7 +14,7 @@ export type EndUsePartModelDomainEventTypes = 'SAVE_END_USE_PART_MODEL_CHANGES' 
     'CANCEL_END_USE_PART_MODEL_CHANGES';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -55,11 +55,11 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
         this.originalGridDataResults = [];
         this.screenReadOnly = false;
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.mapSource = null;
@@ -68,7 +68,7 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

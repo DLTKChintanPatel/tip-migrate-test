@@ -18,7 +18,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ApqTypeActivation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeActivationService: ApqTypeActivationService,

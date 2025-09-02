@@ -28,7 +28,7 @@ import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice
 export class AssetLimitationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetLimitationResponseDTO[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: AssetLimitationFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<AssetLimitationResponseDTO> = {};
@@ -47,14 +47,14 @@ export class AssetLimitationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "assetLimitationFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getCaLimitationListGridColumns(), 
                 this.multiSelect, 
                 this.assetLimitationGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,18 +63,18 @@ export class AssetLimitationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolLimitationCode',
-                "caption":   this.lang.ASSET_LIMITATION
+                "caption": this.lang.ASSET_LIMITATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolLimitationDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,7 +84,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
     findAssetLimitation() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "toolLimitationCode": this.findFormData.toolLimitationCode,
             "toolLimitationDesc": this.findFormData.toolLimitationDesc
         };

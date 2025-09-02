@@ -17,7 +17,7 @@ import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonController implements OnInit, OnDestroy {
     ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService,

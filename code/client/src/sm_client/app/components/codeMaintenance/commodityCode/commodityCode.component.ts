@@ -74,9 +74,9 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : CommCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "commRecord":     this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "commRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.commRecord.RStatus = isReactivating == true ? "A" : "I";

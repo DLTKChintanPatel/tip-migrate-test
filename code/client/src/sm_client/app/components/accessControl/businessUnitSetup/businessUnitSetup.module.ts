@@ -41,7 +41,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
   }
 ]),
         BusinessUnitSetupComponent
-    ],
+    ]
 })
 
 export class BusinessUnitSetupModule {};

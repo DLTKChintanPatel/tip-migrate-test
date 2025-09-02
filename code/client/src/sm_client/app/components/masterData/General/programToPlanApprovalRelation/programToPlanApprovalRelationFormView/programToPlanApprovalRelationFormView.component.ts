@@ -115,8 +115,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             var keys = e.component.getSelectedRowKeys();
@@ -184,9 +184,9 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: GdProgramToLoginDTO = {
-            "programCode":      this.domain.currentSelectedRecord.programCode,
-            "loginid":          null,
-            "businessUnit":     this.userData.businessUnit,
+            "programCode": this.domain.currentSelectedRecord.programCode,
+            "loginid": null,
+            "businessUnit": this.userData.businessUnit,
             "origBusinessUnit": this.userData.businessUnit
         };
         this.programToPlanApprovalRelationGridData.push(params);
@@ -206,8 +206,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     deleteRelation() {
         let params: DeleteGdProgramToLoginRequestDTO = {
             "gdProgramToLogin": this.selectedRelation,
-            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren,
+            "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).subscribe(data => {
             if (data.message) {
@@ -247,9 +247,9 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     saveRelation() {
         let data: GdProgramToLoginDTO[] = [];
         let param: GdProgramToLoginDTO = {
-            "gdProgramToLoginPk":   this.selectedRelation.gdProgramToLoginPk ? this.selectedRelation.gdProgramToLoginPk : 0,
-            "loginid":              this.selectedRelation.loginid,
-            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            "gdProgramToLoginPk": this.selectedRelation.gdProgramToLoginPk ? this.selectedRelation.gdProgramToLoginPk : 0,
+            "loginid": this.selectedRelation.loginid,
+            "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
         };
         data.push(param);
         this.saveProgramToPlanApprovalRelation(data);
@@ -257,7 +257,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     isNewLoginIdAlreadyExists(newLoginid: string) {
         let exists = false;
-        for (let j = 0, j < this.programToPlanApprovalRelationGridData.length; j++) {
+        for (let j = 0; j < this.programToPlanApprovalRelationGridData.length; j++) {
             exists = this.multiSelectFormViewFindForm ? this.programToPlanApprovalRelationGridData[j]?.loginid == newLoginid 
                 : this.originalProgramToPlanApprovalRelationGridData[j]?.loginid == newLoginid;
             if (exists) {
@@ -269,19 +269,19 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     prepareSaveRequestParams(recordsToSave: GdProgramToLoginDTO[]) {
         let params: SaveUpdateGdProgramToLoginRequestDTO = {
-            gdProgramToLoginList: [],
+            gdProgramToLoginList: []
         };
         let exists = false;
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].loginid) {
                 exists = this.isNewLoginIdAlreadyExists(recordsToSave[i].loginid);
                 if (!exists) {
                     let loginIdRelation: GdProgramToLogin = {
-                        gdProgramToLoginPk:  recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0,
-                        programCode:      this.domain.currentSelectedRecord.programCode,
-                        loginid:         recordsToSave[i].loginid,
-                        businessUnit:     this.userData.businessUnit,
-                        origBusinessUnit: recordsToSave[i].businessUnit,
+                        gdProgramToLoginPk: recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0,
+                        programCode: this.domain.currentSelectedRecord.programCode,
+                        loginid: recordsToSave[i].loginid,
+                        businessUnit: this.userData.businessUnit,
+                        origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gdProgramToLoginList.push(loginIdRelation);
                 } else {
@@ -303,7 +303,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         }
         return {
             exists: exists,
-            params: params,
+            params: params
         }
     }
 
@@ -312,7 +312,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         let params: SaveUpdateGdProgramToLoginRequestDTO = requestParams.params;
         let exists = requestParams.exists;
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).subscribe(data => {
                 if (data.message) {
@@ -340,9 +340,9 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             return Promise.resolve(false);
         } else {
             let params: GdProgramToLoginListRequestDTO = {
-                "programCode":  programCodeData.programCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "programCode": programCodeData.programCode,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params)).then(data => {
                     if (data.message) {
@@ -419,7 +419,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     loginIdFindFormOkClicked(rows: LoginIdFindFormEvent) {
         if (this.multiSelectFormViewFindForm) {
             rows.forEach(item => {
-                item.loginid = item.loginId,
+                item.loginid = item.loginId
             });
             this.saveProgramToPlanApprovalRelation(rows);
         } else {
@@ -455,7 +455,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -464,8 +464,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

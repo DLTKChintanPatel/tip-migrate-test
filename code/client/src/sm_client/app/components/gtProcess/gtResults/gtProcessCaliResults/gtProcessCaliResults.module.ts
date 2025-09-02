@@ -45,7 +45,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LinkedNcCreationPromptModule,
         DxTextBoxModule,
         GtProcessCaliResultsComponent
-    ],
+    ]
 })
 
 export class GtProcessCaliResultsModule {}

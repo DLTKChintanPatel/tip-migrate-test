@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SerialAssignService {
     angularDataService: AngularDataService;
@@ -74,23 +74,23 @@ export class SerialAssignService {
     getReassignListColumns ( lang: Map<string, string> ) : Array<TipGridColumn> {
         return [
             {
-                "alignment":       "center",
-                "dataField":       "serialNumber",
-                "caption":         lang["SERIAL_NUMBER"],
-                "allowEditing":    true,
+                "alignment": "center",
+                "dataField": "serialNumber",
+                "caption": lang["SERIAL_NUMBER"],
+                "allowEditing": true,
                 "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment":       "center",
-                "dataField":       "partNumber",
-                "caption":         lang["PART_NUMBER"],
-                "allowEditing":    true,
+                "alignment": "center",
+                "dataField": "partNumber",
+                "caption": lang["PART_NUMBER"],
+                "allowEditing": true,
                 "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment":    "center",
-                "dataField":    'prevWorkOrder',
-                "caption":      lang["PREV_WO"],
+                "alignment": "center",
+                "dataField": 'prevWorkOrder',
+                "caption": lang["PREV_WO"],
                 "allowEditing": false
             }
         ];
@@ -101,7 +101,7 @@ export class SerialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             }
         ];
     }
@@ -109,10 +109,10 @@ export class SerialAssignService {
     getAssignListColumns ( lang: Map<string, string> ) : Array<TipGridColumn> {
         return [
             {
-                "alignment":          "center",
-                "dataField":          'configCreated',
-                "caption":            lang["CONFIGURATION_CREATED"],
-                "dataType":           'boolean',
+                "alignment": "center",
+                "dataField": 'configCreated',
+                "caption": lang["CONFIGURATION_CREATED"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                     return cellvalue;
@@ -125,23 +125,23 @@ export class SerialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang["ASSIGN_SERIALNUM"]
+                "caption": lang["ASSIGN_SERIALNUM"]
             },
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'itemType',
-                "caption":   lang["ITEM_TYPE"]
+                "caption": lang["ITEM_TYPE"]
             },
             {
-                "alignment":          "center",
-                "dataField":          'labelPrinted',
-                "caption":            lang["LABEL_PRINTED"],
-                "dataType":           'boolean',
+                "alignment": "center",
+                "dataField": 'labelPrinted',
+                "caption": lang["LABEL_PRINTED"],
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.labelPrinted == 'T' || data.labelPrinted == true ) ? true : false;
                     return cellvalue;
@@ -154,42 +154,42 @@ export class SerialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'custSerialNumber',
-                "caption":   lang["CUSTOMER_SERIAL_NUMBER"]
+                "caption": lang["CUSTOMER_SERIAL_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'assetId',
-                "caption":   lang["ASSET_ID"]
+                "caption": lang["ASSET_ID"]
             },
             {
                 "alignment": "center",
                 "dataField": 'locateCode',
-                "caption":   lang["LOCATION_CODE"]
+                "caption": lang["LOCATION_CODE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'contract',
-                "caption":   lang["CONTRACT"]
+                "caption": lang["CONTRACT"]
             },
             {
                 "alignment": "center",
                 "dataField": 'contractLine',
-                "caption":   lang["CONTRACT_LINE"]
+                "caption": lang["CONTRACT_LINE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'customerNumber',
-                "caption":   lang["CUSTOMER"]
+                "caption": lang["CUSTOMER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'concatenatedUid',
-                "caption":   lang["CONCAT_UID"]
+                "caption": lang["CONCAT_UID"]
             },
             {
                 "alignment": "center",
                 "dataField": 'storedUid',
-                "caption":   lang["STORED_UID"]
+                "caption": lang["STORED_UID"]
             }
         ];
     }
@@ -197,16 +197,16 @@ export class SerialAssignService {
     getIntCustListColumns ( lang: Map<string, string>, custSnValidate ) : Array<TipGridColumn> {
         return [
             {
-                "alignment":    "center",
-                "dataField":    'serialNumber',
-                "caption":      lang["ASSIGN_SERIALNUM"],
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption": lang["ASSIGN_SERIALNUM"],
                 "allowEditing": false
             },
             {
-                "alignment":          "center",
-                "dataField":          'custSerialNumber',
-                "caption":            lang["CUSTOMER_SERIAL_NUMBER"],
-                "allowEditing":       true,
+                "alignment": "center",
+                "dataField": 'custSerialNumber',
+                "caption": lang["CUSTOMER_SERIAL_NUMBER"],
+                "allowEditing": true,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     if (custSnValidate === 'N' || custSnValidate === 'O') {
                         columnHeader.append(lang["CUSTOMER_SERIAL_NUMBER"]);
@@ -217,33 +217,33 @@ export class SerialAssignService {
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'locateCode',
-                "caption":      lang["LOCATION_CODE"],
+                "alignment": "center",
+                "dataField": 'locateCode',
+                "caption": lang["LOCATION_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":    "center",
-                "dataField":    'customerNumber',
-                "caption":      lang["CUSTOMER"],
+                "alignment": "center",
+                "dataField": 'customerNumber',
+                "caption": lang["CUSTOMER"],
                 "allowEditing": true
             },
             {
-                "alignment":    "center",
-                "dataField":    'contract',
-                "caption":      lang["CONTRACT"],
+                "alignment": "center",
+                "dataField": 'contract',
+                "caption": lang["CONTRACT"],
                 "allowEditing": true
             },
             {
-                "alignment":    "center",
-                "dataField":    'contractLine',
-                "caption":      lang["CONTRACT_LINE"],
+                "alignment": "center",
+                "dataField": 'contractLine',
+                "caption": lang["CONTRACT_LINE"],
                 "allowEditing": true
             },
             {
                 "alignment": "center",
                 "dataField": 'assetId',
-                "caption":   lang["ASSET_ID"]
+                "caption": lang["ASSET_ID"]
             }];
     }
 
@@ -252,17 +252,17 @@ export class SerialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'ulPartRev',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
                 "alignment": "center",
                 "dataField": 'workOrder',
-                "caption":   lang["WORK_ORDER"]
+                "caption": lang["WORK_ORDER"]
             }
 
         ];

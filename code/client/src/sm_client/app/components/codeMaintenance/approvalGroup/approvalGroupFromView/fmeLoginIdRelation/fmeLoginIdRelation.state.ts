@@ -8,7 +8,7 @@ import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.fmeloginidrelation",
   url: "/fmeloginidrelation",
-  component: FmeLoginIdRelationComponent,
+  component: FmeLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

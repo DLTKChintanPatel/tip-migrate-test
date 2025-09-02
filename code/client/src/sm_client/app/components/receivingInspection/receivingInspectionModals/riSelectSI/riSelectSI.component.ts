@@ -55,9 +55,9 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
         const self = this;
         const params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     this.domain.currentSelectedRI.poNumber,
-            "lineNumber":   this.domain.currentSelectedRI.lineNumber,
-            "releaseNum":   this.domain.currentSelectedRI.releaseNum,
+            "poNumber": this.domain.currentSelectedRI.poNumber,
+            "lineNumber": this.domain.currentSelectedRI.lineNumber,
+            "releaseNum": this.domain.currentSelectedRI.releaseNum,
             // "partNumber":   this.domain.currentSelectedRI.partNumber
         };
 

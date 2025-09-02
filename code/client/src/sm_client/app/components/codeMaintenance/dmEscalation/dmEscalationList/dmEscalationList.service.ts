@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DmEscalationListService {
@@ -14,48 +14,48 @@ export class DmEscalationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'dmEscalationListGrid1',
+				"id": 'dmEscalationListGrid1',
             "alignment": 'center',
             "dataField": 'dmsn',
-            "caption":   lang['DM_NUMBER'],
+            "caption": lang['DM_NUMBER']
         },
         {
-				"id":	'dmEscalationListGrid2',
+				"id": 'dmEscalationListGrid2',
             "alignment": 'center',
             "dataField": 'dmStatus',
-            "caption":   lang['STATUS'],
+            "caption": lang['STATUS']
         },
         {
-				"id":	'dmEscalationListGrid3',
+				"id": 'dmEscalationListGrid3',
             "alignment": 'center',
             "dataField": 'nextEscDate',
-            "caption":   lang['DATE_NEXT_ESC_DUE'],
-            "dataType":  'date'
+            "caption": lang['DATE_NEXT_ESC_DUE'],
+            "dataType": 'date'
         },
         {
-				"id":	'dmEscalationListGrid4',
+				"id": 'dmEscalationListGrid4',
             "alignment": 'center',
             "dataField": 'lastEscLoginid',
-            "caption":   lang['LAST_ESC_ID'],
+            "caption": lang['LAST_ESC_ID']
         },
         {
-				"id":	'dmEscalationListGrid5',
+				"id": 'dmEscalationListGrid5',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang['REVISED_BY'],
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'dmEscalationListGrid6',
+				"id": 'dmEscalationListGrid6',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "caption":   lang['DATE_REVISED'],
-            "dataType":  'date'
+            "caption": lang['DATE_REVISED'],
+            "dataType": 'date'
         },
         {
-				"id":	'dmEscalationListGrid7',
+				"id": 'dmEscalationListGrid7',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT'],
+            "caption": lang['BUSINESS_UNIT']
         }]
         return columns;
     }

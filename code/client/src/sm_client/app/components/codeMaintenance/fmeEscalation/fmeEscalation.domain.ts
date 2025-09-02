@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FmeEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeRecord, FmeEscalationDomainEventTypes> {
     currentRecordIndex: number,
@@ -51,10 +51,10 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
 
     clear () {
         this.queryData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.userData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
+            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ]
         };
         this.queriedData = {};
         this.recordEdited = false;

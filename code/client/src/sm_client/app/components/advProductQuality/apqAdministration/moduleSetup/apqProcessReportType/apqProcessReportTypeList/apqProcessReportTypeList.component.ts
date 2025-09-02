@@ -26,14 +26,14 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeListService: ApqProcessReportTypeListService,
     domain: ApqProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,

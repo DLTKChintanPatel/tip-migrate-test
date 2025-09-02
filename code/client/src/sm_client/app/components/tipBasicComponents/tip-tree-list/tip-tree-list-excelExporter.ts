@@ -4,7 +4,7 @@ import {
   CellValue,
   Column as ExcelColumn,
   Row,
-  Worksheet,
+  Worksheet
 } from 'exceljs';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
@@ -62,7 +62,7 @@ class TreeListHelpers {
     const properties: any = this.worksheet.properties;
     properties.outlineProperties = {
       summaryBelow: false,
-      summaryRight: false,
+      summaryRight: false
     };
   }
 
@@ -89,10 +89,10 @@ class TreeListHelpers {
       result.push({
         ...node,
         depth,
-        items: this.depthDecorator(
-          'items' in node ? node.items : [],
+        items: this.depthDecorator(,
+          'items' in node ? node.items !: [];
           depth + 1,
-        ),
+        )
       });
     });
 
@@ -114,7 +114,7 @@ class TreeListHelpers {
       result.push({
         ...node,
         items: this.convertToHierarchical(data, node[this.keyExpr]),
-        depth: 0,
+        depth: 0
       });
     });
 
@@ -156,7 +156,7 @@ class TreeListHelpers {
       let cellIndent = row.depth;
       cell.alignment = {
            //indent: cellIndent, // For 4 spaces
-           vertical: 'top', horizontal: 'left'
+           vertical!: 'top', horizontal: 'left';
       }
       this.depthMap.set(insertedRow.number, cellIndent);
     });
@@ -184,7 +184,7 @@ class TreeListHelpers {
     this.worksheet.columns = this.columns.map(
       ({ caption, dataField }: Column) => ({
         header: caption,
-        key: dataField,
+        key: dataField
       }),
     );
   }
@@ -244,8 +244,8 @@ class TreeListHelpers {
         if (!isNullOrEmptyString(backgroundColor) && !isNullOrEmptyString(textColor)) {
           row.fill = {
             type: 'pattern',
-            pattern:'solid',
-            fgColor: { argb: backgroundColor },
+            pattern: 'solid',
+            fgColor!: { argb: backgroundColor };
           }
           row.eachCell( (cell, colNumber) => {
             if(cell.value) {
@@ -255,21 +255,21 @@ class TreeListHelpers {
         } else if (!isNullOrEmptyString(backgroundColor)) {
           row.fill = {
             type: 'pattern',
-            pattern:'solid',
-            fgColor: { argb: backgroundColor },
+            pattern: 'solid',
+            fgColor!: { argb: backgroundColor };
           }
         } else if (!isNullOrEmptyString(textColor)) {
           if (rowNumber % 2) {
             row.fill = {
               type: 'pattern',
-              pattern:'solid',
-              fgColor: { argb: 'ddebf7' },
+              pattern: 'solid',
+              fgColor!: { argb: 'ddebf7' };
             }
           } else {
             row.fill = {
               type: 'pattern',
-              pattern:'solid',
-              fgColor: { argb: 'bdd7ee' },
+              pattern: 'solid',
+              fgColor!: { argb: 'bdd7ee' };
             }
           }
           row.eachCell( (cell, colNumber) => {
@@ -280,14 +280,14 @@ class TreeListHelpers {
         } else if (rowNumber % 2) {
           row.fill = {
             type: 'pattern',
-            pattern:'solid',
-            fgColor: { argb: 'ddebf7' },
+            pattern: 'solid',
+            fgColor!: { argb: 'ddebf7' };
           }
         } else {
           row.fill = {
             type: 'pattern',
-            pattern:'solid',
-            fgColor: { argb: 'bdd7ee' },
+            pattern: 'solid',
+            fgColor!: { argb: 'bdd7ee' };
           }
         }
       }
@@ -303,7 +303,7 @@ class TreeListHelpers {
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
               type: 'pattern',
-              pattern:'solid',
+              pattern: 'solid',
               fgColor:{argb:value}
             };
           }
@@ -320,7 +320,7 @@ class TreeListHelpers {
         let indentationNumber = this.depthMap.get(rowNumber);
         cell.alignment = {
           indent: rowDepth,
-          vertical: 'top', horizontal: 'left'
+          vertical!: 'top', horizontal: 'left';
         }
         if (rowNumber > 1) {
           cell.value = indentationNumber;
@@ -350,7 +350,7 @@ class TreeListHelpers {
 
 function exportTreeList({
   component,
-  worksheet,
+  worksheet
 }: TreeListExcelProps): Promise<void> {
   const helpers = new TreeListHelpers(component, worksheet);
   return helpers.export();

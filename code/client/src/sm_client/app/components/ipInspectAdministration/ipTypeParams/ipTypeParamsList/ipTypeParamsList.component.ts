@@ -30,7 +30,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
   })
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipTypeParamsService: IpTypeParamsService,
@@ -141,7 +141,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 8
         };
         gridConfig.editing = {

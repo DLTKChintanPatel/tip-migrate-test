@@ -8,7 +8,7 @@ import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfIm
 
   name: "app.rsktype.rsktyperelations.rsktyperelpotentialareasofimpact",
   url: "/rsktyperelpotentialareasofimpact",
-  component: RskTypeRelPotentialAreasOfImpact,
+  component: RskTypeRelPotentialAreasOfImpact
 };*/
 
 // Angular Router equivalent configured in routing modules

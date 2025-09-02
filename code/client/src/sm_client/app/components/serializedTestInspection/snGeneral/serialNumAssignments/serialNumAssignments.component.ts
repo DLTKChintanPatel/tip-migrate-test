@@ -89,7 +89,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     getPwadmin(): void {
         if (!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.serialNumAssignmentsService.getSnPwAdmin(params).subscribe(data => {
@@ -280,11 +280,11 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         }
         let params: ModifyKeyDataSnAssignmentsRequestDTO = {
             "gSerialAssignRec": gSerialAssignRecCopy,
-            "newPn":            this.newPn,
-            "newSn":            this.newSn,
-            "newWo":            this.newWo,
-            "commnetText":      this.modifyComment,
-            "businessUnit":     this.domain.selectedListRow.businessUnit
+            "newPn": this.newPn,
+            "newSn": this.newSn,
+            "newWo": this.newWo,
+            "commnetText": this.modifyComment,
+            "businessUnit": this.domain.selectedListRow.businessUnit
         };
         this.serialNumAssignmentsService.modifyKeyDataSnAssignment(params).subscribe(data=>{
             if (data.message) {
@@ -313,22 +313,22 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     recordChanged(field: string, newValue: string): void {
         this.valueChanged = false;
         switch (field) {
-            case "S":
+            case "S":;
                 if (newValue && newValue != this.domain.selectedListRow.serialnum) {
                     this.valueChanged = true;
                 }
                 break;
-            case "P":
+            case "P":;
                 if (newValue && newValue != this.domain.selectedListRow.partNumber) {
                     this.valueChanged = true;
                 }
                 break;
-            case "W":
+            case "W":;
                 if (newValue && newValue != this.domain.selectedListRow.workOrder) {
                     this.valueChanged = true;
                 }
                 break;
-            default:
+            default:;
                 break;
         }
     }

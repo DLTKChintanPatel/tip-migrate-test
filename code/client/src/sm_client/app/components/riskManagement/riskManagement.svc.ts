@@ -79,17 +79,17 @@ export class RiskManagementService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang['RSK_TYPE']
+                "caption": lang['RSK_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang['TYPE_DESC']
+                "caption": lang['TYPE_DESC']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

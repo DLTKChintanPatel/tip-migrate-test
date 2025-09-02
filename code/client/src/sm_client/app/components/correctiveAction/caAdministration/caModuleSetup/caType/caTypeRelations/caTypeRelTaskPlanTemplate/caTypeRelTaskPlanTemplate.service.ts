@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInterface {
@@ -31,36 +31,36 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelTaskPlanTemplateGrid1',
+				"id": 'caTypeRelTaskPlanTemplateGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATE_NAME,
+                "caption": lang.TASK_PLAN_TEMPLATE_NAME,
                 "cellTemplate": "taskPlanTemplateViewTemplate",
                 "editCellTemplate": "taskPlanTemplateEditTemplate"
             },
             {
-				"id":	'caTypeRelTaskPlanTemplateGrid2',
-                "alignment":    'center',
-                "dataField":    'templateDesc',
-                "caption":      lang.DESCRIPTION,
+				"id": 'caTypeRelTaskPlanTemplateGrid2',
+                "alignment": 'center',
+                "dataField": 'templateDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelTaskPlanTemplateGrid3',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'caTypeRelTaskPlanTemplateGrid3',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelTaskPlanTemplateGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelTaskPlanTemplateGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

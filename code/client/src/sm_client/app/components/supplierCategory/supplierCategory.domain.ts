@@ -9,7 +9,7 @@ import { DomainInterface } from "../../interfaces/domain.interface";
 export type SupplierCategoryDomainEventTypes = 'UI_CONFIG_LANGUAGE_CHANGED_BROADCAST' | 'CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES' | 'SR_CATEGORY_UI_CONFIG_LOADED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,

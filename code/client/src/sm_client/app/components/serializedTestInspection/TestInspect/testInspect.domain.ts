@@ -17,7 +17,7 @@ export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> 
     operation: GOperation,
     workOrder: any,
     isMultiple: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [],
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     sfeViewOnly: boolean,
     stepQty: number;
 

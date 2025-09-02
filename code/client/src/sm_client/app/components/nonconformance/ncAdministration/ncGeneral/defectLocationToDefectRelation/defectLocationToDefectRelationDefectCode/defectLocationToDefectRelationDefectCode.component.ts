@@ -35,7 +35,7 @@ interface DefectCodeToSave extends GDefectCodes {
         GridComponent,
         FormsModule,
         DefectCodeFindFormComponent
-    ],    
+    ]    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService,
@@ -113,8 +113,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -197,8 +197,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         this.relationNewRecord = true;
         let params = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
-            "gdefectLocRelPk":  0
+            "businessUnit": this.userData.businessUnit,
+            "gdefectLocRelPk": 0
         };
         this.defectLocationToDefectRelationGridData.push(params);
         this.selectedRelation = params;
@@ -217,9 +217,9 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     deleteRelation() {
         let params: DefectLocationDefectRelDeleteRequestDTO = {
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
-            "defectLocation":  this.domain.currentSelectedRecord.defectLocation,
-            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "defectLocation": this.domain.currentSelectedRecord.defectLocation,
+            "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectLocationToDefectRelationDefectCodeService.deleteDefectLocationToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -237,8 +237,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         let data: DefectCodeToSave[] = [];
         let param: DefectCodeToSave = {
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
-            "defectCode":      lodash.toUpper(this.selectedRelation.defectCode),
-            "businessUnit":    this.selectedRelation.origBusinessUnit
+            "defectCode": lodash.toUpper(this.selectedRelation.defectCode),
+            "businessUnit": this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -269,7 +269,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     isNewDefectCodeAlreadyExists(newDefectCode: string) {
         let exists = false;
-        for (let j = 0, j < this.defectLocationToDefectRelationGridData.length; j++) {
+        for (let j = 0; j < this.defectLocationToDefectRelationGridData.length; j++) {
             exists = this.multiSelectDefectCodeFindForm ? this.defectLocationToDefectRelationGridData[j].defectCode == newDefectCode 
                 : this.gridDataCopyBeforeInserting[j].defectCode == newDefectCode;
             if (exists) {
@@ -289,18 +289,18 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         let exists = false;
-        for (let i = 0, i < recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].defectCode) {
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     let defectLocationProgramRel = {
-                        "gdefectLocRelPk":        recordsToSave[i].gdefectLocRelPk ? recordsToSave[i].gdefectLocRelPk : 0,
-                        "defectLocation":         this.domain.currentSelectedRecord.defectLocation,
-                        "defectCode":             recordsToSave[i].defectCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "gdefectLocRelPk": recordsToSave[i].gdefectLocRelPk ? recordsToSave[i].gdefectLocRelPk : 0,
+                        "defectLocation": this.domain.currentSelectedRecord.defectLocation,
+                        "defectCode": recordsToSave[i].defectCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gDefectLocationDefectRel.push(defectLocationProgramRel);
                     params.oldRecordKey = this.oldRecord.gdefectLocRelPk ? this.oldRecord.gdefectLocRelPk : 0;
@@ -327,7 +327,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.defectLocationToDefectRelationDefectCodeService.saveDefectLocationToDefectCode(params).subscribe(data => {
                 if (data.message) {
@@ -437,7 +437,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -446,8 +446,8 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

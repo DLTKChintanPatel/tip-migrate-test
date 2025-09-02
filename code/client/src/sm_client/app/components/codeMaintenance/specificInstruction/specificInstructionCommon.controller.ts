@@ -72,7 +72,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             this.domain.reloadOpSteps = false;
             if (this.mdManufacturingPlanDomain) {
                 let params = {
-                    "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                    "planNumber": this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
                     "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -112,10 +112,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
             return;
         }
         let params = {
-            "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            "planNumber": this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
             "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
-            "rStatus":      "A"
+            "rStatus": "A"
         };
         this.specificInstructionListService.getSpecificInstructiosForPlan(params).subscribe(data => {
             if (data.message) {
@@ -124,7 +124,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);              
                 if(fromTabName === "List") {
                     this.mapSource = new DataSource({
-                        "store":    this.domain.specificInstructionGridData.slice(),
+                        "store": this.domain.specificInstructionGridData.slice(),
                         "paginate": false
                     });
                     self.filterSpecInstGrid(true);
@@ -185,32 +185,32 @@ export class SpecificInstructionCommonController extends BaseComponentController
         let columns: Array<TipGridColumn> = [ {
               "alignment": 'center',
               "dataField": 'stepOrder',
-              "caption":   lang["STEP_ORDER"]
+              "caption": lang["STEP_ORDER"]
           },
           {
               "alignment": 'center',
               "dataField": 'stepOrderDesc',
-              "caption":   lang["STEP_ORDER_DESCRIPTION"]
+              "caption": lang["STEP_ORDER_DESCRIPTION"]
           },
           {
               "alignment": 'center',
               "dataField": 'stepOrderSub',
-              "caption":   lang["SUB_STEP_ORDER"]
+              "caption": lang["SUB_STEP_ORDER"]
           },
           {
               "alignment": 'center',
               "dataField": 'operationCode',
-              "caption":   lang["OPERATION_CODE"]
+              "caption": lang["OPERATION_CODE"]
           },
           {
               "alignment": 'center',
               "dataField": 'operationDesc',
-              "caption":   lang["OPERATION_CODE_DESCRIPTION"]
+              "caption": lang["OPERATION_CODE_DESCRIPTION"]
           },
           {
               "alignment": 'center',
               "dataField": 'launchExternalType',
-              "caption":   lang["OPERATION_METHOD"]
+              "caption": lang["OPERATION_METHOD"]
           }
           ];
           return columns;
@@ -278,10 +278,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
     initStateForManufacturingPlan() {
         if (this.isInMfgPlanSpecificInstruction()) {
             this.domain.hideField = {
-                "planNumber":     false,
+                "planNumber": false,
                 "approvalStatus": false,
-                "approvalType":   false,
-                "planRevision":   false
+                "approvalType": false,
+                "planRevision": false
             };
 
             this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
@@ -289,10 +289,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
             this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
-                "planNumber":     true,
+                "planNumber": true,
                 "approvalStatus": true,
-                "approvalType":   true,
-                "planRevision":   true
+                "approvalType": true,
+                "planRevision": true
             };
 
             this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
@@ -361,10 +361,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     refreshInstructionRecord() {
         let params = {
-            "rStatus":       "A",
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.usingChildren,
-            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+            "rStatus": "A",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.usingChildren,
+            "specInstSn": this.domain.currentSelectedSpecificInstructionRecord.specInstSn
         };
 
         this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {

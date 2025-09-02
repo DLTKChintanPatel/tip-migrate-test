@@ -30,7 +30,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     navigationService: NavigationService;
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
-        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
+        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService);
 
@@ -58,11 +58,11 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     queryData(): void {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : DefectCodeFindFormRequestDTO = {
-            "rStatus":                  this.domain.active == true ? "A" : "I",
-            "defectCode":               this.domain.userData.defectCode,
-            "defLongDesc":              this.domain.userData.defLongDesc,
-            "businessUnit":             this.userData.businessUnit,
-            "appliesToSpr":             null,
+            "rStatus":                  this.domain.active == true ? "A" !: "I";
+            "defectCode": this.domain.userData.defectCode,
+            "defLongDesc": this.domain.userData.defLongDesc,
+            "businessUnit": this.userData.businessUnit,
+            "appliesToSpr": null,
             "appliesToIp":              prepareCheckboxParams(this.domain.userData, "appliesToIp"),
             "appliesToCh":              prepareCheckboxParams(this.domain.userData, "appliesToCh"),
             "appliesToNc":              prepareCheckboxParams(this.domain.userData, "appliesToNc"),
@@ -78,8 +78,8 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
             "assembly":                 prepareCheckboxParams(this.domain.userData, "assembly"),
             "operErrorDefect":          prepareCheckboxParams(this.domain.userData, "operErrorDefect"),
             "appliesToMtbfReporting":   prepareCheckboxParams(this.domain.userData, "appliesToMtbfReporting"),
-            "queryLbu":                 this.domain.userData.usingChildren,
-            "fromMDDefectCodeScreen":   true
+            "queryLbu": this.domain.userData.usingChildren,
+            "fromMDDefectCodeScreen": true
         };
         this.defectCodeQueryService.getDefectCodesList( params ).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'getDefectCodeList: ', data );

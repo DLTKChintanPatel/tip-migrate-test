@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SourceCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChSource, SourceCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -119,8 +119,8 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
 
     getNewRecord(queryData: any) {
         return {
-            "businessUnit" : queryData.businessUnit,
-            "rstatus"      : "A"
+            "businessUnit" !: queryData.businessUnit;
+            "rstatus"      !: "A";
         };
     }
 
@@ -159,7 +159,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             sourceCode: "",
             sourceDesc: ""
         };

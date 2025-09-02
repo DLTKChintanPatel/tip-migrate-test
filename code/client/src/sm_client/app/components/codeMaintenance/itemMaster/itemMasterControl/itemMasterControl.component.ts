@@ -45,7 +45,7 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain,
-    itemMasterControlService: ItemMasterControlService
+    itemMasterControlService: ItemMasterControlService,
 
     itemMasterControlListGridContainer: string,
     itemMasterControlListGenericName: string,
@@ -294,7 +294,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
-                        this.reasonForHold = data.memoHtml,
+                        this.reasonForHold = data.memoHtml
                     });
             } else {
                 this.reasonForHold = "";
@@ -358,7 +358,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
-                        this.reasonForHoldAudit = data.memoHtml,
+                        this.reasonForHoldAudit = data.memoHtml
                     });
             } else {
                 this.reasonForHoldAudit = "";
@@ -375,7 +375,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             this.currentAuditRecord = {};
             let params: ItemMasterHoldRequestDTO = {
                 "holdsn": this.currentRecord.holdsn,
-                "businessUnit": this.currentRecord.businessUnit,
+                "businessUnit": this.currentRecord.businessUnit
             };
             this.itemMasterControlService.getItemMasterAuditTrail(params).subscribe(data => {
                 if (data.message) {
@@ -417,7 +417,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption": lang['REVISION'],
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
@@ -454,7 +454,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'whoReleased',
-                "caption": lang['RELEASED_BY'],
+                "caption": lang['RELEASED_BY']
             },
             {
                 "alignment": 'center',
@@ -494,13 +494,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
 
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

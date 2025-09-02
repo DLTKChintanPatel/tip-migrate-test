@@ -8,7 +8,7 @@ import { SpecificCalibrationListComponent } from "./specificCalibrationList.comp
 
     name: 'app.specificcalibration.specificcalibrationlist',
     url: '/specificcalibrationlist',
-    component: SpecificCalibrationListComponent,
+    component: SpecificCalibrationListComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

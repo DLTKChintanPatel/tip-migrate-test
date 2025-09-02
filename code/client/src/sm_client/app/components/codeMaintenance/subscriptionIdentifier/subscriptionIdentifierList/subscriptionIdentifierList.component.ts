@@ -34,7 +34,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     subscriptionIdentifierGridHelper: GridHelper,
-    subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>
+    subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>,
     subscriptionIdentifierGridDataSource: TipGridDataSource<GSubscriptionIdent>,
     subscriptionIdentifierGridContainer: string,
     subscriptionIdentifierGenericName: string,

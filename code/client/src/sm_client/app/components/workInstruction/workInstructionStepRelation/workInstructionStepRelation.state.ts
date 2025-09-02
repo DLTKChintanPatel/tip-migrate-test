@@ -9,7 +9,7 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 
   name: "app.workinstruction.workinstructionsteprelation",
   url: "/workinstructionsteprelation",
-  component: WorkInstructionStepRelationComponent,
+  component: WorkInstructionStepRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

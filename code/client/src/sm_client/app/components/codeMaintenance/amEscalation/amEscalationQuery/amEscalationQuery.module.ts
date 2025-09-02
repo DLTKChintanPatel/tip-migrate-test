@@ -19,7 +19,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         AmEscalationQuery
     ],
-    exports: [AmEscalationQuery],
+    exports: [AmEscalationQuery]
 })
 class AmEscalationQueryModule { }
 

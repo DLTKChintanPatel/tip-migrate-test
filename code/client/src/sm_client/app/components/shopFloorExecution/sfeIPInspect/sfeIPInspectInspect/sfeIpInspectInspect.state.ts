@@ -8,7 +8,7 @@ import { IpInspectInspect } from "../../../ipInspect/ipInspectInspect/ipInspectI
 
   name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect',
   url:  '/sfeipinspectinspect',
-  component: IpInspectInspect,
+  component: IpInspectInspect
 };*/
 
 // Angular Router equivalent configured in routing modules

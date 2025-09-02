@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, CaVoidDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData;
     queryData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -45,19 +45,19 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     setCustomTabSettings() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "list",
+                "title": "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
-                "title":    "VOID_CORRECTIVE_ACTION"
+                "name": "form",
+                "url": "form",
+                "title": "VOID_CORRECTIVE_ACTION"
             }
         ]
     }
@@ -184,11 +184,11 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     clearQueryData(){
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }

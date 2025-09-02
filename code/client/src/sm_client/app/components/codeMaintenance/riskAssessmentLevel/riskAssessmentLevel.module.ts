@@ -20,7 +20,7 @@ import { RiskAssessmentLevel }  from './riskAssessmentLevel.component';
         RiskAssessmentLevelListModule,
         RiskAssessmentLevelFormViewModule,
         RiskAssessmentLevel
-    ],
+    ]
 })
 class RiskAssessmentLevelModule { }
 

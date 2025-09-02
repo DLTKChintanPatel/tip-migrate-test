@@ -8,5 +8,5 @@ export class GClassCode implements BaseInterface{
     RStatus?: string;
     businessUnit?: string;
     revisedBy?: string;
-    dateRevised? : Date
+    dateRevised? !: Date;
 }

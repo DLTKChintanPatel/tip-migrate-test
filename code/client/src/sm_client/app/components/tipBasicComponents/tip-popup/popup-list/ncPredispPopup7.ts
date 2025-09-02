@@ -24,7 +24,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7InspType",
@@ -46,7 +46,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-6 form-control",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7WorkCenter",
@@ -87,7 +87,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-3 form-control",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7ShiftResp",
@@ -104,7 +104,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-6 form-control tip-pop-up-box-1",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7SRespForDefect1",
@@ -121,7 +121,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-2",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7Effectivity",
@@ -138,7 +138,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-3 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7SRespForDefect2",
@@ -154,7 +154,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-5 form-control tip-pop-up-box-2",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredipPopup7SPickup",
@@ -170,7 +170,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7ProductionOrder",
@@ -187,7 +187,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyle":             {'margin-left': '-2px'},
+                "cssStyle":             {'margin-left': '-2px'}
             },
             {
                 "id":                   "ncPredispPopup7ObserFinding",
@@ -210,7 +210,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {'left': '-12%'},
-                "cssStyle":             {'left': '-11.75%'},
+                "cssStyle":             {'left': '-11.75%'}
             },
             {
                 "id":                   "ncPredispPopup7MajMin",
@@ -230,7 +230,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-6",
-                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredispPopup7NcBarCode",
@@ -267,7 +267,7 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "integerLen":              6,
                 "floatLen":                0,
-                "cssStyle":             {'margin-left': '-2px'},
+                "cssStyle":             {'margin-left': '-2px'}
             },
             {
                 "id":                   "ncPredispPopup7Optional1",

@@ -76,7 +76,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
       "showColumnGrandTotals": false,
       "showRowGrandTotals": false,
       "showRowTotals": false,
-      "showColumnTotals": false,
+      "showColumnTotals": false
     }
   }
 

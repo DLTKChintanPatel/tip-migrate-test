@@ -23,7 +23,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         RouterModule,
         LanguageOptionsComponent
-    ],    
+    ]    
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupDomain: AcSecurityGroupDomain,
@@ -157,7 +157,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
         // }
 
         let params = {
-            "itemMasterUiConfig": uiConfigReq,
+            "itemMasterUiConfig": uiConfigReq
         };
         this.angularDataService.updateItemMasterUiConfig(params).pipe(map(response => response.body )).subscribe(data =>{
             if (data.message) {

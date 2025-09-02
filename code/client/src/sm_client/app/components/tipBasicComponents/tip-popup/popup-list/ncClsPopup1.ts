@@ -23,7 +23,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "maxlength":               2,
                 "cssClass":                "col-sm-5 tip-pop-up-box-1 form-control",
                 "cssClassLabel":           "col-sm-5",
-                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline"
             },
 
             {
@@ -38,7 +38,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "maxlength":               5,
                 "cssClass":                "col-sm-6 tip-pop-up-box-1 form-control",
                 "cssClassLabel":           "col-sm-4",
-                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                      "ncClsPopup1Closeout",
@@ -53,7 +53,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "dataSourceName":          "currentPopupData",
                 "cssClass":                "col-sm-1",
                 "cssClassLabel":           "col-sm-6",
-                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline",
+                "cssClassParent":          "col-sm-3 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                      "ncClsPopup1PhysicalQuantity",
@@ -88,7 +88,7 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":      {"margin-bottom": "20px"},
-                "cssStyleLabel":        {'left': 'calc(10% - 105px)'},
+                "cssStyleLabel":        {'left': 'calc(10% - 105px)'}
             },
             {
                 "id":                   "ncClsPopup1Mfg",

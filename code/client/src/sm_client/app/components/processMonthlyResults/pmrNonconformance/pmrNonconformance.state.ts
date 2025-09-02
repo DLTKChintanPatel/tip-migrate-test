@@ -8,7 +8,7 @@ import {PmrNonconformance} from "./pmrNonconformance.component";
 
     name: "app.processmonthlyresults.pmrnonconformance",
     url: "/pmrnonconformance",
-    component: PmrNonconformance,
+    component: PmrNonconformance
 };
 */
 

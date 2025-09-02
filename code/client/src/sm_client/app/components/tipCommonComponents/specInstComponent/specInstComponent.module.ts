@@ -15,6 +15,6 @@ import { SpecInstComponent  } from './specInstComponent.component';
         SpecInstWithDataSegmentsModule,
         SpecInstComponent
     ],
-    exports: [SpecInstComponent],
+    exports: [SpecInstComponent]
 })
 export class SpecInstComponentModule {}

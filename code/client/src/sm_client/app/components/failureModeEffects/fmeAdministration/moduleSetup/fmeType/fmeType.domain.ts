@@ -125,7 +125,7 @@ export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.fmeTypeGridData.slice(),
+            "store": this.fmeTypeGridData.slice(),
             "paginate": false
         });
     }

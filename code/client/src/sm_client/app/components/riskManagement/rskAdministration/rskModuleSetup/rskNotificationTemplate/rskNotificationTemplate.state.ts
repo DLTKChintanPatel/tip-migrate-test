@@ -8,7 +8,7 @@ import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.comp
 
     name: "app.rskNotificationTemplate",
     url: "/rskNotificationTemplate",
-    component: RskNotificationTemplateComponent,
+    component: RskNotificationTemplateComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -28,7 +28,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         GridComponent,
         FormsModule,
         FactoryFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeFactoryCdRelDTO, CaTypeDomain, CaTypeRelFactoryCodeService> {

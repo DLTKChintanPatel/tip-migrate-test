@@ -51,7 +51,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
     }

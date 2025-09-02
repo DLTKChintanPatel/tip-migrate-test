@@ -48,21 +48,21 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
             "dataSource": {
                 "store": {
                     "type": "[]",
-                    "key":  "operationCode",
+                    "key": "operationCode",
                     "data": this.gridData
                 }
             },
             "columnAutoWidth": false,
-            "height":          250,
-            "headerFilter":    { "visible": false },
+            "height": 250,
+            "headerFilter": { "visible": false },
             "wordWrapEnabled": false,
-            "columns":         this.getOpCodeFaildeGridColumns(),
+            "columns": this.getOpCodeFaildeGridColumns(),
             "onContentReady": (e) => {
                 // TODO: Fix hlog usage - $log.info("onContentReady up: ", e);
                 // e.component.selectRows(self.userData.businessUnit);
             },
             "masterDetail": {
-                "enabled":  true,
+                "enabled": true,
                 "template": function (container, options) {
                     var ChildData = options.data;
 
@@ -96,13 +96,13 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                             "columns": [ {
                                 "alignment": 'center',
                                 "dataField": "serialNumber",
-                                "caption":   self.lang.SERIAL_NUMBER
+                                "caption": self.lang.SERIAL_NUMBER
                             }
                             ],
                             "dataSource": {
                                 "store": {
                                     "type": "[]",
-                                    "key":  "serialNumber",
+                                    "key": "serialNumber",
                                     "data": ChildData.serialList
                                 }
                             }
@@ -119,27 +119,27 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": "stepOrder",
-            "caption":   this.lang.STEP_ORDER
+            "caption": this.lang.STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderSub",
-            "caption":   this.lang.SUB_STEP_ORDER
+            "caption": this.lang.SUB_STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderDesc",
-            "caption":   this.lang.STEP_ORDER_DESC
+            "caption": this.lang.STEP_ORDER_DESC
         },
         {
             "alignment": 'center',
             "dataField": "operationCode",
-            "caption":   this.lang.OPERATION_CODE
+            "caption": this.lang.OPERATION_CODE
         },
         {
             "alignment": 'center',
             "dataField": "operationCodeDesc",
-            "caption":   this.lang.OPERATION_CODE_DESC
+            "caption": this.lang.OPERATION_CODE_DESC
         }
         ];
         return columns;

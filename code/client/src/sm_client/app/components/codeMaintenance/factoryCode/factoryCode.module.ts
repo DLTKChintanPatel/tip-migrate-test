@@ -21,7 +21,7 @@ import { FactoryCode } from './factoryCode.component';
         FactoryCodeFormViewModule,
         FactoryCodeListModule,
         FactoryCode
-    ],
+    ]
 })
 
 class FactoryCodeModule { }

@@ -30,7 +30,7 @@ import { ProcedureCodeFindFormModule } from 'src/sm_client/app/components/common
   }
 ]),
         ProcedureToCommonRelationQuery
-    ],
+    ]
 })
 class ProcedureToCommonRelationQueryModule { }
 

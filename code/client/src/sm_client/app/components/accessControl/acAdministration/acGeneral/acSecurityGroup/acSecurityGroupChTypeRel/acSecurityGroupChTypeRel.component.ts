@@ -25,7 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -114,8 +114,8 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToChTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToChTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToChTypeRelationGridData: ', data);
@@ -140,16 +140,16 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
-            "allowClose":     "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToChTypePk": 0,
-            "chType":         ""
+            "chType": ""
         };
         this.secGrpToChTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToChTypeRelationGridData.length - 1;
@@ -175,9 +175,9 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToChTypeRelSaveRequestDTO = {
             "secGrpToChTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToChTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToChTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -245,8 +245,8 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -398,7 +398,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'chType',
+                        "valueExpr": 'chType',
                         "displayExpr": 'chType'
                     };
                 }
@@ -414,7 +414,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.activeChTypeList.length ; i++) {
+        for (var i = 0; i < this.activeChTypeList.length ; i++) {
             if (row.chType == this.activeChTypeList[i].chType) {
                 row.chTypeDesc = this.activeChTypeList[i].typeDesc;
                 break;
@@ -429,14 +429,14 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToChTypeRelSaveRequestDTO = {
             "secGrpToChTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].chType) {
                 exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].chType && (this.gridDataCopyBeforeInserting[j].chType == data[i].chType) && this.relationNewRecord) {
@@ -498,8 +498,8 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
     getChTypeList() {
         let params = {
-            "typeIdentifier": "ChType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "ChType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
@@ -508,7 +508,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.activeChTypeList = result.objectList.map(item => {
-                        return { "chType": item.chType, "typeDesc": item.typeDesc },
+                        return { "chType": item.chType, "typeDesc": item.typeDesc }
                     });
                     this.activeChTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
                     this.updateActiveInactiveChTypeList();
@@ -529,10 +529,10 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
     updateActiveInactiveChTypeList() {
         let list = this.activeChTypeList.map(item => {
-            return { "chType": item.chType, "typeDesc": item.typeDesc },
+            return { "chType": item.chType, "typeDesc": item.typeDesc }
         });
         list = list.concat(this.secGrpToChTypeRelationGridData.map(item => {
-            return { "chType": item.chType, "typeDesc": item.chTypeDesc },
+            return { "chType": item.chType, "typeDesc": item.chTypeDesc }
         });
         this.activeInactiveChTypeList = list.filter((item, index) => {
             return list.map(item => item.chType).indexOf(item.chType) == index;

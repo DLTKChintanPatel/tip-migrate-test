@@ -159,7 +159,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                     this.router.navigate(['/error'], { queryParams: { "data": data[0].message } });
                 }
                 this.availableDocTypes.push("");
-                for (var i = 0, i < data.length; i++) {
+                for (var i = 0; i < data.length; i++) {
                     this.availableDocTypes.push(data[i]);
                 }
             });
@@ -194,16 +194,16 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     initAttachmentBar() {
         this.specificRemarksAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CA",
+            "isViewOnly": true,
+            "moduleType": "CA",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "isNotLegacy":         true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "isNotLegacy": true
         };
 
         super.setupAttachBars(this.specificRemarksAttachSettings);
@@ -224,7 +224,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
         this.mapSourceGridData = (this.mapSource.store() as any)._array.slice();

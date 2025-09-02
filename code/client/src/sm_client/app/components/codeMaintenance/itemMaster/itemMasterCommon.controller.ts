@@ -112,7 +112,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             "lockCustomerReportable": "F",
             "lockSoftwareRequired": "F",
             "lockSoftwareType": "F",
-            "lockPartType": "F",
+            "lockPartType": "F"
         };
     }
 
@@ -190,7 +190,7 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     disableValidationIcons(elements): void {
         elements.forEach(element => {
-            element.isValidationIconDisabled = true,
+            element.isValidationIconDisabled = true
         });
     }
 

@@ -8,7 +8,7 @@ import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.compon
 
   name: "app.chtype.chtyperelations.chtyperelapprovalgroup",
   url: "/chtyperelapprovalgroup",
-  component: ChTypeRelApprovalGroupComponent,
+  component: ChTypeRelApprovalGroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

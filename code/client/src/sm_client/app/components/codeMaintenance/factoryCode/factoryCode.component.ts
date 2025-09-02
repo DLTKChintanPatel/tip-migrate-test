@@ -101,9 +101,9 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     deleteSegment() {
         let params: FactoryCodeUpdateRequestDTO = {
-            isNew:          false,
-            factoryRecord:  this.domain.currentSelectedRecord,
-            businessUnit:   this.userData.businessUnit,
+            isNew: false,
+            factoryRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
             isReactivating: false
         };
         params.factoryRecord.RStatus = "I";
@@ -127,9 +127,9 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: FactoryCodeUpdateRequestDTO = {
-                        isNew:          false,
-                        factoryRecord:  this.domain.currentSelectedRecord,
-                        businessUnit:   this.userData.businessUnit,
+                        isNew: false,
+                        factoryRecord: this.domain.currentSelectedRecord,
+                        businessUnit: this.userData.businessUnit,
                         isReactivating: true
                     };
                     params.factoryRecord.RStatus = "A";

@@ -351,7 +351,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     loadNonTraceableResultGridData() {
         this.domain.RINonTraceableResultData = this.domain.modifiedRiIdentRec ? (this.domain.modifiedRiIdentRec.linkedNcRecords ? this.domain.modifiedRiIdentRec.linkedNcRecords : []) : [];
         this.mapSource = new DataSource({
-            "store":    this.domain.RINonTraceableResultData,
+            "store": this.domain.RINonTraceableResultData,
             "paginate": false
         });
         this.RINonTraceableResultGridConfig = this.getListGridConfig(this);
@@ -508,300 +508,300 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     defaultNonTraceableResultUiFields() {
         this.RIDrawerView = [];
         this.inspectedQuantityView = [ {
-            "id":             "lotQty",
-            "elementType":    "number",
+            "id": "lotQty",
+            "elementType": "number",
             "displayLabelID": "INSPECTED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "lotQty",
-            "helpdoc_key":    "INSPECTED"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "lotQty",
+            "helpdoc_key": "INSPECTED"
         }
     ];
         this.quantityView = [ {
-            "id":             "qtyOpen",
-            "elementType":    "number",
+            "id": "qtyOpen",
+            "elementType": "number",
             "displayLabelID": "OPEN",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyOpen",
-            "helpdoc_key":    "QUANTITY_OPEN_GLOBAL"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyOpen",
+            "helpdoc_key": "QUANTITY_OPEN_GLOBAL"
         },
         {
-            "id":             "qtyOpenChanged",
-            "elementType":    "number",
+            "id": "qtyOpenChanged",
+            "elementType": "number",
             "displayLabelID": "OPEN_QUANTITY_CHANGED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyOpenChanged",
-            "defaultValue":   0,
-            "helpdoc_key":    "CHANGED_OPEN_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyOpenChanged",
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_OPEN_QTY"
         },
         {
-            "id":             "qtyOpenNew",
-            "elementType":    "number",
+            "id": "qtyOpenNew",
+            "elementType": "number",
             "displayLabelID": "OPEN_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyOpenNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_OPEN_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyOpenNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_OPEN_QTY"
         },
         {
-            "id":             "qtyAccepted",
-            "elementType":    "number",
+            "id": "qtyAccepted",
+            "elementType": "number",
             "displayLabelID": "ACCEPTED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyAccepted",
-            "helpdoc_key":    "QUANTITY_ACCEPTED"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyAccepted",
+            "helpdoc_key": "QUANTITY_ACCEPTED"
         },
         {
-            "id":              "qtyAcceptedChanged",
-            "elementType":     "number",
-            "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
-            "dataSource":      this.quantities,
-            "bindValue":       "qtyAcceptedChanged",
-            "ngBlurEvent":     this.updateNewAcceptedQuantity.bind(this),
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_OPEN_QTY"
+            "id": "qtyAcceptedChanged",
+            "elementType": "number",
+            "displayLabelID": "ACCEPTED_QUANTITY_CHANGED",
+            "isVisible": true,
+            "isReadOnly":      this.fieldReadOnly || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled();
+            "dataSource": this.quantities,
+            "bindValue": "qtyAcceptedChanged",
+            "ngBlurEvent": this.updateNewAcceptedQuantity.bind(this),
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_OPEN_QTY"
         },
         {
-            "id":             "qtyAcceptedNew",
-            "elementType":    "number",
+            "id": "qtyAcceptedNew",
+            "elementType": "number",
             "displayLabelID": "ACCEPTED_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyAcceptedNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_ACCEPTED_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyAcceptedNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_ACCEPTED_QTY"
         },
         {
-            "id":             "qtyRejected",
-            "elementType":    "number",
+            "id": "qtyRejected",
+            "elementType": "number",
             "displayLabelID": "RTV",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyRejected",
-            "helpdoc_key":    "QUANTITY_RTV"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyRejected",
+            "helpdoc_key": "QUANTITY_RTV"
         },
         {
-            "id":              "qtyRejectedChanged",
-            "elementType":     "number",
-            "displayLabelID":  "RTV_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
-            "dataSource":      this.quantities,
-            "bindValue":       "qtyRejectedChanged",
-            "ngBlurEvent":     this.updateNewRejectedQuantity.bind(this),
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_RTV_QTY"
+            "id": "qtyRejectedChanged",
+            "elementType": "number",
+            "displayLabelID": "RTV_QUANTITY_CHANGED",
+            "isVisible": true,
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled();
+            "dataSource": this.quantities,
+            "bindValue": "qtyRejectedChanged",
+            "ngBlurEvent": this.updateNewRejectedQuantity.bind(this),
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_RTV_QTY"
         },
         {
-            "id":             "qtyRejectedNew",
-            "elementType":    "number",
+            "id": "qtyRejectedNew",
+            "elementType": "number",
             "displayLabelID": "RTV_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyRejectedNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_RTV_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyRejectedNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_RTV_QTY"
         },
         {
-            "id":             "qtyMrb",
-            "elementType":    "number",
+            "id": "qtyMrb",
+            "elementType": "number",
             "displayLabelID": "NCR",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyMrb",
-            "helpdoc_key":    "QUANTITY_NCR"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyMrb",
+            "helpdoc_key": "QUANTITY_NCR"
         },
         {
-            "id":              "qtyMrbChanged",
-            "elementType":     "number",
-            "displayLabelID":  "NCR_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
-            "dataSource":      this.quantities,
-            "bindValue":       "qtyMrbChanged",
-            "ngBlurEvent":     this.updateNewMrbQuantity.bind(this),
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_NCR_QTY"
+            "id": "qtyMrbChanged",
+            "elementType": "number",
+            "displayLabelID": "NCR_QUANTITY_CHANGED",
+            "isVisible": true,
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled();
+            "dataSource": this.quantities,
+            "bindValue": "qtyMrbChanged",
+            "ngBlurEvent": this.updateNewMrbQuantity.bind(this),
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_NCR_QTY"
         },
         {
-            "id":             "qtyMrbNew",
-            "elementType":    "number",
+            "id": "qtyMrbNew",
+            "elementType": "number",
             "displayLabelID": "NCR_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyMrbNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_NCR_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyMrbNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_NCR_QTY"
         },
         {
-            "id":             "qtyScrap",
-            "elementType":    "number",
+            "id": "qtyScrap",
+            "elementType": "number",
             "displayLabelID": "SCRAPPED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyScrap",
-            "helpdoc_key":    "QUANTITY_SCRAPPED"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyScrap",
+            "helpdoc_key": "QUANTITY_SCRAPPED"
         },
         {
-            "id":              "qtyScrapChanged",
-            "elementType":     "number",
-            "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
-            "dataSource":      this.quantities,
-            "bindValue":       "qtyScrapChanged",
-            "ngBlurEvent":     this.updateNewScrapQuantity.bind(this),
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_SCRAPPED_QTY"
+            "id": "qtyScrapChanged",
+            "elementType": "number",
+            "displayLabelID": "SCRAPPED_QUANTITY_CHANGED",
+            "isVisible": true,
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled();
+            "dataSource": this.quantities,
+            "bindValue": "qtyScrapChanged",
+            "ngBlurEvent": this.updateNewScrapQuantity.bind(this),
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_SCRAPPED_QTY"
         },
         {
-            "id":             "qtyScrapNew",
-            "elementType":    "number",
+            "id": "qtyScrapNew",
+            "elementType": "number",
             "displayLabelID": "SCRAPPED_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyScrapNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_SCRAPPED_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyScrapNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_SCRAPPED_QTY"
         },
         {
-            "id":             "qtyDestroyed",
-            "elementType":    "number",
+            "id": "qtyDestroyed",
+            "elementType": "number",
             "displayLabelID": "DESTROYED_IN_TEST",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyDestroyed",
-            "helpdoc_key":    "QUANTITY_DESTROYED"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyDestroyed",
+            "helpdoc_key": "QUANTITY_DESTROYED"
         },
         {
-            "id":              "qtyDestroyedChanged",
-            "elementType":     "number",
-            "displayLabelID":  "DESTROYED_IN_TEST_QUANTITY_CHANGED",
-            "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled(),
-            "dataSource":      this.quantities,
-            "bindValue":       "qtyDestroyedChanged",
-            "ngBlurEvent":     this.updateNewDestroyedQuantity.bind(this),
-            "defaultValue":    0,
-            "helpdoc_key":     "CHANGED_DESTROYED_QTY"
+            "id": "qtyDestroyedChanged",
+            "elementType": "number",
+            "displayLabelID": "DESTROYED_IN_TEST_QUANTITY_CHANGED",
+            "isVisible": true,
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T') || this.quantityDisabled();
+            "dataSource": this.quantities,
+            "bindValue": "qtyDestroyedChanged",
+            "ngBlurEvent": this.updateNewDestroyedQuantity.bind(this),
+            "defaultValue": 0,
+            "helpdoc_key": "CHANGED_DESTROYED_QTY"
         },
         {
-            "id":             "qtyDestroyedNew",
-            "elementType":    "number",
+            "id": "qtyDestroyedNew",
+            "elementType": "number",
             "displayLabelID": "DESTROYED_IN_TEST_QUANTITY_NEW",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.quantities,
-            "bindValue":      "qtyDestroyedNew",
-            "defaultValue":   0,
-            "helpdoc_key":    "NEW_DESTROYED_QTY"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.quantities,
+            "bindValue": "qtyDestroyedNew",
+            "defaultValue": 0,
+            "helpdoc_key": "NEW_DESTROYED_QTY"
         },
         {
-            "id":             "qtyStocked",
-            "elementType":    "number",
+            "id": "qtyStocked",
+            "elementType": "number",
             "displayLabelID": "STOCKED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":      "qtyStocked",
-            "defaultValue":   0,
-            "helpdoc_key":    "QUANTITY_STOCKED"
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "qtyStocked",
+            "defaultValue": 0,
+            "helpdoc_key": "QUANTITY_STOCKED"
         }
     ];
         this.criticalView = [ {
-            "id":                "dateInsp",
-            "elementType":       "date",
-            "displayLabelID":    "DATE_INSP_STARTED",
-            "isVisible":         true,
+            "id": "dateInsp",
+            "elementType": "date",
+            "displayLabelID": "DATE_INSP_STARTED",
+            "isVisible": true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "dateInsp",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-            "helpdoc_key":       "DATE_STARTED"
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "dateInsp",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "DATE_STARTED"
         }, {
-            "id":                "dateCompleted",
-            "elementType":       "input",
-            "displayLabelID":    "DATE_INSP_COMPLETE",
-            "isVisible":         true,
-            "isReadOnly":        true,
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "dateCompleted",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-            "helpdoc_key":       "DATE_COMPLETED"
+            "id": "dateCompleted",
+            "elementType": "input",
+            "displayLabelID": "DATE_INSP_COMPLETE",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "dateCompleted",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "DATE_COMPLETED"
         }, {
-            "id":                      "inspBy",
-            "elementType":             "input",
-            "displayLabelID":          "INSPECTED_BY",
-            "isVisible":               true,
-            "isReadOnly":              true,
-            "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":               "inspBy",
-            "isDrilldown":             true,
-            "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
-            "ngChangeEvent":           this.valueChanged.bind(this),
-            "helpdoc_key":             "INSPECTED_BY"
+            "id": "inspBy",
+            "elementType": "input",
+            "displayLabelID": "INSPECTED_BY",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "inspBy",
+            "isDrilldown": true,
+            "drilldownClickEvent": this.drilldownInspectedBy.bind(this),
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "INSPECTED_BY"
         }, {
-            "id":                "country",
-            "elementType":       "input",
-            "displayLabelID":    "COUNTRY_OF_ORIGIN",
-            "maxlength":         3,
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "country",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-            "helpdoc_key":       "COUNTRY_OF_ORIGIN"
+            "id": "country",
+            "elementType": "input",
+            "displayLabelID": "COUNTRY_OF_ORIGIN",
+            "maxlength": 3,
+            "isVisible": true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T';
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "country",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "COUNTRY_OF_ORIGIN"
         }, {
-            "id":                "countryOfMelt",
-            "elementType":       "input",
-            "displayLabelID":    "COUNTRY_OF_MELT",
-            "maxlength":         3,
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "countryOfMelt",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-            "helpdoc_key":       "COUNTRY_OF_MELT"
+            "id": "countryOfMelt",
+            "elementType": "input",
+            "displayLabelID": "COUNTRY_OF_MELT",
+            "maxlength": 3,
+            "isVisible": true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T';
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "countryOfMelt",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "COUNTRY_OF_MELT"
         }, {
-            "id":                "additionalChanges",
-            "elementType":       "input",
-            "displayLabelID":    "ADDITIONAL_CHANGES",
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "additionalChanges",
-            "ngChangeEvent":     this.valueChanged.bind(this),
-            "helpdoc_key":       "ADDITIONAL_CHANGES"
+            "id": "additionalChanges",
+            "elementType": "input",
+            "displayLabelID": "ADDITIONAL_CHANGES",
+            "isVisible": true,
+            "isReadOnly": this.fieldReadOnly,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "additionalChanges",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "helpdoc_key": "ADDITIONAL_CHANGES"
         }, {
-            "id":                  "acceptanceLocation",
-            "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
-            "displayLabelID":      "ACCEPTANCE_LOCATION",
-            "isVisible":           true,
-            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C",
-            "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
-            "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
-            "bindValue":           "locationAccept",
-            "ngChangeEvent":       this.valueChanged.bind(this),
-            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
+            "id": "acceptanceLocation",
+            "elementType":         this.getInspStatus() == "C" ? "input" !: "searchableinput";
+            "displayLabelID": "ACCEPTANCE_LOCATION",
+            "isVisible": true,
+            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C";
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "isLookupIconVisible": this.getInspStatus() == "C" ? false !: true;
+            "bindValue": "locationAccept",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "ngClickEvent":        this.getInspStatus() == "C" ? null !: this.openLocationCodeFindForm.bind(this);
         }
     ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
@@ -964,8 +964,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
             let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+                "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
             this.riAuditTrail.loadComponent().then(element => {
@@ -977,7 +977,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     openRIAssociatedSubTierModal() {
         let prevAssociatedSubtiersRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
+            "riRecordPk": this.domain.currentSelectedRI.riRecordPk
         };
         this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
@@ -985,7 +985,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
-                    for (var i = 0, i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                    for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
                         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
                         this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierNumber;
@@ -1016,9 +1016,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                     riSubTierAssociations.push(associatedSubTier);
                 }
                 let params: SaveRiSubTierAssociationRequestDTO = {
-                    "riRecordPk":            this.domain.currentSelectedRI.riRecordPk,
+                    "riRecordPk": this.domain.currentSelectedRI.riRecordPk,
                     "riSubTierAssociations": riSubTierAssociations,
-                    "businessUnit":          this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.nonTraceableResultService.saveRiSubTierAssociation(params).subscribe(data => {
                     if (data.message) {
@@ -1195,16 +1195,16 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         };
         if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsInspQualityView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsQualityView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -1222,7 +1222,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     clickConfiguration() {
         let params = {
             "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
             if ( data.message ) {
@@ -1236,9 +1236,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if ( data.snUpperLevel) {
                     let params = {
                         "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                        "snSetup":        this.snSetup,
-                        "snPwadmin":      this.snPwadmin,
-                        "accessType":     "E"
+                        "snSetup": this.snSetup,
+                        "snPwadmin": this.snPwadmin,
+                        "accessType": "E"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
                         this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
@@ -1323,15 +1323,15 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         hideModal(this.sfeSnCreateConfigModal.nativeElement);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
-            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "loginId": this.userData.loginId,
+            "workOrder": this.domain.modifiedRiIdentRec.riRecord.workOrder,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
         };
         return firstValueFrom(this.nonTraceableResultService.getConfigurationPartRev(params)).then(data => {
             this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? 
-            this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev,
+            this.domain.modifiedRiIdentRec.riRecord.partRevision !: this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -1377,7 +1377,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     getUserPreference() {
         let params = {
-            "loginId": this.userData.loginId,
+            "loginId": this.userData.loginId
         };
         return  firstValueFrom(this.nonTraceableResultService.getUserPref(params)).then(result => {
             if (result.ldata) {
@@ -1541,8 +1541,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     actuallyViewSpcPastResults() {
         let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
-            "machine":      'FROMRI',
+            "partNumber": this.domain.riIdentRec.riRecord.partNumber,
+            "machine": 'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
 
@@ -1560,7 +1560,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.isConfigurationCreated = false;
         let params = {
             "receiverNumber": this.domain.currentSelectedRI.receiverNum,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         
         firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{

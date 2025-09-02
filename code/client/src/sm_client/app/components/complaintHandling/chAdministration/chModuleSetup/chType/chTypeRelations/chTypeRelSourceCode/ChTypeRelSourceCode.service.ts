@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -36,41 +36,41 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelSourceCodeGrid1',
+				"id": 'ChTypeRelSourceCodeGrid1',
                 "alignment": 'center',
                 "dataField": 'sourceCode',
-                "caption":   lang['SOURCE_CODE'],
+                "caption": lang['SOURCE_CODE'],
                 "cellTemplate": "sourceCodeViewTemplate",
                 "editCellTemplate": "sourceCodeEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_SOURCE_CODE']
                     }]
             },
             {
-				"id":	'ChTypeRelSourceCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'ChTypeRelSourceCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'ChTypeRelSourceCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'ChTypeRelSourceCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'ChTypeRelSourceCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'ChTypeRelSourceCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

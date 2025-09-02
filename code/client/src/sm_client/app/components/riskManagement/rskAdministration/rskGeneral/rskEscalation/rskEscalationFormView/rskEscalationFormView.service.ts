@@ -6,7 +6,7 @@ import { SaveRskEscalationDataRequestDTO } from 'src/sm_client/app/common/datase
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class RskEscalationFormViewService {

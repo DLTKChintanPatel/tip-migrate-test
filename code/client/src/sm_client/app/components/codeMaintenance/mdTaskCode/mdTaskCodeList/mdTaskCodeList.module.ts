@@ -20,7 +20,7 @@ import { DxRadioGroupModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdTaskCodeList
-    ],
+    ]
 })
 class MdTaskCodeListModule { }
 

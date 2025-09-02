@@ -47,7 +47,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.qrImage = $("#inventorymaster-qrcode")[0] as HTMLImageElement;
         this.qrImage.src = "";
         this.qrOpts = {
-            "margin": 1,
+            "margin": 1
         };
     }
 
@@ -68,7 +68,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":       "A",
+                "rStatus": "A"
             };
             this.tipSharedService.angularDataService.listStockRoomLocation(params).subscribe(data => {
                     if (data.message) {
@@ -85,7 +85,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     getNextContainerVal(lotCode: string, partNumber: string) {
         let params: TCMInventoryFindFormQueryRequestDTO = {
-            "lotCode":    lotCode,
+            "lotCode": lotCode,
             "partNumber": partNumber
         };
         return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params)).then(data => {
@@ -146,10 +146,10 @@ export class InventoryMasterCommonController extends BaseComponentController {
     updateQRImage(record: TCMInventoryRecordDTOExtenedType) {
         let QRString = this.buildQRStringFromRecord(record);
         QRCode.toDataURL(QRString, this.qrOpts).then(url => {
-                this.qrImage.src = url,
+                this.qrImage.src = url
             })
             .catch(error => {
-                this.qrImage.src = "",
+                this.qrImage.src = ""
             });
     }
 
@@ -162,7 +162,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
             { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" }];
         let QRString = "";
-        for (let i = 0, i < keys.length; i++) {
+        for (let i = 0; i < keys.length; i++) {
             let val = record[keys[i].recordKey];
             if (val || keys[i].recordKey == 'remainingRoomMinutes') {
                 if (keys[i].recordKey != 'remainingRoomMinutes') {

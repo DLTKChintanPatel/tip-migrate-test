@@ -33,7 +33,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GridComponent
-  ],
+  ]
     
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
@@ -139,7 +139,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     getIpSampleLevelList() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk) {
             let params : IpSampLevelQueryRequestDTO = {
-                "ipMasterPk":   this.domain.currentSelectedRecord.ipMasterPk,
+                "ipMasterPk": this.domain.currentSelectedRecord.ipMasterPk,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.ipMasterRelationSamplingService.getIpSampleLevelListForIpMaster(params).subscribe(data =>{
@@ -192,8 +192,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         gridConfig.height = 500;
         
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.gridCanEdit,
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -226,7 +226,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                 if ( e.dataField == 'currLevel' ) {
                     let self_ = this;
                     e.editorOptions.dataSource = {
-                        "store":  self_.gAutoLevelList,
+                        "store": self_.gAutoLevelList,
                         "filter": filterValue
                     };
                 }
@@ -313,22 +313,22 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     addRow() {
         let row : ExtendedIpSampLevel = {
-            "ipMasterPk":      0,
-            "planCode":        "",
-            "currLevel":       "",
-            "prevLevel":       "",
-            "changeId":        this.userData.loginId,
-            "changeDate":      null,
-            "changeSource":    "",
-            "changeReason":    "",
-            "currLvlRev":      1,
-            "useAsSamp":       "T",
-            "rStatus":         "A",
-            "businessUnit":    this.domain.currentSelectedRecord.businessUnit,
-            "discontinue":     "T",
-            "changeEvent":     null,
-            "isEdited":        "F",
-            "isNew":           "T",
+            "ipMasterPk": 0,
+            "planCode": "",
+            "currLevel": "",
+            "prevLevel": "",
+            "changeId": this.userData.loginId,
+            "changeDate": null,
+            "changeSource": "",
+            "changeReason": "",
+            "currLvlRev": 1,
+            "useAsSamp": "T",
+            "rStatus": "A",
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "discontinue": "T",
+            "changeEvent": null,
+            "isEdited": "F",
+            "isNew": "T",
             "changeDirection": "R"
         };
         this.ipMasterRelationSamplingList.push(row);
@@ -349,9 +349,9 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                         let deletedRow = lodash.cloneDeep(this.ipMasterRelationSamplingList[this.selectedRelationIndex]);
                         deletedRow.rStatus = 'I';
                         let params : IpSampLevelSaveUpdateRequestDTO = {
-                            "ipMaster":           this.domain.currentSelectedRecord,
-                            "ipSampLevelList":    [ deletedRow ],
-                            "businessUnit":       this.domain.currentSelectedRecord.businessUnit
+                            "ipMaster": this.domain.currentSelectedRecord,
+                            "ipSampLevelList": [ deletedRow ],
+                            "businessUnit": this.domain.currentSelectedRecord.businessUnit
                         };
                         this.ipMasterRelationSamplingService.saveUpdateIpSampleLevelList(params).subscribe(data => {
                             if (data.message) {
@@ -381,7 +381,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             let validData = true;
             let str = "";
             let errorMsg = "";
-            for (let i = 0, i < errors.length; i++) {
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
@@ -440,7 +440,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     validateSamplingData() {
-        for (let i = 0,i < this.ipMasterRelationSamplingList.length;i++) {
+        for (let i = 0; i < this.ipMasterRelationSamplingList.length; i++) {
             if (!this.ipMasterRelationSamplingList[i].planCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_PLAN_CODE;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -459,8 +459,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     checkForDuplicateSampling() {
-        for (let i = 0,i < this.ipMasterRelationSamplingList.length;i++) {
-            for (let j = 0,j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0;j++) {
+        for (let i = 0; i < this.ipMasterRelationSamplingList.length; i++) {
+            for (let j = 0; j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0; j++) {
                 if ( this.orignalGridData[j].planCode == this.ipMasterRelationSamplingList[i].planCode) {
                     this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -482,10 +482,10 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             }
             let editedSamplingLevelList = this.ipMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.ipMasterPk == 0) );
             let params : IpSampLevelSaveUpdateRequestDTO = {
-                "ipMaster":             this.domain.currentSelectedRecord,
-                "isCreating":           ( this.domain.currentSelectedRecord.ipMasterPk != 0 && this.domain.currentSelectedRecord.ipMasterPk > 0 ) ? false : true,
-                "ipSampLevelList":      editedSamplingLevelList,
-                "businessUnit":         this.domain.currentSelectedRecord.businessUnit,
+                "ipMaster": this.domain.currentSelectedRecord,
+                "isCreating":           ( this.domain.currentSelectedRecord.ipMasterPk != 0 && this.domain.currentSelectedRecord.ipMasterPk > 0 ) ? false !: true;
+                "ipSampLevelList": editedSamplingLevelList,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "userAcceptedWarnings": this.userAcceptedAllWarnings
             };
             this.ipMasterRelationSamplingService.saveUpdateIpSampleLevelList(params).subscribe(data =>{
@@ -533,7 +533,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     getSamplingHistory() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk) {
             let params = {
-                "ipMasterPk":   this.domain.currentSelectedRecord.ipMasterPk,
+                "ipMasterPk": this.domain.currentSelectedRecord.ipMasterPk,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.ipMasterRelationSamplingService.getIpSampleLevelHistoryList(params).subscribe(data =>{
@@ -585,7 +585,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -594,8 +594,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

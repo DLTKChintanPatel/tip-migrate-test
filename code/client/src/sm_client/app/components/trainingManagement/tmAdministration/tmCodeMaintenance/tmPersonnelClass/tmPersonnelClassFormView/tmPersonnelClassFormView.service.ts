@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelClassUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class TmPersonnelClassFormViewService {
     angularDataService: AngularDataService;

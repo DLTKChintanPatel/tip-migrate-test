@@ -71,7 +71,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	nextStatusAssignee: string,
 	frcPasswordChange: boolean,
     stateParams: any,
-    shouldPreventGeneralWarnOk: boolean = false,
+    shouldPreventGeneralWarnOk: boolean = false;
     licenseWarningMessage: String;
 
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
@@ -172,15 +172,15 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
 	initAttachmentBars() {
         this.skillLevelResultsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
+            "isViewOnly": false,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars( this.skillLevelResultsAttachSettings );
         this.errorMessageShow = false;
@@ -198,12 +198,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
             // TODO: Fix hlog usage - $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
                 let  params: any = {
-                    "loginid":            localStorage.getItem('loginId'),
-                    "samlUser":           localStorage.getItem('ssoapproverlogin'),
-                    "businessUnit":       localStorage.getItem('businessUnit'),
-                    "userChanged":        localStorage.getItem('userChanged'),
+                    "loginid": localStorage.getItem('loginId'),
+                    "samlUser": localStorage.getItem('ssoapproverlogin'),
+                    "businessUnit": localStorage.getItem('businessUnit'),
+                    "userChanged": localStorage.getItem('userChanged'),
                     "responsibleForAppr": localStorage.getItem("groupId"),
-                    "moduleName":         localStorage.getItem("moduleName"),
+                    "moduleName": localStorage.getItem("moduleName"),
                     "moduleSn":           localStorage.getItem('moduleSn');
                 };
                 console.log("before validate approved group");
@@ -233,12 +233,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
                     if (this.userData.loginId == window.localStorage.getItem('loginIdModify')) {
                         let modifyPassword: any = {
-                            "password":                localStorage.getItem('password'),
-                            "newpassword":             localStorage.getItem('newpassword'),
-                            "confirmpassword":         localStorage.getItem('confirmpassword'),
-                            "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
+                            "password": localStorage.getItem('password'),
+                            "newpassword": localStorage.getItem('newpassword'),
+                            "confirmpassword": localStorage.getItem('confirmpassword'),
+                            "chgPwNextLogin": localStorage.getItem('chgPwNextLogin'),
                             "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword'),
-                            "ssoUser":                 true
+                            "ssoUser": true
                         };
                         this.angularDataService.changeOtherPassword(modifyPassword).subscribe(result => {
                             let message = result.message,
@@ -265,9 +265,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     (window.localStorage.getItem("moduleName") == "RI_SUPERVISOR_OVERRIDE" || window.localStorage.getItem("moduleName") == "IP_SUPERVISOR_OVERRIDE" || window.localStorage.getItem("moduleName") == "GT_SUPERVISOR_OVERRIDE")) {
                     console.log("OVERRIDE Module" + window.localStorage.getItem("moduleName"));
                     let params: any = {
-                        "loginId":                   this.userData.loginId,
+                        "loginId": this.userData.loginId,
                         "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
-                        "ssoUser":                   true
+                        "ssoUser": true
                     };
 
                     this.angularDataService.supervisorAuthenticateForSamlUsers(params).subscribe(data => {
@@ -295,9 +295,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     this.overConsumptionAuthorizationFromTransactionModal = false;
                     this.expirationWarningFromMaterialAllocationLoad = false;
                     let params: any = {
-                        "loginId":                   this.userData.loginId,
+                        "loginId": this.userData.loginId,
                         "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
-                        "ssoUser":                   true
+                        "ssoUser": true
                     };
 
                     this.angularDataService.supervisorAuthenticateForSamlUsers(params).subscribe(data => {
@@ -319,9 +319,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     console.log("Module = " + window.localStorage.getItem("moduleName"));
                     this.expirationWarningFromMaterialAllocationLoad = true;
                     let params: any = {
-                        "loginId":                   this.userData.loginId,
+                        "loginId": this.userData.loginId,
                         "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
-                        "ssoUser":                   true
+                        "ssoUser": true
                     };
 
                     this.angularDataService.supervisorAuthenticateForSamlUsers(params).subscribe(data => {
@@ -756,13 +756,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.getCurruntRevision( this.ncApprovalsDataCount );
                         //  this.changeSelection(this.ncApprovalsDataCount);
 
-                        for ( let i = 0, i < this.ncApprovalsDataCount.length; i++ ) {
+                        for (let i = 0; i < this.ncApprovalsDataCount.length; i++) {
                             if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
                                 approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
                             }
                         }
                         let count = 0;
-                        for ( let j = 0, j < approvedList.length; j++ ) {
+                        for (let j = 0; j < approvedList.length; j++) {
                             if ( approvedList[j] == null ) {
                                 count = count + 1;
                             }
@@ -863,7 +863,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "businessUnit":   localStorage.getItem('businessUnit'),
             "presp":          localStorage.getItem('presp'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
-            "isNew":          localStorage.getItem('isNew'),
+            "isNew":          localStorage.getItem('isNew')
         };
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
@@ -931,7 +931,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "caApprPk":       localStorage.getItem('caApprPk'),
             "revision":       localStorage.getItem('revision'),
-            "isInsert":       localStorage.getItem('isInsert'),
+            "isInsert":       localStorage.getItem('isInsert')
         };
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
@@ -969,7 +969,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (canAutoProcess) {
             let param: any = {
                 "casn":         localStorage.getItem('moduleSn'),
-                "businessUnit": localStorage.getItem('businessUnit'),
+                "businessUnit": localStorage.getItem('businessUnit')
             };
             this.angularDataService.getCAApprovals( param ).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -979,14 +979,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.caApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.caApprovalsDataCount );
                         console.log('size this.caApprovalsDataCount: ', this.caApprovalsDataCount);
-                        for ( let i = 0, i < this.caApprovalsDataCount.length; i++ ) {
+                        for (let i = 0; i < this.caApprovalsDataCount.length; i++) {
                             if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
                                 approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
                             }
                         }
                         let count = 0;
                         console.log('size approvedList: ', approvedList);
-                        for ( let j = 0, j < approvedList.length; j++ ) {
+                        for (let j = 0; j < approvedList.length; j++) {
                             if ( approvedList[j] == null ) {
                                 count = count + 1;
                             }
@@ -1018,7 +1018,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "loginId":                    localStorage.getItem('loginId'),
             "isCreateApprovalGroup":      false,
             "isInternalUser":             true,
-            "reassignTo":                 reassignTo,
+            "reassignTo":                 reassignTo
         };
 		this.angularDataService.processCa(params).pipe(map(response => response.body)).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -1074,13 +1074,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
     chProcess ( canAutoProcess ) {
         if (canAutoProcess) {
             let approvedList = [];
-            for ( let i = 0, i < this.chApprovalsDataCount.length; i++ ) {
+            for (let i = 0; i < this.chApprovalsDataCount.length; i++) {
                 if (this.chApprovalsDataCount[i].revision == this.chRecord.chRev) {
                     approvedList.push( this.chApprovalsDataCount[i].datetimeAppr );
                 }
             }
             let count = 0;
-            for ( let j = 0, j < approvedList.length; j++ ) {
+            for (let j = 0; j < approvedList.length; j++) {
                 if ( approvedList[j] == null ) {
                     count = count + 1;
                 }
@@ -1171,7 +1171,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	getCurruntRevision ( data ) {
         let revisions = [];
         console.log('size data: ', data);
-        for ( let i = 0, i < data.length; i++ ) {
+        for (let i = 0; i < data.length; i++) {
             revisions.push( data[i].revision );
         }
         revisions.sort();

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EventLocationListService {
@@ -13,36 +13,36 @@ export class EventLocationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'eventLocationListGrid1',
+				"id": 'eventLocationListGrid1',
                 "alignment": 'center',
                 "dataField": 'eventLocation',
-                "caption":   lang['EVENT_LOCATION']
+                "caption": lang['EVENT_LOCATION']
             },
             {
-				"id":	'eventLocationListGrid2',
+				"id": 'eventLocationListGrid2',
                 "alignment": 'center',
                 "dataField": 'eventLocDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'eventLocationListGrid3',
+				"id": 'eventLocationListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'eventLocationListGrid4',
+				"id": 'eventLocationListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'eventLocationListGrid5',
+				"id": 'eventLocationListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang['DATE_REVISED']
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang['DATE_REVISED']
             }
         ];
         return columns;

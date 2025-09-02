@@ -29,7 +29,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DownloadModuleTypeSettingsComponent,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caTypeListService: CaTypeListService,

@@ -26,7 +26,7 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     commentsForType: string,
@@ -68,15 +68,15 @@ export class ChTypeCommentsComponent extends ChTypeCommonController implements O
 
     initializeAttachmentBar(): void {
         this.chTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "CH",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.chTypeAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.commentsAttachmentBarComponent ];
@@ -90,9 +90,9 @@ export class ChTypeCommentsComponent extends ChTypeCommonController implements O
     loadChTypeComments(): void {
         if (this.domain.currentSelectedRecord && !this.domain.memoTextEdited) {
             let chTypeCommentsRequestDto: MemoRequestDTO = {
-                "moduleType":   "CH",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "CH",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (!isNullOrEmpty(chTypeCommentsRequestDto.mtsn)) {

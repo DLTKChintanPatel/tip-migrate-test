@@ -148,15 +148,15 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
 
     setAttachmentSettings() {
         this.consumableAttachmentSettings = {
-            isViewOnly:          !this.canEdit(),
-            moduleType:          "GT",
+            isViewOnly: !this.canEdit(),
+            moduleType: "GT",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        this.userData.businessUnit,
-            attachmentGrp:       this.record ? this.record.attachmentGrp : 0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: this.userData.businessUnit,
+            attachmentGrp: this.record ? this.record.attachmentGrp : 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.consumableAttachmentSettings);
     }
@@ -183,9 +183,9 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType:   "GT",
-                rStatus:      "A",
-                mtsn:         this.record.commentsMtsn,
+                moduleType: "GT",
+                rStatus: "A",
+                mtsn: this.record.commentsMtsn,
                 businessUnit: this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
@@ -226,7 +226,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         await this.getStockRoomLocationList();
         if (this.stockRoomLocationList) {
             this.stockRoomLocationList = lodash.cloneDeep(this.stockRoomLocationList).map(item => ({
-                "id":   item.location,
+                "id": item.location,
                 "name": item.location + (item.locationDesc ? (' - ' + item.locationDesc) : '')
             }))
                 .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -238,8 +238,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     async getStockRoomLocationList() {
         if (!this.stockRoomLocationList) {
             let params = {
-                "status":       "A",
-                "businessUnit": this.userData.businessUnit,
+                "status": "A",
+                "businessUnit": this.userData.businessUnit
             };
             const data = await this.consumableInventoryFormViewService.listStockRoomLocation(params).toPromise();
             if (data?.message) {
@@ -268,9 +268,9 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             this.record.stockRoom = this.userData.gtData.stockRoom;
             let params : GtInventorySaveUpdateRequestDTO = {
                 consumableInventory: lodash.cloneDeep(this.record),
-                comments:            this.commentsText,
-                commentsUpdated:     this.commentChanged,
-                businessUnit:        this.userData.businessUnit
+                comments: this.commentsText,
+                commentsUpdated: this.commentChanged,
+                businessUnit: this.userData.businessUnit
             };
             params.consumableInventory.lastActivity = dateToFrmtDate(this.record.lastActivity);
             this.consumableInventoryFormViewService.saveOrUpdateConsumableInventory(params).subscribe(data => {
@@ -303,8 +303,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     consumableItemChange(): void {
         if (!isNullOrEmpty(this.record.itemNumber)) {
             let params : GtConsumablesListRequestDTO = {
-                "itemNumber":   this.record.itemNumber,
-                "rStatus":      "A",
+                "itemNumber": this.record.itemNumber,
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
     
@@ -331,7 +331,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -340,8 +340,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

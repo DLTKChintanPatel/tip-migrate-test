@@ -10,7 +10,7 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
   url: "/chproductcomplaint",
   component: ChProductComplaintComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 

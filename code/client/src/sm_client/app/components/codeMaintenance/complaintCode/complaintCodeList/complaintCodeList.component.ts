@@ -31,7 +31,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     domain: ComplaintCodeDomain,
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,

@@ -23,7 +23,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         RiClauseFormView
-    ],
+    ]
 })
 class RiClauseFormViewModule { }
 

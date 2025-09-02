@@ -17,7 +17,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, public tipSharedService: TipSharedService, private router: Router) {
@@ -61,7 +61,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
 
     loadGtToolData() {
         const params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedSecurityGroupRecord?.securityGroup
         };
 
@@ -94,7 +94,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
 
     loadAllowedModules() {
         this.menuItemAccessService
-            .getAllowedModules({ "businessUnit": this.userData.businessUnit })
+            .getAllowedModules({ "businessUnit": this.userData.businessUnit }),
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
@@ -214,7 +214,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             //     super.cleanup();
             //     doLogout = false;
             //     break;
-            case "stateChange":
+            case "stateChange":;
                 if (transitionInfo.goingToState.includes("menuitemaccessdetails") && !this.domain.currentSelectedModule) {
                     return false;
                 }
@@ -229,7 +229,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 break;
         }

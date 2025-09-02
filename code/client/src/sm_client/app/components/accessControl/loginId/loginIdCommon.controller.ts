@@ -59,7 +59,7 @@ export class LoginIdCommonController extends BaseComponentController {
     getAcPwAdmin() {
         if (!this.domain.acPwAdmin) {
             let params = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.loginIdService.getAcPwAdmin(params).subscribe(data =>{
@@ -82,7 +82,7 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.securityGroupGridData = [];
             const loginid = this.domain.currentSelectedLoginIdRecord &&
                         this.domain.currentSelectedLoginIdRecord.loginid ?
-                        this.domain.currentSelectedLoginIdRecord.loginid :
+                        this.domain.currentSelectedLoginIdRecord.loginid :;
                         this.domain.headerData.loginid;
             let params = {
                 "loginid": loginid
@@ -125,7 +125,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.loginIdService.getSecurityGroupListDataForLoginId(params).subscribe(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
-                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc,
+                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] !: row.securityDesc;
                     // row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false; // to do
                     return row;
                 });
@@ -139,11 +139,11 @@ export class LoginIdCommonController extends BaseComponentController {
        getDigitalSignatureImage() {
         if (this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
             let params: AttachmentRequestDTO = {
-                "moduleType":    'AC',
-                "rStatus":       'A',
-                "businessUnit":  "???",
-                "atSn":          0,
-                "atRev":         0,
+                "moduleType": 'AC',
+                "rStatus": 'A',
+                "businessUnit": "???",
+                "atSn": 0,
+                "atRev": 0,
                 "attachmentGrp": this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
             };
 
@@ -223,24 +223,24 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.dataChanged = true;
          this.domain.recordCreationInProcess = true;
         this.domain.currentSelectedLoginIdDetail = {
-            "dfltBusinessUnit":     this.userData.businessUnit,
-            "chgPwNextLoginValue":  false,
-            "receiveAmEmailValue":  false,
-            "receiveCaEmailValue":  false,
-            "receiveChEmailValue":  false,
-            "receiveDmEmailValue":  false,
-            "receiveNcEmailValue":  false,
-            "receiveRiEmailValue":  false,
+            "dfltBusinessUnit": this.userData.businessUnit,
+            "chgPwNextLoginValue": false,
+            "receiveAmEmailValue": false,
+            "receiveCaEmailValue": false,
+            "receiveChEmailValue": false,
+            "receiveDmEmailValue": false,
+            "receiveNcEmailValue": false,
+            "receiveRiEmailValue": false,
             "receiveSprEmailValue": false,
-            "receiveTmEmailValue":  false,
-            "receiveGtEmailValue":  false,
+            "receiveTmEmailValue": false,
+            "receiveGtEmailValue": false,
             "receiveFmeEmailValue": false,
             "receiveRskEmailValue": false,
-            "receiveCmEmailValue":  false,
+            "receiveCmEmailValue": false,
             "receiveApqEmailValue": false,
             "receiveSfeEmailValue": false,
-            "primarySecGroup":      null,
-            "rStatus":              "A"
+            "primarySecGroup": null,
+            "rStatus": "A"
         };
 
         this.domain.currentBusinessUnitDetail = this.createNewBusinessUnit();
@@ -266,34 +266,34 @@ export class LoginIdCommonController extends BaseComponentController {
     createNewBusinessUnit() {
         this.domain.recordCreationInProcess = true;
         return {
-            "businessUnit":          this.userData.businessUnit,
-            "amTraceValue":          false,
-            "caTraceValue":          false,
-            "ipTraceValue":          false,
-            "gtTraceValue":          false,
-            "ncTraceValue":          false,
-            "riTraceValue":          false,
-            "snTraceValue":          false,
-            "spcTraceValue":         false,
-            "srTraceValue":          false,
-            "chTraceValue":          false,
-            "tmTraceValue":          false,
-            "acTraceValue":          false,
-            "dmTraceValue":          false,
-            "psTraceValue":          false,
-            "sprTraceValue":         false,
-            "sfeTraceValue":         false,
-            "showPartCostValue":     false,
-            "printPartCostValue":    false,
-            "allowBuAccessValue":    true,
+            "businessUnit": this.userData.businessUnit,
+            "amTraceValue": false,
+            "caTraceValue": false,
+            "ipTraceValue": false,
+            "gtTraceValue": false,
+            "ncTraceValue": false,
+            "riTraceValue": false,
+            "snTraceValue": false,
+            "spcTraceValue": false,
+            "srTraceValue": false,
+            "chTraceValue": false,
+            "tmTraceValue": false,
+            "acTraceValue": false,
+            "dmTraceValue": false,
+            "psTraceValue": false,
+            "sprTraceValue": false,
+            "sfeTraceValue": false,
+            "showPartCostValue": false,
+            "printPartCostValue": false,
+            "allowBuAccessValue": true,
             "webAdministratorValue": false,
-            "mdAccessValue":         false,
-            "tcmAccessValue":        false,
-            "apqAccessValue":        false,
-            "fmeAccessValue":        false,
-            "dmViewerOnlyValue":     false,
-            "rskAccessValue":        false,
-            "programCodeAccess":     'D'
+            "mdAccessValue": false,
+            "tcmAccessValue": false,
+            "apqAccessValue": false,
+            "fmeAccessValue": false,
+            "dmViewerOnlyValue": false,
+            "rskAccessValue": false,
+            "programCodeAccess": 'D'
         };
     }
 
@@ -420,16 +420,16 @@ export class LoginIdCommonController extends BaseComponentController {
         }
 
         let param: SaveLoginIdRequestDTO = {
-            "loginid":                     this.domain.currentSelectedLoginIdDetail.loginid,
-            "acIds":                       acIdsToSave,
-            "addedCountryCodeList":        countryCodeToAdd,
-            "deletedCountryCodeList":      countryCodeToDelete,
-            "addedAssociationList":        associationToAdd,
-            "deletedAssociationList":      associationToDelete,
-            "currentBusinessUnit":         currentBusinessUnitToSave,
+            "loginid": this.domain.currentSelectedLoginIdDetail.loginid,
+            "acIds": acIdsToSave,
+            "addedCountryCodeList": countryCodeToAdd,
+            "deletedCountryCodeList": countryCodeToDelete,
+            "addedAssociationList": associationToAdd,
+            "deletedAssociationList": associationToDelete,
+            "currentBusinessUnit": currentBusinessUnitToSave,
             "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified,
-            "createPersonnelRecord":       this.createPersonnelRecord,
-            "businessUnit":                this.domain.currentBusinessUnitDetail.businessUnit
+            "createPersonnelRecord": this.createPersonnelRecord,
+            "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
         };
 
         if (this.domain.isCreatingNew) {
@@ -456,7 +456,7 @@ export class LoginIdCommonController extends BaseComponentController {
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
             receiveEmailCheckboxes.forEach(item => {
-                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item],
+                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item]
             });
         }
 
@@ -492,7 +492,7 @@ export class LoginIdCommonController extends BaseComponentController {
                                                          ',' + item.association;
                         } else {
                             this.warningMessage = this.vari[0].MULTIPLE_DUPLICATE_ASSOCIATION;
-                            for (var i = 0, i < data.duplicateAssociations.length; i++) {
+                            for (var i = 0; i < data.duplicateAssociations.length; i++) {
                                 var currentItem = data.duplicateAssociations[i];
                                 duplicateAssociationsData += currentItem.loginid +
                                                              ',' + currentItem.associationType +
@@ -553,14 +553,14 @@ export class LoginIdCommonController extends BaseComponentController {
         if (this.domain.currentBusinessUnitDetail) {
             tempLoginIdRecord = {
                 ...this.domain.currentSelectedLoginIdDetail,
-                "supervisor":               this.domain.currentBusinessUnitDetail.supervisor,
-                "businessUnit":             this.domain.currentBusinessUnitDetail.businessUnit,
-                "departmentNum":            this.domain.currentBusinessUnitDetail.deptNum,
+                "supervisor": this.domain.currentBusinessUnitDetail.supervisor,
+                "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit,
+                "departmentNum": this.domain.currentBusinessUnitDetail.deptNum,
                 "restrictAccessToCustomer": this.domain.currentBusinessUnitDetail.restrictCustomer,
-                "customerName":             this.domain.currentBusinessUnitDetail.restrictCustomerName,
-                "workShift":                this.domain.currentBusinessUnitDetail.workShift,
-                "showPartCost":             this.domain.currentBusinessUnitDetail.printPartCost,
-                "printPartCost":            this.domain.currentBusinessUnitDetail.showPartCost
+                "customerName": this.domain.currentBusinessUnitDetail.restrictCustomerName,
+                "workShift": this.domain.currentBusinessUnitDetail.workShift,
+                "showPartCost": this.domain.currentBusinessUnitDetail.printPartCost,
+                "printPartCost": this.domain.currentBusinessUnitDetail.showPartCost
             };
         } else {
             tempLoginIdRecord = {
@@ -714,9 +714,9 @@ export class LoginIdCommonController extends BaseComponentController {
     loadLoginIdCommentText() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.commentsMtsn != null && this.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
             let loginIdCommentTextParams: MemoRequestDTO = {
-                "moduleType":   "AC",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedLoginIdDetail.commentsMtsn,
+                "moduleType": "AC",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedLoginIdDetail.commentsMtsn,
                 "businessUnit": "???"
             };
 
@@ -731,9 +731,9 @@ export class LoginIdCommonController extends BaseComponentController {
     loadCurrentBusinessUnitCommentText() {
         if (this.domain.currentBusinessUnitDetail && this.domain.currentBusinessUnitDetail.commentsMtsn != null && this.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
             let currentBusinessUnitCommentTextParams = {
-                "moduleType":   "AC",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentBusinessUnitDetail.commentsMtsn,
+                "moduleType": "AC",
+                "rStatus": "A",
+                "mtsn": this.domain.currentBusinessUnitDetail.commentsMtsn,
                 "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
             };
 
@@ -869,11 +869,11 @@ export class LoginIdCommonController extends BaseComponentController {
             this.currentLoggedInUserAuthenticated = true;
         }
         this.modifyPassword = {
-            "loginId":                 this.userData.loginId,
-            "password":                "",
-            "newpassword":             "",
-            "confirmpassword":         "",
-            "chgPwNextLogin":          false,
+            "loginId": this.userData.loginId,
+            "password": "",
+            "newpassword": "",
+            "confirmpassword": "",
+            "chgPwNextLogin": false,
             "loginIdToChangePassword": this.domain.currentSelectedLoginIdDetail.loginid
         };
         if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
@@ -985,7 +985,7 @@ export class LoginIdCommonController extends BaseComponentController {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
             let params: PersonnelIdFindFormRequestDTO = {
                 "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
-                "personnelId":  this.domain.currentSelectedLoginIdDetail.personnelId
+                "personnelId": this.domain.currentSelectedLoginIdDetail.personnelId
             };
             this.loginIdService.validatePersonnelId(params).subscribe(data =>{
                 if (data.message) {
@@ -1023,7 +1023,7 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             // remove items that are deleted and then added again
             var nonAddableItems = [];
-            for (var i = 0, i < this.domain.deletedAssociationList.length; i++) {
+            for (var i = 0; i < this.domain.deletedAssociationList.length; i++) {
                 var currentDeletedAssociation = this.domain.deletedAssociationList[i];
                 var removableIndex = this.domain.addedAssociationList
                     .findIndex(x => x.association == currentDeletedAssociation.association
@@ -1047,7 +1047,7 @@ export class LoginIdCommonController extends BaseComponentController {
         if (this.modifyPassModalPassFieldChanged) {
             this.modifyPassModalPassFieldChanged = false;
             let params: SupervisorAuthenticateRequestDTO = {
-                "loginId":  this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "password": this.modifyPassword.password
             };
             this.loginIdService.supervisorAuthenticate(params).subscribe(data => {
@@ -1097,11 +1097,11 @@ export class LoginIdCommonController extends BaseComponentController {
                     } 
                 }
                 break; }
-            case "tip:download":
+            case "tip!: download":;
                   break;
-            case "unloadHandler":
+            case "unloadHandler":;
                   break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -1137,7 +1137,7 @@ type modifyPasswordType = {
     confirmpassword?:         string,
     chgPwNextLogin?:          string | boolean,
     loginIdToChangePassword?: string,
-    ssoUser?: boolean,
+    ssoUser?: boolean
 }
 
 interface PersonnelIdResponseDTOMod extends PersonnelIdResponseDTO {

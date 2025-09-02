@@ -27,6 +27,6 @@ import { TmPersonnelTypeQueryModule } from "./tmPersonnelTypeQuery/tmPersonnelTy
         // TmPersonnelTypeListModule, // Module file missing
         TmPersonnelTypeQueryModule,
         TmPersonnelType
-    ],
+    ]
 })
 export class TmPersonnelTypeModule { }

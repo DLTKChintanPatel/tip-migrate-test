@@ -27,7 +27,7 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         DeviceApproval
-    ],
+    ]
 })
 export class DeviceApprovalModule { }
 

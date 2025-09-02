@@ -67,6 +67,6 @@ import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
         CmApprovalsModule,
         CmActionHistoryModule,
         ChangeManagementComponent
-    ],
+    ]
 })
 export class ChangeManagementModule { }

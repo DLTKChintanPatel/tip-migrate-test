@@ -70,9 +70,9 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
     queryData(){
         let params: ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "project":      this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
-            "projectDesc":  this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "project": this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
+            "projectDesc": this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.projectToProgramRelationQueryService.getNCProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProjectList: ', data);

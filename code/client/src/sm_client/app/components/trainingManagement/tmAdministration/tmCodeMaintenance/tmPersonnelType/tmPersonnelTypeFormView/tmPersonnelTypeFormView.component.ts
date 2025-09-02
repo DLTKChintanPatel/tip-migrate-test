@@ -21,7 +21,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
@@ -112,9 +112,9 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "personnelType": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params ).subscribe( data => {
@@ -142,7 +142,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -151,8 +151,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -23,7 +23,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         FormsModule,
         LoginIdFindFormComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain,
@@ -52,23 +52,23 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
         super.onInit();
 
         this.prcOptions = [ {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].PRODUCTION
         }, {
-            "id":   'R',
+            "id": 'R',
             "name": this.vari[0].RECEIVING
         }, {
-            "id":   'C',
+            "id": 'C',
             "name": this.vari[0].COMPLAINT
         } ];
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.findFormField = "";
@@ -317,7 +317,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -325,13 +325,13 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

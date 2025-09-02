@@ -34,7 +34,7 @@ export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController impl
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, angularDataService: AngularDataService, 
-        amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,
+        amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, navigationService !: NavigationService;
         tipSharedService: TipSharedService, amCommonCriteriaService: AmCommonCriteriaService) {
         super("amCommonCriteriaQuery", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
         

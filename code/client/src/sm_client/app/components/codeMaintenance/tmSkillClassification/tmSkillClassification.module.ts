@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         TmSkillClassification
-    ],
+    ]
 })
 class TmSkillClassificationModule { }
 

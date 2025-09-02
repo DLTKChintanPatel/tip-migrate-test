@@ -8,7 +8,7 @@ import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/datase
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
  export class RiMaintenanceSerialNumberService {
     constructor(public angularDataService: AngularDataService) {
@@ -24,9 +24,9 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
     }
     getSerialGridColumns(lang: Map<string, string>) {
         let columns: TipGridColumn[] = [ {
-            "alignment":    'center',
-            "dataField":    'beginningSn',
-            "caption":      lang["SERIAL_NUMBER"],
+            "alignment": 'center',
+            "dataField": 'beginningSn',
+            "caption": lang["SERIAL_NUMBER"],
             "allowEditing": false
         } ];
         return columns;

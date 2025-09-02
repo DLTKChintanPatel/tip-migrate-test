@@ -24,7 +24,7 @@ import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
         IpSkipLotFormViewModule,
         IpSkipLotListModule,
         IpSkipLotComponent
-    ],
+    ]
 })
 
 class IpSkipLotModule {  }

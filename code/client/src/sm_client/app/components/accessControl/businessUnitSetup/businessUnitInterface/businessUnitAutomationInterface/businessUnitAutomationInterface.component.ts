@@ -14,7 +14,7 @@ import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomation
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

@@ -10,7 +10,7 @@ import { ChClosureComponent } from "./chClosure.component";
   url: "/chclosure",
   component: ChClosureComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 

@@ -198,14 +198,14 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     getAttachmentSettings() {
         this.instructionAttachmentSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
-            moduleType:          "G",
+            moduleType: "G",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachmentSettings);
     }
@@ -213,10 +213,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     getMemo(append: boolean = false) {
         if (this.selectedRelation?.taskPlanMtsn && this.selectedRelation?.taskPlanMtsn > 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.selectedRelation.taskPlanMtsn,
-                "businessUnit": this.selectedRelation.businessUnit,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.selectedRelation.taskPlanMtsn,
+                "businessUnit": this.selectedRelation.businessUnit
             };
             this.dmTaskPlanTemplateFormViewService.getMemo( params ).subscribe( data => {
                     if ( data.message ) {
@@ -284,15 +284,15 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.readOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.readOnly
         };
         gridConfig.scrolling = {
-            "mode":            "standard",
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "mode": "standard",
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -359,7 +359,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateTrailingRows(lastSequence: number, trailingSequence: number) {
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        for (let dataIndex = 0, dataIndex < this.currentDmTaskPlanTemplateRelationGridData.length; dataIndex++) {
+        for (let dataIndex = 0; dataIndex < this.currentDmTaskPlanTemplateRelationGridData.length; dataIndex++) {
             if (this.currentDmTaskPlanTemplateRelationGridData[dataIndex].taskSequence > lastSequence) {
                 let currentTaskPlan = lodash.cloneDeep(this.currentDmTaskPlanTemplateRelationGridData[dataIndex]);
                 currentTaskPlan.taskSequence = ++trailingSequence;
@@ -382,7 +382,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         let params: GTaskPlanTemplateLowerDetailsDTO = {
             "templateULSN": this.domain.currentSelectedRecord.templateULSN,
             "businessUnit": this.userData.businessUnit,
-            "taskSequence": lastSequence + 1,
+            "taskSequence": lastSequence + 1
         };
         this.currentDmTaskPlanTemplateRelationGridData.push(params);
         this.dmTaskPlanTemplateRelationGridData.push(params);
@@ -404,8 +404,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     deleteRelation() {
         let params: GTaskPlanTemplateLowerListResponseDTO = {
             "lowerTemplateList": [ this.selectedRelation ],
-            "isDeleting":        true,
-            "businessUnit":      this.userData.businessUnit
+            "isDeleting": true,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmTaskPlanTemplateFormViewService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params).subscribe(data => {
             if (data.message && data.messageType != 'INFO') {
@@ -438,25 +438,25 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     saveRelation(isResequencing: boolean = false) {
         let param: GTaskPlanTemplateLowerDetailsDTO = {
-            ...this.selectedRelation,
+            ...this.selectedRelation
         };
         this.saveDmTaskPlanTemplateLower(isResequencing ? [] : [param]);
     }
 
     prepareSaveRequestParams(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let params: GTaskPlanTemplateLowerListResponseDTO = {
-            lowerTemplateList:      [ ...this.updatedDmTaskPlanTemplateRelationGridData ],
-            isNew:                  this.relationNewRecord,
-            businessUnit:           this.userData.businessUnit,
-            appliesTo:              this.domain.fromModule,
-            templateTextUpdated:    this.templateTextUpdated,
-            templateText:           this.memoText,
-            multipleInsert:         this.multiSelectFormViewFindForm,
+            lowerTemplateList: [ ...this.updatedDmTaskPlanTemplateRelationGridData ],
+            isNew: this.relationNewRecord,
+            businessUnit: this.userData.businessUnit,
+            appliesTo: this.domain.fromModule,
+            templateTextUpdated: this.templateTextUpdated,
+            templateText: this.memoText,
+            multipleInsert: this.multiSelectFormViewFindForm
         }
         this.updatedDmTaskPlanTemplateRelationGridData = [];
         let valid = true;
         let warningMessage = "";
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].taskCode) {
                 recordsToSave[i].templateULSN = this.record.templateULSN;
                 let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
@@ -480,7 +480,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         }
         return {
             valid: valid,
-            params: params,
+            params: params
         }
     }
 
@@ -520,7 +520,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let params: GTaskPlanTemplateUpperRequestDTO = {
                 "templateULSN": this.record.templateULSN,
                 "businessUnit": this.record.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.dmTaskPlanTemplateFormViewService.getGTaskPlanTemplateLowerList(params)).then(data => {
                     if (data.message) {
@@ -679,7 +679,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         let unSortedList = lodash.cloneDeep(this.currentDmTaskPlanTemplateRelationGridData);
         let sortedList = unSortedList.sort((a, b) => a.taskSequence - b.taskSequence);
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        for (let i = 0, i < sortedList.length; i++) {
+        for (let i = 0; i < sortedList.length; i++) {
             sortedList[i].taskSequence = i + 1;
             if (!this.relationNewRecord) {
                 sortedList[i].isUpdating = "T";
@@ -736,7 +736,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.updateTrailingRows(lastSequence, trailingSequence);
             }
             rows.forEach(item => {
-                item.taskSequence = ++lastSequence,
+                item.taskSequence = ++lastSequence
             });
             this.saveDmTaskPlanTemplateLower(rows);
         } else {
@@ -813,12 +813,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let params: GTaskPlanTemplateUpperResponseDTO = {
                 "taskTemplate": {
                     ...this.record,
-                    "appliesToDM":  this.record.appliesToDM,
+                    "appliesToDM": this.record.appliesToDM,
                     "appliesToAPQ": this.record.appliesToAPQ,
-                    "appliesToCM":  this.record.appliesToCM,
-                    "rstatus":      this.domain.isNewRecord() ? 'A' : this.record.rstatus
+                    "appliesToCM": this.record.appliesToCM,
+                    "rstatus": this.domain.isNewRecord() ? 'A' : this.record.rstatus
                 },
-                "isNew":        this.domain.isNewRecord(),
+                "isNew": this.domain.isNewRecord(),
                 "businessUnit": this.userData.businessUnit,
                 "isReactivating": false
             };
@@ -855,7 +855,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -864,8 +864,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -912,13 +912,13 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.instructionAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:      this.instructionAttachment.settings.moduleType,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    moduleType: this.instructionAttachment.settings.moduleType,
                     whereUsedModule: whereUsedModule,
-                    businessUnit:    this.instructionAttachment.settings.businessUnit,
-                    critTaskSerial:  savedRow.taskCode,
-                    attachBarName:   "Task Instructions",
+                    businessUnit: this.instructionAttachment.settings.businessUnit,
+                    critTaskSerial: savedRow.taskCode,
+                    attachBarName: "Task Instructions"
                 });
             }
         };

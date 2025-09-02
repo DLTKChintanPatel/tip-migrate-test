@@ -31,7 +31,7 @@ export class LoggedInUsersComponent extends LoggedInUsersCommonController implem
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(loggedInUsersService: LoggedInUsersService,
-        loggedInUsersDomain: LoggedInUsersDomain,tipSharedService: TipSharedService
+        loggedInUsersDomain!: LoggedInUsersDomain,tipSharedService: TipSharedService;
         
     ) {
         super("loggedInUsers", loggedInUsersDomain, tipSharedService);

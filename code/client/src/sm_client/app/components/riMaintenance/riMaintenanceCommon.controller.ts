@@ -17,33 +17,33 @@ import { getCustomerName } from '../../utils/customerUtils';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain,
-    saveFunction:Function,
-    transactList:RiTransactDTO[],
-    userAcceptedWarnings:string[],
-    keyDataGridContainer:string,
+    saveFunction: Function,
+    transactList: RiTransactDTO[],
+    userAcceptedWarnings: string[],
+    keyDataGridContainer: string,
     riMaintenanceService: ReceivingMaintenanceService,
-    validData:boolean,
-    confirmMessage:string,
-    previewCriteriaFields:any,
+    validData: boolean,
+    confirmMessage: string,
+    previewCriteriaFields: any,
     keyDataGridData: any[],
     keyDataModified: boolean,
-    keyDataModifiedRow:any,
-    keyDataSavedRow:any,
-    currentSelectedKeyData:any,
-    currentSelectedKeyDataIndex:number,
-    keyDataOriginalData:any,
-    keyDataCurrentData:any,
-    keyDataGridConfig:TipGridConfig<any>,
-    riMaintenanceModifyKeyResultRowData:any,
-    currentKeyDataResults:any[],
-    clauseIdNotesText:any,
-    riPoLineItem:RiPoLineItem,
-    poLineHeaderText:any,
-    poLineText:any,
-    disableAttachSettings:any,
-    clauseList:RiClauseDTO[],
-    fromKeyData:boolean,
-    purchasingDetailsConfig:TipGridConfig<any>,
+    keyDataModifiedRow: any,
+    keyDataSavedRow: any,
+    currentSelectedKeyData: any,
+    currentSelectedKeyDataIndex: number,
+    keyDataOriginalData: any,
+    keyDataCurrentData: any,
+    keyDataGridConfig: TipGridConfig<any>,
+    riMaintenanceModifyKeyResultRowData: any,
+    currentKeyDataResults: any[],
+    clauseIdNotesText: any,
+    riPoLineItem: RiPoLineItem,
+    poLineHeaderText: any,
+    poLineText: any,
+    disableAttachSettings: any,
+    clauseList: RiClauseDTO[],
+    fromKeyData: boolean,
+    purchasingDetailsConfig: TipGridConfig<any>,
     RIPurchasingDetailsGridContainer:string;
    
     constructor(name, public receivingInspectionService: ReceivingMaintenanceService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService, private router: Router) {
@@ -192,12 +192,12 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     saveRITransactList(serialOnly = false, deleteMissing = true) {
         return new Promise((resolve, reject) => {
             let params = {
-                "serialOnly":           !!serialOnly,
-                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-                "transactList":         this.transactList,
+                "serialOnly": !!serialOnly,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+                "transactList": this.transactList,
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "deleteMissing":        deleteMissing
+                "deleteMissing": deleteMissing
             };
             this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
@@ -324,8 +324,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     doDeleteOrReactivateRecord (reactivate) {
         if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
             let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
-                "rStatus":      reactivate ? "A" : "I",
+                "risn": this.domain.currentSelectedRI.risn,
+                "rStatus": reactivate ? "A" : "I",
                 "businessUnit": this.userData.businessUnit
             };
             this.riMaintenanceService.deleteOrReactivateRiRecord(params).subscribe(data => {
@@ -411,15 +411,15 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
 
         data.trace = {
-            "serialFromHost":    false,
-            "lotFromHost":       false,
-            "dateFromHost":      false,
-            "heatFromHost":      false,
-            "traceFromHost":     false,
+            "serialFromHost": false,
+            "lotFromHost": false,
+            "dateFromHost": false,
+            "heatFromHost": false,
+            "traceFromHost": false,
             "systemLotFromHost": false,
-            "defaultDateCode":   null,
-            "defaultLotCode":    null,
-            "defaultHeatCode":   null
+            "defaultDateCode": null,
+            "defaultLotCode": null,
+            "defaultHeatCode": null
         };
 
         if (data.riRecord.traceFromHost) {
@@ -452,9 +452,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     loadRiComment() {
         let memoTextReqDto = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -688,7 +688,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             this.loadKeyDataGrid();
         } else {
             let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
+                "risn": this.domain.currentSelectedRI.risn,
                 "businessUnit": this.userData.businessUnit
             };
             this.riMaintenanceService.getRIIdent(params).subscribe(data => {
@@ -752,7 +752,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -921,10 +921,10 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     saveKeyDataToDb() {
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
+            "risn": this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit,
             "transactList": this.keyDataCurrentData,
-            "serialOnly":   false
+            "serialOnly": false
         };
         this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
             if (!data.message) {
@@ -1049,7 +1049,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     openPurchasingDetail() {
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
+            "risn": this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit
         };
         this.riMaintenanceService.riGetPurchasingDetail(params).subscribe(data => {
@@ -1070,15 +1070,15 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         });
 
         this.disableAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
@@ -1143,9 +1143,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         return new Promise((res, rej) => {
             if (this.userData) {
                 let riMemoTextRequestDTO = {
-                    "moduleType":   "RI",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
@@ -1183,7 +1183,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     reverseInspection(reversalComment?: string) {
         let params = {
-            "risn":         this.domain.currentSelectedRI.risn,
+            "risn": this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit,
             "reversalComment": reversalComment
         };

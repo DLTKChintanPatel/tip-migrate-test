@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {GetAmProccessCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAmProccessCodeListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AmProcessToCommonRelationQueryService {

@@ -7,7 +7,7 @@ import { GtProgramToLoginRequestListDTO } from 'src/sm_client/app/common/dataser
 import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProgramToNotificationRelationFormViewService {
     constructor(private angularDataService: AngularDataService) { }
@@ -15,46 +15,46 @@ export class ProgramToNotificationRelationFormViewService {
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang['LOGIN_ID'],
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang['LOGIN_ID'],
                 "allowEditing": true,
-                "cellTemplate":     "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate",
                 "editCellTemplate": "loginIdEditTemplate",
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["ENTER_VALID_LOGIN_ID"]
                     }
-                ],
+                ]
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang['FIRST_NAME'],
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang['FIRST_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastname',
-                "caption":      lang['LAST_NAME'],
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption": lang['LAST_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

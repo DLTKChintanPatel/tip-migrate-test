@@ -15,7 +15,7 @@ export type DepartmentDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTypes, any> implements DomainInterface {

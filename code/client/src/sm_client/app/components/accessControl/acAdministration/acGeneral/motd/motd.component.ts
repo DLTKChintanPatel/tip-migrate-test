@@ -21,7 +21,7 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         GenericCodeMaintenanceTabsComponent, CommonModule
-    ],
+    ]
     
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {
@@ -88,12 +88,12 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     getDefaultValuesForExtension(motdData) {
         return {
             "businessUnit": motdData.businessUnit,
-            "motdSn":       motdData.motdSn,
-            "gmotdPk":      motdData.gmotdPk,
+            "motdSn": motdData.motdSn,
+            "gmotdPk": motdData.gmotdPk,
             "appliesToApq": false,
             "appliesToRsk": false,
             "appliesToFme": false,
-            "appliesToCm":  false,
+            "appliesToCm": false
         };
     }
 

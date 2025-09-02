@@ -8,7 +8,7 @@ import { SourceIdentificationComponent } from "./sourceIdentification.component"
 
   name: "app.sourceinspection.sourceidentification",
   url: "/sourceidentification",
-  component: SourceIdentificationComponent,
+  component: SourceIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

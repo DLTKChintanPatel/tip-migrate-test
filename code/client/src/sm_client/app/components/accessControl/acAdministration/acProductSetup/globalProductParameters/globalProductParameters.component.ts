@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent,
-    ],
+    ]
     
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
@@ -65,7 +65,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 

@@ -29,7 +29,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
@@ -126,7 +126,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             "mode": 'standard'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -157,7 +157,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.navigateToActivationTab();
                 } else {
                     this.domain.currentRecordIndex = this.domain.cmTypeGridResults.findIndex(row => {
-                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit,
+                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit
                     });
                     this.setRecord(e.data);
                 }

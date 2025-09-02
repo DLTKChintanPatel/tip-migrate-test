@@ -17,129 +17,129 @@ export class BusinessUnitSetupService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang.TOOL_TYPE
+                "caption": lang.TOOL_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtypeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'maintScreen',
-                "caption":   lang.MAINTENANCE_SCREEN
+                "caption": lang.MAINTENANCE_SCREEN
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang.ORDER_TYPE
+                "caption": lang.ORDER_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locValidate',
-                "caption":   lang.LOCATION_VALIDATION
+                "caption": lang.LOCATION_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'categoryValidate',
-                "caption":   lang.CATEGORY_VALIDATION
+                "caption": lang.CATEGORY_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'repairValidate',
-                "caption":   lang.REPAIR_VALIDATION
+                "caption": lang.REPAIR_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'employeeValidate',
-                "caption":   lang.EMPLOYEE_VALIDATION
+                "caption": lang.EMPLOYEE_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueConfig',
-                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
-                "dataType":  'date'
+                "caption": lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumInvTrans',
-                "caption":   lang.DFLT_NUM_INV_TRANS
+                "caption": lang.DFLT_NUM_INV_TRANS
             },
             {
                 "alignment": 'center',
                 "dataField": 'calLabelPrint',
-                "caption":   lang.CALIBRATION_LABEL_COMMAND
+                "caption": lang.CALIBRATION_LABEL_COMMAND
             },
             {
                 "alignment": 'center',
                 "dataField": 'usingNcTrace',
-                "caption":   lang.NC_USAGE
+                "caption": lang.NC_USAGE
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueOnCkIn',
-                "caption":   lang.CALIBRATION_MESSAGE_BEFORE_CHECK_IN
+                "caption": lang.CALIBRATION_MESSAGE_BEFORE_CHECK_IN
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueBfCkOut',
-                "caption":   lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
+                "caption": lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'woValidate',
-                "caption":   lang.WORK_ORDER_VALIDATION
+                "caption": lang.WORK_ORDER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'editCalEmployee',
-                "caption":   lang.EDIT_CAL_EMPLOYEE
+                "caption": lang.EDIT_CAL_EMPLOYEE
             },
             {
                 "alignment": 'center',
                 "dataField": 'supValidate',
-                "caption":   lang.SUPPLIER_VALIDATION
+                "caption": lang.SUPPLIER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'poValidate',
-                "caption":   lang.PO_NUMBER_VALIDATION
+                "caption": lang.PO_NUMBER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverduePm',
-                "caption":   lang.VERIFY_QUANTITY_ON_HAND
+                "caption": lang.VERIFY_QUANTITY_ON_HAND
             },
             {
                 "alignment": 'center',
                 "dataField": 'defaultStockRoom',
-                "caption":   lang.DEFAULT_STOCK_ROOM
+                "caption": lang.DEFAULT_STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'revDate',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'sendWarnDirectToEscid',
-                "caption":   lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
+                "caption": lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
             }];
         return columns;
     }

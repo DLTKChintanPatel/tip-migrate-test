@@ -47,8 +47,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
-    context: string = null,
+    multiSelect: boolean = false;
+    context: string = null;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -100,9 +100,9 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     prepareGridInfo() {
 		let gridContainer = 'workOrderFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       this.getGridConfig(gridContainer),
-            "gridData":         this.woFindFormCustomStore
+            "gridContainer": gridContainer,
+            "gridConfig": this.getGridConfig(gridContainer),
+            "gridData": this.woFindFormCustomStore
         }
     }
 
@@ -116,7 +116,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             return {
                 "isListGrid": false,
                 "dataSource": this.woFindFormCustomStore,
-                "gridContainer": gridContainer,
+                "gridContainer": gridContainer
             } as TipGridConfigPreparationParams;
         }
 
@@ -126,49 +126,49 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   this.lang.WORK_ORDER
+                caption: this.lang.WORK_ORDER
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER
+                caption: this.lang.PART_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'adddate',
-                dataType:  'date',
-                caption:   this.lang.DATE_ADDED_TO_SYSTEM
+                dataType: 'date',
+                caption: this.lang.DATE_ADDED_TO_SYSTEM
             },
             {
                 alignment: 'center',
                 dataField: 'subjobNum',
-                caption:   this.lang.SUBJOB_NUMBER
+                caption: this.lang.SUBJOB_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'jobdate',
-                dataType:  'date',
-                caption:   this.lang.DATE_RELEASED
+                dataType: 'date',
+                caption: this.lang.DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption:   this.lang.PROJECT
+                caption: this.lang.PROJECT
             },
             {
                 alignment: 'center',
                 dataField: 'orderQty',
-                caption:   this.lang.ORDER_QUANTITY
+                caption: this.lang.ORDER_QUANTITY
             },
             {
                 alignment: 'center',
                 dataField: 'partRevision',
-                caption:   this.lang.PART_REVISION
+                caption: this.lang.PART_REVISION
             },
             {
-                alignment:    'center',
-                dataField:    'planner',
-                caption:      this.lang.PLANNER,
+                alignment: 'center',
+                dataField: 'planner',
+                caption: this.lang.PLANNER,
                 // cellTemplate: (container, options) => {
                 //     if (options.data.workSupervisor) {
                 //         container.append(`${options.data.workSupervisor} `);
@@ -179,48 +179,48 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
-                dataType:  'date',
-                caption:   this.lang.DATE_COMPLETE_SCHED
+                dataType: 'date',
+                caption: this.lang.DATE_COMPLETE_SCHED
             },
             {
                 alignment: 'center',
                 dataField: 'templateRouteCodeUsed',
-                caption:   this.lang.ROUTE_TEMPLATE
+                caption: this.lang.ROUTE_TEMPLATE
             },
             {
                 alignment: 'center',
                 dataField: 'templateRouteRevUsed',
-                caption:   this.lang.ROUTE_TEMPLATE_REV
+                caption: this.lang.ROUTE_TEMPLATE_REV
             },
             {
                 alignment: 'center',
                 dataField: 'customerId',
-                caption:   this.lang.CUSTOMER
+                caption: this.lang.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'woPriority',
-                caption:   this.lang.WORKORDER_PRIORITY
+                caption: this.lang.WORKORDER_PRIORITY
             },
             {
                 alignment: 'center',
                 dataField: 'woOffset',
-                caption:   this.lang.WORKORDER_OFFSET
+                caption: this.lang.WORKORDER_OFFSET
             },
             {
                 alignment: 'center',
                 dataField: 'workOrderType',
-                caption:   this.lang.WORK_ORDER_TYPE
+                caption: this.lang.WORK_ORDER_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment:    'center',
-                dataField:    'workSupervisor',
-                caption:      this.lang.WORK_SUPERVISOR,
+                alignment: 'center',
+                dataField: 'workSupervisor',
+                caption: this.lang.WORK_SUPERVISOR,
                 // cellTemplate: (container, options) => {
                 //     if (options.data.workSupervisor) {
                 //         container.append(`${options.data.workSupervisor} `);
@@ -231,47 +231,47 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             {
                 alignment: 'center',
                 dataField: 'routeType',
-                caption:   this.lang.ROUTING_TYPE
+                caption: this.lang.ROUTING_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'routeReleased',
-                caption:   this.lang.ROUTE_RELEASED
+                caption: this.lang.ROUTE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'acctClassCode',
-                caption:   this.lang.ACCT_CLASS_CODE
+                caption: this.lang.ACCT_CLASS_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'templateRoutingSeqIdUsed',
-                caption:   this.lang.ROUTE_SEQ_ID
+                caption: this.lang.ROUTE_SEQ_ID
             },
             {
                 alignment: 'center',
                 dataField: 'planNumber',
-                caption:   this.lang.PLAN_NUMBER
+                caption: this.lang.PLAN_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'planRevision',
-                caption:   this.lang.PLAN_REVISION
+                caption: this.lang.PLAN_REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'alternate',
-                caption:   this.lang.ALTERNATE
+                caption: this.lang.ALTERNATE
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption:   this.lang.LOT_CODE
+                caption: this.lang.LOT_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'routeNumber',
-                caption:   this.lang.ROUTING_NUMBER
+                caption: this.lang.ROUTING_NUMBER
             }
 
         ];
@@ -298,48 +298,48 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
     getFindWorkOrderQueryParams() {
         let params : SfeFindWorkOrderListRequestDTO = {
-            workOrder:                 this.findFormData.workOrder,
-            partNumber:                this.findFormData.partNumber,
-            serialnum:                 this.findFormData.serialnum,
-            partRevision:              this.findFormData.partRevision,
+            workOrder: this.findFormData.workOrder,
+            partNumber: this.findFormData.partNumber,
+            serialnum: this.findFormData.serialnum,
+            partRevision: this.findFormData.partRevision,
             adddate:                   [ this.angularDataService.dateToFrmtDate( this.findFormData.adddate ), this.angularDataService.dateToFrmtDate( this.findFormData.adddate2 ) ],
             jobdate:                   [ this.angularDataService.dateToFrmtDate( this.findFormData.jobdate ), this.angularDataService.dateToFrmtDate( this.findFormData.jobdate2 ) ],
-            project:                   this.findFormData.project,
-            contract:                  this.findFormData.contract,
-            priority:                  this.findFormData.priority,
+            project: this.findFormData.project,
+            contract: this.findFormData.contract,
+            priority: this.findFormData.priority,
             schCompleteDate:           [ this.angularDataService.dateToFrmtDate( this.findFormData.schCompleteDate ), this.angularDataService.dateToFrmtDate( this.findFormData.schCompleteDate2 ) ],
-            workOrderType:             this.findFormData.workOrderType,
-            acctClassCode:             this.findFormData.acctClassCode,
-            orderQty:                  this.findFormData.orderQty,
-            routeReleased:             this.findFormData.routeReleased == true ? 'T' : (this.findFormData.routeReleased == false ? 'F' : this.findFormData.routeReleased),
-            workOrderStatus:           this.findFormData.workOrderStatus ? this.findFormData.workOrderStatus : [],
-            planner:                   this.findFormData.planner,
-            subjobNum:                 this.findFormData.subjobNum,
-            customerId:                this.findFormData.customerId,
-            woPriority:                this.findFormData.woPriority,
-            woOffset:                  this.findFormData.woOffset,
-            workSupervisor:            this.findFormData.workSupervisor,
-            templateRouteCodeUsed:     this.findFormData.templateRouteCodeUsed,
-            templateRouteRevUsed:      this.findFormData.templateRouteRevUsed,
-            routeType:                 this.findFormData.routeType,
-            traceMethod:               this.traceMethod,
-            planNumber:                this.findFormData.planNumber,
-            planRevision:              this.findFormData.planRevision,
-            alternate:                 this.findFormData.alternate,
-            excludeWorkOrderOpSteps:   this.excludeWorkOrderOpSteps,
-            lotCode:                   this.findFormData.lotCode,
-            excludingWorkOrders:       this.findFormData.excludingWorkOrders,
-            checkAlternate:            this.findFormData.checkAlternate,
-            projectId:                 this.findFormData.projectId,
-            taskId:                    this.findFormData.taskId,
-            planningGroup:             this.findFormData.planningGroup,
-            warehouse:                 this.findFormData.warehouse,
-            hostOrganization:          this.findFormData.hostOrganization,
+            workOrderType: this.findFormData.workOrderType,
+            acctClassCode: this.findFormData.acctClassCode,
+            orderQty: this.findFormData.orderQty,
+            routeReleased:             this.findFormData.routeReleased == true ? 'T' : (this.findFormData.routeReleased == false ? 'F' !: this.findFormData.routeReleased);
+            workOrderStatus: this.findFormData.workOrderStatus ? this.findFormData.workOrderStatus : [],
+            planner: this.findFormData.planner,
+            subjobNum: this.findFormData.subjobNum,
+            customerId: this.findFormData.customerId,
+            woPriority: this.findFormData.woPriority,
+            woOffset: this.findFormData.woOffset,
+            workSupervisor: this.findFormData.workSupervisor,
+            templateRouteCodeUsed: this.findFormData.templateRouteCodeUsed,
+            templateRouteRevUsed: this.findFormData.templateRouteRevUsed,
+            routeType: this.findFormData.routeType,
+            traceMethod: this.traceMethod,
+            planNumber: this.findFormData.planNumber,
+            planRevision: this.findFormData.planRevision,
+            alternate: this.findFormData.alternate,
+            excludeWorkOrderOpSteps: this.excludeWorkOrderOpSteps,
+            lotCode: this.findFormData.lotCode,
+            excludingWorkOrders: this.findFormData.excludingWorkOrders,
+            checkAlternate: this.findFormData.checkAlternate,
+            projectId: this.findFormData.projectId,
+            taskId: this.findFormData.taskId,
+            planningGroup: this.findFormData.planningGroup,
+            warehouse: this.findFormData.warehouse,
+            hostOrganization: this.findFormData.hostOrganization,
             parametersNeedToBeChecked: this.findFormData.parametersNeedToBeChecked ? this.findFormData.parametersNeedToBeChecked : [],
-            fromScreen:                this.fromScreen,
-            routeNumber:               this.findFormData.routeNumber,
-            supplierSiteCodeMap:       this.userData.supplierSiteCodeMap,
-            exportingData:             this.isExporting
+            fromScreen: this.fromScreen,
+            routeNumber: this.findFormData.routeNumber,
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            exportingData: this.isExporting
         };
 
         return params;
@@ -362,7 +362,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
                 if (data.messageType == "INFO") {
                    // this.gridInfo.gridData = data.list;
                     return Promise.resolve({
-                        "data":       data.list,
+                        "data": data.list,
                         "totalCount": data.totalCount
                     });
                     
@@ -381,14 +381,14 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
                 // }
                 
                 return Promise.resolve({
-                    "data":       data.list,
+                    "data": data.list,
                     "totalCount": data.totalCount
                 });
             }
         } )).catch(err => {
             this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
-				"data":       [],
+				"data": [],
 				"totalCount": 0
 			});
         });
@@ -435,9 +435,9 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         this.excludeWorkOrderOpSteps = excludeWorkOrderOpSteps;
         this.fromScreen = fromScreen;
         this.routeTypes = [
-            {id: 'P', name: this.lang.PRIMARY},
-            {id: 'S', name: this.lang.STANDARD},
-            {id: 'R', name: this.lang.REWORK},
+            {id: 'P', name!: this.lang.PRIMARY};
+            {id: 'S', name!: this.lang.STANDARD};
+            {id: 'R', name!: this.lang.REWORK};
             {id: 'O', name: this.lang.OTHER}
     ];
 
@@ -513,8 +513,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
 
     getWorkOrderTypeList() {
         let params = {
-            rStatus:      "A",
-            businessUnit: this.userData.businessUnit,
+            rStatus: "A",
+            businessUnit: this.userData.businessUnit
         };
 
         this.angularDataService.getWorkOrderTypeListFindForm(params).subscribe(data => {

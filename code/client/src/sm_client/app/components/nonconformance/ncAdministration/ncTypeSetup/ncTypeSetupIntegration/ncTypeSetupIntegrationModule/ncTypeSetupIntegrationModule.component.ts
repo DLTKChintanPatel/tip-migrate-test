@@ -16,7 +16,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain,
@@ -36,13 +36,13 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
         super.onInit();
         
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.statusOptions = [ 'NEW', 'SPR', 'WCA', 'WPD', 'WD', 'WA', 'WCL' ];
@@ -125,7 +125,7 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -133,13 +133,13 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

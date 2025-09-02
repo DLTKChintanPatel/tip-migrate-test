@@ -85,9 +85,9 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
         let params: SnProcReportTypeSaveUpdateDeleteRequestDTO = {
             "snProcRptRec": this.domain.record,
             "businessUnit": this.domain.record.businessUnit,
-            "isCreating":   this.domain.newRecord,
-            "isUpdating":   !isDeleting && !this.domain.newRecord,
-            "isDeleting":   isDeleting,
+            "isCreating": this.domain.newRecord,
+            "isUpdating": !isDeleting && !this.domain.newRecord,
+            "isDeleting": isDeleting
         };
 
         this.snProcessReportTypeService.saveUpdateDelSnProcessRptType( params ).subscribe( data => {

@@ -10,7 +10,7 @@ import { GtCalCriteriaSpecificCalibrationRequestDTO } from "src/sm_client/app/co
 import { GtCalCriteriaSpecificCalibrationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpecificCalibrationCopyWizardModalService {
     constructor(private angularDataService: AngularDataService) {

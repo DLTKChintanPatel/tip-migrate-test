@@ -93,7 +93,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig['bindingOptions'] = {

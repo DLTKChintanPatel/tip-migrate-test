@@ -52,9 +52,9 @@ export class TmJobTypeCommonController extends BaseComponentController {
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "jobTypeRecord": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.tmJobTypeService.saveUpdateTmJobCode( params ).subscribe( data => {

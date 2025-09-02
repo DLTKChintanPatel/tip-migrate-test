@@ -18,7 +18,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     imports: [,
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -163,10 +163,10 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         };
         gridConfig.keyExpr = [ 'tmsetupSn', 'businessUnit' ];
         gridConfig.editing = {
-            "allowAdding":   false,
+            "allowAdding": false,
             "allowDeleting": false,
             "allowUpdating": false,
-            "mode":          'row'
+            "mode": 'row'
         };
         gridConfig.headerFilter = { "visible": true };
         gridConfig.allowColumnReordering = true;
@@ -257,7 +257,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
@@ -266,12 +266,12 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

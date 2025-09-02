@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelReportTypeService implements RelationTabServiceInterface {
@@ -37,11 +37,11 @@ export class CaTypeRelReportTypeService implements RelationTabServiceInterface {
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelReportTypeGrid1',
-                "alignment":    'center',
-                "dataField":    'caRptType',
+				"id": 'caTypeRelReportTypeGrid1',
+                "alignment": 'center',
+                "dataField": 'caRptType',
                 "allowEditing": true,
-                "caption":      lang.REPORT_SETUP_TYPE,
+                "caption": lang.REPORT_SETUP_TYPE,
                 "lookup": {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
@@ -49,23 +49,23 @@ export class CaTypeRelReportTypeService implements RelationTabServiceInterface {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'caRptType',
+                    "valueExpr": 'caRptType',
                     "displayExpr": 'caRptType'
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

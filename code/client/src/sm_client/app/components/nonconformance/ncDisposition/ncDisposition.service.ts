@@ -130,50 +130,50 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "dataType":  "number"
+                "caption": lang["QUANTITY"],
+                "dataType": "number"
             },
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang["SERIAL_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption": lang["SERIAL_NUMBER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "caption":      lang["LOT_CODE"],
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption": lang["LOT_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "caption":      lang["HEAT_CODE"],
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption": lang["HEAT_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "caption":      lang["DATE_CODE"],
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption": lang["DATE_CODE"],
                 "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTransactSn',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   '',
-                "visible":   false
+                "caption": '',
+                "visible": false
             }
         ];
         return columns;
@@ -184,32 +184,32 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
         ];
         return columns;
@@ -220,32 +220,32 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
         ];
         return columns;
@@ -256,27 +256,27 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "caption":   lang["STANDARD_TEXT_CODE"]
+                "caption": lang["STANDARD_TEXT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'standardDispMtsn',
-                "visible":   false
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'attachmentGrp',
-                "visible":   false
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'standardDispMtsn',
-                "visible":   false
+                "visible": false
             }
 
         ];
@@ -288,39 +288,39 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];
@@ -332,17 +332,17 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'llPartNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'llPnRev',
-                "caption":   lang["DESIGN_REVISION"]
+                "caption": lang["DESIGN_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'llRefDesignator',
-                "caption":   lang["REFERENCE_NUMBER"]
+                "caption": lang["REFERENCE_NUMBER"]
             }
         ];
         return columns;
@@ -432,46 +432,46 @@ export class NcDispositionService {
     getNcDispositionManagerColumns (lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["LETTER_LINE"],
-                "dataField":    'ncLine'
+                "caption": lang["LETTER_LINE"],
+                "dataField": 'ncLine'
             }, {
-                "alignment":    'center',
-                "dataField":    'actionCompleteBool',
-                "caption":      lang["ACTION_COMPLETE"],
+                "alignment": 'center',
+                "dataField": 'actionCompleteBool',
+                "caption": lang["ACTION_COMPLETE"],
                 "allowEditing": true,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }, {
-                "alignment":    'center',
-                "dataField":    'inspectionCompleteBool',
-                "caption":      lang["INSPECTION_COMPLETE"],
+                "alignment": 'center',
+                "dataField": 'inspectionCompleteBool',
+                "caption": lang["INSPECTION_COMPLETE"],
                 "allowEditing": true,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["COMPLETED_BY"],
-                "dataField":    'actionCompletedBy'
+                "caption": lang["COMPLETED_BY"],
+                "dataField": 'actionCompletedBy'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "dataType":     'datetime',
-                "format":       'MM/dd/yyyy hh:mm:ss a',
-                "caption":      lang["DATE_COMPLETED"],
-                "dataField":    'dateActionCompleted'
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_COMPLETED"],
+                "dataField": 'dateActionCompleted'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["INSPECTED_BY"],
-                "dataField":    'inspectedBy'
+                "caption": lang["INSPECTED_BY"],
+                "dataField": 'inspectedBy'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "dataType":     'datetime',
-                "format":       'MM/dd/yyyy hh:mm:ss a',
-                "caption":      lang["DATE_INSPECTED"],
-                "dataField":    'dateInspected'
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_INSPECTED"],
+                "dataField": 'dateInspected'
             }
         ];
     }
@@ -479,68 +479,68 @@ export class NcDispositionService {
     getNcDispositionManagerAuditColumns (lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["REVISION"],
-                "dataField":    'revision'
+                "caption": lang["REVISION"],
+                "dataField": 'revision'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["DISPOSITION_CODE"],
-                "dataField":    'disposition'
+                "caption": lang["DISPOSITION_CODE"],
+                "dataField": 'disposition'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["LETTER_LINE"],
-                "dataField":    'ncLine'
+                "caption": lang["LETTER_LINE"],
+                "dataField": 'ncLine'
             }, {
-                "alignment":    'center',
-                "dataField":    'actionCompleteBool',
-                "caption":      lang["ACTION_COMPLETE"],
+                "alignment": 'center',
+                "dataField": 'actionCompleteBool',
+                "caption": lang["ACTION_COMPLETE"],
                 "allowEditing": false,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }, {
-                "alignment":    'center',
-                "dataField":    'inspectionCompleteBool',
-                "caption":      lang["INSPECTION_COMPLETE"],
+                "alignment": 'center',
+                "dataField": 'inspectionCompleteBool',
+                "caption": lang["INSPECTION_COMPLETE"],
                 "allowEditing": false,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["COMPLETED_BY"],
-                "dataField":    'actionCompletedBy'
+                "caption": lang["COMPLETED_BY"],
+                "dataField": 'actionCompletedBy'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":      lang["DATE_COMPLETED"],
-                "dataField":    'dateActionCompleted'
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_COMPLETED"],
+                "dataField": 'dateActionCompleted'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["INSPECTED_BY"],
-                "dataField":    'inspectedBy'
+                "caption": lang["INSPECTED_BY"],
+                "dataField": 'inspectedBy'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":      lang["DATE_INSPECTED"],
-                "dataField":    'dateInspected'
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_INSPECTED"],
+                "dataField": 'dateInspected'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang["WHO_MODIFIED"],
-                "dataField":    'whoModified'
+                "caption": lang["WHO_MODIFIED"],
+                "dataField": 'whoModified'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":      lang["DATE_MODIFIED"],
-                "dataField":    'dateModified'
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"],
+                "dataField": 'dateModified'
             }
         ];
     }
@@ -552,17 +552,17 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateName',
-                "caption":   lang["TASK_PLAN_TEMPLATES_NAME"]
+                "caption": lang["TASK_PLAN_TEMPLATES_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
-                "caption":   lang["TASK_PLAN_DESCRIPTION"]
+                "caption": lang["TASK_PLAN_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;
@@ -573,27 +573,27 @@ export class NcDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   lang["TASK_CODE"]
+                "caption": lang["TASK_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   lang["TASK_SEQUENCE"]
+                "caption": lang["TASK_SEQUENCE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSquence',
-                "caption":   lang["TASK_SEQUENCE"]
+                "caption": lang["TASK_SEQUENCE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

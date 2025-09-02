@@ -28,19 +28,19 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    fromState:string,
+    fromState: string,
     riMaintenanceTraceableCodesListGridContainer: string,
-    riMaintenanceTraceableCodesListGenericName:string,
-    currentTraceableCodesIndex:number,
-    commentsSaved:boolean,
+    riMaintenanceTraceableCodesListGenericName: string,
+    currentTraceableCodesIndex: number,
+    commentsSaved: boolean,
     riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>,
     origTraceableCode: any,
     editAccessBasedOnModuleSetup: boolean,
     firstLoad: boolean,
-    qyeryButton:boolean,
-    editedTraceableCode:any,
-    stateParams:any,
-    editableTraceableCode:any,
+    qyeryButton: boolean,
+    editedTraceableCode: any,
+    stateParams: any,
+    editableTraceableCode: any,
     gridHelper: GridHelper,
     gridDataSource: TipGridDataSource<any>,
     findFormLoaded:any;
@@ -191,7 +191,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             "enabled": true
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode": 'cell'
         };
         gridConfig.editing.allowUpdating = true;
         gridConfig.scrolling = {
@@ -205,10 +205,10 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             if (this.domain.riMaintenanceTraceableCodesListData) {
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setTraceableCodeAfterSorting.bind(this),
+                changeRecordSelection: this.setTraceableCodeAfterSorting.bind(this)
             });
         }
             
@@ -331,8 +331,8 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "riTransactRecord": this.domain.currentSelectedTraceableCode,
-                        "isNew":            false,
-                        "businessUnit":     this.userData.businessUnit
+                        "isNew": false,
+                        "businessUnit": this.userData.businessUnit
                     };
                     delete params.riTransactRecord.manufacturerDesc;
                     params.riTransactRecord.rstatus = 'I';
@@ -340,7 +340,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-							for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+							for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                                 if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
                                    this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
                                 }
@@ -393,21 +393,21 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                 }
                 let params = {
                     "riTransactRecord": this.convertDatesForServer(this.editedTraceableCode),
-                    "isNew":            false,
-                    "businessUnit":     this.userData.businessUnit
+                    "isNew": false,
+                    "businessUnit": this.userData.businessUnit
                 };
                 delete params.riTransactRecord.manufacturerDesc;
                 this.riMaintenanceTraceableCodesService.updateSaveRiTransact(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                        for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                             if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
                                this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
                             }
                         }
 
-                        for (let i = 0, i <this.domain.currentTraceableCodesGridResults.length; i++) {
+                        for (let i = 0; i < this.domain.currentTraceableCodesGridResults.length; i++) {
                             if (this.domain.currentTraceableCodesGridResults[i].riTransactSn == data.riTransactRecord.riTransactSn) {
                                 this.domain.currentTraceableCodesIndex = i;
                                this.domain.currentTraceableCodesGridResults.splice(i, 1, data.riTransactRecord);
@@ -432,10 +432,10 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     saveComments(eventName) {
         if (this.domain.modifiedRiIdentRec != null && this.domain.modifiedRiIdentRec.riRecord != null) {
             let params = {
-                "risn":              this.domain.modifiedRiIdentRec.riRecord.risn,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
                 "auditCommentsText": this.domain.modifiedRiIdentRec.riRecord.riComment,
                 "auditCommentsMtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
-                "businessUnit":      this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
             this.riMaintenanceTraceableCodesService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
@@ -462,13 +462,13 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     cancelTraceableCodeChanges() {
         if (this.canCancelTraceableCode()) {
             if (this.origTraceableCode) {
-                for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.origTraceableCode.riTransactSn) {
                        this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, this.origTraceableCode);
                     }
                 }
             } else {
-                for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                for (let i = 0; i < this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (!this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn) {
                        this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
                     }

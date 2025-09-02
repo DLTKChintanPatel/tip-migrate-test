@@ -4,7 +4,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ReceivingDeliveryService {
@@ -17,20 +17,20 @@ export class ReceivingDeliveryService {
     getEarlyLateGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'receivingDeliveryGrid1',
-                allowEditing:   false,
-                cssClass:       'readonly',
-                alignment:      'center',
-                dataField:      'daysEarlyLate',
-                caption:        lang['DAYS_EARLY_LATE'],
-                width:          '55%'
+				"id": 'receivingDeliveryGrid1',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'daysEarlyLate',
+                caption: lang['DAYS_EARLY_LATE'],
+                width: '55%'
             }, {
-                allowEditing:   false,
-                cssClass:       'readonly',
-                alignment:      'center',
-                dataField:      'scaleFactor',
-                caption:        lang['SCALE_FACTOR'],
-                width:          '45%'
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'scaleFactor',
+                caption: lang['SCALE_FACTOR'],
+                width: '45%'
             }
         ];
         return columns;
@@ -39,7 +39,7 @@ export class ReceivingDeliveryService {
     getReceivingDeliveryGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'receivingDeliveryGrid2',
+				"id": 'receivingDeliveryGrid2',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -53,7 +53,7 @@ export class ReceivingDeliveryService {
                 caption: lang['SITE_CODE']
             },
             {
-				"id":	'receivingDeliveryGrid3',
+				"id": 'receivingDeliveryGrid3',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -61,7 +61,7 @@ export class ReceivingDeliveryService {
                 caption: lang['RECEIVER_NUMBER']
             },
             {
-				"id":	'receivingDeliveryGrid4',
+				"id": 'receivingDeliveryGrid4',
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -90,35 +90,35 @@ export class ReceivingDeliveryService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateRec',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_RECEIVED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dueDate',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_MRP_NEEDED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scheduleDate',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_SCHEDULED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_ORIGINALLY_PROMISED']
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_COMPLETED']
             }, {
                 allowEditing: false,

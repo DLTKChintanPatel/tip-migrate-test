@@ -22,6 +22,6 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         CaTypeVoidRevisionReassignment
-    ],
+    ]
 })
 export class CaTypeVoidRevisionReassignmentModule { }

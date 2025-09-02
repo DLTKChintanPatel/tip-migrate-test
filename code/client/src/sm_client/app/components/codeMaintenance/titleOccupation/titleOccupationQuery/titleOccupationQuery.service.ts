@@ -5,10 +5,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TitleOccupationQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TitleOccupationQueryService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

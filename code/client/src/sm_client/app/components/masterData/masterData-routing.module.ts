@@ -53,7 +53,7 @@ export const routes: Routes = [
         path: 'routing',
         loadComponent: () => import('./mdRouting/mdRouting.component').then(m => m.MdRoutingComponent)
       }
-    ],
+    ]
   }
 ];
 

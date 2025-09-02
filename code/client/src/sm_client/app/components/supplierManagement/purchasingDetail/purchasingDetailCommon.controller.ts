@@ -54,7 +54,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
 
     getMenuItemAccessMap(rowData) {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": rowData.businessUnit
         };
         return this.purchasingDetailService.getMenuItemAccessMap(params).pipe(map(data => {

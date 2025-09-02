@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         FederalSupplyCode
-    ],
+    ]
 })
 class FederalSupplyCodeModule { }
 

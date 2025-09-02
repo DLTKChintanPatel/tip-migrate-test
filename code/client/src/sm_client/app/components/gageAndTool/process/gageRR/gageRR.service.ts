@@ -5,7 +5,7 @@ import { GageRRDetailsRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { GtRRValuesDTO } from 'src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GageRRService {

@@ -107,9 +107,9 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
                         "subscriptionIdentifierRecord": {
                             ...this.domain.currentSelectedRecord,
                             "tipDefault": this.domain.currentSelectedRecord.tipDefault,
-                            "rstatus":    'A'
+                            "rstatus": 'A'
                         },
-                        "isNew":          false,
+                        "isNew": false,
                         "isReactivating": true
                     };
 
@@ -134,7 +134,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
             "subscriptionIdentifierRecord": {
                 ...this.domain.currentSelectedRecord,
                 "tipDefault": this.domain.currentSelectedRecord.tipDefault,
-                "rstatus":    'I'
+                "rstatus": 'I'
             },
             "isNew": false
         };

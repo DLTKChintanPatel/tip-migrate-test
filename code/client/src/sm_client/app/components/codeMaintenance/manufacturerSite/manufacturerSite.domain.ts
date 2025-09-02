@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ManufacturerSiteDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChManufacturerSite, ManufacturerSiteDomainEventTypes> {
     currentRecordIndex: number,
@@ -119,8 +119,8 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
 
     getNewRecord(queryData: any) {
         return {
-            "businessUnit" : queryData.businessUnit,
-            "rstatus":       "A"
+            "businessUnit" !: queryData.businessUnit;
+            "rstatus": "A"
         };
     }
 
@@ -159,7 +159,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             manufactureSite: "",
             manufactureSiteDesc: ""
         };

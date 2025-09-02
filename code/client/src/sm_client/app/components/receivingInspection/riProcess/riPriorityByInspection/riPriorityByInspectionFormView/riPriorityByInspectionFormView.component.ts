@@ -60,7 +60,7 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
 
     saveData() {
         let params : RiRecordPriorityUpdateRequestDTO = {
-            risn:         this.record.risn,
+            risn: this.record.risn,
             businessUnit: this.record.businessUnit,
             inspPriority: this.record.inspPriority
         };
@@ -89,7 +89,7 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -98,8 +98,8 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

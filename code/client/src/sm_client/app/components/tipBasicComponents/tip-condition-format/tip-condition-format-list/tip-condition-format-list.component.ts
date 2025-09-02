@@ -29,7 +29,7 @@ export class TipConditionFormatListComponent {
     @Output() enable = new EventEmitter<ConditionalFormatItem>();
     @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
 
-    savedConditions: ConditionalFormatItem[] = [],
+    savedConditions: ConditionalFormatItem[] = [];
     currentCondition: ConditionalFormatItem = null;
     
     constructor(private tipSharedService: TipSharedService) {
@@ -54,17 +54,17 @@ export class TipConditionFormatListComponent {
                 }
 
                 let tempCondition: ConditionalFormatItem = {
-                    "formatName":          item.formatName,
-                    "enabled":             item.enabled,
-                    "fillColor":           item.fillColor,
-                    "textColor":           item.textColor,
-                    "sendEmail":           item.sendEmail,
-                    "sendSms":             item.sendSms,
-                    "recipients":          item.recipients,
-                    "details":             condDetails,
-                    "conditionValue":      conditionValue,
+                    "formatName": item.formatName,
+                    "enabled": item.enabled,
+                    "fillColor": item.fillColor,
+                    "textColor": item.textColor,
+                    "sendEmail": item.sendEmail,
+                    "sendSms": item.sendSms,
+                    "recipients": item.recipients,
+                    "details": condDetails,
+                    "conditionValue": conditionValue,
                     "conditionalFormatId": item.conditionalFormatId,
-                    "notifiTemplt":        item.notifiTemplt
+                    "notifiTemplt": item.notifiTemplt
                 };
 
                 tempCondition.recipientList = recipientList && recipientList[key] ? recipientList[key] : [];
@@ -93,7 +93,7 @@ export class TipConditionFormatListComponent {
         this.enable.emit(condition);
         // clear other checks
         if (condition.enabled == 'T') {
-            for (let i = 0 , i < this.savedConditions.length; i++) {
+            for (let i = 0 ; i < this.savedConditions.length; i++) {
                 if (index != i && this.savedConditions[i].enabled == 'T') {
                     this.savedConditions[i].enabled = 'F';
                 }
@@ -119,7 +119,7 @@ export class TipConditionFormatListComponent {
         hideModal("#deleteConditionModal");
         var params = {
             "formatName": this.currentCondition.formatName,
-            "moduleType": this.moduleType,
+            "moduleType": this.moduleType
         };
         this.tipSharedService.angularDataService.deleteConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("deleteConditionalFormat: ", data);

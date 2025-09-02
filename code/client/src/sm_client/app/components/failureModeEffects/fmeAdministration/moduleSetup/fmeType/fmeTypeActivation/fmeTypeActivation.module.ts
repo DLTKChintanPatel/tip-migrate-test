@@ -27,7 +27,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         FmeTypeActivationComponent
-    ],
+    ]
 })
 class FmeTypeActivationModule {};
 export { FmeTypeActivationModule };

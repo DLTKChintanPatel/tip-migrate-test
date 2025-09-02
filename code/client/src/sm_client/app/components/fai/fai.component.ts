@@ -60,14 +60,14 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
 
     clickFaiWarningYes () {
         switch ( this.faiYN ) {
-            case "deleteRecord":
+            case "deleteRecord":;
                 this.deleteRecord();
                 break;
-            case "createRecord":
+            case "createRecord":;
                 this.domain.currentModified = false;
                 this.createFaiButton();
                 break;
-            default:
+            default:;
                 break;
         }
         this.faiYN = "";
@@ -75,7 +75,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
 
     clickFaiWarningNo () {
         switch ( this.faiYN ) {
-            default:
+            default:;
                 break;
         }
         this.faiYN = "";
@@ -100,15 +100,15 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     runReport () {
         if ( this.domain.currentRecord.ipsn ) {
             let params: IpFaiReportRequestDTO = {
-                'ipsn': this.domain.currentRecord.ipsn,
-                'businessUnit': this.userData.businessUnit,
-                'loginId': this.userData.loginId
+                'ipsn'!: this.domain.currentRecord.ipsn;
+                'businessUnit'!: this.userData.businessUnit;
+                'loginId'!: this.userData.loginId;
             };
             
             this.tipDowloadFileComponent.downloadFileFromServer( 
             {
-                method: "PUT", 
-                name: 'ip/getFaiReport', 
+                method: "PUT",
+                name: 'ip/getFaiReport',
                 fields: params
             });
         }

@@ -31,7 +31,7 @@ import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper,
@@ -85,10 +85,10 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     loadRelationGridData(): void {
         if (this.domain.currentSelectedRecord?.locateCode) {
             let params: LocationCodeListRequestDTO = {
-                "locateCode":   this.domain.currentSelectedRecord.locateCode,
+                "locateCode": this.domain.currentSelectedRecord.locateCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                                this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
@@ -104,8 +104,8 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         let gridConfig: TipGridConfig<LocationFactoryRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
         gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
 
         let superOnContentReady: any = gridConfig.onContentReady;
@@ -199,9 +199,9 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                         this.duplicateFactoryList.push(gfactoryCode.factoryCode);
                     } else {
                         let newRelation: GLocationFactoryRel = {
-                            "locateCode":       this.domain.currentSelectedRecord.locateCode,
-                            "factoryCode":      gfactoryCode.factoryCode,
-                            "businessUnit":     this.userData.businessUnit
+                            "locateCode": this.domain.currentSelectedRecord.locateCode,
+                            "factoryCode": gfactoryCode.factoryCode,
+                            "businessUnit": this.userData.businessUnit
                         };
                         relListToSave.push(newRelation);
                     }
@@ -223,11 +223,11 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
     saveRelationChanges(relList: GLocationFactoryRel[]) : void {
         let params: LocationFactoryRelSaveUpdateRequestDTO = {
-            "locateCode":             this.domain.currentSelectedRecord.locateCode,
+            "locateCode": this.domain.currentSelectedRecord.locateCode,
             "locationFactoryRelList": relList,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+                                      this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -274,10 +274,10 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         this.relationNewRecord = true;
         this.relationDataEdited = true;
         let newRelation: LocationFactoryRelDTO = {
-            "locateCode":       this.domain.currentSelectedRecord.locateCode,
-            "businessUnit":     this.userData.businessUnit,
-            "whoModified":      this.userData.loginId,
-            "dateModified":     dateToFrmtDate(new Date()),
+            "locateCode": this.domain.currentSelectedRecord.locateCode,
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "dateModified": dateToFrmtDate(new Date())
         };
         this.relationGridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -328,7 +328,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         let params: LocationFactoryRelDeleteRequestDTO = {
             "locationFactoryRel": this.selectedRelation,
             "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                  this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
+                                  this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -381,7 +381,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -389,8 +389,8 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

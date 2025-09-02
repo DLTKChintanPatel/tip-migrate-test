@@ -71,10 +71,10 @@ export class DetectionControl extends BaseComponentController implements OnInit,
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "detectionControl": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "reactivate":       isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         params.detectionControl.RStatus = isReactivating ? "A" : "I";
         this.detectionControlService.saveUpdateDetectionControl(params).subscribe(data => {

@@ -16,7 +16,7 @@ import { DateOfExpectedReturnForGtCheckOutRequestDTO } from "src/sm_client/app/c
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckOutTransactionCommonController extends BaseComponentController {
     currentSelectedRecord: GtTransUseInfoObj,
@@ -110,7 +110,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         if (this.partNumberList.length > 0) {
             let params : PartNumberInfoRequestDTO = {
                 "partNumberList": this.partNumberList,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.checkOutTransactionService.getPartNumberInfoList(params).subscribe(data => {
                 if (data.message) {
@@ -175,7 +175,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            "mode": 'multiple',
+            "mode": 'multiple'
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
@@ -330,7 +330,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     removeTransactionFromCheckOut(): void {
         if (this.domain.screenName == 'OutByEmployee') {
             this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
-            for (let i = 0, i < this.domain.employeeCheckedOutList.length; i++) {
+            for (let i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
                 this.domain.employeeCheckedOutList[i].locationCode = this.domain.outByEmployeeInfo.locationCode;
             }
         }
@@ -384,7 +384,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     async getDateOfExpectedReturn(): Promise<void> {
         let params: DateOfExpectedReturnForGtCheckOutRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         const data = await firstValueFrom(this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params));
         this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;

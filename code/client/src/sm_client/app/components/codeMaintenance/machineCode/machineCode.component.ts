@@ -104,7 +104,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
 
     deleteOrReactivateSpcMachine() {
         let params = {
-            "machine":      this.domain.currentSelectedRecord.machine,
+            "machine": this.domain.currentSelectedRecord.machine,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

@@ -20,7 +20,7 @@ import { map } from 'rxjs/operators';
         CommonModule,
         TipAttachmentBarComponent,        FormsModule,
         DxHtmlEditorModule
-    ],    
+    ]    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
     motdList: ExtendedGMotd[],
@@ -74,9 +74,9 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         if (motdData) {
             this.userData = this.angularDataService.getUser().getUserData();
             let motdTextParams = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         motdData.motdMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": motdData.motdMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -89,15 +89,15 @@ export class MotdPopUp implements OnInit, AfterViewInit {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.currMotd.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.currMotd.attachmentGrp,
+            "viewingDoc": false
         };
 
         let userData = this.userData;

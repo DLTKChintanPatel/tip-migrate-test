@@ -8,7 +8,7 @@ import { BusinessUnitGeneralInterfaceComponent } from "./businessUnitGeneralInte
 
     name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface',
     url: '/businessunitgeneralinterface',
-    component: BusinessUnitGeneralInterfaceComponent,
+    component: BusinessUnitGeneralInterfaceComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

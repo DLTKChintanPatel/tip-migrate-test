@@ -83,9 +83,9 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     deleteRecord() {
         let params : SupplierStatusCodeUpdateRequestDTO = {
             "supplierStatus": this.domain.currentSelectedRecord.supplierStatus,
-            "statusDesc":     this.domain.currentSelectedRecord.statusDesc,
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
             "isCodeDeleting": true,
-            "businessUnit":   this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.supplierStatusService.deleteSupplierStatus( params ).subscribe( data => {
                 if (data.message) {
@@ -102,9 +102,9 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     reactivateRecord() {
         let params : SupplierStatusCodeUpdateRequestDTO = {
             "supplierStatus": this.domain.currentSelectedRecord.supplierStatus,
-            "statusDesc":     this.domain.currentSelectedRecord.statusDesc,
-            "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
-            "reactivating":   true
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
         this.supplierStatusService.reactivateSupplierStatus( params ).subscribe( data => {
                 if ( data.message ) {

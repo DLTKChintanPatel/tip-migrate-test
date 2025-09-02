@@ -25,7 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain,
@@ -112,8 +112,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToDmTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToDmTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToDmTypeRelationGridData: ', data);
@@ -137,13 +137,13 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
             "gsecToDmTypePk": 0
         };
         this.secGrpToDmTypeRelationGridData.push(params);
@@ -170,9 +170,9 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToDmTypeRelSaveRequestDTO = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToDmTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToDmTypeRel(params).pipe(map(response => response.body )).
@@ -241,8 +241,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -367,7 +367,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'dmTypeCode',
+                        "valueExpr": 'dmTypeCode',
                         "displayExpr": 'dmTypeCode'
                     };
                 }
@@ -383,7 +383,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.dmTypeCodeList.length ; i++) {
+        for (var i = 0; i < this.dmTypeCodeList.length ; i++) {
             if (row.dmTypeCode == this.dmTypeCodeList[i].dmTypeCode) {
                 row.dmTypeDesc = this.dmTypeCodeList[i].typeDesc;
                 break;
@@ -398,14 +398,14 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToDmTypeRelSaveRequestDTO = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists; 
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].dmTypeCode) {
                 exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].dmTypeCode && (this.gridDataCopyBeforeInserting[j].dmTypeCode == data[i].dmTypeCode) && this.relationNewRecord) {
@@ -467,8 +467,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     getDmTypeList() {
         let params: GetActiveTypeListRequestDTO = {
-            "typeIdentifier": "DmType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "DmType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
 
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {

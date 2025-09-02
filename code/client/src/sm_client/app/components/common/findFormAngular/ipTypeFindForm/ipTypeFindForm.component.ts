@@ -29,7 +29,7 @@ export class IpTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<void>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     userData: any,
     gridInfo: FindFormGridInfo<any> = {};
@@ -50,7 +50,7 @@ export class IpTypeFindFormComponent implements OnInit {
             "gridContainer": GRID_CONTAINERS_GENERIC_NAMES.IP_TYPE_FIND_FORM_GRID_CONTAINER,
             "gridConfig":    new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), 
                                 this.multiSelect, this.clickOK.bind(this)),
-            "gridData":      []
+            "gridData": []
         }
     }
 
@@ -59,33 +59,33 @@ export class IpTypeFindFormComponent implements OnInit {
             {            
                 alignment: 'center',
                 dataField: 'typeCode',
-                caption:    this.lang.IP_TYPE
+                caption: this.lang.IP_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:    this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:    this.lang.REVISION
+                caption: this.lang.REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:    this.lang.REVISED_BY
+                caption: this.lang.REVISED_BY
             },
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
-                dataType : 'datetime',
-                caption:    this.lang.DATE_REVISED
+                dataType !: 'datetime';
+                caption: this.lang.DATE_REVISED
             },
             {
                 alignment: 'center',
                 dataField: 'typeAdmin',
-                caption:    this.lang.ADMINISTRATOR
+                caption: this.lang.ADMINISTRATOR
             }
     ];
         return columns;
@@ -94,9 +94,9 @@ export class IpTypeFindFormComponent implements OnInit {
     queryFindFormData(): void {
         this.gridInfo.gridData = [];
         let params: FindFormIpTypeRequestDTO = {
-            "typeCode":     this.findFormData.typeCode,
-            "typeDesc":     this.findFormData.typeDesc,
-            "businessUnit": this.userData.businessUnit,
+            "typeCode": this.findFormData.typeCode,
+            "typeDesc": this.findFormData.typeDesc,
+            "businessUnit": this.userData.businessUnit
         };
         this.tipSharedService.angularDataService.findIpTypeList(params).subscribe(data => {
             if (data.message) {

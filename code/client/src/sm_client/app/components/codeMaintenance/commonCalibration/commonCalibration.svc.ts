@@ -11,7 +11,7 @@ import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/data
 import { IpCriteriaDetailDropDownInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CommonCalibrationService {
     constructor (public angularDataService: AngularDataService) {

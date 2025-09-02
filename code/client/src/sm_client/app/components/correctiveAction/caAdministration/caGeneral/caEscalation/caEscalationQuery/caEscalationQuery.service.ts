@@ -6,7 +6,7 @@ import { CaListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaEscalationQueryService {
   angularDataService: AngularDataService;

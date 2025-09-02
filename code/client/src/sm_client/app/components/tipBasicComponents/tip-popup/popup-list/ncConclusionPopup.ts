@@ -27,7 +27,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "bindValue":            "revision",
             "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "ncCaLine",
             "elementType":          "tippopupinput",
@@ -39,7 +39,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "bindValue":            "ncLetter",
             "cssClass":             "col-sm-7 tip-pop-up-box-1 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-2 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "dateRevised",
             "elementType":          "tippopupdatetime",
@@ -52,7 +52,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "cssClass":             "col-sm-6 form-control",
             "cssStyle":             {'width': '160px !important'},
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "revisedBy",
             "elementType":          "tippopupinput",
@@ -64,7 +64,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "bindValue":            "whoModified",
             "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "methodCode",
             "elementType":          "tippopupinputwithdropdown",
@@ -78,7 +78,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-8",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "resultCode",
             "elementType":          "tippopupinputwithdropdown",
@@ -92,7 +92,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-8",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "conclusionCode",
             "elementType":          "tippopupinputwithdropdown",
@@ -106,7 +106,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-8",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "remedialActionCode",
             "elementType":          "tippopupinputwithdropdown",
@@ -120,7 +120,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-8",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "commnetBox",
             "elementType":          "tippopuptextarea",
@@ -134,7 +134,7 @@ export const ncConclusionPopup: TipPopupUiElement = {
             "height":               "150px",
             "cssClass":             "col-sm-10",
             "cssClassLabel":        "col-sm-2",
-            "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
         }];
 
         this.elements = elementList;

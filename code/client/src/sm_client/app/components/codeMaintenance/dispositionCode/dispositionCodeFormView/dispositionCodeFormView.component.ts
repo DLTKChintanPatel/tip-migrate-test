@@ -70,9 +70,9 @@ export class DispositionCodeFormView extends BaseComponentController {
             return;
         }
         let params = {
-            "isNew":             this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "dispositionRecord": this.record,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.dispositionCodeFormViewService.saveUpdateDispositionCode(params).subscribe(data => {
@@ -96,7 +96,7 @@ export class DispositionCodeFormView extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -105,8 +105,8 @@ export class DispositionCodeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

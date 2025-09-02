@@ -73,9 +73,9 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     createRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.statusCode,
-            "description":          this.record.statusDesc,
-            "businessUnit":         this.record.businessUnit
+            "code": this.record.statusCode,
+            "description": this.record.statusDesc,
+            "businessUnit": this.record.businessUnit
         };
 
         this.capabilityCodeFormViewService.createCapability( params ).subscribe( data => {
@@ -95,10 +95,10 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.statusCode,
-            "description":          this.record.statusDesc,
+            "code": this.record.statusCode,
+            "description": this.record.statusDesc,
             "isDescriptionChanged": true,
-            "businessUnit":         this.record.businessUnit
+            "businessUnit": this.record.businessUnit
         };
 
         this.capabilityCodeFormViewService.updateCapability( params ).subscribe( data => {
@@ -129,7 +129,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -138,8 +138,8 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

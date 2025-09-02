@@ -67,8 +67,8 @@ export class ApqRiskStatusGanttChartComponent {
         // };
 
          this.TIP_GANTT_THEME = {
-            "RED_AND_BLUE":   "tip-red-blue",
-            'BLACK_AND_BLUE': "tip-black-blue"
+            "RED_AND_BLUE": "tip-red-blue",
+            'BLACK_AND_BLUE'!: "tip-black-blue";
           };
     }
 
@@ -87,7 +87,7 @@ export class ApqRiskStatusGanttChartComponent {
             visibleTasksId = ganttInstance.getVisibleTaskKeys();
         }
         let taskElementList = $('#' + this.ganttContainer + ' .dx-gantt-task');
-        for (let idx = 0, idx < visibleTasksId.length; idx++) {
+        for (let idx = 0; idx < visibleTasksId.length; idx++) {
             let matchedParentId = this.parentIdxList.find(parentId => parentId == visibleTasksId[idx]);
             if (matchedParentId) {
                 $(taskElementList[idx]).addClass('dx-gantt-parent');
@@ -140,8 +140,8 @@ export class ApqRiskStatusGanttChartComponent {
         let currentId = 1000;
         let ganttTaskList: ApqGanttTask[] = [];
         apqTaskList.forEach(task => {
-            let taskToBeAdded: ApqGanttTask = TipGanttComponent.makeGanttTask(currentId,
-                task && task.isHeader == "T" ? 0 : parentId,
+            let taskToBeAdded: ApqGanttTask = TipGanttComponent.makeGanttTask(currentId;
+                task && task.isHeader == "T" ? 0 !: parentId;
                 this.getTaskTitle(task),
                 this.getStartTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
@@ -272,7 +272,7 @@ export class ApqRiskStatusGanttChartComponent {
 
     getHeaderFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
+            {fieldLabel: this.lang.APQ_NUMBER, fieldValue!: this.apqRecordWithDetails.apqnumber};
             {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
     ];
     }
@@ -288,11 +288,11 @@ export class ApqRiskStatusGanttChartComponent {
             () => this.ganttComponent;
             this.tipSharedService.angularDataService,
             {
-                "showProgressLine":    true,
+                "showProgressLine": true,
                 "currentProgressDate": this.currentDbDate,
                 "exportConfig":        {
-                    "headerFields":            this.getHeaderFields(),
-                    "footerFields":            this.getFooterFields(),
+                    "headerFields": this.getHeaderFields(),
+                    "footerFields": this.getFooterFields(),
                     "exportGanttToPdfOnClick": () => this.openExportToPdfModal();
                 }
             });
@@ -312,15 +312,15 @@ export class ApqRiskStatusGanttChartComponent {
         ganttChartConfig.columns = [
             {
                 "dataField": "title",
-                "caption":   this.lang.TASK,
-                "width":     180,
+                "caption": this.lang.TASK,
+                "width": 180,
                 "alignment": "center"
             },
             {
-                "dataField":    "schedule",
-                "caption":      this.lang.SCHEDULE,
-                "width":        120,
-                "alignment":    "center",
+                "dataField": "schedule",
+                "caption": this.lang.SCHEDULE,
+                "width": 120,
+                "alignment": "center",
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement)
                     container[0].innerText = options.data.schedule;
@@ -351,13 +351,13 @@ export class ApqRiskStatusGanttChartComponent {
 
     getColor(scheduleStatus: string) {
         switch (scheduleStatus) {
-            case 'Pending':
+            case 'Pending':;
                 return '#ffff00';
-            case 'Late':
+            case 'Late':;
                 return '#ff3333';
-            case null:
-            case "":
-            default:
+            case null:;
+            case "":;
+            default:;
                 return '#3693F8';
         }
     }
@@ -377,7 +377,7 @@ export class ApqRiskStatusGanttChartComponent {
             TipGanttComponent.exportGanttToPdf(this.ganttComponent, {
                 "headerFields": this.getHeaderFields(),
                 "footerFields": this.getFooterFields(),
-                "tasks":        filteredTaskPlans
+                "tasks": filteredTaskPlans
             }, this.tipSharedService.angularDataService);
             this.hideExportToPdfModal();
         }
@@ -393,7 +393,7 @@ export class ApqRiskStatusGanttChartComponent {
         let taskList: any = lodash.get(this, 'ganttChartConfig.tasks.dataSource', []);
         taskList = lodash.cloneDeep(taskList);
         let filteredTaskPlans = [];
-        for (let i = 0, i < taskList.length; i++) {
+        for (let i = 0; i < taskList.length; i++) {
             let previousTaskRow = (i == 0) ? null : taskList[i - 1];
             let currentTaskRow = taskList[i];
             let nextTaskRow = (i == taskList.length - 1) ? null : taskList[i + 1];

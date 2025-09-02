@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SupplierStatusListService {
@@ -13,32 +13,32 @@ export class SupplierStatusListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'supplierStatusListGrid1',
+				"id": 'supplierStatusListGrid1',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'statusCode',
-                "caption":      lang['MRP_STATUS']
+                "alignment": 'center',
+                "dataField": 'statusCode',
+                "caption": lang['MRP_STATUS']
             },
             {
-				"id":	'supplierStatusListGrid2',
+				"id": 'supplierStatusListGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'supplierStatus',
-                "caption":      lang['STATUS']
+                "alignment": 'center',
+                "dataField": 'supplierStatus',
+                "caption": lang['STATUS']
             },
             {
-				"id":	'supplierStatusListGrid3',
+				"id": 'supplierStatusListGrid3',
                 "allowEditing": false,
                 "alignment": 'center',
                 "dataField": 'statusDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'supplierStatusListGrid4',
-                "alignment":          'center',
-                "dataField":          'appliesToSupplier',
-                "caption":            lang['APPLIES_TO_SUPPLIER'],
-                "dataType":           'boolean',
+				"id": 'supplierStatusListGrid4',
+                "alignment": 'center',
+                "dataField": 'appliesToSupplier',
+                "caption": lang['APPLIES_TO_SUPPLIER'],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true) ? true : false;
                     return cellvalue;
@@ -49,10 +49,10 @@ export class SupplierStatusListService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToPart',
-                "caption":            lang['APPLIES_TO_PART'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToPart',
+                "caption": lang['APPLIES_TO_PART'],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true) ? true : false;
                     return cellvalue;
@@ -63,10 +63,10 @@ export class SupplierStatusListService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCommodity',
-                "caption":            lang['APPLIES_TO_COMMODITY'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCommodity',
+                "caption": lang['APPLIES_TO_COMMODITY'],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true) ? true : false;
                     return cellvalue;
@@ -78,28 +78,28 @@ export class SupplierStatusListService {
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang['REVISED_BY']
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "dataType":     'date',
-                "caption":      lang['DATE_REVISED']
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT']
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'pnAslStatus',
-                "caption":      lang['PN_ASL_STATUS']
+                "alignment": 'center',
+                "dataField": 'pnAslStatus',
+                "caption": lang['PN_ASL_STATUS']
             }
         ];
         return columns;

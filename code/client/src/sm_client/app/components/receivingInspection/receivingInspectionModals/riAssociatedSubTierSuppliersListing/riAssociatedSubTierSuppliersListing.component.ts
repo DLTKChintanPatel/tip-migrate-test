@@ -38,7 +38,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     allValidSupplier: any[],
     screenName: string,
     selectedSubTierRecordIndex: number,
-    selectedSubTierRecord:any,
+    selectedSubTierRecord: any,
     id: number,
     isFirstTime: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -123,7 +123,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             "mode": 'single'
         };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig['onContentReady'];
@@ -180,16 +180,16 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     addNewRecord() {
         this.isCreatingNewRecord = true;
         let newSubTierRecord = {
-            "isNew":               true,
+            "isNew": true,
             "associatedToReceipt": true,
-            "supplierName":        null,
-            "tier":                null,
-            "supplierNumber":      null,
-            "supplierStatus":      null,
-            "mrpstatus":           null,
-            "businessUnit":        this.userData.businessUnit,
-            "siteCode":            this.domain.currentSelectedRI.siteCode,
-            "newSubTierId":        this.id++
+            "supplierName": null,
+            "tier": null,
+            "supplierNumber": null,
+            "supplierStatus": null,
+            "mrpstatus": null,
+            "businessUnit": this.userData.businessUnit,
+            "siteCode": this.domain.currentSelectedRI.siteCode,
+            "newSubTierId": this.id++
         };
 
         this.domain.riAssociatedSubTierSuppliersGridData.push(newSubTierRecord);
@@ -242,7 +242,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         if (subTierList.length > 0) {
             let params: any = {
                 "supplierNumList": [ ... new Set(subTierList) ],
-                "businessUnit":    this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom( this.angularDataService.validateGVendor(params).pipe(map(response => response.body))).then(data => {
                 if (data.suppliers != null && data.suppliers.length > 0) {
@@ -279,7 +279,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     setSupplierNumberOrName(riSubTierList) {
         return new Promise( (resolve, reject) => {
-            for (let i = 0, i < riSubTierList.length; i++) {
+            for (let i = 0; i < riSubTierList.length; i++) {
                 let item = riSubTierList[i];
                 if (isNullOrEmpty(item.supplierNumber)) {
                     item.supplierNumber = item.supplierName.substring(0, 29).toUpperCase();
@@ -294,7 +294,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     checkSupplierNumberOrName(riSubTierList) {
         let valid = true;
-        for (let i = 0, i < riSubTierList.length; i++) {
+        for (let i = 0; i < riSubTierList.length; i++) {
             let item = riSubTierList[i];
             if (isNullOrEmpty(item.supplierNumber) && isNullOrEmpty(item.supplierName)) {
                 valid = false;
@@ -317,7 +317,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         return this.checkSupplierNumberOrName(riSubTierList).then(res => {
             if (res === true) {
                 return this.validateNewRiSubTiers(riSubTierList).then(result =>{
-                    return result,
+                    return result
                 });
             } else {
                 return false;

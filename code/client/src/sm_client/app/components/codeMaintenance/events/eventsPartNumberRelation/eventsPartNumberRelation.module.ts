@@ -24,7 +24,7 @@ import {PartNumberFindFormModule} from '../../../../components/common/findFormAn
         GridModule, TipAttributeDirectivesModule,
         PartNumberFindFormModule,
         EventsPartNumberRelationComponent
-    ],
+    ]
 })
 class EventsPartNumberRelationModule {
 }

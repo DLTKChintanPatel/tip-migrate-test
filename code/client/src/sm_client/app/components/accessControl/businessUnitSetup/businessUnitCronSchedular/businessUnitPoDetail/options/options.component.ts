@@ -23,7 +23,7 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
         CommonModule,
         FormsModule,
         DxCheckBoxModule
-    ],    
+    ]    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
@@ -82,11 +82,11 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
         this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {

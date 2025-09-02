@@ -80,10 +80,10 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
         let params : EnvironmentUpdateRequestDTO= {
             environment: {
                 ...this.domain.currentSelectedRecord,
-                rstatus: isReactivating ? 'A' : 'I',
+                rstatus: isReactivating ? 'A' : 'I'
             },
-            isNew:        false,
-            businessUnit: this.userData.businessUnit,
+            isNew: false,
+            businessUnit: this.userData.businessUnit
         };
         if (isReactivating) {
             params.isReactivating = true;

@@ -7,7 +7,7 @@ import { SFEDashboardRecentActivityRequestDTO } from 'src/sm_client/app/common/d
 import { SFEDashboardSaveOperatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardSaveOperatorRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class SfeDashboardService {
@@ -54,86 +54,86 @@ export class SfeDashboardService {
     getOperatorStatusGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'sfeDashboardGrid1',
-                "alignment":    'center',
-                "dataField":    'operator',
-                "caption":      lang.OPERATOR_ID,
+				"id": 'sfeDashboardGrid1',
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption": lang.OPERATOR_ID,
                 "cellTemplate": "operatorIdViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid2',
+				"id": 'sfeDashboardGrid2',
                 "alignment": 'center',
                 "dataField": 'operatorName',
-                "caption":   lang.OPERATOR_NAME
+                "caption": lang.OPERATOR_NAME
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'operatorCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang.WORK_ORDER,
                 "cellTemplate": "operatorStatusWorkOrderViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid3',
+				"id": 'sfeDashboardGrid3',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'sfeDashboardGrid4',
+				"id": 'sfeDashboardGrid4',
                 "alignment": 'center',
                 "dataField": 'clockOn',
-                "caption":   lang.CLOCK_ON,
+                "caption": lang.CLOCK_ON
             },
             {
-				"id":	'sfeDashboardGrid5',
+				"id": 'sfeDashboardGrid5',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
-				"id":	'sfeDashboardGrid6',
+				"id": 'sfeDashboardGrid6',
                 "alignment": 'center',
                 "dataField": 'duration',
-                "caption":   lang.DURATION
+                "caption": lang.DURATION
             },
             {
-				"id":	'sfeDashboardGrid7',
+				"id": 'sfeDashboardGrid7',
                 "alignment": 'center',
                 "dataField": 'standard',
-                "caption":   lang.STANDARD_IN_MINUTES
+                "caption": lang.STANDARD_IN_MINUTES
             },
             {
-				"id":	'sfeDashboardGrid8',
-                "alignment":    'center',
-                "dataField":    'timeSpentPercentage',
-                "caption":      lang.PERCENTAGE_CONSUMED,
+				"id": 'sfeDashboardGrid8',
+                "alignment": 'center',
+                "dataField": 'timeSpentPercentage',
+                "caption": lang.PERCENTAGE_CONSUMED,
                 "cellTemplate": "operatorStatusPercentageConsumedViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid9',
+				"id": 'sfeDashboardGrid9',
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "caption": lang.OPERATION_HOURS
             },
             {
-				"id":	'sfeDashboardGrid10',
+				"id": 'sfeDashboardGrid10',
                 "alignment": 'center',
                 "dataField": 'clockOff',
-                "dataType":  'datetime',
-                "caption":   lang.CLOCK_OFF,
+                "dataType": 'datetime',
+                "caption": lang.CLOCK_OFF
             }];
         return columns;
     }
@@ -141,62 +141,62 @@ export class SfeDashboardService {
     getOperatorRecentActivityGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'sfeDashboardGrid11',
+				"id": 'sfeDashboardGrid11',
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR_NAME
+                "caption": lang.OPERATOR_NAME
             },
             {
-				"id":	'sfeDashboardGrid12',
+				"id": 'sfeDashboardGrid12',
                 "alignment": 'center',
                 "dataField": 'operatorCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'clockOn',
-                "dataType":  'date',
-                "caption":   lang.CLOCK_ON
+                "dataType": 'date',
+                "caption": lang.CLOCK_ON
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'clockOff',
-                "dataType":  'date',
-                "caption":   lang.CLOCK_OFF,
+                "dataType": 'date',
+                "caption": lang.CLOCK_OFF
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang.WORK_ORDER,
                 "cellTemplate": "recentActivityWorkOrderViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid13',
+				"id": 'sfeDashboardGrid13',
                 "alignment": 'center',
                 "dataField": 'duration',
-                "caption":   lang.DURATION
+                "caption": lang.DURATION
             },
             {
-				"id":	'sfeDashboardGrid14',
+				"id": 'sfeDashboardGrid14',
                 "alignment": 'center',
                 "dataField": 'standard',
-                "caption":   lang.STANDARD
+                "caption": lang.STANDARD
             },
             {
-				"id":	'sfeDashboardGrid15',
-                "alignment":    'center',
-                "dataField":    'timeSpentPercentage',
-                "caption":      lang.PERCENTAGE_CONSUMED,
+				"id": 'sfeDashboardGrid15',
+                "alignment": 'center',
+                "dataField": 'timeSpentPercentage',
+                "caption": lang.PERCENTAGE_CONSUMED,
                 "cellTemplate": "recentActivityPercentageConsumedViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid16',
+				"id": 'sfeDashboardGrid16',
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "caption": lang.OPERATION_HOURS
             }];
         return columns;
     }
@@ -204,67 +204,67 @@ export class SfeDashboardService {
     getOperatorNcActivityGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'sfeDashboardGrid17',
-                "alignment":    'center',
-                "dataField":    'ncNumber',
-                "caption":      lang.NONCONFORMANCE_NUMBER,
+				"id": 'sfeDashboardGrid17',
+                "alignment": 'center',
+                "dataField": 'ncNumber',
+                "caption": lang.NONCONFORMANCE_NUMBER,
                 "cellTemplate": "ncNumberViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid18',
+				"id": 'sfeDashboardGrid18',
                 "alignment": 'center',
                 "dataField": 'operatorCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
-				"id":	'sfeDashboardGrid19',
+				"id": 'sfeDashboardGrid19',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'sfeDashboardGrid20',
+				"id": 'sfeDashboardGrid20',
                 "alignment": 'center',
                 "dataField": 'author',
-                "caption":   lang.AUTHOR
+                "caption": lang.AUTHOR
             },
             {
-				"id":	'sfeDashboardGrid21',
+				"id": 'sfeDashboardGrid21',
                 "alignment": 'center',
                 "dataField": 'responsible',
-                "caption":   lang.RESPONSIBLE
+                "caption": lang.RESPONSIBLE
             },
             {
-				"id":	'sfeDashboardGrid22',
+				"id": 'sfeDashboardGrid22',
                 "alignment": 'center',
                 "dataField": 'dateCreated',
-                "dataType":  'date',
-                "caption":   lang.DATE_CREATED
+                "dataType": 'date',
+                "caption": lang.DATE_CREATED
             },
             {
-				"id":	'sfeDashboardGrid23',
+				"id": 'sfeDashboardGrid23',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
-				"id":	'sfeDashboardGrid24',
+				"id": 'sfeDashboardGrid24',
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "caption":   lang.NC_STATUS
+                "caption": lang.NC_STATUS
             },
             {
-				"id":	'sfeDashboardGrid25',
+				"id": 'sfeDashboardGrid25',
                 "alignment": 'center',
                 "dataField": 'taskPlanAssignTo',
-                "caption":   lang.TASK_PLAN_ASSIGNED_TO
+                "caption": lang.TASK_PLAN_ASSIGNED_TO
             },
             {
-				"id":	'sfeDashboardGrid26',
-                "alignment":          'center',
-                "dataField":          'taskPlan',
-                "dataType":           'boolean',
-                "caption":            lang.TASK_PLAN,
+				"id": 'sfeDashboardGrid26',
+                "alignment": 'center',
+                "dataField": 'taskPlan',
+                "dataType": 'boolean',
+                "caption": lang.TASK_PLAN,
                 "calculateCellValue": (data) => {
                     return (data.taskCode != null && data.taskCode != '' && data.taskCode != undefined);
                 }
@@ -272,7 +272,7 @@ export class SfeDashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   lang.TASK_CODE
+                "caption": lang.TASK_CODE
             }
         ];
 
@@ -282,38 +282,38 @@ export class SfeDashboardService {
     getOperatorSkillsGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'sfeDashboardGrid27',
+				"id": 'sfeDashboardGrid27',
                 "alignment": 'center',
                 "dataField": 'skill',
-                "caption":   lang.SKILL
+                "caption": lang.SKILL
             },
             {
-				"id":	'sfeDashboardGrid28',
+				"id": 'sfeDashboardGrid28',
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "dataType":  'date',
-                "caption":   lang.DATE_SKILL_OBTAINED
+                "dataType": 'date',
+                "caption": lang.DATE_SKILL_OBTAINED
             },
             {
-				"id":	'sfeDashboardGrid29',
+				"id": 'sfeDashboardGrid29',
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
-                "dataType":  'date',
-                "caption":   lang.DATE_SKILL_EXPIRES,
+                "dataType": 'date',
+                "caption": lang.DATE_SKILL_EXPIRES
             },
             {
-				"id":	'sfeDashboardGrid30',
+				"id": 'sfeDashboardGrid30',
                 "alignment": 'center',
                 "dataField": 'classScheduledDate',
-                "dataType":  'date',
-                "caption":   lang.CLASS_SCHEDULED_DATE
+                "dataType": 'date',
+                "caption": lang.CLASS_SCHEDULED_DATE
             },
             {
-				"id":	'sfeDashboardGrid31',
+				"id": 'sfeDashboardGrid31',
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "dataType":  'datetime',
-                "caption":   lang.DATE_SKILL_EXTENDED
+                "dataType": 'datetime',
+                "caption": lang.DATE_SKILL_EXTENDED
             }
         ];
         return columns;
@@ -322,85 +322,85 @@ export class SfeDashboardService {
     getWorkAssignmentsGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'sfeDashboardGrid32',
-                "alignment":    'center',
-                "dataField":    'operator',
-                "caption":      lang.OPERATOR_ASSIGNED,
+				"id": 'sfeDashboardGrid32',
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption": lang.OPERATOR_ASSIGNED,
                 "cellTemplate": "operatorAssignedViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid33',
+				"id": 'sfeDashboardGrid33',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
-				"id":	'sfeDashboardGrid34',
+				"id": 'sfeDashboardGrid34',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "caption": lang.PART_NUMBER
             },
             {
-				"id":	'sfeDashboardGrid35',
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER,
+				"id": 'sfeDashboardGrid35',
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang.WORK_ORDER,
                 "cellTemplate": "workAssignmentsWorkOrderViewTemplate"
             },
             {
-				"id":	'sfeDashboardGrid36',
+				"id": 'sfeDashboardGrid36',
                 "alignment": 'center',
                 "dataField": 'skillsRequired',
-                "caption":   lang.SKILLS_REQUIRED,
+                "caption": lang.SKILLS_REQUIRED
             },
             {
-				"id":	'sfeDashboardGrid37',
+				"id": 'sfeDashboardGrid37',
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
-				"id":	'sfeDashboardGrid38',
+				"id": 'sfeDashboardGrid38',
                 "alignment": 'center',
                 "dataField": 'dateCompletionSchedule',
-                "dataType":  'date',
-                "caption":   lang.DATE_COMPLETION_SCHEDULED
+                "dataType": 'date',
+                "caption": lang.DATE_COMPLETION_SCHEDULED
             },
             {
-				"id":	'sfeDashboardGrid39',
+				"id": 'sfeDashboardGrid39',
                 "alignment": 'center',
                 "dataField": 'sfePriority',
-                "caption":   lang.SFE_PRIORITY
+                "caption": lang.SFE_PRIORITY
             },
             {
-				"id":	'sfeDashboardGrid40',
+				"id": 'sfeDashboardGrid40',
                 "alignment": 'center',
                 "dataField": 'orderQty',
-                "caption":   lang.ORDER_QTY
+                "caption": lang.ORDER_QTY
             },
             {
-				"id":	'sfeDashboardGrid41',
+				"id": 'sfeDashboardGrid41',
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESC
+                "caption": lang.STEP_ORDER_DESC
             },
             {
-				"id":	'sfeDashboardGrid42',
+				"id": 'sfeDashboardGrid42',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
-				"id":	'sfeDashboardGrid43',
+				"id": 'sfeDashboardGrid43',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.STEP_ORDER_SUB
+                "caption": lang.STEP_ORDER_SUB
             },
             {
-				"id":	'sfeDashboardGrid44',
+				"id": 'sfeDashboardGrid44',
                 "alignment": 'center',
                 "dataField": 'prioritySequence',
-                "caption":   lang.PRIORITY_SEQUENCE
+                "caption": lang.PRIORITY_SEQUENCE
             }
 
         ];

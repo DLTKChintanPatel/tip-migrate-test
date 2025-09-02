@@ -11,7 +11,7 @@ import { TipZoomZoomImageComponent  } from './tipZoomZoomImage.component';
     ],
     exports: [
         TipZoomZoomImageComponent
-    ],
+    ]
 })
 class TipZoomZoomImageModule { }
 

@@ -82,8 +82,8 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.vendorType,
-            "description":  this.domain.currentSelectedRecord.vendorTypeDesc,
+            "code": this.domain.currentSelectedRecord.vendorType,
+            "description": this.domain.currentSelectedRecord.vendorTypeDesc,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -101,8 +101,8 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.vendorType,
-            "description":  this.domain.currentSelectedRecord.vendorTypeDesc,
+            "code": this.domain.currentSelectedRecord.vendorType,
+            "description": this.domain.currentSelectedRecord.vendorTypeDesc,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };

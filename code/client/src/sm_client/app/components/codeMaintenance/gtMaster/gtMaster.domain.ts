@@ -135,7 +135,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     gtMasterPreventMaintenanceData: GtPreventMaintenance[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     testStationData: GtTstStationResponseDTO[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [],
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     headerToolNum: string,
     commentAttachment: TipAttachmentBarComponent,
     toolLimitationAttachment: TipAttachmentBarComponent,
@@ -179,7 +179,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         this.lockedToolNum = 0;
         this.enablePrintLable = false;
         this.gtMaster = {
-            "calStandard" : "F"
+            "calStandard" !: "F";
         };
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
@@ -210,18 +210,18 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
 
     initLookUpElement() {
         this.lookUpField = {
-            "stockRoom":      "STOCK_ROOM",
-            "location":       "STOCK_ROOM_LOCATION",
-            "category":       "STANDARD_TOOL_NUMBER",
-            "partNumber":     "PART_NUMBER",
-            "manufacturer":   "MANUFACTURER",
-            "toolClass":      "TOOL_CLASSIFICATION",
-            "fedSupplyCode":  "FEDERAL_SUPPLY_CODE",
+            "stockRoom": "STOCK_ROOM",
+            "location": "STOCK_ROOM_LOCATION",
+            "category": "STANDARD_TOOL_NUMBER",
+            "partNumber": "PART_NUMBER",
+            "manufacturer": "MANUFACTURER",
+            "toolClass": "TOOL_CLASSIFICATION",
+            "fedSupplyCode": "FEDERAL_SUPPLY_CODE",
             "fedSupplyClass": "FEDERAL_SUPPLY_CLASSIFICATION",
-            "commRefNum":     "PROCEDURE_CODE",
-            "toolFamily":     "TOOL_FAMILY",
-            "warehouse":      "WAREHOUSE",
-            "poNumber":       "PO_NUMBER_PO_LINE_NUMBER_COMBINATION"
+            "commRefNum": "PROCEDURE_CODE",
+            "toolFamily": "TOOL_FAMILY",
+            "warehouse": "WAREHOUSE",
+            "poNumber": "PO_NUMBER_PO_LINE_NUMBER_COMBINATION"
         };
     }
 

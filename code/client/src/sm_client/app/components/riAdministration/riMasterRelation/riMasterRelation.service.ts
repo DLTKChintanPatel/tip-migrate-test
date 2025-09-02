@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMasterRelationService {
   angularDataService: AngularDataService;

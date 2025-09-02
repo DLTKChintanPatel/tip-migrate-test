@@ -15,10 +15,10 @@ export class FaiCommonController extends BaseComponentController {
     prevFaiScopeAttachGrp: number,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
-    standardView: TipQaUiElement[] = [],
-    customerView: TipQaUiElement[] = [],
-    mfgView: TipQaUiElement[] = [],
-    eventView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [];
+    customerView: TipQaUiElement[] = [];
+    mfgView: TipQaUiElement[] = [];
+    eventView: TipQaUiElement[] = [];
     criticalView: TipQaUiElement[] = [];
 
     constructor(public name: string, 

@@ -37,7 +37,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    useHistory: string = "",
+    useHistory: string = "";
     newDMType: boolean = false;
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, private router: Router) {
@@ -91,7 +91,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -212,7 +212,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 return false;
             }
             let params: NcBaseDTO = {
-                "loginId": this.domain.dmType.autoAssignDocOwner,
+                "loginId": this.domain.dmType.autoAssignDocOwner
             };
             let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
             if (data?.message) {
@@ -330,8 +330,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     setHistoryToData(): void {
         this.useHistory = "T";
         let params: DmTypeHistoryRequestDTO = {
-            "businessUnit":      this.domain.dmType.businessUnit,
-            "dmType":            this.domain.dmType.dmTypeCode,
+            "businessUnit": this.domain.dmType.businessUnit,
+            "dmType": this.domain.dmType.dmTypeCode,
             "getDmTypeFromHist": true
         };
         this.dmTypeService.getDmTypeHistoryList(params).subscribe(data => {
@@ -347,11 +347,11 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                     this.domain.dmType.dmTypeExt = tempDmTypeExt as DmTypeExt;
                 } else {
                     this.domain.dmType.dmTypeExt = {
-                        "useEmailForDm":        this.userData.businessUnitObj.useEmailForDm,
-                        "notiTempltWarnUser":   'Default DM Escalation Template',
+                        "useEmailForDm": this.userData.businessUnitObj.useEmailForDm,
+                        "notiTempltWarnUser": 'Default DM Escalation Template',
                         "notiTempltEscalation": 'Default DM Escalation Template',
                         "notiTempltReassigned": 'Default DM Notification Template',
-                        "requireCompleteCm":    'F'
+                        "requireCompleteCm": 'F'
                     };
                 }
 
@@ -363,8 +363,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     saveNoHist(): void {
         this.useHistory = "F";
         let params: DmTypeHistoryRequestDTO = {
-            "businessUnit":      this.domain.dmType.businessUnit,
-            "dmType":            this.domain.dmType.dmTypeCode,
+            "businessUnit": this.domain.dmType.businessUnit,
+            "dmType": this.domain.dmType.dmTypeCode,
             "getDmTypeFromHist": true
         };
         this.dmTypeService.getDmTypeHistoryList(params).subscribe(data => {

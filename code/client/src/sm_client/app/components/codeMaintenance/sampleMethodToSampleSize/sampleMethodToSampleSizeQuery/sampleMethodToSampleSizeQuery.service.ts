@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { SampleMethodListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class SampleMethodToSampleSizeQueryService {

@@ -8,7 +8,7 @@ import { ChIdentificationComponent } from "src/sm_client/app/components/complain
 
   name: "app.chtype.chtypeuiconfig.identification",
   url: "/identification",
-  component: ChIdentificationComponent,
+  component: ChIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

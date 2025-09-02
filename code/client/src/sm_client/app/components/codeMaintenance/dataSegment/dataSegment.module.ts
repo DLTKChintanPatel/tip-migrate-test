@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
         DataSegmentQueryModule, DataSegmentListModule,
         DataSegmentDetailModule,
         DataSegment
-    ],
+    ]
 })
 class DataSegmentModule { }
 

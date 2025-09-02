@@ -25,7 +25,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {

@@ -69,7 +69,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

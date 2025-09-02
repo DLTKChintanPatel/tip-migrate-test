@@ -23,11 +23,11 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./workInstructionSpecificInstructionsList.component').then(m => m.Component),
+    loadComponent: () => import('./workInstructionSpecificInstructionsList.component').then(m => m.Component)
   }
 ]),
         WorkInstructionSpecificInstructionsListComponent
-    ],
+    ]
 })
 
 class WorkInstructionSpecificInstructionsListModule { }

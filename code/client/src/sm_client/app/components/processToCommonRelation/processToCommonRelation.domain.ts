@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProcessCode, ProcessToCommonRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,9 +21,9 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
     currentSelectedRecord: GProcessCode,
     originalGridData: (GProcessCode) [],
     newRecord: boolean,
-    queryData: { active: boolean; usingChildren: boolean, 
+    queryData: { active: boolean, usingChildren: boolean;
         process?: string, processDesc?: string; }; 
-    userData: { active: boolean; usingChildren: boolean, 
+    userData: { active: boolean, usingChildren: boolean;
         process?: string, processDesc?: string; };
     businessUnit: string,
     dataGrid: GridComponent,
@@ -159,19 +159,19 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, listTabTitle?: string) {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".processtocommonrelationquery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + ".processtocommonrelationquery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".processtocommonrelationlist",
-                "title":    listTabTitle ? listTabTitle : "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + ".processtocommonrelationlist",
+                "title": listTabTitle ? listTabTitle : "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.processtocommoncriteria',
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + '.processtocommoncriteria',
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }

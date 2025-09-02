@@ -44,7 +44,7 @@ import { Router } from '@angular/router';
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
     TipDownloadFileComponent
-  ],
+  ]
     
 })
 
@@ -214,10 +214,10 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false, gtData);
@@ -266,8 +266,8 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     prepParamsForReport() {
         let params:GageRrAnalysisReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
-            'gtrrsn':       this.domain.currentSelectedRecord.gtrrsn
+            'businessUnit'!: this.userData.businessUnit;
+            'gtrrsn'!: this.domain.currentSelectedRecord.gtrrsn;
         };
         return params;
     }

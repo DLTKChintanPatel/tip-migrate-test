@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiPriorityByInspectionListService {
@@ -14,87 +14,87 @@ export class RiPriorityByInspectionListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {            
-				"id":	'riPriorityByInspectionListGrid1',
+				"id": 'riPriorityByInspectionListGrid1',
               alignment: 'center',
               dataField: 'inspPriority',
               caption: lang['PRIORITY']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid2',
+				"id": 'riPriorityByInspectionListGrid2',
               alignment: 'center',
               dataField: 'receiverNum',
               caption: lang['RECEIVER_NUMBER']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid3',
+				"id": 'riPriorityByInspectionListGrid3',
               alignment: 'center',
               dataField: 'poNumber',
-              caption: lang['PO_NUMBER'],
+              caption: lang['PO_NUMBER']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid4',
+				"id": 'riPriorityByInspectionListGrid4',
               alignment: 'center',
               dataField: 'lineNumber',
-              caption: lang['PO_LINE_NUMBER'],
+              caption: lang['PO_LINE_NUMBER']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid5',
+				"id": 'riPriorityByInspectionListGrid5',
               alignment: 'center',
               dataField: 'lotQty',
               caption: lang['LOT_QUANTITY']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid6',
+				"id": 'riPriorityByInspectionListGrid6',
               alignment: 'center',
               dataField: 'location',
               caption: lang['LOCATION_CODE']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid7',
+				"id": 'riPriorityByInspectionListGrid7',
               alignment: 'center',
               dataField: 'partNumber',
               caption: lang['PART_NUMBER']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid8',
+				"id": 'riPriorityByInspectionListGrid8',
               alignment: 'center',
               dataField: 'supplier',
               caption: lang['SUPPLIER']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid9',
+				"id": 'riPriorityByInspectionListGrid9',
               alignment: 'center',
               dataField: 'supplierName',
               caption: lang['SUPPLIER_NAME']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid10',
+				"id": 'riPriorityByInspectionListGrid10',
               alignment: 'center',
               dataField: 'dueDate',
-              dataType : 'date',
+              dataType !: 'date';
               caption: lang['DATE_MRP_NEEDED']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid11',
+				"id": 'riPriorityByInspectionListGrid11',
               alignment: 'center',
               dataField: 'dateRec',
-              dataType : 'date',
+              dataType !: 'date';
               caption: lang['DATE_RECEIVED']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid12',
+				"id": 'riPriorityByInspectionListGrid12',
               alignment: 'center',
               dataField: 'inspStatus',
               caption: lang['STATUS']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid13',
+				"id": 'riPriorityByInspectionListGrid13',
               alignment: 'center',
               dataField: 'wdsProject',
               caption: lang['PROJECT']
           },
           {            
-				"id":	'riPriorityByInspectionListGrid14',
+				"id": 'riPriorityByInspectionListGrid14',
               alignment: 'center',
               dataField: 'siteCode',
               caption: lang['SITE_CODE']

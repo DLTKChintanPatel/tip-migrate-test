@@ -12,7 +12,7 @@ import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SourceCodeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChDefaultsService {
     constructor(private angularDataService: AngularDataService) {

@@ -9,7 +9,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
   providedIn: 'root'
 })
 export class TipRiTraceSelectService {
-  angularDataService: AngularDataService
+  angularDataService: AngularDataService,
   
   constructor(angularDataService: AngularDataService) { 
     this.angularDataService = angularDataService;
@@ -32,62 +32,62 @@ export class TipRiTraceSelectService {
         {
             "alignment": 'center',
             "dataField": 'receiverNum',
-            "dataType":  'string',
-            "caption":   lang.RECEIVER_NUMBER
+            "dataType": 'string',
+            "caption": lang.RECEIVER_NUMBER
         },
         {
             "alignment": 'center',
             "dataField": 'beginningSn',
-            "dataType":  'string',
-            "caption":   lang.SERIAL_NUMBER
+            "dataType": 'string',
+            "caption": lang.SERIAL_NUMBER
         },
         {
             "alignment": 'center',
             "dataField": 'lotCode',
-            "dataType":  'string',
-            "caption":   lang.LOT_CODE
+            "dataType": 'string',
+            "caption": lang.LOT_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'dateCode',
-            "dataType":  'string',
-            "caption":   lang.DATE_CODE
+            "dataType": 'string',
+            "caption": lang.DATE_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'heatCode',
-            "dataType":  'string',
-            "caption":   lang.HEAT_CODE
+            "dataType": 'string',
+            "caption": lang.HEAT_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'traceCode',
-            "dataType":  'string',
-            "caption":   lang.TRACE_CODE
+            "dataType": 'string',
+            "caption": lang.TRACE_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
-            "dataType":  'string',
-            "caption":   lang.INVENTORY_ITEM_NUMBER
+            "dataType": 'string',
+            "caption": lang.INVENTORY_ITEM_NUMBER
         },
         {
             "alignment": 'center',
             "dataField": 'container',
-            "dataType":  'string',
-            "caption":   lang.CONTAINER
+            "dataType": 'string',
+            "caption": lang.CONTAINER
         },
         {
             "alignment": 'center',
             "dataField": 'shelfLifeExpire',
-            "dataType":  'date',
-            "caption":   lang.SHELF_LIFE_EXPIRATION,
+            "dataType": 'date',
+            "caption": lang.SHELF_LIFE_EXPIRATION
         },
         {
             "alignment": 'center',
             "dataField": 'qtySn',
-            "dataType":  'number',
-            "caption":   lang.QUANTITY,
+            "dataType": 'number',
+            "caption": lang.QUANTITY
         }];
     return columns;
   }

@@ -25,7 +25,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         IpLotCertificationLetter
-    ],
+    ]
 })
 class IpLotCertificationLetterModule { }
 export { IpLotCertificationLetterModule }

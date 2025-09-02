@@ -50,12 +50,12 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
         let params = {
             "toolCriticalityCode": this.domain.userData.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.userData.toolCriticalityDesc,
-            "status":              this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
+            "status":              this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
             "isDefault":           prepareCheckboxParams(this.domain.userData, "isDefault"),
-            "isNew":               this.domain.newRecord,
-            "priority":            this.domain.userData.priority,
-            "queryLbu":            this.domain.userData.usingChildren
+            "isNew": this.domain.newRecord,
+            "priority": this.domain.userData.priority,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCriticalityCodeList: ', data );

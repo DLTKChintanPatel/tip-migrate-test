@@ -264,7 +264,7 @@ export type IssuedQuantityMapEntry = {
     lowerRecord?: TcLowerLevel, 
     reached?: boolean,
     issuedQuantityChange?: number,
-    lowerLevelTransactionType?: TCMAllocationStatusDTO,
+    lowerLevelTransactionType?: TCMAllocationStatusDTO
 }
 
 export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {

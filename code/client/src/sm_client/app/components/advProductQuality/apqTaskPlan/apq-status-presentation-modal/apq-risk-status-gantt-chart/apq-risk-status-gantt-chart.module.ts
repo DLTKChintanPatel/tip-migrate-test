@@ -13,6 +13,6 @@ import { ApqRiskStatusGanttChartComponent  } from './apq-risk-status-gantt-chart
     ],
     exports: [
         ApqRiskStatusGanttChartComponent
-    ],
+    ]
 })
 export class ApqRiskStatusGanttChartModule {}

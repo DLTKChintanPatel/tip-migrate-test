@@ -50,7 +50,7 @@ export class AccessControlModuleComponent {
         let params = {
             "securityGroup": this.securityGroup,
             "businessUnit": this.userData.businessUnit,
-             "moduleType":this.selectedModule
+             "moduleType": this.selectedModule
         };
         this.accessControlModuleService.getModuleSetupData(params).subscribe(data =>{
             if(!data.message){

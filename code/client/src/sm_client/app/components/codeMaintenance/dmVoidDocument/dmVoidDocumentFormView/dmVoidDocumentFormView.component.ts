@@ -140,8 +140,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             dmDocument: {
                 ...this.record
             },
-            businessUnit:  this.userData.businessUnit,
-            commentText:   this.commentText,
+            businessUnit: this.userData.businessUnit,
+            commentText: this.commentText,
             attachmentGrp: this.attachmentGrp
         };
         this.angularDataService.voidDocument(params).pipe(map(response => response.body)).subscribe(data => {
@@ -184,15 +184,15 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly:          false,
-            moduleType:          "DM",
+            isViewOnly: false,
+            moduleType: "DM",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -200,7 +200,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -209,8 +209,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

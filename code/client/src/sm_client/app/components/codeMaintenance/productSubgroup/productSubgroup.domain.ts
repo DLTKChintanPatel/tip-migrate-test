@@ -15,7 +15,7 @@ export type ProductSubgroupDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDomainEventTypes, any> implements DomainInterface {

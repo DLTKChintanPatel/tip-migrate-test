@@ -6,7 +6,7 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SpecificCriteriaListService {
     constructor(private angularDataService: AngularDataService) {
@@ -20,370 +20,370 @@ export class SpecificCriteriaListService {
     getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'specificCriteriaListGrid1',
+				"id": 'specificCriteriaListGrid1',
                 "alignment": 'center',
                 "dataField": 'error',
-                "caption":   lang['ERROR'],
-                "visible":   errorVisible ? true : false
+                "caption": lang['ERROR'],
+                "visible": errorVisible ? true : false
             },
             {
-				"id":	'specificCriteriaListGrid2',
+				"id": 'specificCriteriaListGrid2',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang['OPERATION_CODE']
+                "caption": lang['OPERATION_CODE']
             },
             {
-				"id":	'specificCriteriaListGrid3',
+				"id": 'specificCriteriaListGrid3',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
-				"id":	'specificCriteriaListGrid4',
+				"id": 'specificCriteriaListGrid4',
                 "alignment": 'center',
                 "dataField": 'referenceLocation',
-                "caption":   lang['REFERENCE_LOCATION']
+                "caption": lang['REFERENCE_LOCATION']
             },
             {
-				"id":	'specificCriteriaListGrid5',
+				"id": 'specificCriteriaListGrid5',
                 "alignment": 'center',
                 "dataField": 'completedBy',
-                "caption":   lang['COMPLETED_BY']
+                "caption": lang['COMPLETED_BY']
             },
             {
-				"id":	'specificCriteriaListGrid6',
+				"id": 'specificCriteriaListGrid6',
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  "datetime",
-                "caption":   lang['DATE_APPROVED']
+                "dataType": "datetime",
+                "caption": lang['DATE_APPROVED']
             },
             {
-				"id":	'specificCriteriaListGrid7',
+				"id": 'specificCriteriaListGrid7',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['CRITERIA_REVISION']
+                "caption": lang['CRITERIA_REVISION']
             },
             {
-				"id":	'specificCriteriaListGrid8',
+				"id": 'specificCriteriaListGrid8',
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  "datetime",
-                "caption":   lang['DATE_COMPLETED']
+                "dataType": "datetime",
+                "caption": lang['DATE_COMPLETED']
             },
             {
-				"id":	'specificCriteriaListGrid9',
+				"id": 'specificCriteriaListGrid9',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang['STEP_ORDER']
+                "caption": lang['STEP_ORDER']
             },
             {
-				"id":	'specificCriteriaListGrid10',
+				"id": 'specificCriteriaListGrid10',
                 "alignment": 'center',
                 "dataField": 'approvedBy',
-                "caption":   lang['APPROVED_BY']
+                "caption": lang['APPROVED_BY']
             },
             {
-				"id":	'specificCriteriaListGrid11',
+				"id": 'specificCriteriaListGrid11',
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   lang['DEFECT_LOCATION']
+                "caption": lang['DEFECT_LOCATION']
             },
             {
-				"id":	'specificCriteriaListGrid12',
+				"id": 'specificCriteriaListGrid12',
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   lang['PROCESS_CODE']
+                "caption": lang['PROCESS_CODE']
             },
             {
-				"id":	'specificCriteriaListGrid13',
+				"id": 'specificCriteriaListGrid13',
                 "alignment": 'center',
                 "dataField": 'customer',
-                "caption":   lang['CUSTOMER']
+                "caption": lang['CUSTOMER']
             },
             {
-				"id":	'specificCriteriaListGrid14',
+				"id": 'specificCriteriaListGrid14',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
-				"id":	'specificCriteriaListGrid15',
+				"id": 'specificCriteriaListGrid15',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang['SUB_STEP_ORDER'],
-                "visible":   false,
+                "caption": lang['SUB_STEP_ORDER'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid16',
+				"id": 'specificCriteriaListGrid16',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER'],
-                "visible":   false,
+                "caption": lang['PART_NUMBER'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid17',
+				"id": 'specificCriteriaListGrid17',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['CRITERIA_CODE'],
-                "visible":   false,
+                "caption": lang['CRITERIA_CODE'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid18',
+				"id": 'specificCriteriaListGrid18',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['CRITERIA_DESC'],
-                "visible":   false,
+                "caption": lang['CRITERIA_DESC'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid19',
+				"id": 'specificCriteriaListGrid19',
                 "alignment": 'center',
                 "dataField": 'aql',
-                "caption":   lang['AQL'],
-                "visible":   false,
+                "caption": lang['AQL'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid20',
+				"id": 'specificCriteriaListGrid20',
                 "alignment": 'center',
                 "dataField": 'measurementReq',
-                "caption":   lang['MEASUREMENT_REQURED'],
-                "visible":   false,
+                "caption": lang['MEASUREMENT_REQURED'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid21',
+				"id": 'specificCriteriaListGrid21',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'datetime',
-                "caption":   lang['DATE_REVISED'],
-                "visible":   false,
+                "dataType": 'datetime',
+                "caption": lang['DATE_REVISED'],
+                "visible": false
             },
             {
-				"id":	'specificCriteriaListGrid22',
+				"id": 'specificCriteriaListGrid22',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'specificCriteriaListGrid23',
+				"id": 'specificCriteriaListGrid23',
                 "alignment": 'center',
                 "dataField": 'minimumDecimalPrecision',
-                "caption":   lang['MINIMUM_DECIMAL_PRECISION']
+                "caption": lang['MINIMUM_DECIMAL_PRECISION']
             },
             {
-				"id":	'specificCriteriaListGrid24',
+				"id": 'specificCriteriaListGrid24',
                 "alignment": 'center',
                 "dataField": 'specMin',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
-				"id":	'specificCriteriaListGrid25',
+				"id": 'specificCriteriaListGrid25',
                 "alignment": 'center',
                 "dataField": 'specMax',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
-				"id":	'specificCriteriaListGrid26',
+				"id": 'specificCriteriaListGrid26',
                 "alignment": 'center',
                 "dataField": 'target',
-                "caption":   lang['TARGET']
+                "caption": lang['TARGET']
             },
             {
-				"id":	'specificCriteriaListGrid27',
+				"id": 'specificCriteriaListGrid27',
                 "alignment": 'center',
                 "dataField": 'negativeTolerance',
-                "caption":   lang['NEGATIVE_TOLERANCE']
+                "caption": lang['NEGATIVE_TOLERANCE']
             },
             {
-				"id":	'specificCriteriaListGrid28',
+				"id": 'specificCriteriaListGrid28',
                 "alignment": 'center',
                 "dataField": 'positiveTolerance',
-                "caption":   lang['POSITIVE_TOLERANCE']
+                "caption": lang['POSITIVE_TOLERANCE']
             },
             {
-				"id":	'specificCriteriaListGrid29',
+				"id": 'specificCriteriaListGrid29',
                 "alignment": 'center',
                 "dataField": 'bilateralTolerance',
-                "caption":   lang['BILETERAL_TOLERANCE']
+                "caption": lang['BILETERAL_TOLERANCE']
             },
             {
-				"id":	'specificCriteriaListGrid30',
+				"id": 'specificCriteriaListGrid30',
                 "alignment": 'center',
                 "dataField": 'firstarticle',
-                "caption":   lang['FIRST_ARTICLE']
+                "caption": lang['FIRST_ARTICLE']
             },
             {
-				"id":	'specificCriteriaListGrid31',
+				"id": 'specificCriteriaListGrid31',
                 "alignment": 'center',
                 "dataField": 'lotByLot',
-                "caption":   lang['STANDARD_LOT']
+                "caption": lang['STANDARD_LOT']
             },
             {
-				"id":	'specificCriteriaListGrid32',
+				"id": 'specificCriteriaListGrid32',
                 "alignment": 'center',
                 "dataField": 'rework',
-                "caption":   lang['REWORK']
+                "caption": lang['REWORK']
             },
             {
-				"id":	'specificCriteriaListGrid33',
+				"id": 'specificCriteriaListGrid33',
                 "alignment": 'center',
                 "dataField": 'engineering',
-                "caption":   lang['ENGINEERING']
+                "caption": lang['ENGINEERING']
             },
             {
-				"id":	'specificCriteriaListGrid34',
+				"id": 'specificCriteriaListGrid34',
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   lang['CLASSIFICATION_CODE']
+                "caption": lang['CLASSIFICATION_CODE']
             },
             {
-				"id":	'specificCriteriaListGrid35',
+				"id": 'specificCriteriaListGrid35',
                 "alignment": 'center',
                 "dataField": 'inspectionLevel',
-                "caption":   lang['INSPECTION_LEVEL']
+                "caption": lang['INSPECTION_LEVEL']
             },
             {
-				"id":	'specificCriteriaListGrid36',
+				"id": 'specificCriteriaListGrid36',
                 "alignment": 'center',
                 "dataField": 'displayOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'specificCriteriaListGrid37',
+				"id": 'specificCriteriaListGrid37',
                 "alignment": 'center',
                 "dataField": 'critSn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "caption": lang['SEQUENCE_NUMBER']
             },
             {
-				"id":	'specificCriteriaListGrid38',
+				"id": 'specificCriteriaListGrid38',
                 "alignment": 'center',
                 "dataField": 'spcCritSn',
-                "caption":   lang['SPC_CRITERIA_SN']
+                "caption": lang['SPC_CRITERIA_SN']
             },
             {
-				"id":	'specificCriteriaListGrid39',
+				"id": 'specificCriteriaListGrid39',
                 "alignment": 'center',
                 "dataField": 'periodType',
-                "caption":   lang['SCHEDULE_TYPE']
+                "caption": lang['SCHEDULE_TYPE']
             },
             {
-				"id":	'specificCriteriaListGrid40',
+				"id": 'specificCriteriaListGrid40',
                 "alignment": 'center',
                 "dataField": 'frequencyType',
-                "caption":   lang['FREQUENCY_TYPE']
+                "caption": lang['FREQUENCY_TYPE']
             },
             {
-				"id":	'specificCriteriaListGrid41',
+				"id": 'specificCriteriaListGrid41',
                 "alignment": 'center',
                 "dataField": 'frequency',
-                "caption":   lang['FREQUENCY']
+                "caption": lang['FREQUENCY']
             },
             {
-				"id":	'specificCriteriaListGrid42',
+				"id": 'specificCriteriaListGrid42',
                 "alignment": 'center',
                 "dataField": 'quantityType',
-                "caption":   lang['PEICES_AND_LOTS']
+                "caption": lang['PEICES_AND_LOTS']
             },
             {
-				"id":	'specificCriteriaListGrid43',
+				"id": 'specificCriteriaListGrid43',
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
-				"id":	'specificCriteriaListGrid44',
+				"id": 'specificCriteriaListGrid44',
                 "alignment": 'center',
                 "dataField": 'dateExpires',
-                "dataType":  "date",
-                "caption":   lang['DATE_EXPIRES']
+                "dataType": "date",
+                "caption": lang['DATE_EXPIRES']
             },
             {
-				"id":	'specificCriteriaListGrid45',
+				"id": 'specificCriteriaListGrid45',
                 "alignment": 'center',
                 "dataField": 'accountability',
-                "caption":   lang['ACCOUNTABILITY_TYPE']
+                "caption": lang['ACCOUNTABILITY_TYPE']
             },
             {
-				"id":	'specificCriteriaListGrid46',
+				"id": 'specificCriteriaListGrid46',
                 "alignment": 'center',
                 "dataField": 'critStatus',
-                "caption":   lang['CRITERIA_STATUS']
+                "caption": lang['CRITERIA_STATUS']
             },
             {
-				"id":	'specificCriteriaListGrid47',
+				"id": 'specificCriteriaListGrid47',
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
-                "caption":   lang['NUMBER_OF_ROWS_PER_PIECE']
+                "caption": lang['NUMBER_OF_ROWS_PER_PIECE']
             },
             {
-				"id":	'specificCriteriaListGrid48',
+				"id": 'specificCriteriaListGrid48',
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
-                "caption":   lang['GDT']
+                "caption": lang['GDT']
             },
             {
-				"id":	'specificCriteriaListGrid49',
+				"id": 'specificCriteriaListGrid49',
                 "alignment": 'center',
                 "dataField": 'gdtDescription',
-                "caption":   lang['GDT_DESC']
+                "caption": lang['GDT_DESC']
             },
             {
-				"id":	'specificCriteriaListGrid50',
+				"id": 'specificCriteriaListGrid50',
                 "alignment": 'center',
                 "dataField": 'toolNumbersRequired',
-                "caption":   lang['REQUIRE_TOOL_NUMBER_ENTRY']
+                "caption": lang['REQUIRE_TOOL_NUMBER_ENTRY']
             },
             {
-				"id":	'specificCriteriaListGrid51',
+				"id": 'specificCriteriaListGrid51',
                 "alignment": 'center',
                 "dataField": 'minimumNumberToolsRequired',
-                "caption":   lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
+                "caption": lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
             },
             {
-				"id":	'specificCriteriaListGrid52',
+				"id": 'specificCriteriaListGrid52',
                 "alignment": 'center',
                 "dataField": 'componentPartNumber',
-                "caption":   lang['COMPONENT_PART_NUMBER']
+                "caption": lang['COMPONENT_PART_NUMBER']
             },
             {
-				"id":	'specificCriteriaListGrid53',
+				"id": 'specificCriteriaListGrid53',
                 "alignment": 'center',
                 "dataField": 'requireRevision',
-                "caption":   lang['REVISION_REQUIRED']
+                "caption": lang['REVISION_REQUIRED']
             },
             {
-				"id":	'specificCriteriaListGrid54',
+				"id": 'specificCriteriaListGrid54',
                 "alignment": 'center',
                 "dataField": 'isReviewTextRevised',
-                "caption":   lang['REVISION_APPR_COMMENT_REVISED']
+                "caption": lang['REVISION_APPR_COMMENT_REVISED']
             },
             {
-				"id":	'specificCriteriaListGrid55',
+				"id": 'specificCriteriaListGrid55',
                 "alignment": 'center',
                 "dataField": 'forceCompReplacementCount',
-                "caption":   lang['FORCE_COMPONENT_REPLACEMENT_VALUE']
+                "caption": lang['FORCE_COMPONENT_REPLACEMENT_VALUE']
             },
             {
-				"id":	'specificCriteriaListGrid56',
+				"id": 'specificCriteriaListGrid56',
                 "alignment": 'center',
                 "dataField": 'prvntIfPriorCritIncmp',
-                "caption":   lang['PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP']
+                "caption": lang['PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP']
             },
             {
-				"id":	'specificCriteriaListGrid57',
+				"id": 'specificCriteriaListGrid57',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
 			{
-				"id":	'specificCriteriaListGridMethod',
+				"id": 'specificCriteriaListGridMethod',
                 "alignment": 'center',
                 "dataField": 'method',
-                "caption":   lang['METHOD']
+                "caption": lang['METHOD']
             },
 			{
-				"id":	'specificCriteriaListGridPercentQty',
+				"id": 'specificCriteriaListGridPercentQty',
                 "alignment": 'center',
                 "dataField": 'percentQty',
-                "caption":   lang['QUANTITY_OR_PERCENTAGE']
+                "caption": lang['QUANTITY_OR_PERCENTAGE']
             }];
         return columns;
     }

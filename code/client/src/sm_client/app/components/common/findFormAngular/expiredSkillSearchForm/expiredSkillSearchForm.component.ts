@@ -27,7 +27,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 export class ExpiredSkillSearchFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = true,
+    multiSelect: boolean = true;
     findFormData: ExpiredSkillSearchFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -59,10 +59,10 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
         this.getExpiredSkillSearchListGridConfig();
         this.gridInfo.gridData = [];
         this.findFormData = {
-            "skillLevel":    skillLevel,
+            "skillLevel": skillLevel,
             "lookAheadDays": 0,
-            "businessUnit":  businessUnit,
-            "description":   description
+            "businessUnit": businessUnit,
+            "description": description
         };
         this.isOKDisabled = false;
     }
@@ -70,10 +70,10 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
     getExpiredSkillSearchListGridConfig() {
 		let gridContainer = 'expiredSkillSearchFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.expiredSkillSearchFormGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
 
         if (this.multiSelect) {
@@ -89,61 +89,61 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
-                "caption":   this.lang.PERSONNEL_ID
+                "caption": this.lang.PERSONNEL_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang.LOGIN_ID
+                "caption": this.lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   this.lang.FIRST_NAME
+                "caption": this.lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   this.lang.LAST_NAME
+                "caption": this.lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang.DEPARTMENT_NUMBER
+                "caption": this.lang.DEPARTMENT_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
-                "caption":   this.lang.SUPERVISOR
+                "caption": this.lang.SUPERVISOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'jobCode',
-                "caption":   this.lang.JOB_CODE
+                "caption": this.lang.JOB_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_SKILL_OBTAINED,
+                "dataType": 'date',
+                "caption": this.lang.DATE_SKILL_OBTAINED
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_SKILL_EXPIRES
+                "dataType": 'date',
+                "caption": this.lang.DATE_SKILL_EXPIRES
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_SKILL_EXTENDED
+                "dataType": 'date',
+                "caption": this.lang.DATE_SKILL_EXTENDED
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'reasonModified',
-                "caption":   this.lang.REASON_MODIFIED
+                "caption": this.lang.REASON_MODIFIED
             }
         ];
 
@@ -154,8 +154,8 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
         this.findFormComponent.navigateToListTab();
         this.gridInfo.gridData = [];
         let params = {
-            "skillLevel":    this.findFormData.skillLevel,
-            "businessUnit":  this.findFormData.businessUnit,
+            "skillLevel": this.findFormData.skillLevel,
+            "businessUnit": this.findFormData.businessUnit,
             "lookAheadDays": this.findFormData.lookAheadDays
         };
         this.updateHeader(this.findFormData.lookAheadDays);

@@ -21,7 +21,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
 
     @ViewChild('textAreaElement', { static: false }) textAreaElement: ElementRef;
 
-    previousParentWidth : number = 0,
+    previousParentWidth : number = 0;
     inputMaxWidth: number,
     inputMinWidth: number,
     testSubject: any,
@@ -77,16 +77,16 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
             this.inputMaxWidth = this.getInputMaxWidth();
             this.inputMinWidth = this.getInputMinWidth();
             this.testSubject = $('<tester/>').css({
-                "position":      'absolute',
-                "display":       'none',
-                "top":           -9999,
-                "left":          -9999,
-                "width":         'auto',
-                "fontSize":      this.input.css('fontSize'),
-                "fontFamily":    this.input.css('fontFamily'),
-                "fontWeight":    this.input.css('fontWeight'),
+                "position": 'absolute',
+                "display": 'none',
+                "top": -9999,
+                "left": -9999,
+                "width": 'auto',
+                "fontSize": this.input.css('fontSize'),
+                "fontFamily": this.input.css('fontFamily'),
+                "fontWeight": this.input.css('fontWeight'),
                 "letterSpacing": this.input.css('letterSpacing'),
-                "whiteSpace":    'nowrap'
+                "whiteSpace": 'nowrap'
             });
             this.testSubject.insertAfter(this.input);
             this.input.trigger('focus');

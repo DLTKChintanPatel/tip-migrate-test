@@ -9,7 +9,7 @@ import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/t
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ExportLicensePartNumberRelService {
@@ -44,22 +44,22 @@ export class ExportLicensePartNumberRelService {
     getBomPartRevListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicensePartNumberRelGrid1',
+				"id": 'exportLicensePartNumberRelGrid1',
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'exportLicensePartNumberRelGrid2',
+				"id": 'exportLicensePartNumberRelGrid2',
                 "alignment": "center",
                 "dataField": 'ulPartRev',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
-				"id":	'exportLicensePartNumberRelGrid3',
+				"id": 'exportLicensePartNumberRelGrid3',
                 "alignment": "center",
                 "dataField": 'workOrder',
-                "caption":   lang['WORK_ORDER']
+                "caption": lang['WORK_ORDER']
             }
         ];
         return columns;
@@ -68,60 +68,60 @@ export class ExportLicensePartNumberRelService {
     getUpperPartNumberListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicensePartNumberRelGrid4',
-                "alignment":       'center',
-                "dataField":       'partNumber',
-                "allowEditing":    true,
-                "caption":         lang['UPPER_PART_NUMBER'],
-                "validationRules": [
+				"id": 'exportLicensePartNumberRelGrid4',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "allowEditing": true,
+                "caption": lang['UPPER_PART_NUMBER'],
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang['PART_NUMBER_REQUIRED']
                     }
                 ],
-                "cellTemplate":     "partNumberViewTemplate",
-                "editCellTemplate": "partNumberEditTemplate",
+                "cellTemplate": "partNumberViewTemplate",
+                "editCellTemplate": "partNumberEditTemplate"
             },
             {
-				"id":	'exportLicensePartNumberRelGrid5',
-                "alignment":    'center',
-                "dataField":    'partDesc',
+				"id": 'exportLicensePartNumberRelGrid5',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicensePartNumberRelGrid6',
-                "alignment":    'center',
-                "dataField":    'partType',
+				"id": 'exportLicensePartNumberRelGrid6',
+                "alignment": 'center',
+                "dataField": 'partType',
                 "allowEditing": false,
-                "caption":      lang['PART_TYPE'],
-                "cssClass":     'readonly'
+                "caption": lang['PART_TYPE'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicensePartNumberRelGrid7',
-                "alignment":    'center',
-                "dataField":    'revision',
+				"id": 'exportLicensePartNumberRelGrid7',
+                "alignment": 'center',
+                "dataField": 'revision',
                 "allowEditing": false,
-                "caption":      lang['REVISION'],
-                "cssClass":     'readonly',
+                "caption": lang['REVISION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicensePartNumberRelGrid8',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "allowEditing":       false,
-                "caption":            lang['DATE_REVISED'],
-                "dataType":           'date',
-                "cssClass":           'readonly',
-            },
-            {
-				"id":	'exportLicensePartNumberRelGrid9',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'exportLicensePartNumberRelGrid8',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY'],
-                "cssClass":     'readonly',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
+                "cssClass": 'readonly'
+            },
+            {
+				"id": 'exportLicensePartNumberRelGrid9',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "allowEditing": false,
+                "caption": lang['REVISED_BY'],
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -130,52 +130,52 @@ export class ExportLicensePartNumberRelService {
     getLowerPartNumberListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-                "id":              'elpartNumber',
-                "alignment":       'center',
-                "dataField":       'partNumber',
-                "allowEditing":    true,
-                "caption":         lang['LOWER_PART_NUMBER'],
-                "validationRules": [
+                "id": 'elpartNumber',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "allowEditing": true,
+                "caption": lang['LOWER_PART_NUMBER'],
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang['PART_NUMBER_REQUIRED']
                     }
                 ],
-                "cellTemplate":     "lowerPartNumberViewTemplate",
-                "editCellTemplate": "lowerPartNumberEditTemplate",
+                "cellTemplate": "lowerPartNumberViewTemplate",
+                "editCellTemplate": "lowerPartNumberEditTemplate"
             },
             {
-                "id":           'elpartDesc',
-                "alignment":    'center',
-                "dataField":    'partDesc',
+                "id": 'elpartDesc',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-                "id":           'elrevision',
-                "alignment":    'center',
-                "dataField":    'revision',
+                "id": 'elrevision',
+                "alignment": 'center',
+                "dataField": 'revision',
                 "allowEditing": false,
-                "caption":      lang['REVISION'],
-                "cssClass":     'readonly',
+                "caption": lang['REVISION'],
+                "cssClass": 'readonly'
             },
             {
-                "id":                 'eldateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "allowEditing":       false,
-                "caption":            lang['DATE_REVISED'],
-                "dataType":           'date',
-                "cssClass":           'readonly',
-            },
-            {
-                "id":           'elwhoModified',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "id": 'eldateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY'],
-                "cssClass":     'readonly',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
+                "cssClass": 'readonly'
+            },
+            {
+                "id": 'elwhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "allowEditing": false,
+                "caption": lang['REVISED_BY'],
+                "cssClass": 'readonly'
             }
         ];
         return columns;

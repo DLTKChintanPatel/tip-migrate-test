@@ -53,7 +53,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
         let gridConfig = GridComponent.getGridDefaultConfig(this.transactionInAndOutWarningListGridContainer);
         gridConfig.columns = this.getTransactionInAndOutWarningGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          "cell",
+            "mode": "cell",
             "allowUpdating": true
         };
         gridConfig.selection = {
@@ -73,29 +73,29 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     getTransactionInAndOutWarningGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                'alignment':    'center',
-                'dataField':    'inventoryItemNumber',
-                'caption':      lang.INVENTORY_ITEM_NUMBER,
-                "allowEditing": false,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "allowEditing": false,
-                "caption":      lang.PART_NUMBER
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'message',
-                "caption":      lang.WARN_MESSAGE,
+                'alignment'!: 'center';
+                'dataField'!: 'inventoryItemNumber';
+                'caption'!: lang.INVENTORY_ITEM_NUMBER;
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'continue',
-                "caption":      lang.CONTINUE_QUESTION_MARK,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "allowEditing": false,
+                "caption": lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'message',
+                "caption": lang.WARN_MESSAGE,
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'continue',
+                "caption": lang.CONTINUE_QUESTION_MARK,
                 "allowEditing": true,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }
         ];
         return columns;

@@ -10,7 +10,7 @@ import { CaDiscrepancyComponent } from "./caDiscrepancy.component";
   url: "/cadiscrepancy",
   component: CaDiscrepancyComponent,
   params: {
-    "autoDisplayPopup82": false,
+    "autoDisplayPopup82": false
   }
 };*/
 

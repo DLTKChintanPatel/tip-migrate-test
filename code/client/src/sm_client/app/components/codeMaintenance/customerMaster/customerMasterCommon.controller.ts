@@ -61,8 +61,8 @@ export class CustomerMasterCommonController extends BaseComponentController {
         if (this.domain.currentSelectedRecord) {
             let params : CustomerSitesRequestDTO = {
                 "customerNumber": this.domain.currentSelectedRecord.customerNumber,
-                "RStatus":        this.domain.currentSelectedRecord.RStatus,
-                "businessUnit":   this.userData.businessUnit
+                "RStatus": this.domain.currentSelectedRecord.RStatus,
+                "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getCustomerSites(params).pipe( map(response => response.body)).subscribe(data => {
                     if (data.message) {

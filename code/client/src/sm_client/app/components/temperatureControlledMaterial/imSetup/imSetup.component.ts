@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent
-    ],
+    ]
     
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
@@ -177,7 +177,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             } else {
                 let params: any = {
                     "businessUnit": this.userData.businessUnit,
-                    "gtype": this.domain.currentSelectedRecord.gtype,
+                    "gtype": this.domain.currentSelectedRecord.gtype
                 };
                 this.tipSharedService.angularDataService.getGTTypeList(params).subscribe((data) => {
                         if (!data.gtTypeList || !data.gtTypeList.length) {
@@ -217,7 +217,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                             ...this.domain.currentSelectedRecord,
                             "reqToolNum": this.domain.currentSelectedRecord.reqToolNum,
                             "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry,
-                            "matlAllocProjectValidate": this.domain.currentSelectedRecord.matlAllocProjectValidate,
+                            "matlAllocProjectValidate": this.domain.currentSelectedRecord.matlAllocProjectValidate
                         },
                         "locateCodeList": locationCodeList
                     };

@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChangeDispositionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChangeDispositionDomain extends EventQueueService<ChangeDispositionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangeDisposition, ChangeDispositionDomainEventTypes> {
     currentRecordIndex: number,
@@ -120,8 +120,8 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "RStatus":              'A',
+            "businessUnit": userData.businessUnit,
+            "RStatus": 'A'
         };
     }
 

@@ -143,7 +143,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
 
     getStandardToolNumberData() {
         let params: GtStdUsedRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterStandardToolNumberRelationService.getgtMasterStnToolRelation(params).subscribe(data => {
@@ -295,7 +295,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.relationNewRecord = true;
         this.dataModified();
         let params = {
-            "isNew":        true,
+            "isNew": true,
             "businessUnit": this.userData.businessUnit
         };
         this.standardToolNumListGridData.push(params);
@@ -307,14 +307,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         dataGrid.saveEditData().then(() =>{
             let data = [];
             let param = {
-                "gtMasterPk":           0,
-                "gtStdUsedPk":           this.stnCurrentSelectedRecord.gtStdUsedPk,
-                "stdToolNum":           this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
-                "businessUnit":         this.stnCurrentSelectedRecord.businessUnit,
-                "isNew":                this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false,
+                "gtMasterPk": 0,
+                "gtStdUsedPk": this.stnCurrentSelectedRecord.gtStdUsedPk,
+                "stdToolNum": this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
+                "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
+                "isNew": this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false,
                 "appliesToCalibration": this.stnCurrentSelectedRecord.appliesToCalibration,
-                "appliesToPm":          this.stnCurrentSelectedRecord.appliesToPm,
-                "isToolNumberUpdated":  this.stnCurrentSelectedRecord.isToolNumberUpdated ? true : false
+                "appliesToPm": this.stnCurrentSelectedRecord.appliesToPm,
+                "isToolNumberUpdated": this.stnCurrentSelectedRecord.isToolNumberUpdated ? true : false
             };
             data.push(param);
             if (!this.multiSelectProgramFindForm) {
@@ -326,14 +326,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     saveUpdateStandardToolNum(data) {
         let params: GtStdUsedRequestListDTO = {
             "gtStdUsedRequestList": [],
-            "toolNum":              this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":         this.userData.businessUnit
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.warningForAssetStandard = null;
         this.duplicateWarningMessage = null;
 
-        for (let i = 0, i < data.length; i++) {
+        for (let i = 0; i < data.length; i++) {
             if (this.multiSelectProgramFindForm) {
                 data[i].stdToolNum = lodash.cloneDeep(data[i].toolNum);
                 data[i].isNew = true;
@@ -346,7 +346,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 }
 
                 let exists = false;
-                for (let j = 0, j < this.standardToolNumListGridData.length; j++) {
+                for (let j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j] && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
@@ -365,17 +365,17 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
 
                     let gtStandardToolRequest: GtStdUsedRequestDTO = {
                         // "gtMasterPk":           data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "gtStdUsedPk":          data[i].gtStdUsedPk,
-                        "toolNumDesc":          data[i].toolNumDesc,
-                        "stockRoom":            data[i].stockRoom,
-                        "locationCode":         data[i].locationCode,
-                        "stdToolNum":           data[i].stdToolNum,
-                        "whoModified":          this.userData.loginId,
-                        "businessUnit":         data[i].businessUnit,
-                        "appliesToCalibration": data[i].appliesToCalibration ? (data[i].appliesToCalibration == "T" ? "T" : "F") : "F",
-                        "appliesToPm":          data[i].appliesToPm ? (data[i].appliesToPm == "T" ? "T" : "F") : "F",
-                        "isNew":                data[i].isNew ? data[i].isNew : false,
-                        "isDeleted":            false
+                        "gtStdUsedPk": data[i].gtStdUsedPk,
+                        "toolNumDesc": data[i].toolNumDesc,
+                        "stockRoom": data[i].stockRoom,
+                        "locationCode": data[i].locationCode,
+                        "stdToolNum": data[i].stdToolNum,
+                        "whoModified": this.userData.loginId,
+                        "businessUnit": data[i].businessUnit,
+                        "appliesToCalibration": data[i].appliesToCalibration ? (data[i].appliesToCalibration == "T" ? "T" !: "F") : "F";
+                        "appliesToPm":          data[i].appliesToPm ? (data[i].appliesToPm == "T" ? "T" !: "F") : "F";
+                        "isNew": data[i].isNew ? data[i].isNew : false,
+                        "isDeleted": false
                     };
                     params.gtStdUsedRequestList.push(gtStandardToolRequest);
                     // params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
@@ -461,15 +461,15 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     deleteTestStation() {
         let params: GtStdUsedRequestListDTO = {
             "gtStdUsedRequestList": [],
-            "toolNum":              this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":         this.userData.businessUnit
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit
         };
         let gtStandardToolRequest = {
-            "gtMasterPk":   this.stnCurrentSelectedRecord.gtMasterPk,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
-            "stdToolNum":   this.stnCurrentSelectedRecord.stdToolNum,
+            "gtMasterPk": this.stnCurrentSelectedRecord.gtMasterPk,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "stdToolNum": this.stnCurrentSelectedRecord.stdToolNum,
             "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
-            "isDeleted":    true
+            "isDeleted": true
         };
         params.gtStdUsedRequestList.push(gtStandardToolRequest);
         this.gtMasterStandardToolNumberRelationService.saveAndUpdareGtStdUsed(params).subscribe(data => {
@@ -500,11 +500,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
                 let gtData = {
-                    "gtype":     this.userData.gtData.gtype,
+                    "gtype": this.userData.gtData.gtype,
                     "stockRoom": this.userData.gtData.stockRoom,
-                    "readOnly":  true,
-                    "screenName":    "gtMasterStandardToolNumberRelation",
-                    "currentToolNum":     this.domain.currentSelectedRecord.toolNum
+                    "readOnly": true,
+                    "screenName": "gtMasterStandardToolNumberRelation",
+                    "currentToolNum": this.domain.currentSelectedRecord.toolNum
                 };
 
                 datagrid.byKey(key).then(data => {
@@ -521,11 +521,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     openAssetNumberFindForm() {
         this.multiSelectProgramFindForm = true;
         let gtData = {
-            "gtype":     this.userData.gtData.gtype,
+            "gtype": this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true,
-            "screenName":    "gtMasterStandardToolNumberRelation",
-            "currentToolNum":     this.domain.currentSelectedRecord.toolNum
+            "readOnly": true,
+            "screenName": "gtMasterStandardToolNumberRelation",
+            "currentToolNum": this.domain.currentSelectedRecord.toolNum
         };
         setTimeout(() => {
             this.assetNumberFindForm.loadComponent().then(component => {
@@ -542,7 +542,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             } else {
                 if (selectedRows[0].toolNum) {
                     let exists = false;
-                    for (let j = 0, j < this.standardToolNumListGridData.length; j++) {
+                    for (let j = 0; j < this.standardToolNumListGridData.length; j++) {
                         if (this.standardToolNumListGridData[j].stdToolNum == selectedRows[0].toolNum) {
                             exists = true;
                             break;
@@ -590,7 +590,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -606,14 +606,14 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {

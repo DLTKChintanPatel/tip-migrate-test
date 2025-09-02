@@ -8,7 +8,7 @@ import { TmSetupComments } from "./tmSetupComments.component";
 
     name: 'app.trainingmanagement.tmsetup.tmsetupcomments',
     url: '/tmsetupcomments',
-    component: TmSetupComments,
+    component: TmSetupComments
 }*/
 
 // Angular Router equivalent configured in routing modules

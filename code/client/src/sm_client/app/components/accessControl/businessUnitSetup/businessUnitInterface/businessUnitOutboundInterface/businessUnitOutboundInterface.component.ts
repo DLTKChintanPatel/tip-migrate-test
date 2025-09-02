@@ -15,7 +15,7 @@ import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInte
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

@@ -26,7 +26,7 @@ import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigD
   }
 ]),
         SnParamsTraceableConfig
-    ],
+    ]
 })
 class SnParamsTraceableConfigModule { }
 

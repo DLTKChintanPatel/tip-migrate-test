@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type PreventionControlDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PreventionControlDomain extends EventQueueService<PreventionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmePreventionControl, PreventionControlDomainEventTypes> {
     currentRecordIndex: number,
@@ -131,8 +131,8 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "RStatus":              'A',
+            "businessUnit": userData.businessUnit,
+            "RStatus": 'A',
             "whoModified": userData.loginId
         };
     }

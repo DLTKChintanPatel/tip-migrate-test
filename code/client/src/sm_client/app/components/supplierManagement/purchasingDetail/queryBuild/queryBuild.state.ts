@@ -8,7 +8,7 @@ import { QueryBuild } from "./queryBuild.component";
 
     name: 'app.suppliermanagement.purchasingdetail.querybuild',
     url: '/querybuild',
-    component: QueryBuild,
+    component: QueryBuild
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -72,7 +72,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         }
 
         this.customStore = new CustomStore({
-            "key":  "logId",
+            "key": "logId",
             "load": (loadOptions :LoadOptions) => {
                 let params: AgentsInfoRequestDTO = {};
                 if (loadOptions.skip) {
@@ -83,7 +83,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 }
                 if (objectIsEmpty(this.userData)) {
                     return Promise.resolve({
-                        "data":       [],
+                        "data": [],
                         "totalCount": 0
                     });
                 }
@@ -92,27 +92,27 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                     params = {
                         ...params,
                         "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-                        "serviceType":  this.userData.mrpType,
-                        "processType":  this.userData.interfaceType,
-                        "agentType":    this.userData.agentType
+                        "serviceType": this.userData.mrpType,
+                        "processType": this.userData.interfaceType,
+                        "agentType": this.userData.agentType
                     };
                     return firstValueFrom(this.agentLogService.getAgentLog(params)).then( (data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                                 return Promise.resolve({
-                                    "data":       [],
+                                    "data": [],
                                     "totalCount": 0
                                 });
                             }
                             return Promise.resolve({
-                                "data":       data.agentLogList,
+                                "data": data.agentLogList,
                                 "totalCount": data.totalCount
                             });
                         })
                         .catch(err => {
                             console.log(err);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         });
@@ -138,7 +138,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     refreshDataFields() {
         let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.userData.agentStatusPk,
-            "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit
         };
         this.agentLogService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
@@ -159,19 +159,19 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         };
         gridConfig.scrolling.mode = 'standard';
         gridConfig.export = {
-            "enabled":                 false,
+            "enabled": false,
             "allowExportSelectedData": false
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 100
         };
         gridConfig.pager = {
             "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-            "showInfo":             true
+            "showInfo": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -189,10 +189,10 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     triggerRunOnce() {
         if (this.userData && this.userData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.userData.mrpType,
-                "agentType":     this.userData.agentType,
+                "mrpType": this.userData.mrpType,
+                "agentType": this.userData.agentType,
                 "interfaceType": this.userData.interfaceType,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params).subscribe(data => {
                     this.showWarningMessage(data.message);
@@ -211,10 +211,10 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     forceStop() {
         if (this.userData && this.userData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.userData.mrpType,
-                "agentType":     this.userData.agentType,
+                "mrpType": this.userData.mrpType,
+                "agentType": this.userData.agentType,
                 "interfaceType": this.userData.interfaceType,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.agentLogService.forStopBackgroundProcessdAgent(params)
                 .subscribe(data => {

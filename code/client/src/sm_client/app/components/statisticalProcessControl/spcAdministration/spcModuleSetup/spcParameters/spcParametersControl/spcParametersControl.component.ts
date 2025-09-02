@@ -17,7 +17,7 @@ import {
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
     domain: SpcParametersDomain,

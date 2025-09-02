@@ -9,7 +9,7 @@ import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
 
   name: "app.tcmnotificationtemplate",
   url: "/tcmnotificationtemplate",
-  component: TcmNotificationTemplate,
+  component: TcmNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

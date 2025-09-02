@@ -66,8 +66,8 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         this.domain.deptNumList = [];
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) {
             let params: PersonnelToDeptNumRequestDTO = {
-                "personnelId":  this.domain.currentSelectedRecord.instructorId,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "personnelId": this.domain.currentSelectedRecord.instructorId,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.tmClassSchedulingService.getPersonnelIdDeptNum(params).subscribe(data => {
                 if (data.message) {
@@ -111,13 +111,13 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 this.convertDateBackToDbCompatible(record);
                 record.trainingClassDesc = !isNullOrEmpty(this.domain.currentSelectedRecord?.trainingClassDesc) ? this.domain.currentSelectedRecord?.trainingClassDesc : lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
-                    "isNew":                 this.domain.newRecord,
-                    "tmClassScheduleDTO":    record as TmClassScheduleDTO,
-                    "businessUnit":          this.userData.businessUnit,
-                    "isClassUpdated":        true,
+                    "isNew": this.domain.newRecord,
+                    "tmClassScheduleDTO": record as TmClassScheduleDTO,
+                    "businessUnit": this.userData.businessUnit,
+                    "isClassUpdated": true,
                     "isClassPurposeRevised": record.isClassPurposeRevised,
                     "isInstCommentsRevised": record.isInstCommentsRevised,
-                    "userAcceptedWarnings":  this.userAcceptedAllWarnings
+                    "userAcceptedWarnings": this.userAcceptedAllWarnings
                 };
 
                 this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {

@@ -33,7 +33,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
   }
 ]),
         FactoryToDefectRelationQuery
-    ],
+    ]
 })
 class FactoryToDefectRelationQueryModule { }
 

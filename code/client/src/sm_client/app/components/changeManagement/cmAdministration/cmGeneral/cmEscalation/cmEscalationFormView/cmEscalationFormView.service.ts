@@ -6,7 +6,7 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { SaveCmEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCmEscalationDataRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CmEscalationFormViewService {
     angularDataService: AngularDataService;

@@ -26,7 +26,7 @@ export class FileFormComponent implements AfterViewInit{
     @Output() onSubmitClicked = new EventEmitter<FileFormSubmitEvent>();
 
     @ViewChild('fileFormElement', { static: false }) fileFormElement: ElementRef;
-    files: File[] = [],
+    files: File[] = [];
     messageDialogBoxService: MessageDialogBoxService;
     constructor(messageDialogBoxService: MessageDialogBoxService) {
         this.messageDialogBoxService = messageDialogBoxService;
@@ -90,6 +90,6 @@ export type FileFormSubmitEvent = File[];
 export interface FileFormParamsType {
     multi?: boolean,
     nameMatch?: string,
-    nameError?: string,
+    nameError?: string
 }
 

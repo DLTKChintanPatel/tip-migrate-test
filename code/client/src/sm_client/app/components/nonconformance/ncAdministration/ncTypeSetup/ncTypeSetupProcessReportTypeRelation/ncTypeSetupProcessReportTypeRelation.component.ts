@@ -25,7 +25,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {
@@ -231,7 +231,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
 
     isSaveInvalid() {
         let error = false;
-        for (let i = 0,i < this.gridData.length;i++) {
+        for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].ncRptType) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_REPORT_SETUP_TYPE");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -240,7 +240,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
             }
         }
         if (!error) {
-            for (let i = 0,i < this.gridData.length && !error;i++) {
+            for (let i = 0; i < this.gridData.length && !error; i++) {
                 for (let j = 0, i!= j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].ncRptType == this.gridData[i].ncRptType) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;

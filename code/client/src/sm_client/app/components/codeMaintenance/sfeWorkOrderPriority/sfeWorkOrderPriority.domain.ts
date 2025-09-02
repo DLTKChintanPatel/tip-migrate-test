@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SfeWorkOrderPriorityDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPriorityDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes> {
     currentRecordIndex: number,
@@ -49,10 +49,10 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true
         };
         this.userData = {
-            active: true,
+            active: true
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -159,7 +159,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true
         };
     }
 

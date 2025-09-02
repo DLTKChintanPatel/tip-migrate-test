@@ -82,8 +82,8 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.appClass,
-            "description":  this.domain.currentSelectedRecord.appDescription,
+            "code": this.domain.currentSelectedRecord.appClass,
+            "description": this.domain.currentSelectedRecord.appDescription,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -101,8 +101,8 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.appClass,
-            "description":  this.domain.currentSelectedRecord.appDescription,
+            "code": this.domain.currentSelectedRecord.appClass,
+            "description": this.domain.currentSelectedRecord.appDescription,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };

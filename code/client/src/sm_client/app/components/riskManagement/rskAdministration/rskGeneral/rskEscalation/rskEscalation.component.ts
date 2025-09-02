@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
     CommonModule,
-  ],
+  ]
     
   })
 export class RskEscalation extends BaseComponentController {

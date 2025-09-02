@@ -19,7 +19,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain,
@@ -69,9 +69,9 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
     loadIpTypeReportMemoData(elementId: string, modelProperty: string, mtsn: number) {
         if (this.domain.selectedListRow) {
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "IP",
-                "rStatus":      "A",
-                "mtsn":         mtsn,
+                "moduleType": "IP",
+                "rStatus": "A",
+                "mtsn": mtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 

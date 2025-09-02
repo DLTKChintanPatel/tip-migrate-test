@@ -8,7 +8,7 @@ import { NcDispositionComponent } from "../../../nonconformance/ncDisposition/nc
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencdisposition',
   url:  '/sfencdisposition',
-  component: NcDispositionComponent,
+  component: NcDispositionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

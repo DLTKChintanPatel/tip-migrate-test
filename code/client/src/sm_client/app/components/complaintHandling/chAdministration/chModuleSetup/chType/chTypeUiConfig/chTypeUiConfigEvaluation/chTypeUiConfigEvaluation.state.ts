@@ -8,7 +8,7 @@ import { ChEvaluationComponent } from "src/sm_client/app/components/complaintHan
 
   name: "app.chtype.chtypeuiconfig.evaluation",
   url: "/evaluation",
-  component: ChEvaluationComponent,
+  component: ChEvaluationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

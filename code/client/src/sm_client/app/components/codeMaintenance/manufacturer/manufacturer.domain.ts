@@ -10,7 +10,7 @@ const AP = new WeakMap();
 export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MANUFACTURER_CHANGES' | 'CREATE_MANUFACTURER_RECORD' | 'DELETE_MANUFACTURER_RECORD' | 'SAVE_MANUFACTURER_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
@@ -24,7 +24,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         country: string,
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     }
     userData: {
         manufacturer: string,
@@ -35,7 +35,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         country: string,
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     }
     recordEdited: boolean,
     newRecord: boolean,
@@ -73,7 +73,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
             country: '',
             issuingAgencyCode: '',
             enterpriseIdentifier: '',
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             manufacturer: '',
@@ -84,7 +84,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
             country: '',
             issuingAgencyCode: '',
             enterpriseIdentifier: '',
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;

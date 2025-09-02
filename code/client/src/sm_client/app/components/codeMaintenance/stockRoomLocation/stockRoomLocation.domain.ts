@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StockRoomLocationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StockRoomLocationDomain extends EventQueueService<StockRoomLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtLocationResponseDTO, StockRoomLocationDomainEventTypes> {
     currentRecordIndex: number,
@@ -123,7 +123,7 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
     getNewRecord(userData: any) {
         return {
             businessUnit: userData.businessUnit,
-            active: true,
+            active: true
         };
     }
 
@@ -162,11 +162,11 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

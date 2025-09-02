@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmRecord, CmEscalationDomainEventTypes> {
     currentRecordIndex: number,
@@ -109,7 +109,7 @@ export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEven
 
     getNewRecord(userData: any): Object {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         }
     }
 

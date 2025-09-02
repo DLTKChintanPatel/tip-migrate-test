@@ -25,7 +25,7 @@ export type RevisionInfo = {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMasterDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,

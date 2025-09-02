@@ -14,7 +14,7 @@ export type SampleMethodToSampleSizeEventTypes =
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SampleMethodToSampleSizeDomain extends EventQueueService<SampleMethodToSampleSizeEventTypes, any> implements DomainInterface {
     active: boolean,

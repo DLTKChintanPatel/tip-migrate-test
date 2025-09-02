@@ -15,7 +15,7 @@ export type ComplaintCodeDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEventTypes, any> implements DomainInterface {
@@ -69,12 +69,12 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
         this.queryData = {
             "usingChildren": false,
             "complaintCode": "",
-            "complaintDesc": "",
+            "complaintDesc": ""
         };
         this.userData = {
             "usingChildren": false,
             "complaintCode": "",
-            "complaintDesc": "",
+            "complaintDesc": ""
         };
         this.recordEdited = false;
         this.newRecord = false;

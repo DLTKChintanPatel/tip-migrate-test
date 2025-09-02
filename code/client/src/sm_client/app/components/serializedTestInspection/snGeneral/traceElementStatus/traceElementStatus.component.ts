@@ -145,10 +145,10 @@ export class TraceElementStatus extends BaseComponentController {
                 this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
             }
             let params: TraceElementStatusUpdateDeleteRequestDTO = {
-                "snTransCurr":  this.domain.currentSelectedRecord,
+                "snTransCurr": this.domain.currentSelectedRecord,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "isUpdating":   !isDeleting && this.domain.currentSelectedRecord.snTransCurrPk > 0 ? true : false,
-                "isDeleting":   isDeleting ? true : false,
+                "isUpdating": !isDeleting && this.domain.currentSelectedRecord.snTransCurrPk > 0 ? true : false,
+                "isDeleting": isDeleting ? true : false
             };
             if (!params.isUpdating && !params.isDeleting && !this.validateData()) {
                 return;

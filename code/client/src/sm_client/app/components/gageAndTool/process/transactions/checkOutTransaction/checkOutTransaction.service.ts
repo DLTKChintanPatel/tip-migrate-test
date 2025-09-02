@@ -39,7 +39,7 @@ import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { PartNumberInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberInfoRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckOutTransactionService {
     constructor ( private angularDataService: AngularDataService ) {
@@ -117,47 +117,47 @@ export class CheckOutTransactionService {
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'checkOutTransactionGrid1',
+				"id": 'checkOutTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'intervalType',
-                "caption":   lang['INTERVAL_TYPE']
+                "caption": lang['INTERVAL_TYPE']
             },
             {
-				"id":	'checkOutTransactionGrid2',
+				"id": 'checkOutTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "caption":   lang['CURRENT_INTERVAL']
+                "caption": lang['CURRENT_INTERVAL']
             },
             {
-				"id":	'checkOutTransactionGrid3',
+				"id": 'checkOutTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang['PROCEDURE_CODE']
+                "caption": lang['PROCEDURE_CODE']
             },
             {
-				"id":	'checkOutTransactionGrid4',
+				"id": 'checkOutTransactionGrid4',
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_PM_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_PM_DUE']
             },
             {
-				"id":	'checkOutTransactionGrid5',
+				"id": 'checkOutTransactionGrid5',
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
-                "caption":   lang['LAST_INTERVAL_COMPLETED']
+                "caption": lang['LAST_INTERVAL_COMPLETED']
             },
             {
-				"id":	'checkOutTransactionGrid6',
+				"id": 'checkOutTransactionGrid6',
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
-                "caption":   lang['INTERVAL_FREQUENCY']
+                "caption": lang['INTERVAL_FREQUENCY']
             },
             {
-				"id":	'checkOutTransactionGrid7',
+				"id": 'checkOutTransactionGrid7',
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
-                "caption":   lang['INTERVAL_DUE']
+                "caption": lang['INTERVAL_DUE']
             }
         ];
         return columns;

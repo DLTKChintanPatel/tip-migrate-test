@@ -47,7 +47,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO,
 	cancelDisable: boolean,
 	deleteDisable: boolean,
-    savedConditions: ConditionalFormatItem[] = [],
+    savedConditions: ConditionalFormatItem[] = [];
 	conditionFormatTemplate: string,
 	userData: any,
 	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[],
@@ -117,13 +117,13 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.columns = this.conditionFormatParams.columns;
         this.colSrc.columns = this.columns;
 		switch(this.conditionFormatParams.function) {
-			case 'edit':
+			case 'edit':;
 				this.editCondition(this.conditionFormatParams.condition, this.conditionFormatParams.type);
 				break;
-			case 'add':
+			case 'add':;
 				this.newCondition();
 				break;
-			case 'clone':
+			case 'clone':;
 				this.cloneCondition(this.conditionFormatParams.condition);
 				break;
 
@@ -181,33 +181,33 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang["LOGIN_ID"]
+                "caption": this.lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang["FIRST_NAME"]
+                "caption": this.lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang["LAST_NAME"]
+                "caption": this.lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang["DEPARTMENT_NUMBER"]
+                "caption": this.lang["DEPARTMENT_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang["REVISED_BY"]
+                "caption": this.lang["REVISED_BY"]
             },
             {
-                "dataType":  'date',
+                "dataType": 'date',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang["DATE_REVISED"]
+                "caption": this.lang["DATE_REVISED"]
             }
 
         ];
@@ -303,14 +303,14 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     newCondition(): void {
         // TODO: Fix hlog usage - $log.info("addCondition");
         this.currentCondition = {
-            "formatName":   "",
-            "enabled":      'F',
-            "fillColor":    "",
-            "textColor":    "",
-            "sendEmail":    "F",
-            "sendSms":      "F",
-            "recipients":   "",
-            "details":      {},
+            "formatName": "",
+            "enabled": 'F',
+            "fillColor": "",
+            "textColor": "",
+            "sendEmail": "F",
+            "sendSms": "F",
+            "recipients": "",
+            "details": {},
             "notifiTemplt": this.getDefaultNotificationTemplate(this.moduleType)
         };
         this.isNew = true;
@@ -387,14 +387,14 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         row.level = level;
         row.elements = [];
         let rowElement: TipQaUiElement = {
-            "elementType":       "QBdropdown",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.relSrc,
+            "elementType": "QBdropdown",
+            "isRequired": false,
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.relSrc,
             "dropdownselection": "relations",
-            "bindValue":         keyName,
-            "width":             'col-xs-12 col-sm-9 col-md-6'
+            "bindValue": keyName,
+            "width": 'col-xs-12 col-sm-9 col-md-6'
         };
         row.elements.push(rowElement);
         this.conditionView.push(rowElement);
@@ -405,47 +405,47 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         // TODO: Fix hlog usage - $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let columnField: TipQaUiElement = {
-            "id":                this.counter++,
-            "elementType":       "QBdropdownOper",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSourceName":    "colsrc",
-            "dataSource":        this.colSrc,
+            "id": this.counter++,
+            "elementType": "QBdropdownOper",
+            "isRequired": false,
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSourceName": "colsrc",
+            "dataSource": this.colSrc,
             "dropdownselection": "columns",
-            "bindValue":         "column" + this.rowCounter,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "bindValue": "column" + this.rowCounter,
+            "width": 'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEvent": 	 this.onColumnChange.bind(this);
         };
         this.clearBindValueFromDataSource(columnField);
         this.conditionView.push(columnField);
 
         let operationField: TipQaUiElement = {
-            "id":                this.counter++,
-            "elementType":       "QBdropdownOper",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.opSrc,
+            "id": this.counter++,
+            "elementType": "QBdropdownOper",
+            "isRequired": false,
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.opSrc,
             "dropdownselection": "",
-            "bindValue":         "operation" + this.rowCounter,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "bindValue": "operation" + this.rowCounter,
+            "width": 'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEvent": 	 this.onOperationChange.bind(this);
         };
         this.clearBindValueFromDataSource(operationField);
         this.conditionView.push(operationField);
 
         let criteriaField: TipQaUiElement  = {
-            "id":             this.counter++,
-            "elementType":    "QBinput",
-            "isVisible":      true,
-            "isReadOnly":     false,
-            "isRequired":     false,
-            "drawRedBorder":  false,
-            "dataSource":     this.valSrc,
-            "bindValue":      "criteria" + this.rowCounter,
+            "id": this.counter++,
+            "elementType": "QBinput",
+            "isVisible": true,
+            "isReadOnly": false,
+            "isRequired": false,
+            "drawRedBorder": false,
+            "dataSource": this.valSrc,
+            "bindValue": "criteria" + this.rowCounter,
             "displayLabelID": "BLANK",
-            "width":          'col-xs-12 col-sm-6 col-md-3'
+            "width": 'col-xs-12 col-sm-6 col-md-3'
         };
         this.clearBindValueFromDataSource(criteriaField);
         this.conditionView.push(criteriaField);
@@ -471,35 +471,35 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 
     prepareUIFields(condition: ConditionalFormatItem) {
         this.column = {
-            "elementType":       "QBdropdownOper",
-            "displayLabelID":    "BLANK",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":    	 this.colSrc,
+            "elementType": "QBdropdownOper",
+            "displayLabelID": "BLANK",
+            "isRequired": false,
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.colSrc,
             "dropdownselection": "columns",
-            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "width": 'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEvent": 	 this.onColumnChange.bind(this);
         };
         this.operation = {
-            "elementType":       "QBdropdownOper",
-            "displayLabelID":    "BLANK",
-            "isRequired":        false,
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":    	 this.opSrc,
-            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "elementType": "QBdropdownOper",
+            "displayLabelID": "BLANK",
+            "isRequired": false,
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.opSrc,
+            "width": 'col-xs-12 col-sm-6 col-md-3',
             "ngChangeEvent": 	 this.onOperationChange.bind(this);
         };
         this.criteria = {
             // id: this.counter++,
             //elementType: "QBinput",
             "displayLabelID": "CRITERIA",
-            "isVisible":      true,
-            "isReadOnly":     false,
-            "isRequired":     false,
-            "drawRedBorder":  false,
-            "width":          'col-xs-12 col-sm-6 col-md-3'
+            "isVisible": true,
+            "isReadOnly": false,
+            "isRequired": false,
+            "drawRedBorder": false,
+            "width": 'col-xs-12 col-sm-6 col-md-3',
             // bindValue: "criteria" + this.rowCounter
         };
 
@@ -530,27 +530,27 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             } else {
                 element.isReadOnly = false;
                 switch (op.valueType) {
-                    case "date":
+                    case "date":;
                         element.elementType = "QBinputDate";
                         break;
-                    case "number":
+                    case "number":;
                         element.elementType = "QBinputNumber";
                         break;
-                    case "doubledate":
+                    case "doubledate":;
                         element.elementType = "QBinputDoubledate";
                         break;
-                    case "doublenumber":
+                    case "doublenumber":;
                         element.elementType = "QBinputDoublenumber";
                         break;
-                    case "choice":
+                    case "choice":;
                         element.elementType = "QBchoice";
                         element.dropdownselection = "op" + oid;
                         break;
-                    case "choicemulti":
+                    case "choicemulti":;
                         element.elementType = "QBchoicemulti";
                         element.dropdownselection = "op" + oid;
                         break;
-                    default:
+                    default:;
                         element.elementType = "QBinput";
                         break;
                 }
@@ -660,48 +660,48 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 criteriaField.bindValue = "criteria" + this.rowCounter;
                 criteriaField.dataSource = this.valSrc;
                 switch (op.valueType) {
-                    case "date":
+                    case "date":;
                         criteriaField.elementType = "QBinputDate";
                         break;
-                    case "number":
+                    case "number":;
                         criteriaField.elementType = "QBinputNumber";
                         break;
-                    case "doubledate":
+                    case "doubledate":;
                         criteriaField.elementType = "QBinputDoubledate";
                         break;
-                    case "doublenumber":
+                    case "doublenumber":;
                         criteriaField.elementType = "QBinputDoublenumber";
                         break;
-                    case "choice":
+                    case "choice":;
                         criteriaField.elementType = "QBchoice";
                         criteriaField.dropdownselection = "op" + op.id;
                         break;
-                    case "choicemulti":
+                    case "choicemulti":;
                         criteriaField.elementType = "QBchoicemulti";
                         criteriaField.dropdownselection = "op" + op.id;
                         break;
-                    default:
+                    default:;
                         criteriaField.elementType = "QBinput";
                         break;
                 }
                 switch (op.valueType) {
-                    case "listtext":
+                    case "listtext":;
                         criteriaField.defaultValue = item.criteriaValue.join(',');
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
-                    case "doubledate":
-                    case "doublenumber":
+                    case "doubledate":;
+                    case "doublenumber":;
                         criteriaField.defaultValue2 = item.criteriaValue[1];
                         criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                         criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
                         criteriaField.defaultValue = item.criteriaValue[0];
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
-                    case "choicemulti":
+                    case "choicemulti":;
                         criteriaField.defaultValue = item.criteriaValue;
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
-                    case "date":
+                    case "date":;
                         if ( op.valueAllowed == "T") {
                             criteriaField.defaultValue = item.criteriaValue[0] ? new Date(item.criteriaValue[0]) : null;
                         } else {
@@ -709,7 +709,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                         }
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
-                    default:
+                    default:;
                         if (op.valueAllowed == "T") {
                             criteriaField.defaultValue = item.criteriaValue[0];
                         } else {
@@ -749,7 +749,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         }
 
         if (index !== -1) {
-            for (var j = index - 2, j <= index; j++) {
+            for (var j = index - 2; j < = index; j++) {
                 if (this.conditionView[j].dataSource && this.conditionView[j].bindValue) {
                     delete this.conditionView[j].dataSource[this.conditionView[j].bindValue];
                 }
@@ -840,11 +840,11 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 // ops
         for (let item of setupParams.operations) {
             let newOperation: QueryOperationType = {
-                "id":         item.id,
-                "name":       this.lang[item.displayKey],
+                "id": item.id,
+                "name": this.lang[item.displayKey],
                 "qOpGroupName": item.opGroupName,
                 "valueAllowed": item.valueAllowed,
-                "valueType":    item.valueType
+                "valueType": item.valueType
             };
             if (this.operations.get(item.opGroupName)) {
                 this.operations.get(item.opGroupName).push(newOperation);
@@ -996,7 +996,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     }
                     break;
                 }
-                default:
+                default:;
                     break;
             }
         });
@@ -1027,8 +1027,8 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         // TODO: Fix hlog usage - $log.info("validate dateRegExp: " + dateRegExp);
         let critCount = 0;
         try {
-            validate:
-            for (let i = 0, i < this.rows.length; i++) {
+            validate:;
+            for (let i = 0; i < this.rows.length; i++) {
                 let row = this.rows[i];
                 if (row.type == 'group') {
                     continue;
@@ -1058,7 +1058,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                         break;
                     }
                     switch (operation.valueType) {
-                        case "doublenumber":
+                        case "doublenumber":;
                             if (!criteriaValue[0] || !criteriaValue[1]) {
                                 isValid = false;
                                 break validate;
@@ -1072,7 +1072,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 break validate;
                             }
                             break;
-                        case "doubledate":
+                        case "doubledate":;
                             if (!criteriaValue[0] || !criteriaValue[1]) {
                                 isValid = false;
                                 break validate;
@@ -1088,7 +1088,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 break validate;
                             }
                             break;
-                        case "number":
+                        case "number":;
                             if (criteriaValue[0] === null || criteriaValue[0] === "") {
                                 isValid = false;
                                 break validate;
@@ -1098,7 +1098,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 break validate;
                             }
                             break;
-                        case "date":
+                        case "date":;
                             if (!criteriaValue[0]) {
                                 isValid = false;
                                 break validate;
@@ -1113,7 +1113,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 break validate;
                             }
                             break;
-                        default:
+                        default:;
                             // covers "text", "listtext", "choice", and "choicemulti"
                             if (!criteriaValue[0]) {
                                 isValid = false;
@@ -1123,7 +1123,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 isValid = false;
                                 break validate;
                             }
-                            for (let j = 0, j < criteriaValue.length; j++) {
+                            for (let j = 0; j < criteriaValue.length; j++) {
                                 if (!(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String)) {
                                     isValid = false;
                                     break validate;

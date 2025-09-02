@@ -87,8 +87,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy{
     record: QueryValues,
-    rskTypes: string[] = [],
-    rskStatuses: (RskStatus)[] = [],
+    rskTypes: string[] = [];
+    rskStatuses: (RskStatus)[] = [];
     siteCodeList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -216,7 +216,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     validate() {
         let result = {
-            "success":  true,
+            "success": true,
             "messages": []
         };
 
@@ -268,12 +268,12 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
         ];
 
         let params: RskTrackingReportRequestDTO = {
-            "rskStatusList":       this.record.rskStatus,
-            "rskTypeList":         this.record.rskType,
-            "owner":               this.record.owner ? this.record.owner : null,
-            "poLine":              this.record.poLine ? this.record.poLine : null,
-            "groupBy":             this.record.groupBy,
-            "businessUnit":        this.userData.businessUnit,
+            "rskStatusList": this.record.rskStatus,
+            "rskTypeList": this.record.rskType,
+            "owner": this.record.owner ? this.record.owner : null,
+            "poLine": this.record.poLine ? this.record.poLine : null,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -294,7 +294,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null,
+            this.record[fieldName] = null
         });
 
         this.record.groupBy = "rskType";
@@ -321,10 +321,10 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     getSiteCodeList() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplierNumber
+            "supplier": this.record.supplierNumber
         };
         this.rskTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -497,11 +497,11 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     loadPartNumberDetails(partNumber: string): void {
         if (lodash.size(partNumber)) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
            this.rskTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer,
+                this.record.partBuyer = data?.itemMaster?.partBuyer
             });
         }
     }

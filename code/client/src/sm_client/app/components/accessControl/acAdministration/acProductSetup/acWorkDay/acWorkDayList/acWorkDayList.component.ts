@@ -30,7 +30,7 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceListComponent,
         TipDateFieldModule
-    ],
+    ]
     
   })
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

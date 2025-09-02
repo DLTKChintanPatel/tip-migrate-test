@@ -31,7 +31,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 export class DefectCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DefectCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -63,10 +63,10 @@ export class DefectCodeFindFormComponent implements OnInit {
         this.appliesToSnDisabled = false;
 		let gridContainer = 'defectCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -76,167 +76,167 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.lang.DEFECT_CODE
+                "caption": this.lang.DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defLongDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSn',
+                "caption": this.lang.APPLIES_TO_SN,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCh',
-                "caption":            this.lang.APPLIES_TO_CH,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCh',
+                "caption": this.lang.APPLIES_TO_CH,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption": this.lang.APPLIES_TO_NC,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToFracas',
-                "caption":            this.lang.APPLIES_TO_CA,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption": this.lang.APPLIES_TO_CA,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption": this.lang.APPLIES_TO_IP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToMtbfReporting',
-                "caption":            this.lang.APPLIES_TO_MTBF_REPORTING,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToMtbfReporting',
+                "caption": this.lang.APPLIES_TO_MTBF_REPORTING,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToMtbfReporting == 'T' || data.appliesToMtbfReporting == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'excludeFromDpm',
-                "caption":            this.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'excludeFromDpm',
+                "caption": this.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.excludeFromDpm == 'T' || data.excludeFromDpm == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'forceFailChain',
-                "caption":            this.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'forceFailChain',
+                "caption": this.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'forceNcCreation',
-                "caption":            this.lang.FORCE_NC_CREATION,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'forceNcCreation',
+                "caption": this.lang.FORCE_NC_CREATION,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceNcCreation == 'T' || data.forceNcCreation == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'useForExcessiveDelidding',
-                "caption":            this.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'useForExcessiveDelidding',
+                "caption": this.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useForExcessiveDelidding == 'T' || data.useForExcessiveDelidding == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'useForEscessiveRework',
-                "caption":            this.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'useForEscessiveRework',
+                "caption": this.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useForEscessiveRework == 'T' || data.useForEscessiveRework == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'forceCompDetails',
-                "caption":            this.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'forceCompDetails',
+                "caption": this.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceCompDetails == 'T' || data.forceCompDetails == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'componentDefect',
-                "caption":            this.lang.COMPONENT,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'componentDefect',
+                "caption": this.lang.COMPONENT,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.componentDefect == 'T' || data.componentDefect == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'assembly',
-                "caption":            this.lang.ASSEMBLY,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'assembly',
+                "caption": this.lang.ASSEMBLY,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.assembly == 'T' || data.assembly == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'operErrorDefect',
-                "caption":            this.lang.OPERATOR,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'operErrorDefect',
+                "caption": this.lang.OPERATOR,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.operErrorDefect == 'T' || data.operErrorDefect == true) ? true : false;
                     return cellvalue;
-                },
+                }
             }
     ];
 
@@ -247,8 +247,8 @@ export class DefectCodeFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            "defectCode":               this.findFormData.defectCode,
-            "defLongDesc":              this.findFormData.defLongDesc,
+            "defectCode": this.findFormData.defectCode,
+            "defLongDesc": this.findFormData.defLongDesc,
             "appliesToNc":              prepareCheckboxParams(this.findFormData, "appliesToNc"),
             "appliesToCh":              prepareCheckboxParams(this.findFormData, "appliesToCh"),
             "appliesToIp":              prepareCheckboxParams(this.findFormData, "appliesToIp"),
@@ -266,7 +266,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             "assembly":                 prepareCheckboxParams(this.findFormData, "assembly"),
             "componentDefect":          prepareCheckboxParams(this.findFormData, "componentDefect"),
             "operErrorDefect":          prepareCheckboxParams(this.findFormData, "operErrorDefect"),
-            "businessUnit":             this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getDefectCodesList(params).pipe(map(response=>response.body)).subscribe(data => {
@@ -311,23 +311,23 @@ export class DefectCodeFindFormComponent implements OnInit {
 
     handleDefectCodeModuleParams(params: any) {
         switch (params.moduleType) {
-            case "NC":
+            case "NC":;
                 this.findFormData.appliesToNc = true;
                 this.appliesToNcDisabled = true;
                 break;
-            case "CH":
+            case "CH":;
                 this.findFormData.appliesToCh = true;
                 this.appliesToChDisabled = true;
                 break;
-            case "IP":
+            case "IP":;
                 this.findFormData.appliesToIp = true;
                 this.appliesToIpDisabled = true;
                 break;
-            case "SN":
+            case "SN":;
                 this.findFormData.appliesToSn = true;
                 this.appliesToSnDisabled = true;
                 break;
-            default:
+            default:;
                 break;
         }
     }

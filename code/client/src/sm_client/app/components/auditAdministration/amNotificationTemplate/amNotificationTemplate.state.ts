@@ -9,7 +9,7 @@ import { AmNotificationTemplate } from "./amNotificationTemplate.component";
 
   name: "app.amnotificationtemplate",
   url: "/amnotificationtemplate",
-  component: AmNotificationTemplate,
+  component: AmNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

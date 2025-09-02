@@ -92,7 +92,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     expanded: boolean,
     instructionAttachSettings: TipAttachmentSettings,
     visibleAttachmentSettings: TipAttachmentSettings,
-    dmTemplateAttachmentSettings: TipAttachmentSettings
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
     auditTextAttachSettings: TipAttachmentSettings;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
@@ -165,58 +165,58 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     initAttachmentBars(): void {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          this.domain.viewOnly,
-            "moduleType":          "GT",
+            "isViewOnly": this.domain.viewOnly,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             this.domain.viewOnly,
-            "moduleType":             "GT",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": this.domain.viewOnly,
+            "moduleType": "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          this.domain.viewOnly,
-            "moduleType":          "GT",
+            "isViewOnly": this.domain.viewOnly,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.auditTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
+            "isViewOnly": true,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -302,16 +302,16 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.critRecord.instText = "";
         this.critRecord.isInstTextRevised = "F";
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.instMtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit,
-            "useHistory":   this.domain.isReactivating ? "T" : "F",
+            "useHistory": this.domain.isReactivating ? "T" : "F"
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
             this.commonCalibrationDetailService.getMemoText(memoTextReqDto).subscribe(data => {
-                this.critRecord.instText = data?.memoHtml,
+                this.critRecord.instText = data?.memoHtml
             });
         }
     }
@@ -319,9 +319,9 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     getRequiredToolsGridList(): void {
         this.requiredToolsList = [];
         let params: GtCriteriaReqToolListRequestDTO = {
-            "critSn":       this.critRecord.critSn,
-            "critCode":     this.critRecord.critCode,
-            "critRev":      this.critRecord.critRev,
+            "critSn": this.critRecord.critSn,
+            "critCode": this.critRecord.critCode,
+            "critRev": this.critRecord.critRev,
             "businessUnit": this.critRecord.businessUnit
         };
         this.commonCalibrationDetailService.getRequiredToolsGridList(params).subscribe(res => {
@@ -363,7 +363,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.toolNumberBtnDisable = {
             "add":    this.critRecord.toolNumbersRequired == 'F',
             "delete": true,
-            "save":   true,
+            "save": true,
             "cancel": true
         };
     }
@@ -579,7 +579,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         gridConfig.height = 300;
         gridConfig.paging = {
             "enabled": false,
-            "pageSize": 10,
+            "pageSize": 10
         };
         
         gridConfig.onRowClick = (e) => {
@@ -651,7 +651,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     openGTCommonCriteriaHistory (): void {
         if (this.critRecord && this.critRecord.critCode) {
             let params: GtCommCritHistRequestDTO = {
-                "critCode":     this.critRecord.critCode,
+                "critCode": this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.commonCalibrationDetailService.getCommonCalibrationHist(params).subscribe(data => {
@@ -674,7 +674,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         gridConfig.columns = this.commonCalibrationDetailService.getListGridColumns(this.vari[0]);
         gridConfig.paging = {
             "enabled": false,
-            "pageSize": 10,
+            "pageSize": 10
         };
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
@@ -704,15 +704,15 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     loadAuditInstructionMemoText(rowData: GtCommCritHistResponseDTO): void {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         rowData.instMtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
             this.commonCalibrationDetailService.getMemoHistText(memoTextReqDto).subscribe(data => {
-                this.auditMemoText = data.text,
+                this.auditMemoText = data.text
             });
         } else {
             this.auditMemoText = "";
@@ -790,7 +790,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp,
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
@@ -839,7 +839,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited || this.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -847,8 +847,8 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

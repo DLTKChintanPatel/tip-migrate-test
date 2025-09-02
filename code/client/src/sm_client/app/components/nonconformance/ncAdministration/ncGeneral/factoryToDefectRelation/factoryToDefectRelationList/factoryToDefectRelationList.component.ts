@@ -17,7 +17,7 @@ import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dt
 	selector: 'factory-to-defect-relation-list',
 	templateUrl: './factoryToDefectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

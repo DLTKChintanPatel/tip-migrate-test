@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DocumentViewerList
-    ],
+    ]
 })
 class DocumentViewerListModule { }
 

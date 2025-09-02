@@ -301,29 +301,29 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
         toNextDate.setDate(toNextDate.getDate() + 1);
         let params: GtAssetHistoryDTO = {
             "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo":   this.record.dateCreatedTo,
-            "toAddedDate":     toNextDate,
-            "toolNum":         this.record.toolNum || "",
-            "location":        this.record.location || "",
-            "workOrder":       this.record.workOrder || "",
-            "project":         this.record.project || "",
-            "checkedInBy":     lodash.toUpper(this.record.checkedInBy) || "",
-            "checkedOutBy":    lodash.toUpper(this.record.checkedOutBy) || "",
-            "shipperNumber":   this.record.shipperNumber || "",
+            "dateCreatedTo": this.record.dateCreatedTo,
+            "toAddedDate": toNextDate,
+            "toolNum": this.record.toolNum || "",
+            "location": this.record.location || "",
+            "workOrder": this.record.workOrder || "",
+            "project": this.record.project || "",
+            "checkedInBy": lodash.toUpper(this.record.checkedInBy) || "",
+            "checkedOutBy": lodash.toUpper(this.record.checkedOutBy) || "",
+            "shipperNumber": this.record.shipperNumber || "",
             "dateShipperFrom": this.record.dateShipperFrom || "",
-            "dateShipperTo":   this.record.dateShipperTo || "",
-            "factoryCode":     this.record.factoryCode || "",
-            "workCenter":      this.record.workCenter || "",
-            "supplier":        this.record.supplier || "",
-            "siteCode":        this.record.siteCode || "",
-            "locationCode":    this.record.locationCode || "",
-            "gtype":           this.record.gtype || "",
-            "stockRoom":       this.record.stockRoom || "",
-            "transaction":     this.record.transaction,
-            "groupBy":         this.record.groupBy,
-            "businessUnit":    this.userData.businessUnit,
-            "description":     this.record.description,
-            "showSqlQuery":    this.record.showSqlQuery,
+            "dateShipperTo": this.record.dateShipperTo || "",
+            "factoryCode": this.record.factoryCode || "",
+            "workCenter": this.record.workCenter || "",
+            "supplier": this.record.supplier || "",
+            "siteCode": this.record.siteCode || "",
+            "locationCode": this.record.locationCode || "",
+            "gtype": this.record.gtype || "",
+            "stockRoom": this.record.stockRoom || "",
+            "transaction": this.record.transaction,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
+            "description": this.record.description,
+            "showSqlQuery": this.record.showSqlQuery,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -350,10 +350,10 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     validateSupplierAndGetSiteCodes() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         this.gtAssetHistoryService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             if (this.siteCodeList) {
                 this.siteCodeList.sort();
                 if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
@@ -537,7 +537,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
 
     getAssetNumber() {
         let params: GtMasterRequestDTO = {
-            "toolNum":      this.record.toolNum,
+            "toolNum": this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtAssetHistoryService.getGTMasterRecord(params).subscribe(data => {
@@ -550,7 +550,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

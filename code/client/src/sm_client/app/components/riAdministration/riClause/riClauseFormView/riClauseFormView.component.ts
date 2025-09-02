@@ -127,9 +127,9 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     getClauseMemoText() {
         let clauseCommentsRequestDto : MemoRequestDTO = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         this.record.clauseMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": this.record.clauseMtsn,
             "businessUnit": this.record.businessUnit
         };
 
@@ -166,15 +166,15 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     getAttachmentSettings() {
         this.clauseAttachSettings = {
-            "isViewOnly":          this.isFieldReadOnly(),
-            "moduleType":          "RI",
+            "isViewOnly": this.isFieldReadOnly(),
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc":          false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.clauseAttachSettings);
     }
@@ -204,11 +204,11 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             return;
         }
         let params : ClauseCodeUpdateRequestDTO = {
-            "clauseCode":       this.record,
-            "isNew":            this.domain.newRecord,
-            "textUpdated":      this.clauseEdited,
-            "memoText":         this.clauseText,
-            "businessUnit":     this.userData.businessUnit,
+            "clauseCode": this.record,
+            "isNew": this.domain.newRecord,
+            "textUpdated": this.clauseEdited,
+            "memoText": this.clauseText,
+            "businessUnit": this.userData.businessUnit
         };
         this.riClauseFormViewService.saveOrUpdateClauseCode(params).subscribe(data => {
                 if (data.message) {
@@ -238,7 +238,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -247,8 +247,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

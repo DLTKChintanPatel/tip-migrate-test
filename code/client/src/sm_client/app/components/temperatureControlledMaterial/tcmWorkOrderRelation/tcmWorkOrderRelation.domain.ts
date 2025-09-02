@@ -56,7 +56,7 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
     initializeDomain() {
         this.currentInputField = {
             "parentWorkOrder": "",
-            "childWorkOrder":  ""
+            "childWorkOrder": ""
         };
         this.originalGridData = [];
         this.firstLoad = true;
@@ -94,7 +94,7 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
                 "prev":   index == 0,
                 "next":   index == (this.originalGridData.length - 1),
                 "last":   index == (this.originalGridData.length - 1),
-                "new":    false,
+                "new": false,
                 "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
                 "accept": true,
@@ -103,11 +103,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
         } else {
             // when grid has only 1 row or no rows
             this.buttonDisableState = {
-                "first":  true,
-                "prev":   true,
-                "next":   true,
-                "last":   true,
-                "new":    false,
+                "first": true,
+                "prev": true,
+                "next": true,
+                "last": true,
+                "new": false,
                 "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
                 "accept": true,
@@ -118,11 +118,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
     
     setNewModeButtonState() {
         this.buttonDisableState = {
-            "first":  true,
-            "prev":   true,
-            "next":   true,
-            "last":   true,
-            "new":    true,
+            "first": true,
+            "prev": true,
+            "next": true,
+            "last": true,
+            "new": true,
             "delete": true,
             "accept": false,
             "cancel": false
@@ -131,11 +131,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
 
     setEditModeButtonState() {
         this.buttonDisableState = {
-            "first":  true,
-            "prev":   true,
-            "next":   true,
-            "last":   true,
-            "new":    true,
+            "first": true,
+            "prev": true,
+            "next": true,
+            "last": true,
+            "new": true,
             "delete": true,
             "accept": false,
             "cancel": false

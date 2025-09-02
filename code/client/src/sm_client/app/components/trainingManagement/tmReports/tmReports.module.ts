@@ -20,7 +20,7 @@ import { TmSkillsExpirationModule } from './skillsExpiration/tmSkillsExpiration.
         TmSkillLevelByPersonnelModule,
         TmSkillsExpirationModule,
         TmReports
-    ],
+    ]
 })
 class TmReportsModule { }
 

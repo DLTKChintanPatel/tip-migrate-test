@@ -20,7 +20,7 @@ import { TitleOccupation }  from './titleOccupation.component';
         TitleOccupationListModule,
         TitleOccupationDetailsModule,
         TitleOccupation
-    ],
+    ]
 })
 class TitleOccupationModule { }
 

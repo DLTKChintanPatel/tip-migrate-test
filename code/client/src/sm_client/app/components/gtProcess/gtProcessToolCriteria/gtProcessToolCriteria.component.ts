@@ -268,7 +268,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     activateCal(self) {
         (($( "#gtInspectionImageDiv" )) as any).draggable( {
-            "handle": 'img',
+            "handle": 'img'
         } );
         self.attachmentBarSetup();
         self.getSkillLevelsForLoggedInUser().then(() => {
@@ -279,7 +279,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     getSkillLevelsForLoggedInUser() {
         this.loggedInUserSkillLevels = [];
         let params : SkillLevelListByLogInIdRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.gtProcessToolCriteriaService.getSkillLevelListByLoginId(params)).then(data => {
@@ -352,8 +352,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolCriteriaColumns( lang, this );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.screenViewOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.screenViewOnly
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -377,11 +377,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     this.selectedRowIndex = 0;
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                         let params = {
-                            "value":       this.selectedCriteria.critCode,
-                            "valueSn":     this.selectedCriteria.gtCalResultPk,
-                            "valueType":   "gtCriteria",
+                            "value": this.selectedCriteria.critCode,
+                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria",
                             "modLinkFrom": "GT_CAL_RESULT",
-                            "module":      "GT"
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -410,11 +410,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             this.loadInspectionData();
                             if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                                 let params = {
-                                    "value":       this.selectedCriteria.critCode,
-                                    "valueSn":     this.selectedCriteria.gtCalResultPk,
-                                    "valueType":   "gtCriteria",
+                                    "value": this.selectedCriteria.critCode,
+                                    "valueSn": this.selectedCriteria.gtCalResultPk,
+                                    "valueType": "gtCriteria",
                                     "modLinkFrom": "GT_CAL_RESULT",
-                                    "module":      "GT"
+                                    "module": "GT"
                                 };
                                 this.validationData = this.selectedCriteria;
                                 this.checkSkillValidation(params);
@@ -430,11 +430,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     this.loadInspectionData();
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
                         let params = {
-                            "value":       this.selectedCriteria.critCode,
-                            "valueSn":     this.selectedCriteria.gtCalResultPk,
-                            "valueType":   "gtCriteria",
+                            "value": this.selectedCriteria.critCode,
+                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria",
                             "modLinkFrom": "GT_CAL_RESULT",
-                            "module":      "GT"
+                            "module": "GT"
                         };
                         this.validationData = this.selectedCriteria;
                         this.checkSkillValidation(params);
@@ -502,11 +502,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             }
                             if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                                 let params = {
-                                    "value":       e.row.data.critCode,
-                                    "valueSn":     e.row.data.gtCalResultPk,
-                                    "valueType":   "gtCriteria",
+                                    "value": e.row.data.critCode,
+                                    "valueSn": e.row.data.gtCalResultPk,
+                                    "valueType": "gtCriteria",
                                     "modLinkFrom": "GT_CAL_RESULT",
-                                    "module":      "GT"
+                                    "module": "GT"
                                 };
                                 self.validationData = e.row.data;
                                 self.checkSkillValidation(params);
@@ -526,10 +526,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     };
                 } else if (e.dataField === 'actionCode') {
                     let selectedFinding = self.findingList.filter( item => {
-                        return item.findingCode === self.selectedCriteria.findingCode,
+                        return item.findingCode === self.selectedCriteria.findingCode
                     });
                     e.editorOptions.dataSource = {
-                        "store":  self.actionList,
+                        "store": self.actionList,
                         "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
                             [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
                             [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
@@ -630,11 +630,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                             let params = {
-                                "value":       e.row.data.critCode,
-                                "valueSn":     e.row.data.gtCalResultPk,
-                                "valueType":   "gtCriteria",
+                                "value": e.row.data.critCode,
+                                "valueSn": e.row.data.gtCalResultPk,
+                                "valueType": "gtCriteria",
                                 "modLinkFrom": "GT_CAL_RESULT",
-                                "module":      "GT"
+                                "module": "GT"
                             };
                             self.validationData = e.row.data;
                             self.checkSkillValidation(params);
@@ -721,39 +721,39 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     attachmentBarSetup () {
         this.instructionAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
+            "isViewOnly": true,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             //"helpdoc_key":         "INSTRUCTIONS"
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          this.domain.viewOnlyUser,
-            "moduleType":          "GT",
+            "isViewOnly": this.domain.viewOnlyUser,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
            // "helpdoc_key":         "RESULTS"
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.instructionAttachSettings );
@@ -853,11 +853,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         if (attachmentGrpSignature) {
             // In Current code, We are saving visible attachment in IP_CRIT_ATTACH table for GT default criteia. 
             let params: AttachmentRequestDTO = {
-                "moduleType":    this.selectedCriteria && this.selectedCriteria.critType == 'D' ? 'IP' : 'GT',
-                "rStatus":       'A',
-                "businessUnit":  this.selectedCriteria.businessUnit,
-                "atSn":          0,
-                "atRev":         0,
+                "moduleType":    this.selectedCriteria && this.selectedCriteria.critType == 'D' ? 'IP' !: 'GT';
+                "rStatus": 'A',
+                "businessUnit": this.selectedCriteria.businessUnit,
+                "atSn": 0,
+                "atRev": 0,
                 "attachmentGrp": attachmentGrpSignature
             };
             this.gtProcessToolCriteriaService.getAdhocAttachment(params).subscribe(result => {
@@ -879,9 +879,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     openStandardRemarks(): void {
         this.standardTextFindForm.loadComponent().then(component => {
             const copyToAttachmentDTO: AttachmentRequestDTO = {
-                "moduleType":    this.resultRemarksAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
+                "moduleType": this.resultRemarksAttachSettings.moduleType,
+                "rStatus": "A",
+                "businessUnit": this.resultRemarksAttachSettings.businessUnit,
                 "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
             },
             component.showFindForm(false, copyToAttachmentDTO, 'appliesToGtCriteria');
@@ -999,7 +999,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.resultAttachmentGrp = rowData.resultAttachmentGrp,
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp
         } );
     }
 
@@ -1052,18 +1052,18 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             if (this.selectedCriteria.critType == 'I' || this.selectedCriteria.critType == 'X') {
                 deleteRequest = {
                     "deleteCriteria": true,
-                    "businessUnit":   this.selectedCriteria.businessUnit,
-                    "gtsn":           this.selectedCriteria.gtsn,
-                    "critCode":       this.selectedCriteria.critCode,
-                    "critType":       this.selectedCriteria.critType,
-                    "critSn":         this.selectedCriteria.critSn
+                    "businessUnit": this.selectedCriteria.businessUnit,
+                    "gtsn": this.selectedCriteria.gtsn,
+                    "critCode": this.selectedCriteria.critCode,
+                    "critType": this.selectedCriteria.critType,
+                    "critSn": this.selectedCriteria.critSn
                 };
             } else {
                 deleteRequest = {
                     "deleteCriteria": false,
-                    "numResultSn":    this.selectedCriteria.numResultSn,
-                    "businessUnit":   this.selectedCriteria.businessUnit,
-                    "gtsn":           this.selectedCriteria.gtsn,
+                    "numResultSn": this.selectedCriteria.numResultSn,
+                    "businessUnit": this.selectedCriteria.businessUnit,
+                    "gtsn": this.selectedCriteria.gtsn
                 };
             }
             this.gtProcessToolCriteriaService.gtProcessDeleteCritRow( deleteRequest ).subscribe( data =>{
@@ -1091,31 +1091,31 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         let numRows = 0;
         let rpp = 1;
         switch ( preLoad ) {
-            case "1":
+            case "1":;
                 numRows = 1;
                 break;
-            case "M":
+            case "M":;
                 numRows = sampleSize;
                 break;
-            case "S":
+            case "S":;
                 numRows = sampleSize * rowsPerPiece;
                 rpp = rowsPerPiece;
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.warn( "Unknown preloadQtyType value when evaluating deletion of measurement row." );
         }
         if ( numRows < 1 ) {
             numRows = 1;
         }
         let response = {
-            "numRows":      numRows,
+            "numRows": numRows,
             "rowsPerPiece": rpp //For looping, to count pieces.
         };
         return response;
     }
 
     recalculateRowOrder () {
-        for ( let i = 0, i < this.gtToolCriteriaGridData.length; i++ ) {
+        for (let i = 0; i < this.gtToolCriteriaGridData.length; i++) {
             this.gtToolCriteriaGridData[i].rowOrder = i + 1;
         }
     }
@@ -1131,16 +1131,16 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     saveCritRows ( ) {
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
+                "assetNumber": this.domain.gtSelectRow.toolNum,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "isInit":       false,
-                "toolCriteria": [],
+                "isInit": false,
+                "toolCriteria": []
             };
             let findingPopulatedWithoutAction = false;
-            for (var i = 0, i < this.gtToolCriteriaGridData.length; i++) {
+            for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
                 var saveChecks = {
-                    "isNewCriteriaRow":    false,
-                    "isNewMeasurement":    false,
+                    "isNewCriteriaRow": false,
+                    "isNewMeasurement": false,
                     "isResultTextRevised": false
                 };
                 if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
@@ -1229,9 +1229,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.validatedCriteria = validation;
         let key = `${this.validationData.critCode}:${this.validationData.gtCalResultPk}`;
         let mapEntry = {
-            "critCode":      this.validationData.critCode,
+            "critCode": this.validationData.critCode,
             "gtCalResultPk": this.validationData.gtCalResultPk,
-            "validated":     this.validatedCriteria
+            "validated": this.validatedCriteria
         };
         this.domain.validationMap.set(key, mapEntry);
         if (validation) {
@@ -1246,12 +1246,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     saveGSkillOverrideList(attachmentGrp: number, whoApproved: string, overrideComments: string) {
 
         let skillLevelOverride: GSkillLevelOverride = {
-            modLinkFrom : "GT_CAL_RESULT",
-            modLinkPk : this.validationData.gtCalResultPk,
-            modLinkRev : this.validationData.revision,
-            overrideAttachmentGrp : attachmentGrp,
-            whoApproved : whoApproved,
-            businessUnit : this.domain.gtSelectRow.businessUnit,
+            modLinkFrom !: "GT_CAL_RESULT";
+            modLinkPk !: this.validationData.gtCalResultPk;
+            modLinkRev !: this.validationData.revision;
+            overrideAttachmentGrp !: attachmentGrp;
+            whoApproved !: whoApproved;
+            businessUnit !: this.domain.gtSelectRow.businessUnit;
         } 
 
         let memoRequest: MemoRequestDTO = {
@@ -1320,11 +1320,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     deleteCriteria () {
         let params = {
             "deleteCriteria": true,
-            "businessUnit":   this.selectedCriteria.businessUnit,
-            "gtsn":           this.selectedCriteria.gtsn,
-            "critCode":       this.selectedCriteria.critCode,
-            "critType":       this.selectedCriteria.critType,
-            "critSn":         this.selectedCriteria.critSn
+            "businessUnit": this.selectedCriteria.businessUnit,
+            "gtsn": this.selectedCriteria.gtsn,
+            "critCode": this.selectedCriteria.critCode,
+            "critType": this.selectedCriteria.critType,
+            "critSn": this.selectedCriteria.critSn
         };
         this.gtProcessToolCriteriaService.gtProcessDeleteCritRow( params ).subscribe( data =>{
             this.domain.setToolCriteria(data.toolCriteria);
@@ -1365,17 +1365,17 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         TipAttachmentBarComponent.saveAttachmentBars([ this.instructionEditAttachmentBar ]).then(() => {
             if ( this.insertCriteriaObj.commonCriteria) {
                 let params = {
-                    "critCode":         this.insertCriteriaObj.commonCriteria,
+                    "critCode": this.insertCriteriaObj.commonCriteria,
                     "isNewCriteriaRow": true,
-                    "gtsn":             this.domain.gtSelectRow.gtsn,
-                    "businessUnit":     this.userData.businessUnit,
-                    "critType":         "I",
+                    "gtsn": this.domain.gtSelectRow.gtsn,
+                    "businessUnit": this.userData.businessUnit,
+                    "critType": "I"
                 };
                 let insert = {
-                    "isInit":       false,
-                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "isInit": false,
+                    "assetNumber": this.domain.gtSelectRow.toolNum,
                     "toolCriteria": [],
-                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit
                 };
 
                 insert.toolCriteria.push(params);
@@ -1399,19 +1399,19 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 hideModal("#gtInsertCriteria");
                 //save blank criteria
                 let blankCriteria = {
-                    "critCode":         this.selectedCriteria.critCode,
-                    "critDesc":         this.insertCriteriaObj.blankCriteria,
+                    "critCode": this.selectedCriteria.critCode,
+                    "critDesc": this.insertCriteriaObj.blankCriteria,
                     "isNewCriteriaRow": true,
-                    "gtsn":             this.domain.gtSelectRow.gtsn,
-                    "businessUnit":     this.userData.businessUnit,
-                    "critType":         "X",
-                    "measurementType":  this.selectedCriteria.measurementType,
+                    "gtsn": this.domain.gtSelectRow.gtsn,
+                    "businessUnit": this.userData.businessUnit,
+                    "critType": "X",
+                    "measurementType": this.selectedCriteria.measurementType
                 };
                 let insert = {
-                    "isInit":       false,
-                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "isInit": false,
+                    "assetNumber": this.domain.gtSelectRow.toolNum,
                     "toolCriteria": [],
-                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit
                 };
                 insert.toolCriteria.push(blankCriteria);
                 this.gtProcessService.saveUpdateGtProcess( insert ).subscribe( data =>{
@@ -1432,10 +1432,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
                 this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
                 let insert = {
-                    "isInit":       false,
-                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "isInit": false,
+                    "assetNumber": this.domain.gtSelectRow.toolNum,
                     "toolCriteria": this.gtToolCriteriaGridData,
-                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit
                 };
                 this.angularDataService.saveUpdateGtProcess( insert ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
@@ -1459,10 +1459,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
                 this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
                 let insert = {
-                    "isInit":       false,
-                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "isInit": false,
+                    "assetNumber": this.domain.gtSelectRow.toolNum,
                     "toolCriteria": this.gtToolCriteriaGridData,
-                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit
                 };
                 this.gtProcessService.saveUpdateGtProcess( insert ).subscribe( data =>{
                     if ( data.message ) {
@@ -1510,18 +1510,18 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         hideModal("#gtInsertCriteria");
         //save blank criteria
         let blankCriteria = {
-            "critCode":         this.selectedCriteria.critCode,
+            "critCode": this.selectedCriteria.critCode,
             "isNewCriteriaRow": true,
-            "gtsn":             this.domain.gtSelectRow.gtsn,
-            "businessUnit":     this.userData.businessUnit,
-            "critType":         "X",
-            "measurementType":  this.selectedCriteria.measurementType,
+            "gtsn": this.domain.gtSelectRow.gtsn,
+            "businessUnit": this.userData.businessUnit,
+            "critType": "X",
+            "measurementType": this.selectedCriteria.measurementType
         };
         let insert = {
-            "isInit":       false,
-            "assetNumber":  this.domain.gtSelectRow.toolNum,
+            "isInit": false,
+            "assetNumber": this.domain.gtSelectRow.toolNum,
             "toolCriteria": [],
-            "businessUnit": this.domain.gtSelectRow.businessUnit,
+            "businessUnit": this.domain.gtSelectRow.businessUnit
         };
         insert.toolCriteria.push(blankCriteria);
         this.gtProcessService.saveUpdateGtProcess( insert ).subscribe( data =>{
@@ -1553,7 +1553,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "messageHandler":
+            case "messageHandler":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -1594,10 +1594,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 //this.domain.lockedByOther = false
                 break;
             }
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
@@ -1733,7 +1733,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     loadActionCodes() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
+            "RStatus": "A"
         };
         return this.gtProcessToolCriteriaService.listActionCodes(params).subscribe(data => {
             let message = data.message,
@@ -1750,7 +1750,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     loadFindings() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
+            "RStatus": "A"
         };
         return this.gtProcessToolCriteriaService.listFindingCodes(params).subscribe(data => {
             let message = data.message,
@@ -1794,12 +1794,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
-                    businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                    moduleType: this.resultRemarksAttachmentBar.settings.moduleType,
+                    businessUnit: this.resultRemarksAttachmentBar.settings.businessUnit,
                     attachBarName: "Result",
-                    critTaskSerial:savedRow.critCode,
-                    partAssetNum:  this.domain.gtSelectRow.toolNum,
-                    seqSuppNum:    this.domain.gtSelectRow.gtsn,
+                    critTaskSerial: savedRow.critCode,
+                    partAssetNum: this.domain.gtSelectRow.toolNum,
+                    seqSuppNum: this.domain.gtSelectRow.gtsn
                 });
             }
         }

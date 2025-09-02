@@ -44,7 +44,7 @@ import { ncDisPopup7 } from './popup-list/ncDisPopup7';
 import { amMarineIndustryLocationPopup } from './popup-list/amMarineIndustryLocationPopup';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TipPopupService {
     popupViewList: TipPopupUiElement[] = [];

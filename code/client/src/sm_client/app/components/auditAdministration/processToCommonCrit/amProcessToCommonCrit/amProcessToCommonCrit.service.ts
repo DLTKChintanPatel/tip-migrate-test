@@ -7,7 +7,7 @@ import {AmProcessToCritSaveOrUpdateRequestDTO} from "src/sm_client/app/common/da
 import {GetAmProcessCodesToCommonCritListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAmProcessCodesToCommonCritListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AmProcessToCommonCritService {
@@ -30,54 +30,54 @@ export class AmProcessToCommonCritService {
     getProcessToCommonCritListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'amProcessToCommonCritGrid1',
+				"id": 'amProcessToCommonCritGrid1',
                 alignment: 'center',
                 dataField: 'critCode',
-                caption:    lang['COMMON_CRITERIA_CODE'],
+                caption: lang['COMMON_CRITERIA_CODE'],
                 "cellTemplate": "commonCriteriaViewTemplate",
                 "editCellTemplate": "commonCriteriaEditTemplate"
             },
             {
-				"id":	'amProcessToCommonCritGrid2',
+				"id": 'amProcessToCommonCritGrid2',
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption:    lang['DESCRIPTION'],
+                caption: lang['DESCRIPTION'],
                 allowEditing: false
             },
             {
-				"id":	'amProcessToCommonCritGrid3',
+				"id": 'amProcessToCommonCritGrid3',
                 alignment: 'center',
                 dataField: 'critCodeOrder',
-                caption:    lang['DISPLAY_ORDER'],
+                caption: lang['DISPLAY_ORDER']
             },
             {
-				"id":	'amProcessToCommonCritGrid4',
+				"id": 'amProcessToCommonCritGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption:    lang['ORIGINATING_BUSINESS_UNIT'],
+                caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
-				"id":	'amProcessToCommonCritGrid5',
+				"id": 'amProcessToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:    lang['BUSINESS_UNIT'],
+                caption: lang['BUSINESS_UNIT'],
                 allowEditing: false
             },
             {
-				"id":	'amProcessToCommonCritGrid6',
+				"id": 'amProcessToCommonCritGrid6',
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption:    lang['DATE_REVISED'],
+                caption: lang['DATE_REVISED'],
                 dataType: 'date',
                 format: 'M/d/yyyy',
                 allowEditing: false
             },
             {
-				"id":	'amProcessToCommonCritGrid7',
+				"id": 'amProcessToCommonCritGrid7',
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:    lang['REVISED_BY'],
+                caption: lang['REVISED_BY'],
                 allowEditing: false
             }
         ];

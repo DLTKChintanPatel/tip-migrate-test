@@ -34,7 +34,7 @@ import { AssetCriticalityFindFormModule } from 'src/sm_client/app/components/com
         TipUiSortableModule,
         TipQaUiModule,
         GtMasterToolStatusComponent
-    ],
+    ]
 })
 
 class GtMasterToolStatusModule {};

@@ -77,7 +77,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -86,8 +86,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -121,143 +121,143 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "rskNumber",
-                "elementType":    "input",
+                "id": "rskNumber",
+                "elementType": "input",
                 "displayLabelID": "RSK_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "rsknumber",
-                "helpdoc_key":    "RSK_NUMBER"
+                "maxlength": 10,
+                "bindValue": "rsknumber",
+                "helpdoc_key": "RSK_NUMBER"
             },
             {
-                "id":             "rskType",
-                "elementType":    "input",
+                "id": "rskType",
+                "elementType": "input",
                 "displayLabelID": "RSK_TYPE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "rskType",
-                "helpdoc_key":    "RSK_TYPE"
+                "maxlength": 10,
+                "bindValue": "rskType",
+                "helpdoc_key": "RSK_TYPE"
             },
             {
-                "id":             "rskStatus",
-                "elementType":    "input",
+                "id": "rskStatus",
+                "elementType": "input",
                 "displayLabelID": "RSK_STATUS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "rskStatus",
-                "helpdoc_key":    "RSK_STATUS"
+                "maxlength": 3,
+                "bindValue": "rskStatus",
+                "helpdoc_key": "RSK_STATUS"
             },
             {
-                "id":             "rskPn",
-                "elementType":    "input",
+                "id": "rskPn",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      50,
-                "bindValue":      "rskPn",
-                "helpdoc_key":    "PART_NUMBER"
+                "maxlength": 50,
+                "bindValue": "rskPn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "rskPo",
-                "elementType":    "input",
+                "id": "rskPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "rskPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "rskPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "rskSummary",
-                "elementType":    "input",
+                "id": "rskSummary",
+                "elementType": "input",
                 "displayLabelID": "SUMMARY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      255,
-                "bindValue":      "rskSummary",
-                "helpdoc_key":    "SUMMARY"
+                "maxlength": 255,
+                "bindValue": "rskSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":             "rskWhoResp",
-                "elementType":    "input",
+                "id": "rskWhoResp",
+                "elementType": "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "rskWhoResp",
-                "helpdoc_key":    "ASSIGNED_TO"
+                "maxlength": 10,
+                "bindValue": "rskWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "whoModified",
-                "elementType":    "input",
+                "id": "whoModified",
+                "elementType": "input",
                 "displayLabelID": "REVISED_BY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "whoModified",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "maxlength": 10,
+                "bindValue": "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "dateModified",
-                "elementType":    "input",
+                "id": "dateModified",
+                "elementType": "input",
                 "displayLabelID": "DATE_REVISED",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "businessUnit",
-                "helpdoc_key":    "BUSINESS_UNIT"
+                "maxlength": 3,
+                "bindValue": "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }
@@ -273,15 +273,15 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RSK",
+            "isViewOnly": false,
+            "moduleType": "RSK",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }

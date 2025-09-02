@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FactoryToDefectRelationListService {
@@ -13,22 +13,22 @@ export class FactoryToDefectRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'factoryToDefectRelationListGrid1',
+				"id": 'factoryToDefectRelationListGrid1',
             "alignment": 'center',
             "dataField": 'factoryCode',
-            "caption":   lang['FACTORY_CODE']
+            "caption": lang['FACTORY_CODE']
           },
           {
-				"id":	'factoryToDefectRelationListGrid2',
+				"id": 'factoryToDefectRelationListGrid2',
               "alignment": 'center',
               "dataField": 'factoryDesc',
-              "caption":   lang['DESCRIPTION']
+              "caption": lang['DESCRIPTION']
           },
           {
-				"id":	'factoryToDefectRelationListGrid3',
+				"id": 'factoryToDefectRelationListGrid3',
               "alignment": 'center',
               "dataField": 'businessUnit',
-              "caption":   lang['BUSINESS_UNIT']
+              "caption": lang['BUSINESS_UNIT']
           }]
         return columns;
     }

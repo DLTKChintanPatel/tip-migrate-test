@@ -28,7 +28,7 @@ import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/gAppClass
 export class SurveyApprovalFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class SurveyApprovalFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'surveyApprovalFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class SurveyApprovalFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'appClass',
-                "caption":   this.lang.SURVEY_APPROVAL_CLASS,
+                "caption": this.lang.SURVEY_APPROVAL_CLASS
             },
             {
                 "alignment": 'center',
                 "dataField": 'appDescription',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -87,9 +87,9 @@ export class SurveyApprovalFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     
         let params = {
-            "appClass":       this.findFormData.surveyApproval,
+            "appClass": this.findFormData.surveyApproval,
             "appDescription": this.findFormData.description,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.findSurveyApprovalList(params).subscribe(data =>{

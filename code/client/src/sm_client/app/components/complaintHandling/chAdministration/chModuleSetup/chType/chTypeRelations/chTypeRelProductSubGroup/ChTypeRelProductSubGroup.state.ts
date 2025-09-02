@@ -8,7 +8,7 @@ import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.co
 
   name: "app.chtype.chtyperelations.chtyperelproductsubgroup",
   url: "/chtyperelproductsubgroup",
-  component: ChTypeRelProductSubgroupComponent,
+  component: ChTypeRelProductSubgroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

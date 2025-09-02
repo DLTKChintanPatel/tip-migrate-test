@@ -226,7 +226,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
             "asmntOrder":         null,
             "approvals":          "T",
             "notification":       "T",
-            "businessUnit":       this.domain.dmType.businessUnit,
+            "businessUnit":       this.domain.dmType.businessUnit
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;

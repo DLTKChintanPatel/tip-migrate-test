@@ -148,8 +148,8 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 			"gridContainer": this.woListGridContainer,
 			"gridHelper": this.woListGridHelper,
 			"isMultiSelect": this.domain.fromSfeWoPriorty,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 		} as TipGridConfigPreparationParams;
 	}
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
@@ -294,13 +294,13 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         }
 
         let workOrderList = selectedWorkOrderList.map(item => {
-            return item.workOrder,
+            return item.workOrder
         });
         let params: MassUpdateOrSaveSfePriorityRequsetDTO = {
             "workOrderList": workOrderList,
-            "priority":      this.sfeWoPriority,
-            "isDelete":      this.clearExisting == null ? false : this.clearExisting,
-            "businessUnit":  this.userData.businessUnit
+            "priority": this.sfeWoPriority,
+            "isDelete":      this.clearExisting == null ? false !: this.clearExisting;
+            "businessUnit": this.userData.businessUnit
         };
         this.woListService.massUpdateWorkOrderSfePriority(params).subscribe(data=> {
             if (data.message) {
@@ -365,7 +365,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     getPriorityAndPrioritySeqMap(): void {
         this.priorityAndPrioritySeqMap = new Map();
         this.domain.sfeWoPriorities.forEach(item => {
-            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence,
+            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence
         });
     }
 

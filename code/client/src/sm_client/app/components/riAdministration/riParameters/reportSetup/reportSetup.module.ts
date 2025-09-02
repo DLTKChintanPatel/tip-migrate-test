@@ -27,7 +27,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
   }
 ]),
         ReportSetup
-    ],
+    ]
 })
 class ReportSetupModule { }
 

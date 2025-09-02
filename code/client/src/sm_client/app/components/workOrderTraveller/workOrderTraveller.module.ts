@@ -39,7 +39,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
     loadComponent: () => import('./workOrderTraveller.component').then(m => m.WorkOrderTraveller)
   }
 ])],
-    exports: [],
+    exports: []
 })
 
 class WorkOrderTravellerModule {  }

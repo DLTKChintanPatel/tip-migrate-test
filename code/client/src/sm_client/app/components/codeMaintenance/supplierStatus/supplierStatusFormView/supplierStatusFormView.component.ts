@@ -104,15 +104,15 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
     createRecord() {
         let params : SupplierStatusCreateRequestDTO = {
-            "statusCode":         this.record.statusCode,
-            "statusDesc":         this.record.statusDesc,
-            "loginId":            this.userData.loginId,
-            "supplierStatus":     this.record.supplierStatus,
-            "appliesToSupplier":  this.record.appliesToSupplier,
-            "appliesToPart":      this.record.appliesToPart,
+            "statusCode": this.record.statusCode,
+            "statusDesc": this.record.statusDesc,
+            "loginId": this.userData.loginId,
+            "supplierStatus": this.record.supplierStatus,
+            "appliesToSupplier": this.record.appliesToSupplier,
+            "appliesToPart": this.record.appliesToPart,
             "appliesToCommodity": this.record.appliesToCommodity,
-            "pnAslStatus":        this.record.pnAslStatus,
-            "businessUnit":       this.userData.businessUnit
+            "pnAslStatus": this.record.pnAslStatus,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.supplierStatusFormViewService.createSupplierStatus( params ).subscribe( data => {
@@ -132,15 +132,15 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
     updateRecord() {
         let params : SupplierStatusCodeUpdateRequestDTO = {
-            "statusCode":         this.record.statusCode,
-            "statusDesc":         this.record.statusDesc,
-            "loginId":            this.userData.loginId,
-            "supplierStatus":     this.record.supplierStatus,
-            "appliesToSupplier":  this.record.appliesToSupplier,
-            "appliesToPart":      this.record.appliesToPart,
+            "statusCode": this.record.statusCode,
+            "statusDesc": this.record.statusDesc,
+            "loginId": this.userData.loginId,
+            "supplierStatus": this.record.supplierStatus,
+            "appliesToSupplier": this.record.appliesToSupplier,
+            "appliesToPart": this.record.appliesToPart,
             "appliesToCommodity": this.record.appliesToCommodity,
-            "pnAslStatus":        this.record.pnAslStatus,
-            "businessUnit":       this.userData.businessUnit
+            "pnAslStatus": this.record.pnAslStatus,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.supplierStatusFormViewService.updateSupplierStatus( params ).subscribe( data => {
@@ -171,7 +171,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -180,8 +180,8 @@ export class SupplierStatusFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

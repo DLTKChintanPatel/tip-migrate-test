@@ -26,7 +26,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {
@@ -178,7 +178,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     async validateLoginId() {
         if (this.TEmailOptions.AdminLoginId) {
             let params: NcBaseDTO = {
-                "loginId": this.TEmailOptions.AdminLoginId,
+                "loginId": this.TEmailOptions.AdminLoginId
             };
             let data = await firstValueFrom(this.emailIntegrationSmtpConfigurationService.validateAssignToData(params, true));
             if (data) {
@@ -202,7 +202,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpUsername": this.TEmailOptions.SMTPUserName,
             "smtpPassword": this.TEmailOptions.SMTPPwd,
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
-            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
+            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS)
         };
         this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params).subscribe(data => {
                 this.showWarningMessage(data.message);

@@ -15,7 +15,7 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class GtProcessService {
@@ -28,35 +28,35 @@ export class GtProcessService {
     // Add grid columns here
     let columns : Array<TipGridColumn> = [
         {
-				"id":	'gtProcessGrid1',
-            "alignment":    "center",
-            "dataField":    'critCode',
-            "caption":      lang["CRITERIA_CODE"],
+				"id": 'gtProcessGrid1',
+            "alignment": "center",
+            "dataField": 'critCode',
+            "caption": lang["CRITERIA_CODE"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-				"id":	'gtProcessGrid2',
-            "alignment":    "center",
-            "dataField":    'piece',
-            "caption":      lang["PIECE"],
-            "allowEditing": true,
+				"id": 'gtProcessGrid2',
+            "alignment": "center",
+            "dataField": 'piece',
+            "caption": lang["PIECE"],
+            "allowEditing": true
         },
         {
-				"id":	'gtProcessGrid3',
-            "alignment":    "center",
-            "dataField":    'critType',
-            "caption":      lang["CRITERIA_TYPE"],
+				"id": 'gtProcessGrid3',
+            "alignment": "center",
+            "dataField": 'critType',
+            "caption": lang["CRITERIA_TYPE"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-				"id":	'gtProcessGrid4',
-            "alignment":    "center",
-            "dataField":    'specMin',
-            "caption":      lang["MIN"],
+				"id": 'gtProcessGrid4',
+            "alignment": "center",
+            "dataField": 'specMin',
+            "caption": lang["MIN"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly',
             "cellTemplate": function ( container, options ) {
                 if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
                     container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
@@ -66,36 +66,36 @@ export class GtProcessService {
             }
         },
         {
-				"id":	'gtProcessGrid5',
-            "alignment":    "center",
-            "dataField":    'critDesc',
-            "caption":      lang["DESCRIPTION"],
+				"id": 'gtProcessGrid5',
+            "alignment": "center",
+            "dataField": 'critDesc',
+            "caption": lang["DESCRIPTION"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-				"id":	'gtProcessGrid6',
-            "alignment":    "center",
-            "dataField":    'measurementType',
-            "caption":      lang["AV_TYPE"],
+				"id": 'gtProcessGrid6',
+            "alignment": "center",
+            "dataField": 'measurementType',
+            "caption": lang["AV_TYPE"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-				"id":	'gtProcessGrid7',
-            "alignment":    "center",
-            "dataField":    'minimumNumberToolsRequired',
-            "caption":      lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
+				"id": 'gtProcessGrid7',
+            "alignment": "center",
+            "dataField": 'minimumNumberToolsRequired',
+            "caption": lang["MINIMUM_NUMBER_OF_TOOL_REQUIRED"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         },
         {
-				"id":	'gtProcessGrid8',
-            "alignment":    "center",
-            "dataField":    'minimumDecimalPrecision',
-            "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
+				"id": 'gtProcessGrid8',
+            "alignment": "center",
+            "dataField": 'minimumDecimalPrecision',
+            "caption": lang["MINIMUM_DECIMAL_PRECISION"],
             "allowEditing": false,
-            "cssClass":     'readonly',
+            "cssClass": 'readonly'
         }]
         return columns;
     }
@@ -103,53 +103,53 @@ export class GtProcessService {
     getProcedureListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'gtProcessGrid9',
+				"id": 'gtProcessGrid9',
                 "alignment": "center",
                 "dataField": 'pmType',
-                "caption":   lang["PM_TYPE"]
+                "caption": lang["PM_TYPE"]
             },
             {
-				"id":	'gtProcessGrid10',
+				"id": 'gtProcessGrid10',
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang["PROCEDURE_CODE"]
+                "caption": lang["PROCEDURE_CODE"]
             },
             {
-				"id":	'gtProcessGrid11',
+				"id": 'gtProcessGrid11',
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang["DATE_NEXT_PM_DUE"]
+                "dataType": 'date',
+                "caption": lang["DATE_NEXT_PM_DUE"]
             },
             {
-				"id":	'gtProcessGrid12',
+				"id": 'gtProcessGrid12',
                 "alignment": 'center',
                 "dataField": 'intervalType',
-                "caption":   lang["INTERVAL_TYPE"]
+                "caption": lang["INTERVAL_TYPE"]
             },
             {
-				"id":	'gtProcessGrid13',
+				"id": 'gtProcessGrid13',
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "caption":   lang["CURRENT_INTERVAL"]
+                "caption": lang["CURRENT_INTERVAL"]
             },
             {
-				"id":	'gtProcessGrid14',
+				"id": 'gtProcessGrid14',
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
-                "caption":   lang["LAST_INTERVAL_COMPLETED"]
+                "caption": lang["LAST_INTERVAL_COMPLETED"]
             },
             {
-				"id":	'gtProcessGrid15',
+				"id": 'gtProcessGrid15',
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
-                "caption":   lang["INTERVAL_FREQUENCY"]
+                "caption": lang["INTERVAL_FREQUENCY"]
             },
             {
-				"id":	'gtProcessGrid16',
+				"id": 'gtProcessGrid16',
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
-                "caption":   lang["INTERVAL_DUE"]
+                "caption": lang["INTERVAL_DUE"]
             }
         ];
         return columns;

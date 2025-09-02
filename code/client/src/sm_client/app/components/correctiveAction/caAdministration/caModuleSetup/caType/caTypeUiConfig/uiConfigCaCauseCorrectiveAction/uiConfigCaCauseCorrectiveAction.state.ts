@@ -8,7 +8,7 @@ import { CaCauseCorrectiveActionComponent } from "../../../../../caCauseCorrecti
 
   name: "app.catype.catypeuiconfig.cacausecorrectiveaction",
   url: "/cacausecorrectiveaction",
-  component: CaCauseCorrectiveActionComponent,
+  component: CaCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

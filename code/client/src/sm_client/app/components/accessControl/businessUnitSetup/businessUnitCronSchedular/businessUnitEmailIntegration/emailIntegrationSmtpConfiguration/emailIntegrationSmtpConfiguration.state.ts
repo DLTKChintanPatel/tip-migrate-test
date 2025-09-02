@@ -8,7 +8,7 @@ import { EmailIntegrationSmtpConfigurationComponent } from "./emailntegrationSmt
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationsmtpconfig',
     url: '/emailintegrationsmtpconfig',
-    component: EmailIntegrationSmtpConfigurationComponent,
+    component: EmailIntegrationSmtpConfigurationComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

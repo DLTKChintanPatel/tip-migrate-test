@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
     selector: 'tip-ca6m-popup',
     templateUrl: './ca6mPopUp.html',
     standalone: true,
-    imports: [TipTreeListComponent, FormsModule, CommonModule],
+    imports: [TipTreeListComponent, FormsModule, CommonModule]
     
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
@@ -53,7 +53,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     tertiaryCauseList: { value: number; label: string; }[];
     ca6mPopUpGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
     ca6mPopUpAddCodesGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
-    screenIsViewOnly: boolean = false,
+    screenIsViewOnly: boolean = false;
     caRecord: ExtendedCaRecord,
     caLineItem: CaLineItem;
     
@@ -138,7 +138,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     clickCa6mPopUpOkFunction() {
         let params: Ca6MPopupDataDTO = {
             "ca6MPopupCodes": this.ca6mPopupCodes,
-            "ca6MPopupData":  this.ca6mPopupData
+            "ca6MPopupData": this.ca6mPopupData
         };
         this.ca6mPopUpService.saveCa6MPopupData(params).subscribe(data => {
             if (data.message) {
@@ -156,7 +156,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
 
     getPopupData() {
         let params: CaClsLetterRequestDTO = {
-            "casn":         this.caRecord.casn,
+            "casn": this.caRecord.casn,
             "businessUnit": this.caRecord.businessUnit
         };
         if (this.caLineItem) {
@@ -173,11 +173,11 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
                 this.ca6mPopupData = data.ca6MPopupData;
                 if (this.ca6mPopupData == null) {
                     this.ca6mPopupData = {
-                        "casn":           this.caRecord.casn,
-                        "businessUnit":   this.caRecord.businessUnit,
-                        "primaryCause":   0,
+                        "casn": this.caRecord.casn,
+                        "businessUnit": this.caRecord.businessUnit,
+                        "primaryCause": 0,
                         "secondaryCause": 0,
-                        "tertiaryCause":  0
+                        "tertiaryCause": 0
                     };
                     if (this.caLineItem) {
                         this.ca6mPopupData.caLetter = this.caLineItem.caLetter;

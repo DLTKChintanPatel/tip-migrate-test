@@ -9,7 +9,7 @@ import { TcSessionVariables } from "./tcSessionVariables.component";
 
   name: "app.tcsessionvariables",
   url: "/tcsessionvariables",
-  component: TcSessionVariables,
+  component: TcSessionVariables
 };*/
 
 // Angular Router equivalent configured in routing modules

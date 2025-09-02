@@ -8,7 +8,7 @@ import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.comp
 
   name: "app.fmetype.fmetyperelations.fmetyperelprocessreport",
   url: "/fmetyperelprocessreport",
-  component: FmeTypeRelProcessReportComponent,
+  component: FmeTypeRelProcessReportComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

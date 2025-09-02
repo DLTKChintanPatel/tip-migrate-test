@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CostWorkTypeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, CostWorkTypeDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    queryData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData
+    queryData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData;
     userData: CostWorkTypeQueryData,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -57,12 +57,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
         this.queryData = {
             active: true,
             costWorkType: "",
-            costWorkTypeDesc: "",
+            costWorkTypeDesc: ""
         };
         this.userData = {
             active: true,
             costWorkType: "",
-            costWorkTypeDesc: "",
+            costWorkTypeDesc: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -169,12 +169,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
         this.queryData = {
             active: true,
             costWorkType: "",
-            costWorkTypeDesc: "",
+            costWorkTypeDesc: ""
         };
         this.userData = {
             active: true,
             costWorkType: "",
-            costWorkTypeDesc: "",
+            costWorkTypeDesc: ""
         };
     }
 

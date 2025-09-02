@@ -8,7 +8,7 @@ import { CmClosureComponent } from "src/sm_client/app/components/changeManagemen
 
   name: "app.cmtype.cmtypeuiconfig.cmclosure",
   url: "/cmclosure",
-  component: CmClosureComponent,
+  component: CmClosureComponent
 };
 */
 

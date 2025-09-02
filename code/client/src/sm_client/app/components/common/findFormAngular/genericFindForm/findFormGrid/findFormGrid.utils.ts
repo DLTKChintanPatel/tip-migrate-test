@@ -7,8 +7,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { Enums } from "../../../enums-angular";
 
 export class FindFormGridUtils {
-    clickTimer: Date = null,
-    currentTimer: Date = null,
+    clickTimer: Date = null;
+    currentTimer: Date = null;
     lastRowCLickedId: number = null;
     constructor() {
 
@@ -20,14 +20,14 @@ export class FindFormGridUtils {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 320;
         gridConfig.selection = {
-            "mode":                 multiSelect ? 'multiple' : 'single',
-            "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
-            "allowSelectAll":       multiSelect ?  true : false,
-            "selectAllMode":        'page'
+            "mode": multiSelect ? 'multiple' : 'single',
+            "showCheckBoxesMode": multiSelect ? 'always' : 'none',
+            "allowSelectAll": multiSelect ?  true : false,
+            "selectAllMode": 'page'
         }
 
         gridConfig.paging = {
-			"enabled" : true,
+			"enabled" !: true;
 			"pageSize": 100
         }
 
@@ -127,8 +127,8 @@ export class FindFormGridUtils {
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
-        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
+    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams,
+        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?!: Function;
         onRowSelected?: Function): TipGridConfig<T> {
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);

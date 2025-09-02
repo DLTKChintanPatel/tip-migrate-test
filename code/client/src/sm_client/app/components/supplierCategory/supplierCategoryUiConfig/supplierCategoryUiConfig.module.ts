@@ -28,7 +28,7 @@ import { SupplierCategoryUiConfigReportSetupModule } from "./supplierCategoryUiC
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         SupplierCategoryUiConfigComponent
-    ],
+    ]
 })
   class SupplierCategoryUiConfigModule { }
 

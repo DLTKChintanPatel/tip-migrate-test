@@ -65,22 +65,22 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         this.addCol = {};
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.addCol.showTrace = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         this.addCol.showTraceQueryTab = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         this.queryArg = {
-            "queryType":    'RI',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
-            "addCol":       this.addCol
+            "queryType": 'RI',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
+            "addCol": this.addCol
         };
 
         this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_RECORD_CHANGED', () => {
@@ -196,7 +196,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "mode": 'virtual'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.height = 500;

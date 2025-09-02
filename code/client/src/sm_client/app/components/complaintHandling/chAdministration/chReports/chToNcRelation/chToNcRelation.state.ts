@@ -8,7 +8,7 @@ import { ChToNcRelation } from "./chToNcRelation.component";
 
   name: "app.chreports.chtoncrelation",
   url: "/chtoncrelation",
-  component: ChToNcRelation,
+  component: ChToNcRelation
 };*/
 
 // Angular Router equivalent configured in routing modules

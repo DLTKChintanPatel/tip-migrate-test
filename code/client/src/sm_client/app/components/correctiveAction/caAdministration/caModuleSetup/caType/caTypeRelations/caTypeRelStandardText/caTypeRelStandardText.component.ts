@@ -29,7 +29,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         GridComponent,
         FormsModule,
         CaStdTextsFindFormComponent
-    ],    
+    ]    
 })
 
 export class CaTypeRelStandardText extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmEscalationDomainEventTypes> {
     currentRecordIndex: number,

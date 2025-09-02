@@ -25,7 +25,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 // "helpdoc_key":       "",
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncPredisp9GroupBox",
@@ -51,7 +51,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
                         "cssStyleLabel":        {"width": "100px", "padding-right": "0px", "padding-left": "0px", "padding-top": "5px", "text-align": "left"},
-						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px","padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px","padding-right": "0px"}
                     },
                     {
                         "id":                   "ncPredisp9Critical",
@@ -69,7 +69,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
 						"cssStyleLabel":		{"padding-right": "0px", "padding-left": "0px", "padding-top": "5px", "width": "85px"},
-						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"}
                     },
                     {
                         "id":                   "ncPredisp9Induced",
@@ -87,7 +87,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
                         "cssStyleLabel":        {"width": "100px", "padding-right": "0px", "padding-left": "0px", "padding-top": "5px", "text-align": "left"},
-						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px", "padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px", "padding-right": "0px"}
                     },
                     {
                         "id":                   "ncPredisp9Major",
@@ -105,7 +105,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
 						"cssStyleLabel":		{"padding-right": "0px", "padding-left": "0px", "padding-top": "5px", "width": "85px"},
-						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"}
                     },
                     {
                         "id":                   "ncPredisp9Unknown",
@@ -123,7 +123,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
                         "cssStyleLabel":        {"width": "100px", "padding-right": "0px", "padding-left": "0px", "padding-top": "5px", "text-align": "left"},
-						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px","padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "padding-left": "10px", "width": "180px","padding-right": "0px"}
                     },
                     {
                         "id":                   "ncPredisp9Minor",
@@ -141,7 +141,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 form-inline",
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
 						"cssStyleLabel":		{"padding-right": "0px", "padding-left": "0px", "width": "85px", "padding-top": "5px"},
-						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"},
+						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"}
                     }]
             },
             {
@@ -176,7 +176,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "cssStyle":             {"margin-left": "10px"},
-                "cssStyleLabel":        {"text-align": "left"},
+                "cssStyleLabel":        {"text-align": "left"}
             },
             {
                 "id":                   "ncPredisp9FieldA",
@@ -270,7 +270,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {"text-align": "left", "padding-left": "0px"},
-                "cssStyleParent":       {"padding-right": "0px", "margin-top": "20px"},
+                "cssStyleParent":       {"padding-right": "0px", "margin-top": "20px"}
             },
             {
                 "id":                   "ncPredisp9ElapsedTimeMeterOut",
@@ -288,7 +288,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {"text-align": "left", "padding-left": "0px"},
-                "cssStyleParent":       {"padding-right": "0px", "margin-top": "20px"},
+                "cssStyleParent":       {"padding-right": "0px", "margin-top": "20px"}
             },
             {
                 "id":                   "ncPredisp9FieldD",
@@ -325,7 +325,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control tip-pop-up-box-4",
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 form-inline",
-                "cssStyleLabel":        {"margin-top": "10px", "padding-right": "0px"},
+                "cssStyleLabel":        {"margin-top": "10px", "padding-right": "0px"}
             }]
     }
 }

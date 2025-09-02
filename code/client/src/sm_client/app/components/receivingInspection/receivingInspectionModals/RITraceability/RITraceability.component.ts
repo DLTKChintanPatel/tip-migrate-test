@@ -107,9 +107,9 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     // CBP -  After discussion with Jim and Alex, added condition to populate host order number for Oracle interface to fix issue with outbound agentfor BAE
                     let hostOrderNumber = this.isHostNumberPopulationRequired() ? shipment.hostOrderNumber : null;
                     let newTrace = {
-                        "tempKey":         this.RiTraceCount++,
-                        "isNew":           true,
-                        "qtySn":           shipment.lotQty,
+                        "tempKey": this.RiTraceCount++,
+                        "isNew": true,
+                        "qtySn": shipment.lotQty,
                         "hostOrderNumber": hostOrderNumber;
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
@@ -141,8 +141,8 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             if (this.domain && this.domain.modifiedRiIdentRec) {
                 if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.transactList) {
                     let params = {
-                        'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                        'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                        'receiverNum'!: this.domain.modifiedRiIdentRec.riRecord.receiverNum;
+                        'businessUnit'!: this.domain.modifiedRiIdentRec.riRecord.businessUnit;
                     };
                     promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList,
@@ -290,7 +290,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         if (this.riTraceGridData) {
             //floating numbers causing total be round wrong
             let decimalPercision = 0;
-            for (let rowIndex = 0, rowIndex < this.riTraceGridData.length; rowIndex++) {
+            for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -330,7 +330,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         if (this.riTraceGridData) {
             let dataGrid = this.dataGrid?.getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
-            for (let i = 0, i < rows.length; i++) {
+            for (let i = 0; i < rows.length; i++) {
                 let row = rows[i];
                 if ( !this.hostDate) {
                     row.dateCode = this.dateCode ? this.dateCode.toUpperCase() : row.dateCode;
@@ -381,13 +381,13 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isViewOnly,
+            "allowUpdating": !this.isViewOnly
         };
         gridConfig.height = 360;
         gridConfig.selection = {
-            "mode":           'multiple',
+            "mode": 'multiple',
             "allowSelectAll": true,
-            "selectAllMode":  'allPages'
+            "selectAllMode": 'allPages'
         };
        
         gridConfig.paging.enabled = false;
@@ -482,9 +482,9 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         }
 
         let newTrace = {
-            "tempKey":         this.RiTraceCount++,
+            "tempKey": this.RiTraceCount++,
             "shelfLifeExpire": this.shelfLifeExpire,
-            "isNew":           true
+            "isNew": true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;

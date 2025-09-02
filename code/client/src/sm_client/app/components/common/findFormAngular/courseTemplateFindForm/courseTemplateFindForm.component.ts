@@ -28,7 +28,7 @@ import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/t
 export class CourseTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<TmCourseTemplates[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CourseTemplateFindFormData,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class CourseTemplateFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'courseTemplateFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.courseTemplateGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class CourseTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'courseId',
-                "caption":    this.lang.COURSE_ID,
+                "caption": this.lang.COURSE_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'courseDesc',
-                "caption":    this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             // {
             //     alignment: 'center',
@@ -124,7 +124,7 @@ export class CourseTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":    this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -134,8 +134,8 @@ export class CourseTemplateFindFormComponent implements OnInit {
     findCourseTemplate() {
         this.gridInfo.gridData = [];
         let params = {
-            "courseId":     this.findFormData.courseId,
-            "courseDesc":   this.findFormData.courseDesc,
+            "courseId": this.findFormData.courseId,
+            "courseDesc": this.findFormData.courseDesc,
             "businessUnit": this.userData.businessUnit
         };
 

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Correct, CaEscalationDomainEventTypes> {
     currentRecordIndex: number,
@@ -111,7 +111,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
 
     getNewRecord(userData: any): Object {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         }
     }
 

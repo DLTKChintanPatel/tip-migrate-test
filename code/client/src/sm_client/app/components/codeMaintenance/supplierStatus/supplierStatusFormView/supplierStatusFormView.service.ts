@@ -7,7 +7,7 @@ import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/datas
 import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCreateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class SupplierStatusFormViewService {

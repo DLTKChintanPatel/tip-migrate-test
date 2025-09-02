@@ -122,7 +122,7 @@ export class ChartWizardService {
                dataField: 'lastModified',
                allowFiltering: false,
                allowSorting: false,
-               dataType : 'date',
+               dataType !: 'date';
                caption: lang.DATE_MODIFIED
            },
            {

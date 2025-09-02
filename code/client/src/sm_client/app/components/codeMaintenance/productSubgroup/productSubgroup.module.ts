@@ -15,7 +15,7 @@ import {ProductSubgroupFormViewModule} from './productSubgroupFormView/productSu
         ProductSubgroupListModule,
         ProductSubgroupFormViewModule,
         ProductSubgroup
-    ],
+    ]
 })
 
 class ProductSubgroupModule { }

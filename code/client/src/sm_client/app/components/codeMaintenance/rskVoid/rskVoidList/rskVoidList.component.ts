@@ -30,7 +30,7 @@ export class RskVoidList extends BaseComponentController implements OnInit, OnDe
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(rskVoidListService: RskVoidListService, angularDataService: AngularDataService,
-        rskVoidDomain: RskVoidDomain, 
+        rskVoidDomain: RskVoidDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskVoidList", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 

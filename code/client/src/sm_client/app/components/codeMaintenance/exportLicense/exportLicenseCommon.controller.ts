@@ -50,7 +50,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     }
 
     getDomainRelationRecordIndexByGivenField(fieldName: string, fieldValue: string | number, recordType: "C" | "L" | "U" | "P") {
-        for (let i = 0,i < this.domain.exportLicenseRelations.length;i++) {
+        for (let i = 0; i < this.domain.exportLicenseRelations.length; i++) {
             if (fieldValue == this.domain.exportLicenseRelations[i][fieldName] && this.domain.exportLicenseRelations[i].recordType == recordType) {
                 return i;
             }
@@ -96,14 +96,14 @@ export class ExportLicenseCommonController extends BaseComponentController {
         let recordCopy: AcExportLicense = lodash.cloneDeep(this.domain.record);
             this.convertDataForServer(recordCopy);
             let params: ExportLicenseUpdateRequestDTO = {
-                "exportLicenseRecord":    recordCopy,
+                "exportLicenseRecord": recordCopy,
                 "exportLicenseRelations": this.domain.exportLicenseRelations,
-                "loginId":                this.userData.loginId,
-                "isNew":                  recordCopy.acExportLicensePk == 0 ? true : false,
-                "isDeleting":             false,
-                "isReactivate":           false,
-                "isCommentUpdating":      this.domain.memoTextEdited,
-                "commentText":            this.domain.memoText,
+                "loginId": this.userData.loginId,
+                "isNew":                  recordCopy.acExportLicensePk == 0 ? true !: false;
+                "isDeleting": false,
+                "isReactivate": false,
+                "isCommentUpdating": this.domain.memoTextEdited,
+                "commentText": this.domain.memoText
             };
             this.exportLicenseService.saveUpdateExportLicenseData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
@@ -193,7 +193,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("exportlicensequery") || transitionInfo.leavingState.includes("exportlicenselist"))
@@ -203,8 +203,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

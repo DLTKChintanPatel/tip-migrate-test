@@ -8,7 +8,7 @@ import { SnParamsCodeUsage } from "./snParamsCodeUsage.component";
 
     name: "app.snparams.snparamscodeusage",
     url: "/snparamscodeusage",
-    component: SnParamsCodeUsage,
+    component: SnParamsCodeUsage
 };
 */
 

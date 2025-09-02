@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcedureCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
     currentSelectedRecord: GtCommCodeReponseDTO,
     originalGridData: (GtCommCodeReponseDTO) [],
     newRecord: boolean,
-    queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData
+    queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -162,7 +162,7 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

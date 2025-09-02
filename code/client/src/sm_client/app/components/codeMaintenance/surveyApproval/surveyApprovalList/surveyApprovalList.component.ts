@@ -30,7 +30,7 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(surveyApprovalListService: SurveyApprovalListService, angularDataService: AngularDataService,
-        surveyApprovalDomain: SurveyApprovalDomain, 
+        surveyApprovalDomain: SurveyApprovalDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("surveyApprovalList", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 

@@ -7,7 +7,7 @@ import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/cod
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class CapabilityCodeFormViewService {

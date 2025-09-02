@@ -17,7 +17,7 @@ import { CmApprovalsListResponseDTO } from 'src/sm_client/app/common/dataservice
 import { CmApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListSaveRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CmApprovalsService {
     constructor(public angularDataService: AngularDataService) { }
@@ -51,35 +51,35 @@ export class CmApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "dataType":  'string',
-                "caption":   lang['REVISION'],
+                "dataType": 'string',
+                "caption": lang['REVISION'],
                 "sortOrder": "desc"
             },
             {
-                "alignment":    'center',
-                "dataField":    'presp',
-                "dataType":     'string',
-                "caption":      lang['RESPONSIBLE_APPRO'],
+                "alignment": 'center',
+                "dataField": 'presp',
+                "dataType": 'string',
+                "caption": lang['RESPONSIBLE_APPRO'],
                 "cellTemplate": 'prespViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'date',
-                "caption":   lang['TRANSACTION_COMPLETED']
+                "dataType": 'date',
+                "caption": lang['TRANSACTION_COMPLETED']
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvedby',
-                "dataType":     'string',
-                "caption":      lang['TRANSACTED_BY'],
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "dataType": 'string',
+                "caption": lang['TRANSACTED_BY'],
                 "cellTemplate": 'approvedByViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "dataType":  'string',
-                "caption":   lang['APPROVAL_STATUS'],
+                "dataType": 'string',
+                "caption": lang['APPROVAL_STATUS']
             }];
         return columns;
     }

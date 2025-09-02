@@ -29,7 +29,7 @@ import { SfeTestInspectListModule } from "./sfeTestInspectList/sfeTestInspectLis
   }
 ]),
         SfeTestInspectComponent
-    ],
+    ]
 })
 export class SfeTestInspectModule {}
 

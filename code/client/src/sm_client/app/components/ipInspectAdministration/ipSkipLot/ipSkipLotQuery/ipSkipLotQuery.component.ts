@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain,
@@ -74,8 +74,8 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     querySkipLotList() {
         let params: IpSkipLotListRequestDTO = {
-            "rStatus":      this.domain.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit,
+            "rStatus":      this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit
         };
 
         let numFields = [ 'lotsSkipped', 'qualLotsReq', 'overrideDays', 'currentSkipped', 'qualLotsCompl' ];
@@ -83,7 +83,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
         numFields.forEach(fieldName => {
-            params[fieldName] = this.domain.userData[fieldName],
+            params[fieldName] = this.domain.userData[fieldName]
         });
 
         dateFields.forEach(fieldName => {
@@ -131,8 +131,8 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     openOperationFindForm() {
         this.operationFindFormParams = {
-            "appliesTo":                [],
-            "unsetAll":                 true,
+            "appliesTo": [],
+            "unsetAll": true
         };
         this.operationFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);

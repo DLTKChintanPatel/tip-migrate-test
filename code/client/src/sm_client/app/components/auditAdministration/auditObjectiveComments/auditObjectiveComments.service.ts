@@ -5,7 +5,7 @@ import { AmObjectiveCommentSaveRequestDTO } from 'src/sm_client/app/common/datas
 import { map } from 'rxjs/operators';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AuditObjectiveCommentsService {

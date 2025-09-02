@@ -76,7 +76,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     ncStatus?: string,
     caStatus?: string,
     chStatus?: string,
-    cmNumStatus?: string,
+    cmNumStatus?: string
 }
 
 @Component({
@@ -90,7 +90,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         TipDownloadFileComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmProcessingRecord,
@@ -118,7 +118,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     gridSettings: any,
     gridCanEdit: boolean,
     validationWarningMessage: string,
-    thisContext: CmProcessingComponent = this,
+    thisContext: CmProcessingComponent = this;
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -305,37 +305,37 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     initAttachmentBars(): void {
         this.changeDescCommentAttachSettings = {
-            "isViewOnly":          this.isProcessingViewOnly(),
-            "moduleType":          "CM",
+            "isViewOnly": this.isProcessingViewOnly(),
+            "moduleType": "CM",
             "canInsertAttachment": !this.isProcessingViewOnly(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.processingCommentAttachSettings = {
-            "isViewOnly":          this.isViewOnlyForNewStatus(),
-            "moduleType":          "CM",
+            "isViewOnly": this.isViewOnlyForNewStatus(),
+            "moduleType": "CM",
             "canInsertAttachment": !this.isViewOnlyForNewStatus(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.reasonForChangeCommentAttachSettings = {
-            "isViewOnly":          this.isViewOnlyForNewStatus(),
-            "moduleType":          "CM",
+            "isViewOnly": this.isViewOnlyForNewStatus(),
+            "moduleType": "CM",
             "canInsertAttachment": !this.isViewOnlyForNewStatus(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.processingCommentAttachSettings );
@@ -399,10 +399,10 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getCmType().type,
-                    "typeRev":      this.domain.getCmType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getCmType().type,
+                    "typeRev": this.domain.getCmType().typeRev,
                     "businessUnit": this.domain.getCmType().businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -449,10 +449,10 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getCmType().type,
-            "typeRev":      this.domain.getCmType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getCmType().type,
+            "typeRev": this.domain.getCmType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -564,7 +564,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getCategoryList(): void {
         this.cmRecord.categoryList = lodash.cloneDeep(this.domain.categoryList);
             .map(item => ({
-                "id":   item.category,
+                "id": item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
             }))
             .sort((item1, item2) => item1.name.localeCompare(item2.name));
@@ -573,7 +573,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getChangeDispositionList(): void {
         this.cmRecord.changeDispositionList = lodash.cloneDeep(this.domain.changeDispositionList);
             .map(item => ({
-                "id":   item.changeDisposition,
+                "id": item.changeDisposition,
                 "name": item.changeDisposition + (item.changeDispositionDesc ? (' - ' + item.changeDispositionDesc) : '')
             }))
             .sort((item1, item2) => item1.name.localeCompare(item2.name));
@@ -582,7 +582,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getChangeClassificationList(): void {
         this.cmRecord.changeClassificationList = lodash.cloneDeep(this.domain.changeClassificationList)
             .map(item => ({
-                "id":   item.changeClassification,
+                "id": item.changeClassification,
                 "name": item.changeClassification + (item.changeClassificationDesc ? (' - ' + item.changeClassificationDesc) : '')
             }))
             .sort((item1, item2) => item1.name.localeCompare(item2.name));
@@ -591,7 +591,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getChangePriorityList(): void {
         this.cmRecord.changePriorityList = lodash.cloneDeep(this.domain.changePriorityList);
             .map(item => ({
-                "id":   item.changePriority,
+                "id": item.changePriority,
                 "name": item.changePriority + (item.changePriorityDesc ? (' - ' + item.changePriorityDesc) : '')
             }))
             .sort((item1, item2) => item1.name.localeCompare(item2.name));
@@ -603,15 +603,15 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.cmRecord.reasonForChangeComment = null;
 
         this.getMemoTextByMtsn(this.cmRecord.processingMtsn).then(data => {
-            this.cmRecord.processingComment = data?.text,
+            this.cmRecord.processingComment = data?.text
         });
 
         this.getMemoTextByMtsn(this.cmRecord.changeDescMtsn).then(data => {
-            this.cmRecord.changeDescComment = data?.text,
+            this.cmRecord.changeDescComment = data?.text
         });
 
         this.getMemoTextByMtsn(this.cmRecord.reasonChangeMtsn).then(data => {
-            this.cmRecord.reasonForChangeComment = data?.text,
+            this.cmRecord.reasonForChangeComment = data?.text
         });
     }
 
@@ -631,16 +631,16 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
 
         let cmRecordParams: CmCreateOrUpdateRequestDTO = {
-            "cmRecord":                   this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
-            "isCreating":                 this.domain.isCmCreating,
-            "isUpdating":                 this.domain.isCmUpdating,
-            "isDeleting":                 false,
-            "userAcceptedAllWarnings":    userAcceptedAllWarnings,
-            "businessUnit":               this.userData.businessUnit,
-            "conditions":                 this.getListQueryConditions(),
-            "processingCommentText":      this.cmRecord.processingComment,
-            "changeDescCommentText":      this.cmRecord.changeDescComment,
-            "reasonForChangeCommentText": this.cmRecord.reasonForChangeComment,
+            "cmRecord": this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
+            "isCreating": this.domain.isCmCreating,
+            "isUpdating": this.domain.isCmUpdating,
+            "isDeleting": false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "processingCommentText": this.cmRecord.processingComment,
+            "changeDescCommentText": this.cmRecord.changeDescComment,
+            "reasonForChangeCommentText": this.cmRecord.reasonForChangeComment
         };
         this.formatDatesToString(cmRecordParams.cmRecord);
 
@@ -732,19 +732,19 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'dueDate':  'standardView',
-            'category': 'standardView',
+            'dueDate'!: 'standardView';
+            'category'!: 'standardView';
         };
     }
 
     getCmTaskPlanList(): Promise<void> {
         let params: CmTaskPlanListRequestDTO = {
-            "cmsn":         this.cmRecord.cmsn,
+            "cmsn": this.cmRecord.cmsn,
             "businessUnit": this.cmRecord.businessUnit
         };
 
         return firstValueFrom(this.cmProcessingService.getCmTaskPlanList(params)).then(data => {
-            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [],
+            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList !: [];
         });
     }
 
@@ -756,348 +756,348 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.adminDrawerView = [];
         this.standardView = [
             {
-                "id":                      "dueDate",
-                "elementType":             "tipDate",
-                "displayLabelID":          "DATE_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           true,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "tipDate",
+                "displayLabelID": "DATE_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.cmRecord,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
-                "id":                      "cmExtension",
-                "elementType":             "tipDate",
-                "displayLabelID":          "DATE_EXTENDED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmExtension",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmExtension",
+                "elementType": "tipDate",
+                "displayLabelID": "DATE_EXTENDED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmExtension",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENDED"
+                "helpdoc_key": "DATE_EXTENDED"
             },
             {
-                "id":                      "owner",
-                "elementType":             "lowercasesearchableinput",
-                "displayLabelID":          "OWNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "owner",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngBlurEvent":             this.validateOwner.bind(this),
-                "ngClickEvent":            this.openPersonApprovalGroupModal.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "owner",
+                "elementType": "lowercasesearchableinput",
+                "displayLabelID": "OWNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "owner",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngBlurEvent": this.validateOwner.bind(this),
+                "ngClickEvent": this.openPersonApprovalGroupModal.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "OWNER"
+                "helpdoc_key": "OWNER"
             },
             {
-                "id":                      "changePriority",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CHANGE_PRIORITY",
-                "isVisible":               true,
-                "isRequired":              this.domain.getCmType() && this.domain.getCmType().reqChangePriority == 'T',
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "changePriority",
-                "dropdownselection":       "changePriorityList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "changePriority",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CHANGE_PRIORITY",
+                "isVisible": true,
+                "isRequired":              this.domain.getCmType() && this.domain.getCmType().reqChangePriority == 'T';
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "changePriority",
+                "dropdownselection": "changePriorityList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRIORITY"
+                "helpdoc_key": "PRIORITY"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "changeDescComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CHANGE_DESC",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.changeDescCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveChangeDescCommentAttachments.bind(this),
-                "dataSource":              this.cmRecord,
-                "bindValue":               "changeDescComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateChangeDescCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "drawRedBorder":           this.domain.getCmType() && this.domain.getCmType().reqChangeDesc == 'T',
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "changeDescComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CHANGE_DESC",
+                "isVisible": true,
+                "isReadOnly": this.isProcessingViewOnly(),
+                "attachmentSettings": this.changeDescCommentAttachSettings,
+                "attachmentSaveEvent": this.saveChangeDescCommentAttachments.bind(this),
+                "dataSource": this.cmRecord,
+                "bindValue": "changeDescComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateChangeDescCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isProcessingViewOnly(),
+                "drawRedBorder":           this.domain.getCmType() && this.domain.getCmType().reqChangeDesc == 'T';
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
         this.engineeringSectionView = [
             {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "attachmentSettings":      this.processingCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":              this.cmRecord,
-                "bindValue":               "processingComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isViewOnlyForNewStatus(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "processingComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isViewOnlyForNewStatus(),
+                "attachmentSettings": this.processingCommentAttachSettings,
+                "attachmentSaveEvent": this.saveProcessingCommentAttachments.bind(this),
+                "dataSource": this.cmRecord,
+                "bindValue": "processingComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isViewOnlyForNewStatus(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
-                "id":                      "reasonForChangeComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "REASON_FOR_CHANGE",
-                "isVisible":               true,
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "attachmentSettings":      this.reasonForChangeCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveReasonForChangeCommentAttachments.bind(this),
-                "dataSource":              this.cmRecord,
-                "bindValue":               "reasonForChangeComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateReasonForChangeCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isViewOnlyForNewStatus(),
-                "drawRedBorder":           this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqReasonForChange == 'T',
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reasonForChangeComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "REASON_FOR_CHANGE",
+                "isVisible": true,
+                "isReadOnly": this.isViewOnlyForNewStatus(),
+                "attachmentSettings": this.reasonForChangeCommentAttachSettings,
+                "attachmentSaveEvent": this.saveReasonForChangeCommentAttachments.bind(this),
+                "dataSource": this.cmRecord,
+                "bindValue": "reasonForChangeComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateReasonForChangeCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isViewOnlyForNewStatus(),
+                "drawRedBorder":           this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqReasonForChange == 'T';
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             },
             {
-                "id":                      "changeClassification",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CHANGE_CLASSIFICATION",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqChangeClassification == 'T',
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "dataSource":              this.cmRecord,
-                "bindValue":               "changeClassification",
-                "dropdownselection":       "changeClassificationList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "changeClassification",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CHANGE_CLASSIFICATION",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqChangeClassification == 'T';
+                "isReadOnly": this.isViewOnlyForNewStatus(),
+                "dataSource": this.cmRecord,
+                "bindValue": "changeClassification",
+                "dropdownselection": "changeClassificationList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CHANGE_CLASSIFICATION"
+                "helpdoc_key": "CHANGE_CLASSIFICATION"
             },
             {
-                "id":                      "changeDisposition",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CHANGE_DISPOSITION",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isRequired":              false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "changeDisposition",
-                "dropdownselection":       "changeDispositionList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "changeDisposition",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CHANGE_DISPOSITION",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isRequired": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "changeDisposition",
+                "dropdownselection": "changeDispositionList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CHANGE_DISPOSITION"
+                "helpdoc_key": "CHANGE_DISPOSITION"
             },
             {
-                "id":                      "category",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CATEGORY_CODE",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqCategoryCode == 'T',
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
-                "dataSource":              this.cmRecord,
-                "bindValue":               "category",
-                "dropdownselection":       "categoryList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "category",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CATEGORY_CODE",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqCategoryCode == 'T';
+                "isReadOnly": this.isViewOnlyForNewStatus(),
+                "dataSource": this.cmRecord,
+                "bindValue": "category",
+                "dropdownselection": "categoryList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CATEGORY_CODE"
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
-                "id":                      "dmNum",
-                "elementType":             "searchableInputWithStatus",
-                "displayLabelID":          "DM_NUMBER",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "dmNum",
-                "bindValue2":              "dmStatus",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openDmNumberFindForm.bind(this),
-                "maxlength":               9,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dmNum",
+                "elementType": "searchableInputWithStatus",
+                "displayLabelID": "DM_NUMBER",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "dmNum",
+                "bindValue2": "dmStatus",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openDmNumberFindForm.bind(this),
+                "maxlength": 9,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "clearEvent":              this.clearSearchableInputWithStatusField.bind(this),
-                "helpdoc_key":             "DM_NUMBER"
+                "clearEvent": this.clearSearchableInputWithStatusField.bind(this),
+                "helpdoc_key": "DM_NUMBER"
             },
             {
-                "id":                      "ncNum",
-                "elementType":             "searchableInputWithStatus",
-                "displayLabelID":          "NC_NUMBER",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "ncNum",
-                "bindValue2":              "ncStatus",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openNcNumberFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncNum",
+                "elementType": "searchableInputWithStatus",
+                "displayLabelID": "NC_NUMBER",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "ncNum",
+                "bindValue2": "ncStatus",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openNcNumberFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "clearEvent":              this.clearSearchableInputWithStatusField.bind(this),
-                "helpdoc_key":             "NC_NUMBER"
+                "clearEvent": this.clearSearchableInputWithStatusField.bind(this),
+                "helpdoc_key": "NC_NUMBER"
             },
             {
-                "id":                      "caNum",
-                "elementType":             "searchableInputWithStatus",
-                "displayLabelID":          "CA_NUMBER",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "caNum",
-                "bindValue2":              "caStatus",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openCaNumberFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caNum",
+                "elementType": "searchableInputWithStatus",
+                "displayLabelID": "CA_NUMBER",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "caNum",
+                "bindValue2": "caStatus",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openCaNumberFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "externalLinkEvent":       this.navigateToCorrectiveAction.bind(this),
-                "clearEvent":              this.clearSearchableInputWithStatusField.bind(this),
-                "helpdoc_key":             "CA_NUMBER"
+                "externalLinkEvent": this.navigateToCorrectiveAction.bind(this),
+                "clearEvent": this.clearSearchableInputWithStatusField.bind(this),
+                "helpdoc_key": "CA_NUMBER"
             },
             {
-                "id":                      "chNum",
-                "elementType":             "searchableInputWithStatus",
-                "displayLabelID":          "CH_NUMBER",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "chNum",
-                "bindValue2":              "chStatus",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openChNumberFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "chNum",
+                "elementType": "searchableInputWithStatus",
+                "displayLabelID": "CH_NUMBER",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "chNum",
+                "bindValue2": "chStatus",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openChNumberFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "clearEvent":              this.clearSearchableInputWithStatusField.bind(this),
-                "helpdoc_key":             "CH_NUMBER"
+                "clearEvent": this.clearSearchableInputWithStatusField.bind(this),
+                "helpdoc_key": "CH_NUMBER"
             },
             {
-                "id":                      "cmNum",
-                "elementType":             "searchableInputWithStatus",
-                "displayLabelID":          "CM_NUMBER",
-                "isVisible":               this.showNonEngineeringRequestFields(),
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmNum",
-                "bindValue2":              "cmNumStatus",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openChangeManagementFindForm.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmNum",
+                "elementType": "searchableInputWithStatus",
+                "displayLabelID": "CM_NUMBER",
+                "isVisible": this.showNonEngineeringRequestFields(),
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmNum",
+                "bindValue2": "cmNumStatus",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openChangeManagementFindForm.bind(this),
+                "maxlength": 12,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "clearEvent":              this.clearSearchableInputWithStatusField.bind(this),
-                "helpdoc_key":             "CM_NUMBER"
+                "clearEvent": this.clearSearchableInputWithStatusField.bind(this),
+                "helpdoc_key": "CM_NUMBER"
             }
         ];
 
@@ -1290,7 +1290,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     populateDmStatus(): void {
         if (this.cmRecord && this.cmRecord.dmNum) {
             let params: FindFormDmNumberRequestDTO = {
-                "dmsn":         this.cmRecord.dmNum,
+                "dmsn": this.cmRecord.dmNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findDmNumberList(params).subscribe(data => {
@@ -1304,7 +1304,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     populateNcStatus(): void {
         if (this.cmRecord && this.cmRecord.ncNum) {
             let params: FindFormNCRequestDTO = {
-                "ncNumber":     this.cmRecord.ncNum,
+                "ncNumber": this.cmRecord.ncNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findNonconformanceListFindForm(params).subscribe(data =>{
@@ -1318,7 +1318,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     populateCaStatus(): void {
         if (this.cmRecord && this.cmRecord.caNum) {
             let params: FindFormCorrectiveActionRequestDTO = {
-                "caNumber":     this.cmRecord.caNum,
+                "caNumber": this.cmRecord.caNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findCorrectiveAction(params).subscribe(data =>{
@@ -1332,7 +1332,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     populateChStatus(): void {
         if (this.cmRecord && this.cmRecord.chNum) {
             let params: ComplaintFindFormRequestDTO = {
-                "chnumber":     this.cmRecord.chNum,
+                "chnumber": this.cmRecord.chNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findFormGetComplaintList(params).subscribe(data => {
@@ -1346,7 +1346,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     populateCmStatus(): void {
         if (this.cmRecord && this.cmRecord.cmNum) {
             let params: FindFormChangeManagementListRequestDTO = {
-                "cmnumber":     this.cmRecord.cmNum,
+                "cmnumber": this.cmRecord.cmNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findChangeManagement(params).subscribe(data => {
@@ -1360,7 +1360,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     validateOwner(): void {
         if (this.cmRecord.owner) {
             let params: NcBaseDTO = {
-                "loginId":      this.cmRecord.owner,
+                "loginId": this.cmRecord.owner,
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.validateAssignToData(params).subscribe(data => {
@@ -1433,8 +1433,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
 
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.gridCanEdit,
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.height = 400;
 
@@ -1569,9 +1569,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         if (this.cmRecord && this.cmRecord.cmsn) {
             let params: CmEngChngReqRelListRequestDTO = {
-                "cmsn":          this.cmRecord.cmsn,
-                "businessUnit":  this.userData.businessUnit,
-                "screenName":    this.name,
+                "cmsn": this.cmRecord.cmsn,
+                "businessUnit": this.userData.businessUnit,
+                "screenName": this.name,
                 "elementIdList": elementIdList
             };
 
@@ -1591,7 +1591,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
         let params: CmEngChngReqRelSaveDeleteRequestDTO = {
             "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
@@ -1620,8 +1620,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
         let params: CmEngChngReqRelSaveDeleteRequestDTO = {
             "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
-            "businessUnit":    this.userData.businessUnit,
-            "isDeleting":      "T"
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": "T"
         };
 
         this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
@@ -1674,15 +1674,15 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let newRecord: CmEngChngReqRelDTO = {
             "cmEngChngReqRelPk": 0,
-            "cmsn":              this.cmRecord.cmsn,
-            "businessUnit":      this.userData.businessUnit
+            "cmsn": this.cmRecord.cmsn,
+            "businessUnit": this.userData.businessUnit
         };
 
         nullFields.forEach(field => newRecord[field] = null);
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(elementId => {
-            newRecord[elementId] = null,
+            newRecord[elementId] = null
         });
 
         this.cmProcessingGridData.push(newRecord);
@@ -1719,21 +1719,21 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     addCustomElementDataToCmProcessingGridRecords(): void {
         let elementIds: number[] = this.getElementIdList();
-        for (let i = 0, i < this.cmProcessingGridData.length; i++) {
+        for (let i = 0; i < this.cmProcessingGridData.length; i++) {
             elementIds.forEach(key => {
                 switch (this.lookUpUIElementById.get(key).elementType) {
-                    case 'input':
-                    case 'checkbox':
-                    case 'dropdown':
+                    case 'input':;
+                    case 'checkbox':;
+                    case 'dropdown':;
                         this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].textValue;
                         break;
-                    case 'number':
+                    case 'number':;
                         this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].numberValue;
                         break;
-                    case 'date':
+                    case 'date':;
                         this.cmProcessingGridData[i][key] = this.cmProcessingGridData[i].customElementDataMap[key].dateValue;
                         break;
-                    default:
+                    default:;
                         break;
                 }
             });
@@ -1750,65 +1750,65 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             switch (this.lookUpUIElementById.get(key).elementType) {
                 case 'input':
                     columnObj = {
-                        "alignment":    'center',
-                        "minWidth":     120,
-                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                        "caption":      this.lookUpUIElementById.get(key).label,
+                        "alignment": 'center',
+                        "minWidth": 120,
+                        "dataField": this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption": this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
-                        "visible":      true
+                        "visible": true
                     };
                     break;
-                case 'number':
+                case 'number':;
                     columnObj = {
-                        "alignment":    'center',
-                        "minWidth":     120,
-                        "dataType":     'number',
-                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                        "caption":      this.lookUpUIElementById.get(key).label,
+                        "alignment": 'center',
+                        "minWidth": 120,
+                        "dataType": 'number',
+                        "dataField": this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption": this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
-                        "visible":      true
+                        "visible": true
                     };
                     break;
-                case 'date':
+                case 'date':;
                     columnObj = {
-                        "alignment":    'center',
-                        "minWidth":     120,
-                        "dataType":     'date',
-                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                        "caption":      this.lookUpUIElementById.get(key).label,
+                        "alignment": 'center',
+                        "minWidth": 120,
+                        "dataType": 'date',
+                        "dataField": this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption": this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
-                        "visible":      true
+                        "visible": true
                     };
                     break;
-                case 'dropdown':
+                case 'dropdown':;
                     columnObj = {
-                        "alignment":    'center',
-                        "minWidth":     120,
-                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                        "caption":      this.lookUpUIElementById.get(key).label,
+                        "alignment": 'center',
+                        "minWidth": 120,
+                        "dataField": this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption": this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
-                        "visible":      true,
+                        "visible": true,
                         "lookup":       {
                             "dataSource": this.lookUpUIElementById.get(key).dropdownselection
                         }
                     };
                     break;
-                case 'checkbox':
+                case 'checkbox':;
                     columnObj = {
-                        "alignment":          'center',
-                        "minWidth":           120,
-                        "dataType":           'boolean',
-                        "dataField":          this.lookUpUIElementById.get(key).elementId.toString(),
-                        "caption":            this.lookUpUIElementById.get(key).label,
-                        "allowEditing":       this.canEditCmProcessingGrid(),
-                        "visible":            true,
+                        "alignment": 'center',
+                        "minWidth": 120,
+                        "dataType": 'boolean',
+                        "dataField": this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption": this.lookUpUIElementById.get(key).label,
+                        "allowEditing": this.canEditCmProcessingGrid(),
+                        "visible": true,
                         "calculateCellValue": (data) => {
                             let cellvalue: boolean = (data[key] == 'T' || data[key] == true) ? true : false;
                             return cellvalue;
                         }
                     };
                     break;
-                default:
+                default:;
                     break;
             }
             let editorOptions: any = {};
@@ -1848,20 +1848,20 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 record.customElementDataMap[key] = {};
             }
             switch (this.lookUpUIElementById.get(key).elementType) {
-                case 'input':
-                case 'dropdown':
+                case 'input':;
+                case 'dropdown':;
                     record.customElementDataMap[key].textValue = record[key];
                     break;
-                case 'checkbox':
+                case 'checkbox':;
                     record.customElementDataMap[key].textValue = (record[key] == true || record[key] == 'T') ? 'T' : 'F';
                     break;
-                case 'number':
+                case 'number':;
                     record.customElementDataMap[key].numberValue = record[key];
                     break;
-                case 'date':
+                case 'date':;
                     record.customElementDataMap[key].dateValue = dateToFrmtDateDetailedWithoutAmPm(record[key], true);
                     break;
-                default:
+                default:;
                     break;
             }
             record.customElementDataMap[key].screenName = this.name;
@@ -1892,9 +1892,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     validateGridRequiredNonCustomFields(record: CmEngChngReqRelDTO): void {
         let fieldsToValidate = [
-            { 'field': 'changeClassification', 'typeParam': 'reqChangeClassification', 'lang': 'CHANGE_CLASSIFICATION' },
-            { 'field': 'category', 'typeParam': 'reqCategoryCode', 'lang': 'CATEGORY_CODE' },
-            { 'field': 'changeDisposition', 'typeParam': 'forceChangeDisposition', 'lang': 'CHANGE_DISPOSITION' },
+            { 'field': 'changeClassification', 'typeParam': 'reqChangeClassification', 'lang'!: 'CHANGE_CLASSIFICATION' };
+            { 'field': 'category', 'typeParam': 'reqCategoryCode', 'lang'!: 'CATEGORY_CODE' };
+            { 'field': 'changeDisposition', 'typeParam': 'forceChangeDisposition', 'lang'!: 'CHANGE_DISPOSITION' };
             { 'field': 'changeEffectivity', 'typeParam': 'reqChangeEffectivity', 'lang': 'CHANGE_EFFECTIVITY' }
         ];
 
@@ -1917,27 +1917,27 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             let copyFromFields: string[] = [];
             let copyToFields: string[] = [];
             switch (columnFieldName) {
-                case 'dmNum':
+                case 'dmNum':;
                     copyFromFields = [ 'dmsn', 'dmStatus', 'docRev', 'dmCategory' ];
                     copyToFields = [ 'dmNum', 'dmStatus', 'docRev', 'dmCategoryCode' ];
                     break;
-                case 'ncNum':
+                case 'ncNum':;
                     copyFromFields = [ 'ncnumber', 'ncStatus' ];
                     copyToFields = [ 'ncNum', 'ncStatus' ];
                     break;
-                case 'caNum':
+                case 'caNum':;
                     copyFromFields = [ 'canumber', 'caStatus' ];
                     copyToFields = [ 'caNum', 'caStatus' ];
                     break;
-                case 'chNum':
+                case 'chNum':;
                     copyFromFields = [ 'chnumber', 'chStatus' ];
                     copyToFields = [ 'chNum', 'chStatus' ];
                     break;
-                case 'cmNum':
+                case 'cmNum':;
                     copyFromFields = [ 'cmnumber', 'cmStatus' ];
                     copyToFields = [ 'cmNum', 'cmStatus' ];
                     break;
-                default:
+                default:;
                     break;
             }
             this.setProcessingGridRowValuesFromFindForm({}, copyFromFields, copyToFields);

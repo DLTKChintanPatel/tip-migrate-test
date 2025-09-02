@@ -15,7 +15,7 @@ import { IpMainCommonController } from "./ipMainCommon.controller";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpMainComponent extends IpMainCommonController implements OnInit, OnDestroy {
 

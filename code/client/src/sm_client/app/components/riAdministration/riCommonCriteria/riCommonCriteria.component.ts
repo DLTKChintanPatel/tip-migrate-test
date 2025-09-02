@@ -155,9 +155,9 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     deleteWarning(): void {
 		let validateDeleteParams = {
-			"loginId":            this.userData.loginId,
-			"businessUnit":       this.userData.businessUnit,
-			"moduleName":         null,
+			"loginId": this.userData.loginId,
+			"businessUnit": this.userData.businessUnit,
+			"moduleName": null,
 			"validApprovalGroup": this.domain.riSetup.approvalGroup
 		};
 		this.riCommonCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {

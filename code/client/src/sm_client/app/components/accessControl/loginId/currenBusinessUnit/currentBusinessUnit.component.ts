@@ -32,7 +32,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GridComponent,        FormsModule,
         DxCheckBoxModule,
         WorkShiftFindFormComponent
-    ],    
+    ]    
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

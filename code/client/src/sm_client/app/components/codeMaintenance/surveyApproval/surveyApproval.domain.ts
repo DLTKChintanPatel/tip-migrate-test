@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SurveyApprovalDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GAppClass, SurveyApprovalDomainEventTypes> {
     currentRecordIndex: number,
@@ -120,8 +120,8 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit" :    queryData.businessUnit
+            "revisedBy": queryData.loginId,
+            "businessUnit" !: queryData.businessUnit;
         };
     }
 
@@ -160,7 +160,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             appClass: "",
             appDescription: ""
         };

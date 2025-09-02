@@ -14,7 +14,7 @@ export type PartCriticalityCodeDomainEventType =
     'SAVE_PART_CRITICALITY_CODE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
@@ -52,17 +52,17 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false,
             "partCriticalityCode": null,
-            "partCriticalityDesc": null,
+            "partCriticalityDesc": null
         };
         this.mapSource = undefined;
     }
 
     createMapSource() {
         this.mapSource = new DataSource({
-           "store":    this.originalGridData.slice(),
+           "store": this.originalGridData.slice(),
            "paginate": false
         });
     }

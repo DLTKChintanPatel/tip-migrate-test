@@ -9,7 +9,7 @@ import { CurrentBusinessUnitComponent } from "./currentBusinessUnit.component";
 
   name: "app.accesscontrol.loginid.currentbusinessunit",
   url: "/currentbusinessunit",
-  component: CurrentBusinessUnitComponent,
+  component: CurrentBusinessUnitComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

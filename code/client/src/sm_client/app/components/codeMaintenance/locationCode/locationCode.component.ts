@@ -76,9 +76,9 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: SaveLocationCodeRequestDTO = {
-            "isNew":          false,
-            "locCode":        this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "locCode": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.locCode.RStatus = isReactivating == true ? "A" : "I";

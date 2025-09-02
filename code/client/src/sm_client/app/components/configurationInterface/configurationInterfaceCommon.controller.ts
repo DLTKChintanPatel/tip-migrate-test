@@ -37,7 +37,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     getResults() {
         let params: AgentsInfoRequestDTO  = {
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-            "serviceType":  this.domain.originalGridDataFromInterface.mrpType
+            "serviceType": this.domain.originalGridDataFromInterface.mrpType
         };
 
         this.configurationInterfaceService.getAgentsInfo(params).subscribe(data => {
@@ -116,12 +116,12 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
             this.domain.disableAgent = (lodash.get(this.domain.currentSelectedAgent, "enableAgent") == 'F') ? true : false;
             let nameToUrl = {
-                "agentLog":          'app.configurationinterface.agentlog',
-                "schedule":          'app.configurationinterface.schedule',
-                "options":           'app.configurationinterface.options',
-                "maintainence":      'app.configurationinterface.maintainence',
+                "agentLog": 'app.configurationinterface.agentlog',
+                "schedule": 'app.configurationinterface.schedule',
+                "options": 'app.configurationinterface.options',
+                "maintainence": 'app.configurationinterface.maintainence',
                 "overwriteSettings": 'app.configurationinterface.overwritesettings',
-                "hostMapping":       'app.configurationinterface.hostmapping',
+                "hostMapping": 'app.configurationinterface.hostmapping'
             };
             const url = nameToUrl[this.domain.currentScreenName];
             this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {
@@ -152,12 +152,12 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     changeAgentStatus(agent: ExtAgentInfoDTO) {
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
-            "status":           agent.agentStatusValue,
+            "agentStatusPk": agent.agentStatusPk,
+            "status": agent.agentStatusValue,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
-            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
-            "mrpType":          agent.mrpType
+            "scheduleType": agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
+            "mrpType": agent.mrpType
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];

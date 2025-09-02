@@ -8,7 +8,7 @@ import { GageRRQuery } from "./gageRRQuery.component";
 
     name: 'app.gagerr.gagerrquery',
     url: '/gagerrquery',
-    component: GageRRQuery,
+    component: GageRRQuery
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -30,7 +30,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 export class SecurityGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -54,10 +54,10 @@ export class SecurityGroupFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'securityGroupFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
         
     }
@@ -68,17 +68,17 @@ export class SecurityGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'securityGroup',
-                "caption":   this.lang.SECURITY_GROUP,
+                "caption": this.lang.SECURITY_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'securityDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'licForViewOnlyAccess',
-                "caption":   this.lang.LICENSED_FOR_VIEW_ONLY_ACCESS,
+                "caption": this.lang.LICENSED_FOR_VIEW_ONLY_ACCESS
             }
     ];
 
@@ -89,9 +89,9 @@ export class SecurityGroupFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":    this.userData.businessUnit,
-            "securityGroup":   this.findFormData.securityGroup,
-            "securityDesc":    this.findFormData.securityDesc,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.findFormData.securityGroup,
+            "securityDesc": this.findFormData.securityDesc,
             "viewonlyLicense": this.findFormData.licForViewOnlyAccess
 
         };

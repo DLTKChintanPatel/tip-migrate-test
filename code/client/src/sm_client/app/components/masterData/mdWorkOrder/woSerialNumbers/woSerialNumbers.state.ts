@@ -9,7 +9,7 @@ import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
 
   name: "app.masterdata.mdworkorder.woserialnumbers",
   url: "/woserialnumbers",
-  component: WOSerialNumbersComponent,
+  component: WOSerialNumbersComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

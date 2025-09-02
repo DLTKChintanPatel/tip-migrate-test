@@ -23,7 +23,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain,
@@ -97,15 +97,15 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
 
     initAttachmentBars () {
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "NC",
+            "isViewOnly": this.screenIsViewOnly,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.ncType.businessUnit,
-            "attachmentGrp":       this.domain.ncType.attachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.ncType.businessUnit,
+            "attachmentGrp": this.domain.ncType.attachmentGrp,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
@@ -115,9 +115,9 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     loadCommentData (ncType) {
         if (ncType && ncType.commentsMtsn > 0) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         ncType.commentsMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": ncType.commentsMtsn,
                 "businessUnit": ncType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
@@ -168,7 +168,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -193,13 +193,13 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

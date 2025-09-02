@@ -9,7 +9,7 @@ import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.
 
     name: "app.suppliercategory.suppliercategoryuiconfig.general",
     url: "/general",
-    component: SmGeneralComponent,
+    component: SmGeneralComponent
   };
 */
 

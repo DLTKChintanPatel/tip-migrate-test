@@ -74,10 +74,10 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     createRecord() {
         let params : CodeCreateRequestDTO = {
-            "code":                 this.record.qicCode,
-            "description":          this.record.qicDesc,
-            "loginId":              this.userData.loginId,
-            "businessUnit":         this.userData.businessUnit
+            "code": this.record.qicCode,
+            "description": this.record.qicDesc,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.qualitativeIndicatorFormViewService.createQICCode( params ).subscribe( data => {
@@ -97,11 +97,11 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.qicCode,
-            "description":          this.record.qicDesc,
+            "code": this.record.qicCode,
+            "description": this.record.qicDesc,
             "isDescriptionChanged": true,
-            "loginId":              this.userData.loginId,
-            "businessUnit":         this.record.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.record.businessUnit
         };
 
         this.qualitativeIndicatorFormViewService.updateQICCode( params ).subscribe( data => {
@@ -132,7 +132,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -141,8 +141,8 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

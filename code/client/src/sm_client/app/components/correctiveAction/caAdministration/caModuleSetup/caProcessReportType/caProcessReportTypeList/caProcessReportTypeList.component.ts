@@ -26,14 +26,14 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeListService: CaProcessReportTypeListService,
     domain: CaProcessReportTypeDomain,
     angularDataService: AngularDataService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     gridListConfig: TipGridConfig<any>,
     gridListContainer: string,
@@ -79,7 +79,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
             let params : CaProcessReportRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "queryLbu":     this.showChildBUCheckBox(),
+                "queryLbu": this.showChildBUCheckBox()
             };
             this.caProcessReportTypeListService.getCaProcessReportList(params).subscribe(data => {
                 if (data.message) {

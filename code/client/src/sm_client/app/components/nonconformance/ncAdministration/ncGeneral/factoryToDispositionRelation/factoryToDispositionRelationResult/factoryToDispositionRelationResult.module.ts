@@ -27,7 +27,7 @@ import { FactoryToDispositionRelationResult } from './factoryToDispositionRelati
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDispositionRelationResult
-    ],
+    ]
 })
 class FactoryToDispositionRelationResultModule { }
 

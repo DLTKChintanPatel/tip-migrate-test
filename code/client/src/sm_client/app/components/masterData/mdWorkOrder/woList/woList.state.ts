@@ -9,7 +9,7 @@ import { WOListComponent } from "./woList.component";
 
   name: "app.masterdata.mdworkorder.wolist",
   url: "/wolist",
-  component: WOListComponent,
+  component: WOListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

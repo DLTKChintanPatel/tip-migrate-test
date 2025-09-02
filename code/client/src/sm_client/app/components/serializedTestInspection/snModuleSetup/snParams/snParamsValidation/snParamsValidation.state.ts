@@ -8,7 +8,7 @@ import { SnParamsValidation } from "./snParamsValidation.component";
 
     name: "app.snparams.snparamsvalidation",
     url: "/snparamsvalidation",
-    component: SnParamsValidation,
+    component: SnParamsValidation
 };*/
 
 // Angular Router equivalent configured in routing modules

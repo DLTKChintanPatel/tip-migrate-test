@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class CaTaskPlanTemplate extends BaseComponentController {
@@ -51,9 +51,9 @@ export class CaTaskPlanTemplate extends BaseComponentController {
     deleteSelectedRecord() {
         let params: CaTaskPlanTemplateNameDeleteRequestDTO = {
             "caTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.caTaskPlanTemplateUppPk,
-            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-            "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.userData.usingChildren,
+            "templateUlsn": this.domain.currentSelectedRecord.templateUlsn,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params).subscribe(() => {
                 this.headerButtonRowComponent.removeFromGrid();

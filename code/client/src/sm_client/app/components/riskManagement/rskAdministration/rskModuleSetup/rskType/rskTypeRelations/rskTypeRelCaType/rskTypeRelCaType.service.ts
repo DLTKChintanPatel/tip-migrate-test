@@ -15,7 +15,7 @@ import { RskCaTypeRelSaveUpdateResponseDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeRelCaTypeService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -42,56 +42,56 @@ export class RskTypeRelCaTypeService implements RelationTabServiceInterface {
             {
                 "alignment": 'center',
                 "dataField": 'caType',
-                "caption":   lang["CA_TYPE"],
+                "caption": lang["CA_TYPE"],
                 "lookup":    {
-                    "dataSource":  caTypeList,
-                    "valueExpr":   'type',
-                    "displayExpr": 'type',
-                },
+                    "dataSource": caTypeList,
+                    "valueExpr": 'type',
+                    "displayExpr": 'type'
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang["DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'riskImpact',
-                "caption":   lang["RISK_IMPACT"],
+                "caption": lang["RISK_IMPACT"],
                 "lookup":    {
-                    "dataSource": riskImpactList,
-                },
+                    "dataSource": riskImpactList
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "caption":      lang["DATE_REVISED"],
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption": lang["DATE_REVISED"],
+                "dataType": 'date',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

@@ -30,7 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         AcSecurityGroupQueryComponent
-    ],
+    ]
 })
 
 class AcSecurityGroupQueryModule { }

@@ -76,9 +76,9 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ClauseCodeDeleteOrReactivateRequestDTO = {
-            "clauseCode":           this.domain.currentSelectedRecord.clauseCode,
-            "businessUnit":         this.domain.currentSelectedRecord.businessUnit,
-            "reactivate":           isReactivating
+            "clauseCode": this.domain.currentSelectedRecord.clauseCode,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivate": isReactivating
         };
         this.riClauseService.deleteOrReactivateClauseCode( params ).subscribe( data => {
                 if ( data.message ) {

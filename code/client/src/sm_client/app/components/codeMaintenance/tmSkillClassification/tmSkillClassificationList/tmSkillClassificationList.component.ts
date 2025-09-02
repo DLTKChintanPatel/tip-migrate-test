@@ -31,7 +31,7 @@ export class TmSkillClassificationList extends BaseComponentController implement
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmSkillClassificationListService: TmSkillClassificationListService, angularDataService: AngularDataService,
-        tmSkillClassificationDomain: TmSkillClassificationDomain, 
+        tmSkillClassificationDomain: TmSkillClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmSkillClassificationList", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
 

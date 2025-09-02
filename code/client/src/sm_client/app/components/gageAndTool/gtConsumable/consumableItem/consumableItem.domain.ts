@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ConsumableItemDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtConsumables, ConsumableItemDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     currentSelectedRecord: GtConsumables,
     originalGridData: (GtConsumables) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -123,7 +123,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     getNewRecord(userData: any) {
         return {
             businessUnit: userData.businessUnit,
-            active: true,
+            active: true
         };
     }
 
@@ -162,11 +162,11 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

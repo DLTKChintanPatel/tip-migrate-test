@@ -30,7 +30,7 @@ export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CommodityFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -59,10 +59,10 @@ export class CommodityFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'commodityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCommodityOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -72,17 +72,17 @@ export class CommodityFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption:   this.lang.COMMODITY_CODE,
+                caption: this.lang.COMMODITY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'commDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
 
         ];
@@ -97,8 +97,8 @@ export class CommodityFindFormComponent implements OnInit {
         }
         this.gridInfo.gridData = [];
         let params : GetCommodityCodesRequestDTO = {
-            description:   this.findFormData.description,
-            commodityCode: this.findFormData.commodity ? this.findFormData.commodity.toUpperCase() : this.findFormData.commodity,
+            description: this.findFormData.description,
+            commodityCode: this.findFormData.commodity ? this.findFormData.commodity.toUpperCase() : this.findFormData.commodity
         };
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {

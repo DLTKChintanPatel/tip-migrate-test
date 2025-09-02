@@ -9,7 +9,7 @@ import { SourceNcCriteriaSelectComponent } from "./sourceNcCriteriaSelect.compon
   name: "app.sourceinspection.sourcenccriteriaselect",
   url: "/sourcenccriteriaselect",
   component: SourceNcCriteriaSelectComponent,
-  params: { data: null },     
+  params: { data: null }     
 };*/
 
 // Angular Router equivalent configured in routing modules

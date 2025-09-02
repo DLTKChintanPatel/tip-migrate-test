@@ -33,11 +33,11 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         this.riSpecificCriteriaService = riSpecificCriteriaService;
         this.dateTypes = ['dateRevisedFrom', 'dateRevisedTo', 'dateApproved', 'dateCompleted', 'critDate', 'dateExpires'];
         this.lookupObj = {
-            partNumber:    "PART_NUMBER",
+            partNumber: "PART_NUMBER",
             operationCode: "OPERATION_CODE",
-            processCode:   "PROCESS_CODE",
-            supplier:      "SUPPLIER",
-            manufacturer:  "MANUFACTURER"
+            processCode: "PROCESS_CODE",
+            supplier: "SUPPLIER",
+            manufacturer: "MANUFACTURER"
         };
         this.domain.disableCopyHeader = true;
     }
@@ -61,9 +61,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     getRequiredToolsGridList(record: RiCriteria) {
         if (!isNullOrEmpty(record.businessUnit)) {
             let params: RiCriteriaReqToolListRequestDTO = {
-                "critSn":       record.critSn,
-                "critCode":     record.critCode,
-                "critRev":      record.critRev,
+                "critSn": record.critSn,
+                "critCode": record.critCode,
+                "critRev": record.critRev,
                 "businessUnit": record.businessUnit
             };
             this.riSpecificCriteriaService.getRiCriteriaReqToolList(params).subscribe(data => {
@@ -212,9 +212,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {
                 let params: CustomElementGetRequestDTO = {
-                    moduleFk:   record.riCriteriaPk,
-                    moduleRev:  record.critRev,
-                    moduleName: "RIS",
+                    moduleFk: record.riCriteriaPk,
+                    moduleRev: record.critRev,
+                    moduleName: "RIS"
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.riSpecificCriteriaService.getAllCustomElements(params).subscribe(data => {
@@ -280,11 +280,11 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         recordCopy.instText = this.domain.memoText;
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
-            critRecord:           recordCopy,
-            requiredToolsList:    this.domain.requiredToolsList,
-            businessUnit:         this.userData.businessUnit,
-            isCreating:           this.domain.isNewRecord(),
-            isUpdating:           recordCopy.riCriteriaPk > 0,
+            critRecord: recordCopy,
+            requiredToolsList: this.domain.requiredToolsList,
+            businessUnit: this.userData.businessUnit,
+            isCreating: this.domain.isNewRecord(),
+            isUpdating: recordCopy.riCriteriaPk > 0,
             userAcceptedWarnings: this.domain.userAcceptedWarnings,
             customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
@@ -416,28 +416,28 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     handleFocus(warningMessage: string, yesNo: boolean=false) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:;
                 this.doFocus('critCode');
                 break;
-            case this.vari[0].IP_CRIT_EXIST:
+            case this.vari[0].IP_CRIT_EXIST:;
                 this.doFocus('operationCode');
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 this.doFocus('numberRowsPerPiece');
                 break;
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 this.domain.userAcceptedWarnings = [];
                 break;
-            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:;
                 this.createCritFromWizard();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:;
                 hideModal('#copyWizardModal');
                 break;
-            default:
+            default:;
                 if (yesNo) {
                     let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.domain.focusId,
+                        return element[0] == this.domain.focusId
                     } );
                     if ( index > -1 ) {
                         this.domain.savedDataWarningMsgs.splice( index, 1 );
@@ -451,7 +451,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     createCritFromWizard() {
         let params: SaveMultipleRiSpecCritRequestDTO = {
-            riCritList:   this.domain.newSpecCritList,
+            riCritList: this.domain.newSpecCritList,
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.createMultipleRiCriteriaFromCopyWiz(params).subscribe(data => {
@@ -503,7 +503,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     updateDmWhereUsedList(): void {
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
             this.domain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp,
+                att.settings.prevAttachGrp = att.settings.attachmentGrp
             });
             this.domain.instructionAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrp;
             this.domain.dmTemplateAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;

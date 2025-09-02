@@ -40,7 +40,7 @@ export class StandardTextFindFormComponent implements OnInit {
     @Input() businessUnit: string;
     @Input() module: string;
     @Output() onOkClicked= new EventEmitter<StandardTextFindFormOkClickEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: UserData,
@@ -71,10 +71,10 @@ export class StandardTextFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'standardTextFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -111,12 +111,12 @@ export class StandardTextFindFormComponent implements OnInit {
             {
                 "alignment": "center",
                 "dataField": 'shortDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": "center",
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -126,13 +126,13 @@ export class StandardTextFindFormComponent implements OnInit {
     copyAttachments() {
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             "copyFromAttachmentDTO": {
-                "moduleType":            this.attachmentSettings.moduleType,
-                "rStatus":               "A",
-                "businessUnit":          this.attachmentSettings.businessUnit,
-                "attachmentGrp":         this.attachmentSettings.attachmentGrp,
+                "moduleType": this.attachmentSettings.moduleType,
+                "rStatus": "A",
+                "businessUnit": this.attachmentSettings.businessUnit,
+                "attachmentGrp": this.attachmentSettings.attachmentGrp,
                 "attachmentGrpTemplate": this.attachmentGrpTemplate
             },
-            "copyToAttachmentDTO":   this.copyToAttachmentDTO
+            "copyToAttachmentDTO": this.copyToAttachmentDTO
         };
 
     return this.angularDataService.copyAttachments(copyAttachmentsDTO);
@@ -143,9 +143,9 @@ export class StandardTextFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         const params: StandardRemarkRequestDTO = {
-            businessUnit : this.businessUnit || this.userData.businessUnit,
-            module : this.module,
-            shortDesc : this.findFormData.shortDesc,
+            businessUnit !: this.businessUnit || this.userData.businessUnit;
+            module !: this.module;
+            shortDesc !: this.findFormData.shortDesc;
         }
 
         this.angularDataService.getGStandardText( params ).subscribe( data => {
@@ -165,8 +165,8 @@ export class StandardTextFindFormComponent implements OnInit {
         let rowdata = this.findFormGridComponent.getSelectedRows();
 
         let okClickEvent : StandardTextFindFormOkClickEvent = {
-            "memoText":             this.memoText,
-            "attachmentGrp":        0,
+            "memoText": this.memoText,
+            "attachmentGrp": 0,
             "attachmentGrpUpdated": false,
             ...rowdata[0]
         }

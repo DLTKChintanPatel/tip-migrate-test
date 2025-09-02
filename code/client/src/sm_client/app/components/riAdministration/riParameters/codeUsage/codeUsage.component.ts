@@ -42,13 +42,13 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
         this.frcDefectCodeFailCritOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmTrainingTypeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmTrainingType, TmTrainingTypeDomainEventTypes> {
     currentRecordIndex: number,
@@ -158,7 +158,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

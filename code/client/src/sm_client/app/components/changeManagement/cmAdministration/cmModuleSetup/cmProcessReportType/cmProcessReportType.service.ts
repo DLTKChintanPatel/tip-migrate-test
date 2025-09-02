@@ -6,7 +6,7 @@ import { CmProcessReportDeleteRequestDTO } from "src/sm_client/app/common/datase
 import { CmProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CmProcessReportTypeService {

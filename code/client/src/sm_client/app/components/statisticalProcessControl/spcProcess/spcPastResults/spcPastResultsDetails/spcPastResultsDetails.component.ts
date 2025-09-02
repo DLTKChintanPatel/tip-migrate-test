@@ -28,7 +28,7 @@ let standaloneController:any = null;
         CommonModule,
         DxChartModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
     spcPastResultsDetailsService: SpcPastResultsDetailsService,
@@ -79,7 +79,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     rangeChartExpanded: any,
     runChart: any,
     runChartExpanded: any,
-    commonSeriesSettingsRunData : any,
+    commonSeriesSettingsRunData !: any;
     seriesRunData: any[],
     argumentAxisRunData: any,
     valueAxisRunData: any,
@@ -92,7 +92,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     argumentAxisRangeData: any,
     valueAxisRangeData: any,
     customizePointRangeData: any,
-    adaptiveLayoutRangeData : any,
+    adaptiveLayoutRangeData !: any;
     commonSeriesSettingsHistogramBins: any,
     legendHistogramBins: any,
     seriesHistogramBins: any[],
@@ -216,7 +216,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     populateSubgroupData() {
         // TWJ-9463 filter out subgroups by workcenter
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0, i < this.domain.originalData.length; i++) {
+            for (let i = 0; i < this.domain.originalData.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn &&
                         this.domain.originalData[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
@@ -227,7 +227,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
         } else {
-            for (let i = 0, i < this.domain.originalData.length; i++) {
+            for (let i = 0; i < this.domain.originalData.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
                         this.subgroupData.push(this.domain.originalData[i]);
@@ -241,7 +241,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
     populatePointData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0, i < this.domain.points.length; i++) {
+            for (let i = 0; i < this.domain.points.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn &&
                         this.domain.points[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
@@ -252,7 +252,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
         } else {
-            for (let i = 0, i < this.domain.points.length; i++) {
+            for (let i = 0; i < this.domain.points.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
                         this.pointData.push(this.domain.points[i]);
@@ -267,7 +267,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     setupCharts() {
         this.xbarData = [];
         this.rangeData = [];
-        for (let i = 0, i < this.subgroupData.length; i++) {
+        for (let i = 0; i < this.subgroupData.length; i++) {
             let subgroup = this.subgroupData[i];
             let xbarViolation = false;
             let rangeViolation = false;
@@ -282,7 +282,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.rangeData.push({ "x": i, "y": subgroup.range, "extraData": extraData });
         }
         this.runData = [];
-        for (let i = 0, i < this.pointData.length; i++) {
+        for (let i = 0; i < this.pointData.length; i++) {
             this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
         let subgroupCount = this.setup.defaultSubgroups;
@@ -348,7 +348,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.runGraphMax = ((centerMaxRun - middleRun) * 1.2) + middleRun;
             this.runGraphMin = ((centerMinRun - middleRun) * 1.2) + middleRun;
             let centerCount = 0;
-            for (let i = 0, i < this.pointData.length; i++) {
+            for (let i = 0; i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (centerMin <= y && y <= centerMax) {
                     centerCount++;
@@ -363,11 +363,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.histogramXMin = centerMin - (histogramBinSize / 2);
             this.histogramXMax = centerMax + (histogramBinSize / 2);
             this.histogramBins.push({ "x": this.histogramXMin, "y": 0 });
-            for (let i = 0, i < centerBinCount; i++) {
+            for (let i = 0; i < centerBinCount; i++) {
                 this.histogramBins.push({ "x": centerMin + (histogramBinSize * (i + 0.5)), "y": 0 });
             }
             this.histogramBins.push({ "x": this.histogramXMax, "y": 0 });
-            for (let i = 0, i < this.pointData.length; i++) {
+            for (let i = 0; i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (y < centerMin) {
                     this.histogramBins[0].y++;
@@ -382,7 +382,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
             this.histogramYMax = 0;
-            for (let i = 0, i < centerBinCount + 2; i++) {
+            for (let i = 0; i < centerBinCount + 2; i++) {
                 if (this.histogramBins[i].y > this.histogramYMax) {
                     this.histogramYMax = this.histogramBins[i].y;
                 }
@@ -393,7 +393,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             let sigma2 = Math.pow(sigma, 2);
             let center = (centerMax + centerMin) / 2;
             let maxNormal = 1 / Math.sqrt(2 * Math.PI * sigma2);
-            for (let i = 0, i < centerBinCount + 2; i++) {
+            for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
             this.runRange = [ 0, this.pointData.length - 1 ];
@@ -440,142 +440,142 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             if (!this.showingXbarSigmaZones) {
                 if (this.xbarBar != this.xucl) {
                     constantLines.push({
-                        "value":     this.xucl,
-                        "width":     2,
+                        "value": this.xucl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XUCL} ${this.xucl}`
+                            "text": `${this.vari[0].XUCL} ${this.xucl}`
                         }
                     });
                 }
                 if (this.xbarBar != this.xlcl) {
                     constantLines.push({
-                        "value":     this.xlcl,
-                        "width":     2,
+                        "value": this.xlcl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XLCL} ${this.xlcl}`
+                            "text": `${this.vari[0].XLCL} ${this.xlcl}`
                         }
                     });
                 }
             } else {
                 if (this.xbarBar != this.xucl) {
                     constantLines.push({
-                        "value":     this.xucl,
-                        "width":     2,
+                        "value": this.xucl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.xucl}`
+                            "text": `${this.vari[0].ZONE_A} ${this.xucl}`
                         }
                     });
                 }
                 if (this.xbarBar != this.xlcl) {
                     constantLines.push({
-                        "value":     this.xlcl,
-                        "width":     2,
+                        "value": this.xlcl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.xlcl}`
+                            "text": `${this.vari[0].ZONE_A} ${this.xlcl}`
                         }
                     });
                 }
                 if (this.xbarBar != zoneBUpper) {
                     constantLines.push({
-                        "value":     zoneBUpper,
-                        "width":     2,
+                        "value": zoneBUpper,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
+                            "text": `${this.vari[0].ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
                 if (this.xbarBar != zoneBLower) {
                     constantLines.push({
-                        "value":     zoneBLower,
-                        "width":     2,
+                        "value": zoneBLower,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
+                            "text": `${this.vari[0].ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
                 if (this.xbarBar != zoneCUpper) {
                     constantLines.push({
-                        "value":     zoneCUpper,
-                        "width":     2,
+                        "value": zoneCUpper,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
+                            "text": `${this.vari[0].ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
                 if (this.xbarBar != zoneCLower) {
                     constantLines.push({
-                        "value":     zoneCLower,
-                        "width":     2,
+                        "value": zoneCLower,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
+                            "text": `${this.vari[0].ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
             }
         }
         constantLines.push({
-            "value":     this.xbarBar,
-            "width":     2,
+            "value": this.xbarBar,
+            "width": 2,
             "dashStyle": 'solid',
-            "color":     '#00ff00',
+            "color": '#00ff00',
             "label":     {
-                "position":            'outside',
+                "position": 'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
+                "text": `${this.vari[0].XBARBAR} ${this.xbarBar}`
             }
         });
 
         this.commonSeriesSettingsXbarData = {
             "argumentField": "x",
-            "valueField":    "y",
-            "type":          'line',
-            "hoverMode":     "allArgumentPoints",
+            "valueField": "y",
+            "type": 'line',
+            "hoverMode": "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color": "#00ced1"
         };
         this.legendXbarData = {
-            "verticalAlignment":   "bottom",
+            "verticalAlignment": "bottom",
             "horizontalAlignment": "center",
-            "visible":             false
+            "visible": false
         };
         this.seriesXbarData = [
             {
-                "name":       'YAXIS',
+                "name": 'YAXIS',
                 "valueField": 'y',
-                "tagField":   'extraData',
-                "type":       'line'
+                "tagField": 'extraData',
+                "type": 'line'
             }
         ];
         this.argumentAxisXbarData = {
@@ -589,12 +589,12 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             return { "color": point.tag.xbarViolation ? '#ff0000' : '#00ced1' };
         };
         this.adaptiveLayoutXbarData = {
-            "width":  500,
+            "width": 500,
             "height": 300
         };
         this.zoomAndPanXbar = {
                     "argumentAxis": "both",
-                    "valueAxis":    "both"
+                    "valueAxis": "both"
         };
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
@@ -619,42 +619,42 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         if (this.histogramBins && this.histogramBins.length > 0 && !this.isHistogramBinsEmpty()) {
             if (this.specMax !== null && this.specMax !== undefined) {
                 let maxLine = {
-                    "value":     this.specMax,
-                    "width":     2,
+                    "value": this.specMax,
+                    "width": 2,
                     "dashStyle": 'longDash',
-                    "color":     '#ff0000',
+                    "color": '#ff0000',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
+                        "text": `${this.vari[0].SPEC_MAX} ${this.specMax}`
                     }
                 };
                 histogramConstantLines.push(maxLine);
             }
             if (this.specMin !== null && this.specMin !== undefined) {
                 let minLine = {
-                    "value":     this.specMin,
-                    "width":     2,
+                    "value": this.specMin,
+                    "width": 2,
                     "dashStyle": 'longDash',
-                    "color":     '#ff0000',
+                    "color": '#ff0000',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
+                        "text": `${this.vari[0].SPEC_MIN} ${this.specMin}`
                     }
                 };
                 histogramConstantLines.push(minLine);
             }
             if (this.target !== null && this.target !== undefined) {
                 let targetLine = {
-                    "value":     this.target,
-                    "width":     2,
+                    "value": this.target,
+                    "width": 2,
                     "dashStyle": 'longDash',
-                    "color":     '#00FF00',
+                    "color": '#00FF00',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].TARGET} ${this.target}`
+                        "text": `${this.vari[0].TARGET} ${this.target}`
                     }
                 };
                 histogramConstantLines.push(targetLine);
@@ -663,23 +663,23 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
         this.commonSeriesSettingsHistogramBins = {
             "argumentField": "x",
-            "valueField":    "y",
-            "type":          'line',
-            "hoverMode":     "allArgumentPoints",
+            "valueField": "y",
+            "type": 'line',
+            "hoverMode": "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color": "#00ced1"
         };
         this.legendHistogramBins = {
-            "verticalAlignment":   "bottom",
+            "verticalAlignment": "bottom",
             "horizontalAlignment": "center",
-            "visible":             false
+            "visible": false
         };
         this.seriesHistogramBins = [
             {
-                "name":       'YAXIS',
+                "name": 'YAXIS',
                 "valueField": 'y',
-                "tagField":   'extraData',
-                "type":       'line'
+                "tagField": 'extraData',
+                "type": 'line'
             }
         ];
         this.argumentAxisHistogramBins = {
@@ -691,7 +691,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         };
 
         this.adaptiveLayoutHistogramBins = {
-            "width":  500,
+            "width": 500,
             "height": 300
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
@@ -779,141 +779,141 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             if (!this.showingRangeSigmaZones) {
                 if (this.rbar != this.rucl) {
                     constantLines.push({
-                        "value":     this.rucl,
-                        "width":     2,
+                        "value": this.rucl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RUCL} ${this.rucl}`
+                            "text": `${this.vari[0].RUCL} ${this.rucl}`
                         }
                     });
                 }
                 if (this.rbar != this.rlcl && this.rlcl > 0) {
                     constantLines.push({
-                        "value":     this.rlcl,
-                        "width":     2,
+                        "value": this.rlcl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RLCL} ${this.rlcl}`
+                            "text": `${this.vari[0].RLCL} ${this.rlcl}`
                         }
                     });
                 }
             } else {
                 if (this.rbar != this.rucl) {
                     constantLines.push({
-                        "value":     this.rucl,
-                        "width":     2,
+                        "value": this.rucl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.rucl}`
+                            "text": `${this.vari[0].ZONE_A} ${this.rucl}`
                         }
                     });
                 }
                 if (this.rbar != this.rlcl && this.rlcl > 0) {
                     constantLines.push({
-                        "value":     this.rlcl,
-                        "width":     2,
+                        "value": this.rlcl,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#ff0000',
+                        "color": '#ff0000',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.rlcl}`
+                            "text": `${this.vari[0].ZONE_A} ${this.rlcl}`
                         }
                     });
                 }
                 if (this.rbar != zoneBUpper) {
                     constantLines.push({
-                        "value":     zoneBUpper,
-                        "width":     2,
+                        "value": zoneBUpper,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
+                            "text": `${this.vari[0].ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
                 if (this.rbar != zoneBLower && zoneBLower > 0) {
                     constantLines.push({
-                        "value":     zoneBLower,
-                        "width":     2,
+                        "value": zoneBLower,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
+                            "text": `${this.vari[0].ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
                 if (this.rbar != zoneCUpper) {
                     constantLines.push({
-                        "value":     zoneCUpper,
-                        "width":     2,
+                        "value": zoneCUpper,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
+                            "text": `${this.vari[0].ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
                 if (this.rbar != zoneCLower && zoneCLower > 0) {
                     constantLines.push({
-                        "value":     zoneCLower,
-                        "width":     2,
+                        "value": zoneCLower,
+                        "width": 2,
                         "dashStyle": 'solid',
-                        "color":     '#0000ff',
+                        "color": '#0000ff',
                         "label":     {
-                            "position":            'outside',
+                            "position": 'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
+                            "text": `${this.vari[0].ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
             }
         }
         constantLines.push({
-            "value":     this.rbar,
-            "width":     2,
+            "value": this.rbar,
+            "width": 2,
             "dashStyle": 'solid',
-            "color":     '#00ff00',
+            "color": '#00ff00',
             "label":     {
-                "position":            'outside',
+                "position": 'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.vari[0].RBAR} ${this.rbar}`
+                "text": `${this.vari[0].RBAR} ${this.rbar}`
             }
         });
         this.commonSeriesSettingsRangeData = {
             "argumentField": "x",
-            "valueField":    "y",
-            "type":          'line',
-            "hoverMode":     "allArgumentPoints",
+            "valueField": "y",
+            "type": 'line',
+            "hoverMode": "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color": "#00ced1"
         };
         this.legendRangeData = {
-            "verticalAlignment":   "bottom",
+            "verticalAlignment": "bottom",
             "horizontalAlignment": "center",
-            "visible":             false
+            "visible": false
         };
         this.seriesRangeData = [
             {
-                "name":       'YAXIS',
+                "name": 'YAXIS',
                 "valueField": 'y',
-                "tagField":   'extraData',
-                "type":       'line'
+                "tagField": 'extraData',
+                "type": 'line'
             }
         ];
         this.argumentAxisRangeData = {
@@ -927,12 +927,12 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             return { "color": point.tag.rangeViolation ? '#ff0000' : '#00ced1' };
         };
         this.adaptiveLayoutRangeData = {
-            "width":  500,
+            "width": 500,
             "height": 300
         };
         this.zoomAndPanRangeChart = {
                     "argumentAxis": "both",
-                    "valueAxis":    "both"
+                    "valueAxis": "both"
         };
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
@@ -1007,42 +1007,42 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         if (this.runData && this.runData.length > 0) {
             if (this.specMax !== null && this.specMax !== undefined) {
                 let maxLine = {
-                    "value":     this.specMax,
-                    "width":     2,
+                    "value": this.specMax,
+                    "width": 2,
                     "dashStyle": 'solid',
-                    "color":     '#ff0000',
+                    "color": '#ff0000',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
+                        "text": `${this.vari[0].SPEC_MAX} ${this.specMax}`
                     }
                 };
                 runChartConstantLines.push(maxLine);
             }
             if (this.specMin !== null && this.specMin !== undefined) {
                 let minLine = {
-                    "value":     this.specMin,
-                    "width":     2,
+                    "value": this.specMin,
+                    "width": 2,
                     "dashStyle": 'solid',
-                    "color":     '#ff0000',
+                    "color": '#ff0000',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
+                        "text": `${this.vari[0].SPEC_MIN} ${this.specMin}`
                     }
                 };
                 runChartConstantLines.push(minLine);
             }
             if (this.target !== null && this.target !== undefined) {
                 let targetLine = {
-                    "value":     this.target,
-                    "width":     2,
+                    "value": this.target,
+                    "width": 2,
                     "dashStyle": 'solid',
-                    "color":     '#00ff00',
+                    "color": '#00ff00',
                     "label":     {
-                        "position":            'outside',
+                        "position": 'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].TARGET} ${this.target}`
+                        "text": `${this.vari[0].TARGET} ${this.target}`
                     }
                 };
                 runChartConstantLines.push(targetLine);
@@ -1050,23 +1050,23 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         };
         this.commonSeriesSettingsRunData = {
             "argumentField": "x",
-            "valueField":    "y",
-            "type":          'line',
-            "hoverMode":     "allArgumentPoints",
+            "valueField": "y",
+            "type": 'line',
+            "hoverMode": "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color": "#00ced1"
         };
         this.legendRunData = {
-            "verticalAlignment":   "bottom",
+            "verticalAlignment": "bottom",
             "horizontalAlignment": "center",
-            "visible":             false
+            "visible": false
         };
         this.seriesRunData = [
             {
-                "name":       'YAXIS',
+                "name": 'YAXIS',
                 "valueField": 'y',
-                "tagField":   'extraData',
-                "type":       'line'
+                "tagField": 'extraData',
+                "type": 'line'
             }
         ];
         this.argumentAxisRunData = {
@@ -1080,12 +1080,12 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             return { "color": point.value < specMin || point.value > specMax ? '#ff0000' : '#00ced1' };
         };
         this.adaptiveLayoutRunData = {
-            "width":  500,
+            "width": 500,
             "height": 300
         };
         this.zoomAndPanRunChart = {
                     "argumentAxis": "both",
-                    "valueAxis":    "both"
+                    "valueAxis": "both"
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
@@ -1201,23 +1201,23 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         hideModal("#rangeSubgroupInfo");
         hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
-            case "IP":
+            case "IP":;
                 this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "ipsn": spcSubgroupDTO.modLinkSn,
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-                        "sessionSn": spcSubgroupDTO.sessionSn,
+                        "sessionSn": spcSubgroupDTO.sessionSn
                     }
                  });
                 break;
-            case "RI":
+            case "RI":;
                 this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "risn": spcSubgroupDTO.modLinkSn,
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-                        "sessionSn": spcSubgroupDTO.sessionSn,
+                        "sessionSn": spcSubgroupDTO.sessionSn
                     }
                  });
                 break;
-            default:
+            default:;
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
                 return;
         }

@@ -8,7 +8,7 @@ import { RiFaiQuery } from "./riFaiQuery.component";
 
     name: "app.rifai.rifaiquery",
     url: "/rifaiquery",
-    component: RiFaiQuery,
+    component: RiFaiQuery
 };*/
 
 // Angular Router equivalent configured in routing modules

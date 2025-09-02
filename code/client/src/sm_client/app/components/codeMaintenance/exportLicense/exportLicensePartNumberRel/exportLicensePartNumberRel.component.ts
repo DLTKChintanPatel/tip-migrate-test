@@ -174,8 +174,8 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -267,8 +267,8 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             "scrollByThumb": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": false,
+            "mode": 'cell',
+            "allowUpdating": false
         };
         gridConfig.height = 500;
         gridConfig.onContentReady = (e) => {
@@ -419,7 +419,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     checkIfSameRecordExist(newPartNumber: string) {
         let exists = false;
         let checkList = this.isFromLower ? this.lowerPartNumberRelationList : this.partNumberRelationList;
-        for (let j = 0, j < checkList.length; j++) {
+        for (let j = 0; j < checkList.length; j++) {
             exists = checkList[j].partNumber == newPartNumber;
             if (exists) {
                 break;
@@ -433,21 +433,21 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         this.newlyAddedPnArray = [];
         this.isFromLower = updateLower ? true : false;
         let dataList = updateLower ? this.lowerPartNumberRelationList : this.partNumberRelationList; 
-        for (var i = 0, i < recordsToSave.length; i++) {
+        for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].partNumber) {
                 let row: AcExportLicenseDetailDTO = {
                     "acExportLicenseDetailPk": 0,
-                    "detailElsn":              0,
-                    "elsn":                    this.domain.currentSelectedRecord.elsn,
-                    "revision":                0,
-                    "recordType":              updateLower ? "P" : "U",
-                    "partType":                "A",
-                    "loginid":                 "",
-                    "permission":              "T",
-                    "partNumber":              recordsToSave[i].partNumber,
-                    "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified":            null,
-                    "whoModified":             this.userData.loginId,
+                    "detailElsn": 0,
+                    "elsn": this.domain.currentSelectedRecord.elsn,
+                    "revision": 0,
+                    "recordType": updateLower ? "P" : "U",
+                    "partType": "A",
+                    "loginid": "",
+                    "permission": "T",
+                    "partNumber": recordsToSave[i].partNumber,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "dateModified": null,
+                    "whoModified": this.userData.loginId
                 };
                 if (!this.checkIfSameRecordExist(recordsToSave[i].partNumber)) {
                     dataList.push(row);
@@ -483,7 +483,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         if (!lodash.isEmpty(this.mutliplePnCurrentRec)) {
             this.newlyAddedPnArray.splice(this.newlyAddedPnArray.indexOf(this.mutliplePnCurrentRec), 1);
         }
-        for (let i = 0,i < this.newlyAddedPnArray.length;i++) {
+        for (let i = 0; i < this.newlyAddedPnArray.length; i++) {
             this.mutliplePnCurrentRec = this.newlyAddedPnArray[i];
             this.curretntlyWorkedOnUpperPartRow = this.partNumberRelationList.find(rec => rec.partNumber == this.mutliplePnCurrentRec.partNumber);
             this.getUpperLevelPartRevListInfo(this.newlyAddedPnArray[i], true);
@@ -495,9 +495,9 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
 
     getUpperLevelPartRevListInfo(partNumberRecord: AcExportLicenseDetailDTO | GItemMaster, isFromMultiple: boolean) {
         let params: TcBOMUpperRequestDTO = {
-            "workOrder":    "N/A",
+            "workOrder": "N/A",
             "businessUnit": partNumberRecord.businessUnit,
-            "partNumber":   partNumberRecord.partNumber
+            "partNumber": partNumberRecord.partNumber
         };
         this.exportLicensePartNumberRelService.getTraceableBOMUpper( params ).subscribe ( ( data ) => {
             // TODO: Fix hlog usage - $log.info( "getTraceableBOMUpper: ", data );
@@ -521,7 +521,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
-            for (let i = 0,i < this.partNumberRelationList.length;i++) {
+            for (let i = 0; i < this.partNumberRelationList.length; i++) {
                 if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[i].partNumber)) {
                     this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
                     alreadyAdded.set(this.partNumberRelationList[i].partNumber, true);
@@ -534,7 +534,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
 
     updateDomainRelationRecordsForLower() {
         if (this.domain.exportLicenseRelations) {
-            for (let i = 0,i < this.lowerPartNumberRelationList.length;i++) {
+            for (let i = 0; i < this.lowerPartNumberRelationList.length; i++) {
                 if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk == 0 && this.lowerPartNumberRelationList[i].partNumber) {
                     this.domain.exportLicenseRelations.push(this.lowerPartNumberRelationList[i]);
                 } else if (this.lowerPartNumberRelationList[i].acExportLicenseDetailPk > 0) {
@@ -604,8 +604,8 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             let params: SnBomLowerRequestDTO = {
                 "businessUnit": this.BOMPartRevRowSelectedData.businessUnit,
                 "ulPartNumber": this.BOMPartRevRowSelectedData.ulPartNumber,
-                "ulsn":         this.BOMPartRevRowSelectedData.ulsn,
-                "ulRev":        this.BOMPartRevRowSelectedData.ulRev
+                "ulsn": this.BOMPartRevRowSelectedData.ulsn,
+                "ulRev": this.BOMPartRevRowSelectedData.ulRev
             };
             this.exportLicensePartNumberRelService.getAllLowerLevelPartList( params ).subscribe ( ( data ) => {
                 // TODO: Fix hlog usage - $log.info( "getTraceableBOMUpper: ", data );

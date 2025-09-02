@@ -31,7 +31,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     gridListConfig: TipGridConfig<FaiDTO>,
     gridContainer: string,
     faiListGridName: string,
-    gridDataSource: TipGridDataSource<FaiDTO>
+    gridDataSource: TipGridDataSource<FaiDTO>,
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
@@ -42,7 +42,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         this.faiListGridName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.faiListData,
+            "store": this.domain.faiListData,
             "paginate": false
         });
     }
@@ -97,10 +97,10 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             if (this.domain.faiListData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				});
 			}
         };

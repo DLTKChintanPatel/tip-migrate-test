@@ -16,7 +16,7 @@ import { ChLetterTypeGeneralService } from "./chLetterTypeGeneral.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements OnInit, OnDestroy{

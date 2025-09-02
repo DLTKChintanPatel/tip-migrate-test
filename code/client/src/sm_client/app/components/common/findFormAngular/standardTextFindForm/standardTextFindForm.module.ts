@@ -23,7 +23,7 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
     ],
     exports: [
         StandardTextFindFormComponent
-    ],
+    ]
 })
 class StandardTextFindFormModule { }
 

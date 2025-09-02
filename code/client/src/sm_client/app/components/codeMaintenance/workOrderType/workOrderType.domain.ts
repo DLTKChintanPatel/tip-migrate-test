@@ -15,7 +15,7 @@ export type WorkOrderTypeEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTypes, any> implements DomainInterface {

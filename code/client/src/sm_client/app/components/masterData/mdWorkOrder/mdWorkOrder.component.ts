@@ -58,7 +58,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allAttachmentBarComponents = [];
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.domain.isBUOracleERPIntegrated = data,
+            this.domain.isBUOracleERPIntegrated = data
         }); 
         this.domain.screenIsViewOnly = false;
 
@@ -168,7 +168,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         if (confirm) {
             let params: WorkOrderQueryRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "workOrder":    this.domain.selectedListRow.workOrder
+                "workOrder": this.domain.selectedListRow.workOrder
             };
             this.mdWorkOrderService.deleteWorkOrderData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('workOrderList: ', data);
@@ -241,7 +241,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         if ( this.domain.selectedListRow &&  this.domain.selectedListRow.workOrder) {
             let queryParams: WorkOrderQueryRequestDTO = {
                 "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
-                "workOrder":    this.domain.selectedListRow.workOrder
+                "workOrder": this.domain.selectedListRow.workOrder
             };
             let promise1 = firstValueFrom(this.mdWorkOrderService.getWOQueryResult(queryParams)).then(data => {
                 // TODO: Fix hlog usage - $log.info("getWOQueryResult: ", data);
@@ -264,7 +264,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             promise1.then(workOrderQueryResult => {
                 let params: WorkOrderRequestDTO  = {
                     "businessUnit": this.userData.businessUnit,
-                    "workOrder":    this.domain.selectedListRow.workOrder
+                    "workOrder": this.domain.selectedListRow.workOrder
                 },
                 this.mdWorkOrderService.getWorkOrder(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('getWorkOrder: ', data);
@@ -293,7 +293,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
 
     getSfeWorkOrderPriorityList(): void {
         let params: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.mdWorkOrderService.getSfeWorkOrderPriorityList(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('getWorkOrder: ', data);
@@ -358,9 +358,9 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.domain.selectedListRow.rstatus = "A";
                     let params: SaveWorkOrderDataRequestDTO = {
-                        "businessUnit":        this.userData.businessUnit,
-                        "isNew":               false,
-                        "workOrderRecord":     this.convertDatesForServer(this.domain.selectedListRow),
+                        "businessUnit": this.userData.businessUnit,
+                        "isNew": false,
+                        "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow),
                         "skipSpecificRouting": true
                     };
                     this.mdWorkOrderService.saveOrUpdateWorkOrderData(params).subscribe(data => {
@@ -396,11 +396,11 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
 
     getMdSetup(): void {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.mdWorkOrderService.getSFEPwAdmin(params).subscribe(data => {
-                this.domain.sfeSetup = data.sfePwAdmin,
+                this.domain.sfeSetup = data.sfePwAdmin
             });
     }
 

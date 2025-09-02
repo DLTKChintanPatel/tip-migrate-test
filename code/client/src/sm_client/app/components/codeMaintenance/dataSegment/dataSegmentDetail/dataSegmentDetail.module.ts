@@ -35,7 +35,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetFamilyFindFormModule, AssetNumberFindFormModule,
         InventoryItemNumberFindFormModule,
         DataSegmentDetail
-    ],
+    ]
 })
 class DataSegmentDetailModule { }
 

@@ -30,8 +30,8 @@ import { map } from 'rxjs/operators';
 export class ClauseIdFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ClauseIdFindFormEvent>();
-    multiSelect: boolean = false,
-    findFormData:  ClauseIdFindFormType,
+    multiSelect: boolean = false;
+    findFormData: ClauseIdFindFormType,
     angularDataService: AngularDataService,
     userData: any,
     messageDialogBoxService: MessageDialogBoxService,
@@ -53,10 +53,10 @@ export class ClauseIdFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'clauseIdFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clauseIdGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,36 +65,36 @@ export class ClauseIdFindFormComponent implements OnInit {
         let columns: TipGridColumn[] = 
         [
             {
-				"id":	'riClauseListGrid1',
+				"id": 'riClauseListGrid1',
                 "alignment": 'center',
                 "dataField": 'clauseCode',
-                "caption":   this.lang.CLAUSE_ID,
+                "caption": this.lang.CLAUSE_ID
             },
             {
-				"id":	'riClauseListGrid2',
+				"id": 'riClauseListGrid2',
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
-				"id":	'riClauseListGrid3',
+				"id": 'riClauseListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
-				"id":	'riClauseListGrid4',
+				"id": 'riClauseListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.REVISED_BY,
+                "caption": this.lang.REVISED_BY
             },
             {
-				"id":	'riClauseListGrid5',
+				"id": 'riClauseListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   this.lang.DATE_REVISED,
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": this.lang.DATE_REVISED
             }
         ];
         return columns;
@@ -105,9 +105,9 @@ export class ClauseIdFindFormComponent implements OnInit {
         let params : ClauseCodeListRequestDTO = {
             "clauseCode": this.findFormData.clauseCode,
             "clauseDesc": this.findFormData.clauseDesc,
-            "RStatus":      "A",
+            "RStatus": "A",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     false
+            "queryLbu": false
         };
         this.angularDataService.listClauseCodes(params);
         .pipe(map(response => response.body)).subscribe(data =>{

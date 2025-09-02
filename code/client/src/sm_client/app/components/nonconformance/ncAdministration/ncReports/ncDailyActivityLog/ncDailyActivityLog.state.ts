@@ -8,7 +8,7 @@ import {NcDailyActivityLog} from './ncDailyActivityLog.component';
 
   name: "app.ncreports.ncdailyactivitylog",
   url: "/ncdailyactivitylog",
-  component: NcDailyActivityLog,
+  component: NcDailyActivityLog
 };*/
 
 // Angular Router equivalent configured in routing modules

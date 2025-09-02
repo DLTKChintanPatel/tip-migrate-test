@@ -56,10 +56,10 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
 
     getNewRecord(): TmPersonnelDTO {
         return {
-            "businessUnit":   this.userData.businessUnit,
-            "RStatus":        "A",
-            "validDl":        "F",
-            "devPlanCreated": "F",
+            "businessUnit": this.userData.businessUnit,
+            "RStatus": "A",
+            "validDl": "F",
+            "devPlanCreated": "F"
         };
     }
 
@@ -84,11 +84,11 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let recordToSave = lodash.cloneDeep(record);
             this.convertDate(recordToSave);
             let  params: TmPersonnelMasterSaveUpdateDTO = {
-                "isNew":                  this.domain.newRecord,
-                "tmPersonnelDTO":         recordToSave,
-                "businessUnit":           this.userData.businessUnit,
+                "isNew": this.domain.newRecord,
+                "tmPersonnelDTO": recordToSave,
+                "businessUnit": this.userData.businessUnit,
                 "isDeleteLoginIdRecords": this.isDeleteLoginIdRecords,
-                "isNewBuRecord":          this.domain.newBuRecord,
+                "isNewBuRecord": this.domain.newBuRecord
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params).subscribe(data => {
@@ -195,7 +195,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let validData = true;
             let str = "";
             let errorMsg = "";
-            for (let i = 0, i < errors.length; i++) {
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);

@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         GtTypeIntegration
-    ],
+    ]
 })
   class GtTypeIntegrationModule { }
   

@@ -29,7 +29,7 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
     templateUrl: './cmList.html',
     standalone: true,
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'cm-list',
+    selector: 'cm-list'
     
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -63,16 +63,16 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
-                    "val":     this.domain.showDetail
+                    "label": 'SHOW_DETAIL',
+                    "val": this.domain.showDetail
                 }
             };
         this.queryArg = {
-            "queryType":    'CM',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'CM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
         this.firstLoad = true;
         this.cmMapSource = null;
@@ -137,7 +137,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     createMapSource() {
         this.cmMapSource = new DataSource( {
-            "store":    this.domain.originalCmGridData,
+            "store": this.domain.originalCmGridData,
             "paginate": false,
             "pageSize": 8
         } );
@@ -152,7 +152,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
             "mode": 'multiple'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.height = 500;
@@ -412,15 +412,15 @@ export class CmListComponent extends ChangemanagementCommonController implements
         var columnCount = datagrid.columnCount();
         var dateFields = [];
 
-        for (var i = 0, i < columnCount; i++) {
+        for (var i = 0; i < columnCount; i++) {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
             }
         }
 
-        for (var j = 0, j < this.domain.originalCmGridData.length; j++) {
-            for (var k = 0, k < dateFields.length; k++) {
+        for (var j = 0; j < this.domain.originalCmGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
                 if (this.domain.originalCmGridData[j][dateFields[k]]) {
                     this.domain.originalCmGridData[j][dateFields[k]] = new Date(this.domain.originalCmGridData[j][dateFields[k]]);
                 }

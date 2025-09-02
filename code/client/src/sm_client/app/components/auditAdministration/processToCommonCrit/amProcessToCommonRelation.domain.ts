@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes | "PROCESS_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProcessCode, ProcessToCommonRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -163,12 +163,12 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
 
     clearQueryData(){
         this.queryData = {
-            usingChildren : false,
+            usingChildren !: false;
             processCode: "",
             description: ""
         };
         this.userData = {
-            usingChildren : false,
+            usingChildren !: false;
             processCode: "",
             description: ""
         };
@@ -177,19 +177,19 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     getDefaultTabInfoList( formViewTitle?: string) {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.amprocesstocommonrelation.amprocessquery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "app.amprocesstocommonrelation.amprocessquery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.amprocesstocommonrelation.amprocesscodelist",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "app.amprocesstocommonrelation.amprocesscodelist",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.amprocesstocommonrelation.amprocesstocommoncrit",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": "app.amprocesstocommonrelation.amprocesstocommoncrit",
+                "title": formViewTitle
             }
         ]
     }

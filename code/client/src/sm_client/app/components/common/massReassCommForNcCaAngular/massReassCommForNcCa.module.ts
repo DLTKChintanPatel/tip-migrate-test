@@ -21,7 +21,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
     ],
     exports: [
         MassReassCommForNcCaComponent
-    ],
+    ]
 })
 class MassReassCommForNcCaModule { }
 

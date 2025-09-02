@@ -22,6 +22,6 @@ import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component"
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskTypeNotificationsComponent
-    ],
+    ]
 })
 export class RskTypeNotificationsModule { }

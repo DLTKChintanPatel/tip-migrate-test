@@ -29,7 +29,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
 export class CauseCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CauseCodeFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CauseCodeFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -56,10 +56,10 @@ export class CauseCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'causeCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.causeCodeGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -69,32 +69,32 @@ export class CauseCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'causeCode',
-                caption:   this.lang.CAUSE_CODE,
+                caption: this.lang.CAUSE_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'causeLongDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'chargeV',
-                caption:   this.lang.CHARGE_SUPPLIER_WITH_FAILURE,
+                caption: this.lang.CHARGE_SUPPLIER_WITH_FAILURE
             },
             {
                 alignment: 'center',
                 dataField: 'resetSkipLot',
-                caption:   this.lang.RESET_RI_SKIP_LOT_VALUES,
+                caption: this.lang.RESET_RI_SKIP_LOT_VALUES
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToSampling',
-                caption:   this.lang.APPLIES_TO_AUTO,
+                caption: this.lang.APPLIES_TO_AUTO
             }
     ];
 
@@ -111,10 +111,10 @@ export class CauseCodeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : FindFormCauseCodeRequestDTO = {
-            causeCode:     this.findFormData.causeCode,
+            causeCode: this.findFormData.causeCode,
             causeLongDesc: this.findFormData.description,
-            moduleType:    this.moduleType,
-            businessUnit:  this.userData.businessUnit
+            moduleType: this.moduleType,
+            businessUnit: this.userData.businessUnit
         };
 
         this.angularDataService.findCauseCodeList(params).subscribe(data =>{
@@ -143,7 +143,7 @@ export class CauseCodeFindFormComponent implements OnInit {
     }
 
     /** 
-     * @param type : Parent Module as string. 
+     * @param type !: Parent Module as string. ;
      *               ie if opening from caTypeRelCauseCode whose parent is Corrective Action
      *               populate field with 'CA'. 
      */

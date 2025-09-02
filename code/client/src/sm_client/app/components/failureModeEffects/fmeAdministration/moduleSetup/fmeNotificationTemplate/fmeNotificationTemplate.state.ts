@@ -8,7 +8,7 @@ import { FmeNotificationTemplateComponent } from "./fmeNotificationTemplate.comp
 
     name: "app.fmenotificationtemplate",
     url: "/fmenotificationtemplate",
-    component: FmeNotificationTemplateComponent,
+    component: FmeNotificationTemplateComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

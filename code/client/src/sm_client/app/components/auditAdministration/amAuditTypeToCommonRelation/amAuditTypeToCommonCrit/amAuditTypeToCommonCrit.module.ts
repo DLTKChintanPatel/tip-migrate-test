@@ -25,7 +25,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         AmAuditTypeToCommonCrit
-    ],
+    ]
 })
 class AmAuditTypeToCommonCritModule { }
 

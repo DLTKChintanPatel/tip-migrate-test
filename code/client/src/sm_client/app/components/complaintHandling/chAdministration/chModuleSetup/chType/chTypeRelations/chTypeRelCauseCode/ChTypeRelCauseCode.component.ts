@@ -35,7 +35,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         GridComponent,        FormsModule,
         CauseCodeFindFormComponent
-    ],    
+    ]    
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {

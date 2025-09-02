@@ -28,7 +28,7 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(industrialSecurityClassificationListService: IndustrialSecurityClassificationListService, angularDataService: AngularDataService,
-        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, 
+        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("industrialSecurityClassificationList", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
 

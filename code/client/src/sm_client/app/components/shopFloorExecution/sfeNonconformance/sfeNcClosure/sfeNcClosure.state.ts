@@ -8,7 +8,7 @@ import { NcClosureComponent } from "../../../nonconformance/ncClosure/ncClosure.
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencclosure',
   url:  '/sfencclosure',
-  component: NcClosureComponent,
+  component: NcClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

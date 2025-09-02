@@ -57,7 +57,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     lastSelectedRow: any,
-    firstQuery: boolean = true,
+    firstQuery: boolean = true;
     listQueryInitiated: boolean,
     clickTimer: any,
     lastRowCLickedId: number,
@@ -85,11 +85,11 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.autoload = (this.domain.getAuditList().length > 0 || this.passedQuery) ? false : true;
        //this.autoload =  false;
         this.queryArg = {
-            "queryType":    'AM',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.domain.addCol
+            "queryType": 'AM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.domain.addCol
         };
 
         this.domain.isAuditReadOnly = true;
@@ -178,16 +178,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.domain.setSelectedListRow(rowData);
         var status = rowData.auditStatus.toLowerCase();
         switch (status) {
-            case 'w':
+            case 'w':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 's':
+            case 's':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            case 'c':
+            case 'c':;
                 this.navigateToIdentificationTab(rowData);
                 break;
-            default:
+            default:;
                 // TODO: Fix hlog usage - $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
                 break;
         }
@@ -207,12 +207,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             gridConfig.export = {
-                "enabled":                 false,
+                "enabled": false,
                 "allowExportSelectedData": false
             };
         }else{
             gridConfig.export = {
-                "enabled":                 true,
+                "enabled": true,
                 "allowExportSelectedData": true
             };
         }
@@ -323,13 +323,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 }
 
 				return Promise.resolve( {
-					"data":       data.auditResponseDTO ?? [],
+					"data": data.auditResponseDTO ?? [],
 					"totalCount": data.totalCount ?? 0
 				});
             }).catch(err => {
                 this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
-                    "data":       [],
+                    "data": [],
                     "totalCount": 0
                 });
             });;
@@ -385,9 +385,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "AM"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "AM"
         };
 
         return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
@@ -429,8 +429,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             "dataSource": this.customStore,
             "gridContainer": this.gridContainer,
             "gridHelper": this.auditListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
         } as TipGridConfigPreparationParams;
     }
 

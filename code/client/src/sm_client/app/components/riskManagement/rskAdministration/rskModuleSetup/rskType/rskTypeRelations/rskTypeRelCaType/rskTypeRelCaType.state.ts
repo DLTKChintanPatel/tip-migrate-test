@@ -8,7 +8,7 @@ import { RskTypeRelCaType } from './rskTypeRelCaType.component';
 
   name: "app.rsktype.rsktyperelations.rsktyperelcatype",
   url: "/rsktyperelcatype",
-  component: RskTypeRelCaType,
+  component: RskTypeRelCaType
 };*/
 
 // Angular Router equivalent configured in routing modules

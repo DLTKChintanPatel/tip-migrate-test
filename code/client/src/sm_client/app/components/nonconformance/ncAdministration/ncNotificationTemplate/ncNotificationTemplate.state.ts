@@ -9,7 +9,7 @@ import { NcNotificationTemplate } from "./ncNotificationTemplate.component";
 
   name: "app.ncnotificationtemplate",
   url: "/ncnotificationtemplate",
-  component: NcNotificationTemplate,
+  component: NcNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -23,7 +23,7 @@ import { ApqEscalationModule } from './apqEscalation/apqEscalation.module';
         ApqNotificationModule,
         ApqEscalationModule,
         ApqTypeNotifications
-    ],
+    ]
 })
 class ApqTypeNotificationsModule { }
 

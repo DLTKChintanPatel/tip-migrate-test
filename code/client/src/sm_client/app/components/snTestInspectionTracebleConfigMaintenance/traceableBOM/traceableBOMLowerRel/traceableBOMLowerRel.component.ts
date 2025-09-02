@@ -33,7 +33,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
         DxHtmlEditorModule,
         GridComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -42,7 +42,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     gridContainer: string,
     gridGenericName: string,
     isFilteredOrSorted: boolean,
-    firstLoad: boolean = true,
+    firstLoad: boolean = true;
     sortOptions: any,
     filter: any,
     gridConfig: TipGridConfig<SnBomLower>,
@@ -110,7 +110,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         this.domain.currentSelectedLowerRecord = {};
         this.domain.currentSelectedLowerRecord.memoText = "";
         this.mapSource = new DataSource({
-            "store":    this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
+            "store": this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
             "paginate": false
         });
         
@@ -162,15 +162,15 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
         // gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 6
         };
         gridConfig.height = 500;
@@ -306,7 +306,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
         if (partNum.length) {    
         let params = {
-            "partNumber":   partNum,
+            "partNumber": partNum,
             "businessUnit": this.userData.businessUnit
          };
 
@@ -390,15 +390,15 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     initAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.lowerCommentsDisabled(),
-            "moduleType":          "SN",
+            "isViewOnly": this.lowerCommentsDisabled(),
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
@@ -409,15 +409,15 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     newRecord() {
         if (this.domain && this.domain.traceableBOMLowerRelGridData && this.isUpperLevelPartNumberActive()) {
             const newRecord = {
-                "snBomLowerPk":               this.placeholderLowerPk--,
-                "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
-                "llPartNumber":               '',
-                "llOrder":                    1,
-                "llQuantity":                 1,
-                "llComponentReleaseDate":     null,
-                "llComponentRelease":         'T',
-                "llComponentLnNumber":        0,
-                "businessUnit":               this.userData.businessUnit,
+                "snBomLowerPk": this.placeholderLowerPk--,
+                "llUlsn": this.domain.currentSelectedRecord.ulsn,
+                "llPartNumber": '',
+                "llOrder": 1,
+                "llQuantity": 1,
+                "llComponentReleaseDate": null,
+                "llComponentRelease": 'T',
+                "llComponentLnNumber": 0,
+                "businessUnit": this.userData.businessUnit,
                 "traceByInventoryItemNumber": 'F'
             };
             this.domain.traceableBOMLowerRelGridData.push(newRecord); 
@@ -574,9 +574,9 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     loadLlMemoText() {
         if (this.domain.currentSelectedLowerRecord && !this.domain.currentSelectedLowerRecord.memoTextEdited) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedLowerRecord ? this.domain.currentSelectedLowerRecord.llCustMtsn : 0,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedLowerRecord ? this.domain.currentSelectedLowerRecord.llCustMtsn : 0,
                 "businessUnit": this.domain.currentSelectedLowerRecord.businessUnit
             };
 
@@ -616,28 +616,28 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     populatePartNumberFields (target: SnBomLower, row: any) {
         const partFieldMap = {
-            "llPartNumber":               row.partNumber,
-            "llPnRev":                    row.partRevision,
-            "partDesc":                   row.partDesc,
-            "externallyManged":           row.externallyManged,
-            "partCriticalityCode":        row.partCriticalityCode,
-            "traceBySerialNumber":        row.traceBySerialNumber,
-            "traceByDateCode":            row.traceByDateCode,
-            "traceByHeatCode":            row.traceByHeatCode,
-            "traceByLotCode":             row.traceByLotCode,
-            "traceByReceiverNumber":      row.traceByReceiverNumber,
-            "traceByShelfLife":           row.traceByShelfLife,
-            "traceByTraceCode":           row.traceByTraceCode,
-            "traceByUid":                 row.traceByUid,
-            "traceByWorkOrder":           row.traceByWorkOrder,
-            "timeControlledItem":         row.timeControlledItem,
-            "lifeCycleDuration":          row.lifeCycleDuration,
-            "softwareRequired":           row.softwareRequired,
-            "softwareType":               row.softwareType,
-            "itemType":                   row.itemType,
-            "partPlanner":                row.partPlanner,
+            "llPartNumber": row.partNumber,
+            "llPnRev": row.partRevision,
+            "partDesc": row.partDesc,
+            "externallyManged": row.externallyManged,
+            "partCriticalityCode": row.partCriticalityCode,
+            "traceBySerialNumber": row.traceBySerialNumber,
+            "traceByDateCode": row.traceByDateCode,
+            "traceByHeatCode": row.traceByHeatCode,
+            "traceByLotCode": row.traceByLotCode,
+            "traceByReceiverNumber": row.traceByReceiverNumber,
+            "traceByShelfLife": row.traceByShelfLife,
+            "traceByTraceCode": row.traceByTraceCode,
+            "traceByUid": row.traceByUid,
+            "traceByWorkOrder": row.traceByWorkOrder,
+            "timeControlledItem": row.timeControlledItem,
+            "lifeCycleDuration": row.lifeCycleDuration,
+            "softwareRequired": row.softwareRequired,
+            "softwareType": row.softwareType,
+            "itemType": row.itemType,
+            "partPlanner": row.partPlanner,
             "traceByInventoryItemNumber": row.traceByInventoryItemNumber,
-            "origBusinessUnit":           row.businessUnit
+            "origBusinessUnit": row.businessUnit
         };
         Object.assign(target, partFieldMap);
     }
@@ -645,7 +645,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) || !this.domain.lowerRelSaveDeleteEnabled) {
@@ -654,8 +654,8 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

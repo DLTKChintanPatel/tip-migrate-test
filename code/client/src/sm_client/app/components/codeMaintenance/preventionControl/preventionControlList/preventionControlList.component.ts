@@ -30,7 +30,7 @@ export class PreventionControlList extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(preventionControlListService: PreventionControlListService, angularDataService: AngularDataService,
-        preventionControlDomain: PreventionControlDomain, 
+        preventionControlDomain: PreventionControlDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("preventionControlList", angularDataService, navigationService, preventionControlDomain, tipSharedService);
 

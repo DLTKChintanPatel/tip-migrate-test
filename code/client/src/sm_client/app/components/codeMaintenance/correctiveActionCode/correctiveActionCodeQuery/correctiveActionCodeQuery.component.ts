@@ -58,7 +58,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
             appliesToFracas: null,
             caTrace: null,
             chTrace: null,
-            ncTrace: null,
+            ncTrace: null
         };
         this.domain.active = true;
     }
@@ -66,16 +66,16 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "correctCode":     this.domain.userData.correctCode,
+            "correctCode": this.domain.userData.correctCode,
             "correctLongDesc": this.domain.userData.correctLongDesc,
             "ncTrace":         prepareCheckboxParams(this.domain.userData, "ncTrace"),
             "caTrace":         prepareCheckboxParams(this.domain.userData, "caTrace"),
             "chTrace":         prepareCheckboxParams(this.domain.userData, "chTrace"),
             "appliesToFracas": prepareCheckboxParams(this.domain.userData, "appliesToFracas"),
-            "appliesToSpr":    null,
-            "rStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "appliesToSpr": null,
+            "rStatus":         this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getCorrectiveActionCodeList: ', data );

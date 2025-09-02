@@ -23,7 +23,7 @@ export type IpTypeDomainEventTypes =
     'IP_SHOW_HISTORY_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes, any> implements DomainInterface {
 
@@ -149,11 +149,11 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportHeaderCommentsText );
         this.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportFooterCommentsText );
         let params = {
-            "ipTypeRecord":   this.selectedListRow,
-            "businessUnit":   this.selectedListRow.businessUnit,
-            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
-            "isUpdating":     this.selectedListRow.ipTypePk > 0 ? true : false,
-            "isDeleting":     false,
+            "ipTypeRecord": this.selectedListRow,
+            "businessUnit": this.selectedListRow.businessUnit,
+            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false !: true;
+            "isUpdating": this.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting": false,
             "isReactivating": false
         };
         return params;

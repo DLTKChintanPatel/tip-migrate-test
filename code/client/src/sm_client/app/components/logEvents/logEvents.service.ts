@@ -11,7 +11,7 @@ import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice
 import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LogEventsService {
@@ -44,47 +44,47 @@ export class LogEventsService {
     getIntervalControlListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'logEventsGrid1',
+				"id": 'logEventsGrid1',
                 "alignment": 'center',
                 "dataField": 'controlType',
                 "dataType": 'string',
-                "caption": lang['CONTROL_TYPE'],
+                "caption": lang['CONTROL_TYPE']
             },
             {
-				"id":	'logEventsGrid2',
+				"id": 'logEventsGrid2',
                 "alignment": 'center',
                 "dataField": 'interval',
                 "dataType": 'number',
                 "caption": lang['INTERVAL']
             },
             {
-				"id":	'logEventsGrid3',
+				"id": 'logEventsGrid3',
                 "alignment": 'center',
                 "dataField": 'warnAt',
                 "dataType": 'number',
                 "caption": lang['WARN_AT']
             },
             {
-				"id":	'logEventsGrid4',
+				"id": 'logEventsGrid4',
                 "alignment": 'center',
                 "dataField": 'lifeLimited',
                 "dataType": 'boolean',
                 "caption": lang['LIFE_LIMITED'],
                 "calculateCellValue": function (data) {
                     return (data.lifeLimited == 'T' || data.lifeLimited == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimit',
                 "dataType": 'number',
-                "caption": lang['LIFE_LIMIT'],
+                "caption": lang['LIFE_LIMIT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitWarnAt',
                 "dataType": 'number',
-                "caption": lang['LIFE_LIMIT_WARN_AT'],
+                "caption": lang['LIFE_LIMIT_WARN_AT']
             }];
         return columns;
     }
@@ -92,14 +92,14 @@ export class LogEventsService {
     getEventTypeListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'logEventsGrid5',
+				"id": 'logEventsGrid5',
                 "alignment": 'center',
                 "dataField": 'eventType',
                 "dataType": 'string',
                 "caption": lang['EVENT_TYPE']
             },
             {
-				"id":	'logEventsGrid6',
+				"id": 'logEventsGrid6',
                 "alignment": 'center',
                 "dataField": 'description',
                 "dataType": 'string',

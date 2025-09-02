@@ -55,7 +55,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         CopyMultiNcFormComponent
-    ],
+    ]
 })
 class CopyMultiNcFormModule { }
 

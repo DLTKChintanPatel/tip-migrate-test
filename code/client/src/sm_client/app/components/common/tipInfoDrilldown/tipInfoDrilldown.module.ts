@@ -11,7 +11,7 @@ import { TipInfoDrilldownComponent  } from './tipInfoDrilldown.component';
     ],
     exports: [
         TipInfoDrilldownComponent
-    ],
+    ]
 })
 class TipInfoDrilldownModule { }
 

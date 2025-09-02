@@ -31,7 +31,7 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService, angularDataService: AngularDataService,
-        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, 
+        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmSurveyFollowUpFreqList", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
 

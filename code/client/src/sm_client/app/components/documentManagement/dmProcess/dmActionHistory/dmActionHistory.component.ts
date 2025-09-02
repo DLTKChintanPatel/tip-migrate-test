@@ -53,7 +53,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     dmActionHistoryGridConfig: TipGridConfig<DmAging>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    commentsAttachSettings:TipAttachmentSettings,
+    commentsAttachSettings: TipAttachmentSettings,
     currentActionHistoryComments: string;
     @ViewChild("dmActionHistoryComments") dmActionHistoryCommentsComponent: DxHtmlEditorComponent;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();

@@ -189,7 +189,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
                 this.domain.currentSelectedRevision.forceReversalComment = 'F'
             }
             let params : RISetupRequestDTO = {
-                "riSetup": this.domain.currentSelectedRevision,
+                "riSetup": this.domain.currentSelectedRevision
             };
             if (this.domain.identificationUILayoutChanged) {
                 params.screenName = this.domain.identificationScreenName;
@@ -230,8 +230,8 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     createLocalizationService(tipSharedService: TipSharedService) {
         this.domain.localizationService = new LocalizationService(tipSharedService, {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
-            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message);
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
             },

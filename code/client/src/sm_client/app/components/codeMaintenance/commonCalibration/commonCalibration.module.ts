@@ -32,6 +32,6 @@ import { CommonCalibrationComponent  } from './commonCalibration.component';
   }
 ]),
         CommonCalibrationComponent
-    ],
+    ]
 })
 export class CommonCalibrationModule {}

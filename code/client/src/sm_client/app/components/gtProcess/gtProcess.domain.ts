@@ -37,7 +37,7 @@ export type GtCalResultExt = GtCalResult & {
 };
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
     memoMap: Map<any, any>;
@@ -55,7 +55,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtToolUsageData: GtResultToolUsage[],
     allSelectedListRows: any[],
     listOfPreventStatusCode: string[],
-    statusList:  GtStatus[],
+    statusList: GtStatus[],
     currentGtGridResults: GtProcessItemDTO[],
     allAttachmentBarSettings: TipAttachmentBarComponent[],
     validationMap: Map<any, any>;
@@ -95,7 +95,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     lastQuery: QueryBuilderQueryType,
     allAttachmentBar: TipAttachmentBarComponent[],
     gtData: any,
-    topicSubscribers: any[] = [],
+    topicSubscribers: any[] = [];
     accessType: string;
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;

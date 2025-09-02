@@ -17,7 +17,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeNotificationsService: ApqTypeNotificationsService,

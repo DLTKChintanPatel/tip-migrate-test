@@ -76,7 +76,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
   }
 ]),
         IpMainIdentComponent
-    ],
+    ]
 })
 
 export class IpMainIdentModule {};

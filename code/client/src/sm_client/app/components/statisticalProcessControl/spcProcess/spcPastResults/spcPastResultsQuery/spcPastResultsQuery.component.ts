@@ -37,7 +37,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         WorkCenterFindFormComponent,
         TipDateFieldModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsQueryService: SpcPastResultsQueryService,

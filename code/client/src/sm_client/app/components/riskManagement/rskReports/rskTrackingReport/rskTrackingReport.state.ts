@@ -8,7 +8,7 @@ import { RskTrackingReport } from "./rskTrackingReport.component";
 
     name: 'app.rskreports.rsktrackingreport',
     url: '/rsktrackingreport',
-    component: RskTrackingReport,
+    component: RskTrackingReport
 }*/
 
 // Angular Router equivalent configured in routing modules

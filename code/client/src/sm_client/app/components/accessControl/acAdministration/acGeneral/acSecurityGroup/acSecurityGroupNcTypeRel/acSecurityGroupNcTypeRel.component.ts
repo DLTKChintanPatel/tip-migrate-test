@@ -24,7 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain,
@@ -113,8 +113,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToNcTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.angularDataService.getSecGrpToNcTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToNcTypeRelationGridData: ', data);
@@ -138,14 +138,14 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
-            "allowClose":     "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToNcTypePk": 0
         };
         this.secGrpToNcTypeRelationGridData.push(params);
@@ -172,9 +172,9 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params:SecGrpToNcTypeRelSaveRequestDTO = {
             "secGrpToNcTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToNcTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToNcTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -242,8 +242,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -392,7 +392,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'typeCode',
+                        "valueExpr": 'typeCode',
                         "displayExpr": 'typeCode'
                     };
                 }
@@ -408,7 +408,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0, i < this.ncTypeList.length ; i++) {
+        for (var i = 0; i < this.ncTypeList.length ; i++) {
             if (row.ncType == this.ncTypeList[i].typeCode) {
                 row.ncTypeDesc = this.ncTypeList[i].typeDesc;
                 break;
@@ -423,14 +423,14 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToNcTypeRelSaveRequestDTO = {
             "secGrpToNcTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
-        for (var i = 0, i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].ncType) {
                  exists = false;
-                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].ncType && (this.gridDataCopyBeforeInserting[j].ncType == data[i].ncType) && this.relationNewRecord) {
@@ -528,8 +528,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         
             let params:SecGrpToNcTypeRelSaveRequestDTO = {
                 "secGrpToNcTypeRelList": this.secGrpToNcTypeRelationGridData,
-                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-                "businessUnit":           this.userData.businessUnit
+                "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit": this.userData.businessUnit
             };
 
             this.angularDataService.updateSecGrpToNcTypeRel(params).pipe(map(response => response.body )).subscribe(data => {

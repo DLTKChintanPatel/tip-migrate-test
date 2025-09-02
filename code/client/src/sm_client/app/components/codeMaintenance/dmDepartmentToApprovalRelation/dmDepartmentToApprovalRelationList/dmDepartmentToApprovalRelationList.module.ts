@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
   }
 ]),
         DmDepartmentToApprovalRelationList
-    ],
+    ]
 })
 class DmDepartmentToApprovalRelationListModule { }
 

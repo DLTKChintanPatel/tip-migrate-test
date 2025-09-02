@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AmTypeListService {
@@ -14,44 +14,44 @@ export class AmTypeListService {
         let columns: TipGridColumn[] = [{
                 alignment: 'center',
                 dataField: 'auditTypeCode',
-                caption:   lang["AM_TYPE"]
+                caption: lang["AM_TYPE"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:   lang["DESCRIPTION"]
+                caption: lang["DESCRIPTION"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeOrder',
-                caption:   lang["DISPLAY_ORDER"]
+                caption: lang["DISPLAY_ORDER"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:   lang["REVISION"],
+                caption: lang["REVISION"],
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   lang["REVISED_BY"]
+                caption: lang["REVISED_BY"]
             },
             {
                 alignment: 'center',
                 dataField: 'revDate',
-                caption:   lang["DATE_REVISED"],
-                dataType:  'date'
+                caption: lang["DATE_REVISED"],
+                dataType: 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'typeAdmin',
-                caption:   lang["ADMINISTRATOR"]
+                caption: lang["ADMINISTRATOR"]
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang["BUSINESS_UNIT"]
+                caption: lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

@@ -28,7 +28,7 @@ export class FederalSupplyCodeList extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(federalSupplyCodeListService: FederalSupplyCodeListService, angularDataService: AngularDataService,
-        federalSupplyCodeDomain: FederalSupplyCodeDomain, 
+        federalSupplyCodeDomain: FederalSupplyCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("federalSupplyCodeList", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
 

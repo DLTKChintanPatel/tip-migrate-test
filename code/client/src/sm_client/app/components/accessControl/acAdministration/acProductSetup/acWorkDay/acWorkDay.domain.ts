@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AcWorkDayDomainEventTypes = DomainEventTypes | "DATE_RANGE_ADDED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AcWorkDayDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -47,7 +47,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
             {
                 name: CODE_MAINTENANCE_TABS.LIST,
                 url: 'list',
-                title: "LIST",
+                title: "LIST"
             },
             {
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW,
@@ -179,11 +179,11 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     clearQueryData(){
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

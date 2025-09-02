@@ -8,7 +8,7 @@ import { FaiQueryComponent } from "./faiQuery.component";
 
     name: 'app.fai.faiquery',
     url: '/faiquery',
-    component: FaiQueryComponent,
+    component: FaiQueryComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

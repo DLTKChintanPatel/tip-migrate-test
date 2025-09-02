@@ -75,9 +75,9 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
         ];
         this.sampMthdDfltOptions = lodash.cloneDeep(this.domain.methodList.map(method => {
             return {
-                "label":  method.planCode + ' - ' + method.planName,
+                "label": method.planCode + ' - ' + method.planName,
                 "method": method.planCode
-            },
+            }
         });
         this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -87,14 +87,14 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.inspLevelDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.asSampMthdDfltOptions = lodash.cloneDeep(this.domain.methodList.map(method => {
             return {
-                "label":  method.planCode + ' - ' + method.planName,
+                "label": method.planCode + ' - ' + method.planName,
                 "method": method.planCode
-            },
+            }
         });
         this.asSampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.riDfltInspLevelOptions = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -104,7 +104,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.riDfltInspLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.getAqlSampleListByPlanCode();
@@ -120,7 +120,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.valueChanged();
     }
@@ -134,7 +134,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                },
+                }
             });
         this.valueChanged();
     }
@@ -143,7 +143,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
         if ( this.domain.currentSelectedRevision.sampMthdDflt ) {
             let params : GetAQLListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "planCode":     this.domain.currentSelectedRevision.sampMthdDflt
+                "planCode": this.domain.currentSelectedRevision.sampMthdDflt
             };
             this.defaultService.getAqlSampleList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -160,7 +160,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     this.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }
@@ -178,7 +178,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
         if ( this.domain.currentSelectedRevision.asSampMthdDflt ) {
             let params : GetAQLListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "planCode":     this.domain.currentSelectedRevision.asSampMthdDflt
+                "planCode": this.domain.currentSelectedRevision.asSampMthdDflt
             };
             this.defaultService.getAqlSampleList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -195,7 +195,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     this.asAqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.asAqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }

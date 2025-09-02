@@ -22,6 +22,6 @@ import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmT
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeRelationsComponent
-    ],
+    ]
 })
 export class CmTypeRelationsModule { }

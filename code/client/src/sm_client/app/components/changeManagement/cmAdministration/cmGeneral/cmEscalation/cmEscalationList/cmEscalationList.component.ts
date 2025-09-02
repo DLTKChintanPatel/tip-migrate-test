@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'cm-escalation-list',
 	templateUrl: './cmEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -29,7 +29,7 @@ export class CmEscalationList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(cmEscalationListService: CmEscalationListService, angularDataService: AngularDataService,
-        cmEscalationDomain: CmEscalationDomain, 
+        cmEscalationDomain: CmEscalationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
 

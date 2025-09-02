@@ -8,7 +8,7 @@ import { ApprovalGroupListComponent } from "./approvalGroupList.component";
 
   name: "app.approvalgroup.approvalgrouplist",
   url: "/approvalgrouplist",
-  component: ApprovalGroupListComponent,
+  component: ApprovalGroupListComponent
 
 };*/
 

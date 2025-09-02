@@ -8,7 +8,7 @@ import { RskTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rsk
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeListService {
     constructor(public angularDataService: AngularDataService) {}
@@ -22,53 +22,53 @@ export class RskTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang['RSK_TYPE']
+                "caption": lang['RSK_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang['REVISION'],
+                "caption": lang['REVISION'],
                 "cellTemplate": 'downloadModuleTypeSettingsTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'wcaAssignmnt',
-                "caption":   lang['WCA_ASSIGNMENT']
+                "caption": lang['WCA_ASSIGNMENT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'flwAssignmnt',
-                "caption":   lang['FOLLOW_UP_ASSIGNMENT']
+                "caption": lang['FOLLOW_UP_ASSIGNMENT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'waitClsAssignmnt',
-                "caption":   lang['WAITING_CLOSURE_ASSIGNMENT']
+                "caption": lang['WAITING_CLOSURE_ASSIGNMENT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;
@@ -79,12 +79,12 @@ export class RskTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'rskTypeExt.discrepancyDesc',
-                "caption":   lang['DISCREPANCY_DESCRIPTION']
+                "caption": lang['DISCREPANCY_DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'rskTypeExt.followUpDesc',
-                "caption":   lang['FOLLOW_UP_COMMENTS_HYPHENATED']
+                "caption": lang['FOLLOW_UP_COMMENTS_HYPHENATED']
             }
         ];
         return columns;

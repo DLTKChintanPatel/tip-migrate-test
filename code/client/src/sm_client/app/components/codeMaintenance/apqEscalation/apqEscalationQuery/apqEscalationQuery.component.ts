@@ -96,11 +96,11 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         if (this.domain.userData.selectedStatus.length > 0) {
             this.domain.queriedData = this.domain.userData;
             let params: ApqListEscalationRequestDTO = {
-                "selectedAPQType":     this.domain.userData.apqType ? this.domain.userData.apqType : null,
-                "apqNumber":           this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
-                "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                "businessUnit":        this.userData.businessUnit,
-                "selectedAPQStatus":   this.domain.userData.selectedStatus,
+                "selectedAPQType": this.domain.userData.apqType ? this.domain.userData.apqType : null,
+                "apqNumber": this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
+                "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "businessUnit": this.userData.businessUnit,
+                "selectedAPQStatus": this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.apqEscalationQueryService.getApqListForEscApq(params).subscribe(data => {

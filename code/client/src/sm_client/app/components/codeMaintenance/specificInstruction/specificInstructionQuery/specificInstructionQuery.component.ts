@@ -177,18 +177,18 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         }
         let params = {
             "operationCode": this.domain.specificInstructionQuery.operationCode,
-            "stepOrder":     this.domain.specificInstructionQuery.stepOrder,
-            "subStepOrder":  this.domain.specificInstructionQuery.subStepOrder,
-            "partNumber":    this.domain.specificInstructionQuery.partNumber,
-            "partRevision":  this.domain.specificInstructionQuery.partRevision,
-            "workOrder":     this.domain.specificInstructionQuery.workOrder,
-            "routeCode":     this.domain.specificInstructionQuery.routeCode,
-            "routeNumber":   this.domain.specificInstructionQuery.routeNumber,
-            "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" : this.domain.specificInstructionQuery.activeRecords),
-            "businessUnit":  this.userData.businessUnit,
-            "planNumber":    this.domain.specificInstructionQuery.planNumber,
-            "queryLbu":      this.domain.usingChildren,
-            "specInstSn":    this.domain.specificInstructionQuery.specInstSn
+            "stepOrder": this.domain.specificInstructionQuery.stepOrder,
+            "subStepOrder": this.domain.specificInstructionQuery.subStepOrder,
+            "partNumber": this.domain.specificInstructionQuery.partNumber,
+            "partRevision": this.domain.specificInstructionQuery.partRevision,
+            "workOrder": this.domain.specificInstructionQuery.workOrder,
+            "routeCode": this.domain.specificInstructionQuery.routeCode,
+            "routeNumber": this.domain.specificInstructionQuery.routeNumber,
+            "rStatus":       this.domain.specificInstructionQuery.activeRecords == true ? "A" : (this.domain.specificInstructionQuery.activeRecords == false ? "I" !: this.domain.specificInstructionQuery.activeRecords);
+            "businessUnit": this.userData.businessUnit,
+            "planNumber": this.domain.specificInstructionQuery.planNumber,
+            "queryLbu": this.domain.usingChildren,
+            "specInstSn": this.domain.specificInstructionQuery.specInstSn
         };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).subscribe(data => {

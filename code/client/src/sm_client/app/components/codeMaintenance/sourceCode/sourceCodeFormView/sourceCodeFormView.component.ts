@@ -73,8 +73,8 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
         }
         let params : SourceCodeUpdateRequestDTO = {
             "source": this.record,
-            "isNew":            this.domain.newRecord,
-            "businessUnit":     this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
         this.sourceCodeFormViewService.saveSourceCode(params).subscribe(data => {
                 if (data.message) {
@@ -103,7 +103,7 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -112,8 +112,8 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

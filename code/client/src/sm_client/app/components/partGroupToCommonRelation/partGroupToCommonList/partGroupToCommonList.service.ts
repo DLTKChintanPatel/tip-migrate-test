@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PartGroupToCommonListService{
@@ -13,22 +13,22 @@ export class PartGroupToCommonListService{
     getListGridColumns (lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'partGroupToCommonListGrid1',
+				"id": 'partGroupToCommonListGrid1',
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang["PART_GROUP"]
+                "caption": lang["PART_GROUP"]
             },
             {
-				"id":	'partGroupToCommonListGrid2',
+				"id": 'partGroupToCommonListGrid2',
                 "alignment": 'center',
                 "dataField": 'partGroupDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'partGroupToCommonListGrid3',
+				"id": 'partGroupToCommonListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

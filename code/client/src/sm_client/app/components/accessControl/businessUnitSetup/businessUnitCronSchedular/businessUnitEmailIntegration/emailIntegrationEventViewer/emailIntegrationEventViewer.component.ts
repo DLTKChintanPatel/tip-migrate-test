@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FormsModule,
         GridComponent,
         TipDateFieldModule
-    ],    
+    ]    
 })
 export class EmailIntegrationEventViewerComponent extends BusinessUnitEmailIntegrationCommonController
 implements OnInit, AfterViewInit, OnDestroy {
@@ -150,11 +150,11 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     getEmailMsg() {
         let params: EmailMsgRequestDTO = {
-            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit
         };
 
         this.emailIntegrationEventViewerService.getEmailMsg(params).subscribe(data => {
-            this.eventViewerEmailRecords = data.gEmailMsg,
+            this.eventViewerEmailRecords = data.gEmailMsg
         });
     }
 

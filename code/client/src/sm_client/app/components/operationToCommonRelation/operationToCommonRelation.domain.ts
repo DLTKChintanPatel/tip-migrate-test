@@ -9,7 +9,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type OperationToCommonRelationDomainEventTypes = 'OPERATION_RECORD_CHANGED';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationToCommonRelationDomain extends EventQueueService<OperationToCommonRelationDomainEventTypes, any> implements DomainInterface {
     accessType: string,
@@ -18,8 +18,8 @@ export class OperationToCommonRelationDomain extends EventQueueService<Operation
     currentSelectedOperationRecord: GOperation,
     currentOperationToCommonGridResults: GOperation[],
     currentRecordIndex: number,
-    firstLoad:boolean,
-    createNewDisable:boolean,
+    firstLoad: boolean,
+    createNewDisable: boolean,
     queryObject: any,
     gridSettings: any,
     operationToCommonCritListGridData: OperationCodeToCommonCriteriaResponseDTO[],

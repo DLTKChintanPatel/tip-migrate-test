@@ -288,10 +288,10 @@ export class NonConformanceModuleComponent {
         if (!nonConformance.securityGroup) nonConformance.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!nonConformance.businessUnit) nonConformance.businessUnit = this.userData.businessUnit;
         nonConformance.ncPwAdminExt = {
-            'businessUnit': nonConformance.businessUnit,
-            'securityGroup': nonConformance.securityGroup,
-            'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F',
-            'ncPwAdminPk': nonConformance.ncPwAdminExtPk
+            'businessUnit'!: nonConformance.businessUnit;
+            'securityGroup'!: nonConformance.securityGroup;
+            'allowModifyNcWorkflow'!: nonConformance.allowModifyNcWorkflow ? 'T' : 'F';
+            'ncPwAdminPk'!: nonConformance.ncPwAdminExtPk;
         };
         return nonConformance;
     }

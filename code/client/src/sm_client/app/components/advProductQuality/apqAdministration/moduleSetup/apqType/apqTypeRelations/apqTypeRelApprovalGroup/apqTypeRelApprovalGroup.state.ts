@@ -8,7 +8,7 @@ import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 
   name: "app.apqtype.apqtyperelations.apqtyperelapprovalgroup",
   url: "/apqtyperelapprovalgroup",
-  component: ApqTypeRelApprovalGroup,
+  component: ApqTypeRelApprovalGroup
 };*/
 
 // Angular Router equivalent configured in routing modules

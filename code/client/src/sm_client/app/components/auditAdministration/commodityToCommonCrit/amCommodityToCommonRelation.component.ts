@@ -26,7 +26,7 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
     constructor (
         tipSharedService: TipSharedService,
         domain: AmCommodityToCommonRealtionDomain,
-        amCommodityToCommonRelationService: AmCommodityToCommonRelationService
+        amCommodityToCommonRelationService: AmCommodityToCommonRelationService,
     ) {
         super("amCommodityToCommonRelation", domain, tipSharedService);
 

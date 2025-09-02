@@ -19,7 +19,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];

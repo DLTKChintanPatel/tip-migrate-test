@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     StockRoomFindFormComponent
-  ],
+  ]
     
 })
 export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

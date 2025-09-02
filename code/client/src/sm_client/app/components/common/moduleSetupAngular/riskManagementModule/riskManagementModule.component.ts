@@ -101,7 +101,7 @@ export class RiskManagementModuleComponent {
 
     performUpdate(): void {
         let params = {
-            "rskPwadmin": this.processRequestForSave(this.riskManagement),
+            "rskPwadmin": this.processRequestForSave(this.riskManagement)
         };
         params.rskPwadmin.businessUnit = this.userData.businessUnit;
         params.rskPwadmin.securityGroup = this.securityGroup;

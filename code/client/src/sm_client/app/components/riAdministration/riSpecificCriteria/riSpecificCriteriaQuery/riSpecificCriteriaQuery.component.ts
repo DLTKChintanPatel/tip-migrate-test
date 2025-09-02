@@ -121,24 +121,24 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: RiSpecCritQueryRequestDTO = {
-            "rStatus":               queryDataCopy.active ? 'A' : 'I',
-            "critCode":              queryDataCopy.critCode,
-            "supplier":              queryDataCopy.supplierNumber,
-            "siteCode":              queryDataCopy.siteCode,
-            "manufacturer":          queryDataCopy.manufacturer,
-            "poNumber":              queryDataCopy.poNumber,
-            "poLine":                queryDataCopy.poLine,
-            "accountability":        queryDataCopy.accountability,
-            "partNumber":            queryDataCopy.partNumber,
-            "customer":              queryDataCopy.customer,
-            "revisedBy":             queryDataCopy.revisedBy,
-            "skillLevel":            queryDataCopy.skillLevel,
-            "partRevision":          queryDataCopy.partRevision,
-            "businessUnit":          this.userData.businessUnit,
-            "dateRevisedFrom":       queryDataCopy.dateRevisedFrom,
-            "dateRevisedTo":         queryDataCopy.dateRevisedTo,
-            "machineDataDeviceId":   queryDataCopy.machineDataDeviceId,
-            "queryLbu":              queryDataCopy.usingChildren
+            "rStatus": queryDataCopy.active ? 'A' : 'I',
+            "critCode": queryDataCopy.critCode,
+            "supplier": queryDataCopy.supplierNumber,
+            "siteCode": queryDataCopy.siteCode,
+            "manufacturer": queryDataCopy.manufacturer,
+            "poNumber": queryDataCopy.poNumber,
+            "poLine": queryDataCopy.poLine,
+            "accountability": queryDataCopy.accountability,
+            "partNumber": queryDataCopy.partNumber,
+            "customer": queryDataCopy.customer,
+            "revisedBy": queryDataCopy.revisedBy,
+            "skillLevel": queryDataCopy.skillLevel,
+            "partRevision": queryDataCopy.partRevision,
+            "businessUnit": this.userData.businessUnit,
+            "dateRevisedFrom": queryDataCopy.dateRevisedFrom,
+            "dateRevisedTo": queryDataCopy.dateRevisedTo,
+            "machineDataDeviceId": queryDataCopy.machineDataDeviceId,
+            "queryLbu": queryDataCopy.usingChildren
         };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params)
             .subscribe( data => {
@@ -172,10 +172,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         if (this.domain.userData.supplierNumber) {
             let params: SupplierNameRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                supplier:     this.domain.userData.supplierNumber
+                supplier: this.domain.userData.supplierNumber
             };
             this.riSpecificCriteriaQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodeList && this.domain.userData.siteCode && this.siteCodeList.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

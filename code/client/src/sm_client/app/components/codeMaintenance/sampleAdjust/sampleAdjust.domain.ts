@@ -15,7 +15,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SampleAdjustDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, SampleAdjustDomainEventTypes> {
     currentRecordIndex: number,
@@ -138,9 +138,9 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
         return {
             "whoModified": userData.loginId,
             "gAutoLevelPk": 0,
-            "sampleType":   "AUTO",
+            "sampleType": "AUTO",
             "businessUnit": userData.businessUnit,
-            "tipDefault":   "F"
+            "tipDefault": "F"
         };
     }
 
@@ -179,13 +179,13 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             sampleType: "AUTO",
             businessUnit: this.businessUnit
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             sampleType: "AUTO",
             businessUnit: this.businessUnit
         };

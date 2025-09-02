@@ -73,7 +73,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
         CommonModule,
         TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -100,11 +100,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     loginIdGridHelper: GridHelper,
     letterListGridHelper: GridHelper;
 
-    sortableOptionsGeneralView : TipUiSortableOptions,
-    sortableOptionsStandardView : TipUiSortableOptions,
-    sortableOptionsCommentView : TipUiSortableOptions,
-    generalView: TipQaUiElement[] = [],
-    standardView: TipQaUiElement[] = [],
+    sortableOptionsGeneralView !: TipUiSortableOptions;
+    sortableOptionsStandardView !: TipUiSortableOptions;
+    sortableOptionsCommentView !: TipUiSortableOptions;
+    generalView: TipQaUiElement[] = [];
+    standardView: TipQaUiElement[] = [];
     commentView: TipQaUiElement[] = [];
 
     currentNumber: number,
@@ -140,7 +140,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     chStdDisElement: TipQaUiElement,
     commentAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
@@ -366,7 +366,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
         if (this.chData && this.chData.chEvaluation) {
-            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
+            for (let i = 0; i < this.chData.chEvaluation.length; i++) {
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
@@ -455,15 +455,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     initAttachmentBars (): void {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.commentAttachSettings );
@@ -489,7 +489,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chEvaluation.whoModified,
             businessUnit: this.chEvaluation.businessUnit
         });
@@ -516,250 +516,250 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         ];
         this.generalView = [
             {
-                "id":             "chLetter",
-                "elementType":    "input",
+                "id": "chLetter",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.chEvaluation,
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.chEvaluation,
                 "dataSourceName": "chEvaluation",
-                "bindValue":      "chLetter",
-                "helpdoc_key":    "LETTER"
+                "bindValue": "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this,
-                "bindValue":      "letterHighest",
-                "helpdoc_key":    "HIGHEST_LETTER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this,
+                "bindValue": "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":                      "lineQty",
-                "elementType":             "number",
-                "displayLabelID":          "QUANTITY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "lineQty",
-                "drawRedBorder":           false,
-                "numMinValue":             0,
-                "ngBlurEvent":            this.limitByCHQty.bind(this),
-                "ngChangeEvent":          this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "lineQty",
+                "elementType": "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "lineQty",
+                "drawRedBorder": false,
+                "numMinValue": 0,
+                "ngBlurEvent": this.limitByCHQty.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "QUANTITY"
+                "helpdoc_key": "QUANTITY"
             }
         ];
 
         this.standardView = [
             {
-                "id":                      "complaintValid",
-                "elementType":             "checkbox",
-                "displayLabelID":          "COMPLAINT_VERIFIED",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "complaintValid",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "complaintValid",
+                "elementType": "checkbox",
+                "displayLabelID": "COMPLAINT_VERIFIED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "complaintValid",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMPLAINT_VERIFIED"
+                "helpdoc_key": "COMPLAINT_VERIFIED"
             },
             {
-                "id":                      "dateActualReturn",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_OF_ACTUAL_RETURN",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "dateActualReturn",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateActualReturn",
+                "elementType": "date",
+                "displayLabelID": "DATE_OF_ACTUAL_RETURN",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "dateActualReturn",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_ACTUAL_RETURN"
+                "helpdoc_key": "DATE_ACTUAL_RETURN"
             },
             {
-                "id":                      "complaintCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "COMPLAINT_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "dropdownselection":       "complaintCodeList",
-                "bindValue":               "complaintCode",
-                "codePropertyName":        "complaintCode",
+                "id": "complaintCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "COMPLAINT_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "dropdownselection": "complaintCodeList",
+                "bindValue": "complaintCode",
+                "codePropertyName": "complaintCode",
                 "descriptionPropertyName": "complaintDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "drawRedBorder":           false,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "drawRedBorder": false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "COMPLAINT_CODE"
+                "helpdoc_key": "COMPLAINT_CODE"
             },
             {
-                "id":                      "costWorkType",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "COST_WORK_TYPE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "dropdownselection":       "costWorkTypeList",
-                "bindValue":               "costWorkType",
-                "codePropertyName":        "costWorkType",
+                "id": "costWorkType",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "COST_WORK_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "dropdownselection": "costWorkTypeList",
+                "bindValue": "costWorkType",
+                "codePropertyName": "costWorkType",
                 "descriptionPropertyName": "costWorkTypeDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "drawRedBorder":           false,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "drawRedBorder": false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COST_WORK_TYPE"
+                "helpdoc_key": "COST_WORK_TYPE"
             },
             {
-                "id":                      "returnAuthNumber",
-                "elementType":             "input",
-                "displayLabelID":          "RMA_NUMBER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "returnAuthNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "returnAuthNumber",
+                "elementType": "input",
+                "displayLabelID": "RMA_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "returnAuthNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RMA_NUMBER"
+                "helpdoc_key": "RMA_NUMBER"
             },
             {
-                "id":                      "rplSalesOrderNumber",
-                "elementType":             "input",
-                "displayLabelID":          "REPLACEMENT_SALES_ORDER_NUMBER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "rplSalesOrderNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rplSalesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "REPLACEMENT_SALES_ORDER_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "rplSalesOrderNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REPLACEMENT_SALES_ORDER_NUMBER"
+                "helpdoc_key": "REPLACEMENT_SALES_ORDER_NUMBER"
             },
             {
-                "id":                      "defectCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "DEFECT_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "defectCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":           this.openDefectFindFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "defectCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "DEFECT_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "defectCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openDefectFindFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DEFECT_CODE"
+                "helpdoc_key": "DEFECT_CODE"
             },
             {
-                "id":                    "casn",
-                "elementType":           "searchableinput",
-                "displayLabelID":        "CANUMBER",
-                "isVisible":             true,
-                "isReadOnly":            true,
-                "dataSourceName":        "chEvaluation",
-                "dataSource":              this.chEvaluation,
-                "bindValue":             "casn",
-                "ngChangeEvent":         this.dataModified.bind(this),
-                "externalLinkEvent":     this.navigateToCorrectiveAction.bind(this),
-                "ngClickEvent":          this.openCaNumberFindForm.bind(this),
-                "helpdoc_key":           "CA_NUMBER"
+                "id": "casn",
+                "elementType": "searchableinput",
+                "displayLabelID": "CANUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSourceName": "chEvaluation",
+                "dataSource": this.chEvaluation,
+                "bindValue": "casn",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "externalLinkEvent": this.navigateToCorrectiveAction.bind(this),
+                "ngClickEvent": this.openCaNumberFindForm.bind(this),
+                "helpdoc_key": "CA_NUMBER"
             },
             {
-                "id":             "caStatus",
-                "elementType":    "input",
+                "id": "caStatus",
+                "elementType": "input",
                 "displayLabelID": "CA_STATUS",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":              this.chEvaluation,
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.chEvaluation,
                 "dataSourceName": "chEvaluation",
-                "bindValue":      "caStatus",
-                "helpdoc_key":    "CA_STATUS"
+                "bindValue": "caStatus",
+                "helpdoc_key": "CA_STATUS"
             },
             {
-                "id":                    "ncsn",
-                "elementType":           "input",
-                "displayLabelID":        "NCNUMBER",
-                "isVisible":             true,
-                "isReadOnly":            true,
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":        "chEvaluation",
-                "bindValue":             "ncsn",
-                "externalLinkEvent":     this.navigateToNonconformance.bind(this),
-                "helpdoc_key":           "NC_NUMBER"
+                "id": "ncsn",
+                "elementType": "input",
+                "displayLabelID": "NCNUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "ncsn",
+                "externalLinkEvent": this.navigateToNonconformance.bind(this),
+                "helpdoc_key": "NC_NUMBER"
             },
             {
-                "id":             "ncStatus",
-                "elementType":    "input",
+                "id": "ncStatus",
+                "elementType": "input",
                 "displayLabelID": "NC_STATUS",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.chEvaluation,
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.chEvaluation,
                 "dataSourceName": "chEvaluation",
-                "bindValue":      "ncStatus",
-                "helpdoc_key":    "NC_STATUS"
+                "bindValue": "ncStatus",
+                "helpdoc_key": "NC_STATUS"
             }
         ];
 
         this.commentView = [
             {
-                "id":                      "commentsText",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
-                "dataSource":              this.chEvaluation,
-                "dataSourceName":          "chEvaluation",
-                "bindValue":               "commentsText",
-                "attachmentSettings":      this.commentAttachSettings,
-                "attachmentSaveEvent":     this.saveCommentAttachments.bind(this),
-                "ngChangeEvent":           this.updateCommentsText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForChEvaluation.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "id": "commentsText",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "width": 'col-xs-12 col-sm-12 col-md-12 col-md-12',
+                "dataSource": this.chEvaluation,
+                "dataSourceName": "chEvaluation",
+                "bindValue": "commentsText",
+                "attachmentSettings": this.commentAttachSettings,
+                "attachmentSaveEvent": this.saveCommentAttachments.bind(this),
+                "ngChangeEvent": this.updateCommentsText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForChEvaluation.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
     ];
 
@@ -787,7 +787,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
+    /** bindDataToScreen binds the CADiscrepancy information to the UI!: Fields, grids and the CADiscrepancy Objective attachment bar. */;
     bindDataToScreen (): void {
         if ( this.domain.isFromChUIConfig == false ) {
             // this.chEvaluationData = this.domain.getChData();
@@ -823,7 +823,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.chEvaluation.costWorkTypeList.sort((a, b) => (a.costWorkType > b.costWorkType) ? 1 : -1);
             }
             let emptyWorkType = {
-                "costWorkType":     "",
+                "costWorkType": "",
                 "costWorkTypeDesc": " "
             };
             this.chEvaluation.costWorkTypeList.splice(0, 0, emptyWorkType);
@@ -846,7 +846,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for (let i = 0, i < this.CHDrawerView.length; i++) {
+            for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -938,8 +938,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     getDefaultContacts (): void {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "supplier": this.chRecord.chSupplier,
+                "siteCode": this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complainthandlingservice.getSupplierDefaultContacts( params ).subscribe( data =>{
@@ -1058,7 +1058,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     // Need memos loaded so we can do validation correctly
     preloadAllMemos (): Promise<any> {
         var promiseList = [];
-        for ( let i = 0, i < this.chData.chEvaluation.length;i++ ) {
+        for (let i = 0; i < this.chData.chEvaluation.length; i++) {
             let promise = this.loadMemosForLine( i );
             promiseList.push( promise );
         }
@@ -1162,7 +1162,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let chlinesQtyTotal = 0;
             if ( this.chRecord.chSerials != 'T' ) {
                 //Do this for lot controlled and non serialized
-                for ( let i = 0, i < this.chData.chEvaluation.length;i++ ) {
+                for (let i = 0; i < this.chData.chEvaluation.length; i++) {
                     chlinesQtyTotal = chlinesQtyTotal + this.chData.chEvaluation[i].lineQty;
                 }
                 if ( chlinesQtyTotal < this.chRecord.chQtyCh ) {
@@ -1175,7 +1175,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             } else if ( this.chRecord.chSerials == 'T' ) {
                 //Do this for serialized
                 let params = {
-                    "chsn":         this.chRecord.chsn,
+                    "chsn": this.chRecord.chsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.chEvaluationService.validateSerialAllotment( params )
@@ -1199,7 +1199,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
         if ( this.chRecord.chsn && this.chData.chEvaluation.length > 0 ) {
             let chEvaluationList = lodash.cloneDeep( this.chData.chEvaluation );
-            for ( let i = 0, i < chEvaluationList.length; i++ ) {
+            for (let i = 0; i < chEvaluationList.length; i++) {
                 chEvaluationList[i].dateActualReturn = dateToFrmtDate( chEvaluationList[i].dateActualReturn );
                 chEvaluationList[i].canRemoveCa = true;
                 chEvaluationList[i].costWorkType = chEvaluationList[i].costWorkType ? chEvaluationList[i].costWorkType : null;
@@ -1207,9 +1207,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
             let params = {
                 "chEvaluation": chEvaluationList,
-                "chsn":         this.chRecord.chsn,
+                "chsn": this.chRecord.chsn,
                 "businessUnit": this.chRecord.businessUnit,
-                "loginId":      this.userData.loginId
+                "loginId": this.userData.loginId
             };
             if ( cleanup ) {
                 super.saveAndCleanup( params, cleanup );
@@ -1334,10 +1334,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     processToNextChStatus (): void {
         let self = this;
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":                       this.chRecord.chsn,
-            "businessUnit":               this.userData.businessUnit,
-            "isCreateApprovalGroup":      false,
-            "loginId":                    this.userData.loginId
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "isCreateApprovalGroup": false,
+            "loginId": this.userData.loginId
         };
         this.chEvaluationService.getNextStatusAssignTo( params ).subscribe( data => {
             if ( data.message ) {
@@ -1350,7 +1350,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         self.processToNextStatus();
                     } else {
                         let params2: ApprovalGroupRequestDTO = {
-                            "businessUnit":  self.userData.businessUnit,
+                            "businessUnit": self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
                         self.chEvaluationService.getApprovalData( params2 )
@@ -1391,11 +1391,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let self = this;
 
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":                       this.chRecord.chsn,
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.userData.loginId,
-            "chWhoResp":                  this.chRecord.chWhoResp,
-            "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "chWhoResp": this.chRecord.chWhoResp,
+            "userAcceptedAllWarnings": this.userAcceptedAllWarnings
         };
         this.chEvaluationService.processToNextChStatus( params )
             .subscribe( data =>{
@@ -1416,10 +1416,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         })
                     } else {
                         let reqParams: ChRecordGetRequestDTO = {
-                            "chnumber":       data.chRecord.chnumber,
-                            "loginId":        self.userData.loginId,
-                            "businessUnit":   self.userData.businessUnit,
-                            "chsn":           data.chRecord.chsn,
+                            "chnumber": data.chRecord.chnumber,
+                            "loginId": self.userData.loginId,
+                            "businessUnit": self.userData.businessUnit,
+                            "chsn": data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
                         self.chEvaluationService.getChRecord( reqParams )
@@ -1463,7 +1463,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let str: string = "";
             let errorMsg: string = "";
             let letterHavingError = null;
-            for (let i = 0, i < errors.length; i++) {
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
 
@@ -1660,7 +1660,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     getHighestChEvaluation (): ChEvaluationDTO {
         if ( this.chData.chEvaluation && this.chData.chEvaluation.length > 0 ) {
             let largestChEvaluationIndex = 0;
-            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
+            for (let i = 0; i < this.chData.chEvaluation.length; i++) {
                 if ( this.getNumberFromLetter( this.chData.chEvaluation[i].chLetter ) > this.getNumberFromLetter( this.chData.chEvaluation[largestChEvaluationIndex].chLetter ) ) {
                     largestChEvaluationIndex = i;
                 }
@@ -1704,7 +1704,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     updateMemosTextForLetter (): void {
-        for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
+        for (let i = 0; i < this.chData.chEvaluation.length; i++) {
             if ( this.chData.chEvaluation[i].isTextRevised == 'T' ) {
                 this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn, this.chData.chEvaluation[i].commentsText );
             }
@@ -1727,9 +1727,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.textLoadedSet.add( lineIndex );
             // ComplaintHandling Description
             let memoTextReqDto = {
-                "moduleType":   "CH",
-                "rStatus":      "A",
-                "mtsn":         this.chData.chEvaluation[lineIndex].evaluationMtsn ? this.chData.chEvaluation[lineIndex].evaluationMtsn : 0,
+                "moduleType": "CH",
+                "rStatus": "A",
+                "mtsn": this.chData.chEvaluation[lineIndex].evaluationMtsn ? this.chData.chEvaluation[lineIndex].evaluationMtsn : 0,
                 "businessUnit": this.chData.chEvaluation[lineIndex].businessUnit
             };
             if (this.chData.chEvaluation[lineIndex].isTextRevised !== 'T') {
@@ -1780,7 +1780,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     resetMemoTextFlags (): void {
         if ( this.chData.chEvaluation ) {
-            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
+            for (let i = 0; i < this.chData.chEvaluation.length; i++) {
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
@@ -1814,10 +1814,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     this.chTypeObject.chType,
-                "typeRev":      this.chTypeObject.typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": this.chTypeObject.chType,
+                "typeRev": this.chTypeObject.typeRev,
                 "businessUnit": this.chTypeObject.businessUnit
             };
             super.loadUILayout( params ).then( result =>{
@@ -1863,10 +1863,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         this.canEditThisStatus = ( this.chRecord.chStatus == "WE");
                         if ( !this.canEditThisStatus ) {
                             switch ( this.chRecord.chStatus ) {
-                                case "VD":
+                                case "VD":;
                                     this.canEditWithoutReverse = false;
                                     break;
-                                default:
+                                default:;
                                     this.canEditWithoutReverse = ( this.chPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                             }
                         }
@@ -1930,10 +1930,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     chType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": chType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -2018,9 +2018,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( this.chRecord.chSerials == 'T' ) {
             let self = this;
             let params = {
-                "chsn":         this.chRecord.chsn,
+                "chsn": this.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
-                "chLetter":     this.chEvaluation.chLetter
+                "chLetter": this.chEvaluation.chLetter
             };
             this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params )
                 .subscribe( data => {
@@ -2103,7 +2103,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange":;
                     super.cleanup();
                     if (this.domain.isChUpdating) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
@@ -2120,16 +2120,16 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     if ( this.commentAttachSettings.viewingDoc ) {
                         this.commentAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
                     break;
-                case "unloadHandler":
+                case "unloadHandler":;
                     super.cleanup("unloadHandler");
                     break;
-                case "tip:logout":
+                case "tip!: logout":;
                     //this.validateChEvaluationData( () => {
                     super.cleanup();
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
@@ -2162,14 +2162,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( !lodash.isEmpty(newWhoResp) ) {
             let params: ChProcessToNextStatusRequestDTO = {
 
-                "chsn":                       this.chRecord.chsn,
-                "chType":                     this.chTypeObject.typeCode,
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    this.userData.loginId,
-                "groupId":                    approvalGroup,
-                "chWhoResp":                  newWhoResp,
-                "isInternalUser":             this.internalUser,
-                "isCreateApprovalGroup":      true,
+                "chsn": this.chRecord.chsn,
+                "chType": this.chTypeObject.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "groupId": approvalGroup,
+                "chWhoResp": newWhoResp,
+                "isInternalUser": this.internalUser,
+                "isCreateApprovalGroup": true
 
             };
             this.chEvaluationService.processToNextChStatus( params ).subscribe( data => {
@@ -2221,9 +2221,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     loadLetterList(): void {
         let params: ChLetterListRequestDTO = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "status":       'WE'
+            "status": 'WE'
         };
         this.chEvaluationService.getChLetterList(params).subscribe(data => {
             if (data.message) {
@@ -2238,9 +2238,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
             this.domain.standartTextAppliesToModule = "appliesToChEval",
             let copyToAttachmentDTO = {
-                "moduleType":    this.commentAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.commentAttachSettings.businessUnit,
+                "moduleType": this.commentAttachSettings.moduleType,
+                "rStatus": "A",
+                "businessUnit": this.commentAttachSettings.businessUnit,
                 "attachmentGrp": this.commentAttachSettings.attachmentGrp
             };
             standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
@@ -2282,7 +2282,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.originalCasn = chProductComplaint.product.casn;
         if (this.chEvaluation.casn) {
             let params: CorrectiveActionRequestDTO = {
-                "casn":         this.chEvaluation.casn,
+                "casn": this.chEvaluation.casn,
                 "businessUnit": this.userData.businessUnit
             };
             this.chEvaluationService.getCorrectRecord(params, true).subscribe(data =>{
@@ -2329,14 +2329,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     getCaLinkageDocumentParams(casn: number): CaLinkedDocumentUpdateRequestDTO {
         let params: CaLinkedDocumentUpdateRequestDTO = {
             'linkedDocument': {
-                'casn':         casn,
-                'modLinkFrom':  'CH',
-                'modLinkSn':    this.chRecord.chsn,
-                'modLinkNum':   this.chRecord.chnumber,
-                'ismaster':     'F',
-                'businessUnit': this.userData.businessUnit
+                'casn'!: casn;
+                'modLinkFrom'!: 'CH';
+                'modLinkSn'!: this.chRecord.chsn;
+                'modLinkNum'!: this.chRecord.chnumber;
+                'ismaster'!: 'F';
+                'businessUnit'!: this.userData.businessUnit;
             },
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         return params;
     }
@@ -2380,9 +2380,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     commentAttachment.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType:    commentAttachment.settings.moduleType,
-                        businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString(),
+                        moduleType: commentAttachment.settings.moduleType,
+                        businessUnit: commentAttachment.settings.businessUnit,
+                        seqSuppNum: savedLine.chsn?.toString(),
                         attachBarName: "Evaluation Comments"
                     });
                 }

@@ -56,13 +56,13 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         this.record = {};
 
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }
@@ -101,7 +101,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 ...this.record,
                 activateFreqAdj: this.activateFreqAdj ? 'T' : 'F',
                 rstatus: this.domain.newRecord ? "A" : this.record.status,
-                isNew:  this.domain.newRecord,
+                isNew: this.domain.newRecord
             };
             if (params.revision) {
                  params.revision++;
@@ -145,7 +145,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -154,8 +154,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -18,7 +18,7 @@ import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCe
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ],
+    ]
     
 })
 export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterRelationCommonController  implements OnInit, OnDestroy {

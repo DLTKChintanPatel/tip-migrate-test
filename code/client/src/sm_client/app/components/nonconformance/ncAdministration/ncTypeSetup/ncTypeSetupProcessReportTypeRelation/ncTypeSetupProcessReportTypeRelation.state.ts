@@ -8,7 +8,7 @@ import { NcTypeSetupProcessReportTypeRelation } from './ncTypeSetupProcessReport
 
   name: "app.nctypesetup.nctypesetupprocessreporttyperelation",
   url: "/processreporttyperelation",
-  component: NcTypeSetupProcessReportTypeRelation,
+  component: NcTypeSetupProcessReportTypeRelation
 };*/
 
 // Angular Router equivalent configured in routing modules

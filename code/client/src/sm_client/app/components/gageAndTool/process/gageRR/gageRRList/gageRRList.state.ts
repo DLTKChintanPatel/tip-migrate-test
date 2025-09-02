@@ -8,7 +8,7 @@ import { GageRRList } from "./gageRRList.component";
 
     name: 'app.gagerr.gagerrlist',
     url: '/gagerrlist',
-    component: GageRRList,
+    component: GageRRList
 }*/
 
 // Angular Router equivalent configured in routing modules

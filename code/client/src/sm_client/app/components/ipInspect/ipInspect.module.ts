@@ -105,7 +105,7 @@ import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicCom
         IpTypeFindFormModule,
         TipNavigationBarModule,
         IpInspectComponent
-    ],
+    ]
 })
 
 export class IpInspectModule {};

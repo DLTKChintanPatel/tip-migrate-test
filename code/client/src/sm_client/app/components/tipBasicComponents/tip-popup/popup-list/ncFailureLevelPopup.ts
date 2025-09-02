@@ -25,7 +25,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
             changeFunc: self.dataModified.bind(self),
             openPartNumberFindForm: self.openPartNumberFindForm.bind(self),
             openDefectCodeFindForm: self.openDefectCodeFindForm.bind(self),
-            openCauseCodeFindForm: self.openCauseCodeFindForm.bind(self),
+            openCauseCodeFindForm: self.openCauseCodeFindForm.bind(self)
         };
 
         this.elements = [
@@ -191,7 +191,7 @@ function getHeaderGrouBox (params: any): TipQaUiElement {
                                 "cssClass":             "col-sm-8 form-control width-percentage-60",
                                 "cssClassLabel":        "col-sm-4 padding-left-none",
                                 "cssClassParent":       "col-sm-6 form-inline"
-                            }],
+                            }]
                     }
                 ]
     }
@@ -248,8 +248,8 @@ function getUnitLevelFailureGroupBox (params: any): TipQaUiElement {
                 "ngChangeEvent":        params.changeFunc,
                 "cssClass":             "col-sm-12 form-control width-percentage-90",
                 "cssStyleTipQaUiLabel": {width: 0},
-                "cssClassParent":       "col-sm-4 form-inline padding-side-none",
-            }],
+                "cssClassParent":       "col-sm-4 form-inline padding-side-none"
+            }]
     }
 }
 
@@ -293,7 +293,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "ngChangeEvent":        params.changeFunc,
                 "cssClass":             "col-sm-12 width-percentage-80 form-control",
                 "cssStyleTipQaUiLabel": {width: 0},
-                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none",
+                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none"
             },
             {
                 "id":                   "subCauseCode",
@@ -327,7 +327,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "ngChangeEvent":        params.changeFunc,
                 "cssClass":             "col-sm-12 width-percentage-80 form-control",
                 "cssStyleTipQaUiLabel": {width: 0},
-                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none",
+                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none"
             }, 
             {
                 "id":                   "subPartNumber",
@@ -345,7 +345,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "iconPosition":         "tip-pop-up-icon-position-4",
                 "cssClass":             "col-sm-6 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none",
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none"
             },   
             {
                 "id":                   "subSerialNumber",
@@ -363,8 +363,8 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "iconPosition":         "tip-pop-up-icon-position-4",
                 "cssClass":             "col-sm-6 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none",
-            }],
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none"
+            }]
     }
 }
 
@@ -408,7 +408,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "ngChangeEvent":        params.changeFunc,
                 "cssClass":             "col-sm-12 width-percentage-80 form-control",
                 "cssStyleTipQaUiLabel": {width: 0},
-                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none",
+                "cssClassParent":       "col-sm-7 form-inline tip-pop-up-parent-div padding-left-none"
             },
             {
                 "id":                   "refDesig",
@@ -424,7 +424,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "maxlength":            15,
                 "cssClass":             "col-sm-7 width-percentage-60 form-inline form-control",
                 "cssClassLabel":        "col-sm-6 width-percentage-38 padding-left-none",
-                "cssClassParent":       "col-sm-6 form-inline tip-pop-up-parent-div padding-side-none",
+                "cssClassParent":       "col-sm-6 form-inline tip-pop-up-parent-div padding-side-none"
             },
             {
                 "id":                   "compDateCode",
@@ -440,7 +440,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "maxlength":            20,
                 "cssClass":             "col-sm-9 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-3 padding-left-none",
-                "cssClassParent":       "col-sm-6 form-inline tip-pop-up-parent-div padding-left-none",
+                "cssClassParent":       "col-sm-6 form-inline tip-pop-up-parent-div padding-left-none"
             }, 
             {
                 "id":                   "compLvlPartNumber",
@@ -458,8 +458,8 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "iconPosition":         "tip-pop-up-icon-position-4",
                 "cssClass":             "col-sm-6 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-4",
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none",
-            }],
+                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none"
+            }]
     }
 }
 
@@ -495,12 +495,12 @@ function getFaultCorrectedGroupBox (params: any): TipQaUiElement {
                                                     },
                                                     {
                                                         "displayValue": 'YES',
-                                                        "displayKey":   'Y',
+                                                        "displayKey":   'Y'
                                                     },
                                                     {
                                                         "displayValue": 'NO',
                                                         "displayKey":   'N'
-                                                    }],
+                                                    }]
                     }]
     }
 }

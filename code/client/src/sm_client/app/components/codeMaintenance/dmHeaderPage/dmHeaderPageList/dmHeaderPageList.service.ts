@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DmHeaderPageListService {
@@ -25,132 +25,132 @@ export class DmHeaderPageListService {
     getDmHeaderPageListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'dmHeaderPageListGrid1',
+				"id": 'dmHeaderPageListGrid1',
                 "alignment": 'center',
                 "dataField": 'rptHeader',
                 "cssClass": 'uppercase',
-                "caption":   lang["REPORT_SETUP_TYPE"]
+                "caption": lang["REPORT_SETUP_TYPE"]
             },
             {
-				"id":	'dmHeaderPageListGrid2',
+				"id": 'dmHeaderPageListGrid2',
                 "alignment": 'center',
                 "dataField": 'rptOrder',
-                "caption":   lang["REPORT_SETUP_ORDER"]
+                "caption": lang["REPORT_SETUP_ORDER"]
             },
             {
-				"id":	'dmHeaderPageListGrid3',
+				"id": 'dmHeaderPageListGrid3',
                 "alignment": 'center',
                 "dataField": 'showReportTitle',
-                "caption":   lang["SHOW_REPORT_TITLE"]
+                "caption": lang["SHOW_REPORT_TITLE"]
             },
             {
-				"id":	'dmHeaderPageListGrid4',
+				"id": 'dmHeaderPageListGrid4',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
-                "caption":   lang["REPORT_TITLE"]
+                "caption": lang["REPORT_TITLE"]
             },
             {
-				"id":	'dmHeaderPageListGrid5',
+				"id": 'dmHeaderPageListGrid5',
                 "alignment": 'center',
                 "dataField": 'dfltLinesHeader',
-                "caption":   lang["BLANK_LINE_IN_HEADER"]
+                "caption": lang["BLANK_LINE_IN_HEADER"]
             },
             {
-				"id":	'dmHeaderPageListGrid6',
+				"id": 'dmHeaderPageListGrid6',
                 "alignment": 'center',
                 "dataField": 'dfltLinesBody',
-                "caption":   lang["BLANK_LINE_IN_BODY"]
+                "caption": lang["BLANK_LINE_IN_BODY"]
             },
             {
-				"id":	'dmHeaderPageListGrid7',
+				"id": 'dmHeaderPageListGrid7',
                 "alignment": 'center',
                 "dataField": 'dfltLinesFooter',
-                "caption":   lang["BLANK_LINE_IN_FOOTER"]
+                "caption": lang["BLANK_LINE_IN_FOOTER"]
             },
             {
-				"id":	'dmHeaderPageListGrid8',
+				"id": 'dmHeaderPageListGrid8',
                 "alignment": 'center',
                 "dataField": 'showApprovals',
-                "caption":   lang["SHOW_APPROVALS"]
+                "caption": lang["SHOW_APPROVALS"]
             },
             {
-				"id":	'dmHeaderPageListGrid9',
+				"id": 'dmHeaderPageListGrid9',
                 "alignment": 'center',
                 "dataField": 'showAuthor',
-                "caption":   lang["SHOW_AUTHOR"]
+                "caption": lang["SHOW_AUTHOR"]
             },
             {
-				"id":	'dmHeaderPageListGrid10',
+				"id": 'dmHeaderPageListGrid10',
                 "alignment": 'center',
                 "dataField": 'showOwner',
-                "caption":   lang["SHOW_OWNER"]
+                "caption": lang["SHOW_OWNER"]
             },
             {
-				"id":	'dmHeaderPageListGrid11',
+				"id": 'dmHeaderPageListGrid11',
                 "alignment": 'center',
                 "dataField": 'showProject',
-                "caption":   lang["SHOW_PROJECT"]
+                "caption": lang["SHOW_PROJECT"]
             },
             {
-				"id":	'dmHeaderPageListGrid12',
+				"id": 'dmHeaderPageListGrid12',
                 "alignment": 'center',
                 "dataField": 'showDateReleased',
-                "caption":   lang["SHOW_DATE_RELEASED"]
+                "caption": lang["SHOW_DATE_RELEASED"]
             },
             {
-				"id":	'dmHeaderPageListGrid13',
+				"id": 'dmHeaderPageListGrid13',
                 "alignment": 'center',
                 "dataField": 'showTitle',
-                "caption":   lang["SHOW_DOCUMENT_TITLE"]
+                "caption": lang["SHOW_DOCUMENT_TITLE"]
             },
             {
-				"id":	'dmHeaderPageListGrid14',
+				"id": 'dmHeaderPageListGrid14',
                 "alignment": 'center',
                 "dataField": 'showType',
-                "caption":   lang["SHOW_DOCUMENT_TYPE"]
+                "caption": lang["SHOW_DOCUMENT_TYPE"]
             },
             {
-				"id":	'dmHeaderPageListGrid15',
+				"id": 'dmHeaderPageListGrid15',
                 "alignment": 'center',
                 "dataField": 'showRevision',
-                "caption":   lang["SHOW_DOCUMENT_REVISION"]
+                "caption": lang["SHOW_DOCUMENT_REVISION"]
             },
             {
-				"id":	'dmHeaderPageListGrid16',
+				"id": 'dmHeaderPageListGrid16',
                 "alignment": 'center',
                 "dataField": 'showCategory',
-                "caption":   lang["SHOW_DOCUMENT_CATEGORY"]
+                "caption": lang["SHOW_DOCUMENT_CATEGORY"]
             },
             {
-				"id":	'dmHeaderPageListGrid17',
+				"id": 'dmHeaderPageListGrid17',
                 "alignment": 'center',
                 "dataField": 'showDepartment',
-                "caption":   lang["SHOW_DEPARTMENT"]
+                "caption": lang["SHOW_DEPARTMENT"]
             },
             {
-				"id":	'dmHeaderPageListGrid18',
+				"id": 'dmHeaderPageListGrid18',
                 "alignment": 'center',
                 "dataField": 'showChkoutinDetails',
-                "caption":   lang["SHOW_CHECK_OUTIN_DETAILS"]
+                "caption": lang["SHOW_CHECK_OUTIN_DETAILS"]
             },
             {
-				"id":	'dmHeaderPageListGrid19',
+				"id": 'dmHeaderPageListGrid19',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'dmHeaderPageListGrid20',
+				"id": 'dmHeaderPageListGrid20',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'dmHeaderPageListGrid21',
+				"id": 'dmHeaderPageListGrid21',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang["DATE_REVISED"],
-                "dataType":  'date'
+                "caption": lang["DATE_REVISED"],
+                "dataType": 'date'
             }
         ];
         return columns;

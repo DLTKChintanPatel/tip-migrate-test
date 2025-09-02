@@ -123,11 +123,11 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
         dateComplaint?: string;
     }
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: SupplierRestrictionObj;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
     recordLockStatusMessage: string,
@@ -147,12 +147,12 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     thisContext: any,
     query: QueryBuilderQueryType,
     sumDelRadioValue: QueryBuilderField = {
-        "model":  "SUM",
+        "model": "SUM",
         "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
         "radio2": { "val": "DET", "display": "DETAIL", "check": false }
     };
 
-    updateChType: () => void,
+    updateChType: () => void;
     firstLetterAdded: boolean,
     isRecordRefreshing: boolean = false;
     private readonly KEY_NAME = 'compositeKey';

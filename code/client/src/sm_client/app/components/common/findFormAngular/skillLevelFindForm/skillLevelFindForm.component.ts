@@ -29,7 +29,7 @@ export class SkillLevelFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string = null;
     @Output() onOkClicked= new EventEmitter<SkillLevelFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -53,10 +53,10 @@ export class SkillLevelFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'skillLevelFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,67 +66,67 @@ export class SkillLevelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL,
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToAm',
-                "caption":   this.lang.APPLIES_TO_AM,
+                "caption": this.lang.APPLIES_TO_AM
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCa',
-                "caption":   this.lang.APPLIES_TO_CA,
+                "caption": this.lang.APPLIES_TO_CA
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToGt',
-                "caption":   this.lang.APPLIES_TO_GT,
+                "caption": this.lang.APPLIES_TO_GT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToIp',
-                "caption":   this.lang.APPLIES_TO_IP,
+                "caption": this.lang.APPLIES_TO_IP
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToNc',
-                "caption":   this.lang.APPLIES_TO_NC,
+                "caption": this.lang.APPLIES_TO_NC
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToRi',
-                "caption":   this.lang.APPLIES_TO_RI,
+                "caption": this.lang.APPLIES_TO_RI
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToSn',
-                "caption":   this.lang.APPLIES_TO_SN,
+                "caption": this.lang.APPLIES_TO_SN
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeCode',
-                "caption":   this.lang.TRAINING_TYPE_CODE,
+                "caption": this.lang.TRAINING_TYPE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE,
+                "caption": this.lang.TRAINING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillClass',
-                "caption":   this.lang.SKILL_CLASSIFICATION,
+                "caption": this.lang.SKILL_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -136,13 +136,13 @@ export class SkillLevelFindFormComponent implements OnInit {
 
     queryFindFormData() {
         let params = {
-            "skillLevel":       this.findFormData.skillLevel,
-            "skillDesc":        this.findFormData.skillDesc,
+            "skillLevel": this.findFormData.skillLevel,
+            "skillDesc": this.findFormData.skillDesc,
             "trainingTypeCode": this.findFormData.trainingTypeCode,
-            "trainingType":     this.findFormData.trainingType,
-            "skillClass":       this.findFormData.skillClass,
-            "moduleType":       this.moduleType,
-            "businessUnit":     this.userData.businessUnit
+            "trainingType": this.findFormData.trainingType,
+            "skillClass": this.findFormData.skillClass,
+            "moduleType": this.moduleType,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.gridInfo.gridData = [];

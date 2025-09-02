@@ -84,8 +84,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   @ViewChild(TipAttachmentBarMaintenanceComponent) maintenanceComponent: TipAttachmentBarMaintenanceComponent;
   @ViewChild(TipDownloadFileComponent) downloadFileComponent: TipDownloadFileComponent;
 
-  maintenanceVisible: boolean = false,
-  attachments: ExtendedTipAttachment[] = [],
+  maintenanceVisible: boolean = false;
+  attachments: ExtendedTipAttachment[] = [];
   userData: any,
   settings: TipAttachmentSettings;
   private lastLoadingRequestId: number = 0;
@@ -127,7 +127,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       reuseAttachGrp: this.reuseAttachGrp,
       useDmTemplate: this.useDmTemplate,
       validateAttachmentDimension: this.validateAttachmentDimension,
-      viewingDoc: this.viewingDoc,
+      viewingDoc: this.viewingDoc
     };
   }
 
@@ -300,7 +300,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     };
     this.downloadFileComponent
       .downloadFileFromServer(
-        { method: "POST", name: "downloadAttachment", fields },
+        { method: "POST", name: "downloadAttachment", fields };
         attachment.filename,
         false,
         !this.settings.isViewOnly,

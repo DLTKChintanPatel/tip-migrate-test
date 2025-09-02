@@ -50,7 +50,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         TcManageIndentureComponent
-    ],
+    ]
 })
 
 export class TcManageIndentureModule {}

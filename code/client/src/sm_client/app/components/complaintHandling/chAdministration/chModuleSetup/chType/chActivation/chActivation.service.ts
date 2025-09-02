@@ -8,7 +8,7 @@ import { ChBaseDTO } from "src/sm_client/app/common/dataservice/dto/chBaseDTO.mo
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ChActivationService {

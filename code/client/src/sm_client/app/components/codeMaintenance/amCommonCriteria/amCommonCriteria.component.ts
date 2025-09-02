@@ -70,10 +70,10 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
             let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.domain.currentSelectedRecord,
-                "businessUnit":        this.userData.businessUnit,
-                "memoText":            this.domain.memoText,
-                "memoTextEdited":      this.domain.memoTextEdited,
-                "isDeleting":          isReactivating == true ? false : true,
+                "businessUnit": this.userData.businessUnit,
+                "memoText": this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+                "isDeleting":          isReactivating == true ? false !: true;
                 "histReactivate":      isReactivating == true ? 'T' : this.domain.histReactivate
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).subscribe( data => {

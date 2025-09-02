@@ -8,7 +8,7 @@ import { GridView } from "./gridView.component";
 
     name: 'app.suppliermanagement.purchasingdetail.gridview',
     url: '/gridview',
-    component: GridView,
+    component: GridView
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -11,7 +11,7 @@ const AP = new WeakMap();
 export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
@@ -51,13 +51,13 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.isScreenReadOnly = false;
         this.queryData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": null,
             "machineDesc": null
         };
         this.userData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": null,
             "machineDesc": null
         };
@@ -66,7 +66,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

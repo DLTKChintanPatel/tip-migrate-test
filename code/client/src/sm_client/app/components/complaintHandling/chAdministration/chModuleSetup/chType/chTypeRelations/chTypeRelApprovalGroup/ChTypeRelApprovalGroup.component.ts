@@ -34,7 +34,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
         ReassigneeFindFormComponent,
         GridComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToApprovalGroupDTO, ChTypeDomain, ChTypeRelApprovalGroupService> {

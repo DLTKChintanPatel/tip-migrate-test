@@ -150,8 +150,8 @@ export class TipDownloadFileComponent implements OnInit {
     if (downloadParams.method == 'POST') {
       this.angularDataService.updateRequests(false);
       const headers = new HttpHeaders({
-        'Content-Type': 'application/x-www-form-urlencoded, charset=UTF-8',
-        'Accept': '*/*'
+        'Content-Type': 'application/x-www-form-urlencoded, charset=UTF-8';
+        'Accept'!: '*/*';
       });
       return this.http.post(
         this.angularDataService.getBaseApiUrl() + downloadParams.name,
@@ -183,8 +183,8 @@ export class TipDownloadFileComponent implements OnInit {
     downloadParams: DownloadAttachmentHttpParams,
     overrideFilename: string,
     preserveOnLogout: boolean,
-    forEdit?: boolean,
-    fileInfo?: T,
+    forEdit?!: boolean;
+    fileInfo?!: T;
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     let filename = overrideFilename;
     let blob = null;
@@ -211,7 +211,7 @@ export class TipDownloadFileComponent implements OnInit {
 
       const successfullyDownloaded = await this.trySaveFileToDirectory(
         downloadParams,
-        fileInfo ? fileInfo : this.convertToFileData(filename),
+        fileInfo ? fileInfo !: this.convertToFileData(filename);
         blob,
         preserveOnLogout,
         finalForEditVerdict
@@ -269,7 +269,7 @@ export class TipDownloadFileComponent implements OnInit {
     downloadParams: DownloadAttachmentHttpParams,
     fileInfo: T,
     blob,
-    preserveOnLogout: boolean = false,
+    preserveOnLogout: boolean = false;
     forEdit: boolean) {
     try {
       if (!blob) {
@@ -340,10 +340,10 @@ export class TipDownloadFileComponent implements OnInit {
    */
   public downloadFileFromServer<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams,
-    overrideFilename?: string,
-    preserveOnLogout: boolean = false,
-    forEdit?: boolean,
-    fileInfo?: T,
+    overrideFilename?!: string;
+    preserveOnLogout: boolean = false;
+    forEdit?!: boolean;
+    fileInfo?!: T;
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
       return this.downloadFileAsLegacy(downloadParams, overrideFilename).then(successful => {

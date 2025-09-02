@@ -13,6 +13,6 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
     ],
     exports: [
         TipAdminUiDrawerComponent
-    ],
+    ]
 })
 export class TipAdminUiDrawerModule { }

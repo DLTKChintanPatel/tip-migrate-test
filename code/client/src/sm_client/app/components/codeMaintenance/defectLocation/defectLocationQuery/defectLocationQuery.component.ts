@@ -63,8 +63,8 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: DefectLocationListRequestDTO = {
-            "rStatus":        this.domain.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit,
+            "rStatus":        this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
             "defectLocation": {
                 "appliesToCa":    prepareCheckboxParams(this.domain.userData, "appliesToCa"),
                 "appliesToIp":    prepareCheckboxParams(this.domain.userData, "appliesToIp"),
@@ -72,7 +72,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
                 "appliesToRi":    prepareCheckboxParams(this.domain.userData, "appliesToRi"),
                 "appliesToSfe":   prepareCheckboxParams(this.domain.userData, "appliesToSfe"),
                 "defectLocation": this.domain.userData.defectLocation,
-                "defectLocDesc":  this.domain.userData.defectLocDesc,
+                "defectLocDesc": this.domain.userData.defectLocDesc
             },
             "queryLbu": this.domain.userData.usingChildren
         };

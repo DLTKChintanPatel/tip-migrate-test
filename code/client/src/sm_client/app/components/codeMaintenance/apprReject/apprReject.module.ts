@@ -23,7 +23,7 @@ import { ApprRejectQueryModule } from './apprRejectQuery/apprRejectQuery.module'
         ApprRejectFormViewModule, ApprRejectListModule,
         ApprRejectQueryModule,
         ApprReject
-    ],
+    ]
 })
 class ApprRejectModule { }
 

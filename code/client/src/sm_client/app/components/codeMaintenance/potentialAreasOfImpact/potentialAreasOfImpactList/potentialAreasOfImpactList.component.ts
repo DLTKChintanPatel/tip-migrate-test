@@ -30,7 +30,7 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, angularDataService: AngularDataService,
-        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, 
+        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("potentialAreasOfImpactList", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
 

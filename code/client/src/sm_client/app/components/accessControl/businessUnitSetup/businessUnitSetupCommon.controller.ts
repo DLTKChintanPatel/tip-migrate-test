@@ -151,9 +151,9 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         }
         let params: SaveOrUpdateBusinessUnitRequestDTO = {
             "businessUnitObj": buObjReq,
-            "isCreating":      false,
-            "isUpdating":      false,
-            "isDeleting":      true
+            "isCreating": false,
+            "isUpdating": false,
+            "isDeleting": true
         };
 
         this.businessUnitSetupService.saveOrUpdateBusinessUnit(params).subscribe(data =>{
@@ -221,13 +221,13 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
             }
 
             let params: SaveOrUpdateBusinessUnitRequestDTO = {
-                "businessUnitObj":      buObjReq,
-                "isCreating":           buObjReq.gbusinessUnitPk ? false : true,
-                "isUpdating":           buObjReq.gbusinessUnitPk ? true : false,
-                "isDeleting":           false,
+                "businessUnitObj": buObjReq,
+                "isCreating": buObjReq.gbusinessUnitPk ? false : true,
+                "isUpdating": buObjReq.gbusinessUnitPk ? true : false,
+                "isDeleting": false,
                 "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
-                "gtType":               this.domain.newGtType,
-                "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
+                "gtType": this.domain.newGtType,
+                "gtTypeBusUnit": this.domain.newGtTypeBusUnit,
                 // useHistory:         this.useHistory
             };
 
@@ -259,7 +259,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                         if (this.domain.isControlInspectionsAtMbuModified && this.domain.currentBuRecord.buIsMasterBu == "T") {
                             let childBuList = this.domain.businessUnitList.filter(bu => bu.parentBu == this.domain.currentBuRecord.businessUnit);
                             childBuList.forEach(bu => {
-                                bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu,
+                                bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu
                             });
                             this.domain.isControlInspectionsAtMbuModified = false;
                         }
@@ -286,7 +286,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     createTrigger() {
         this.parentBuList = [];
-        for (var i = 0, i < this.domain.businessUnitList.length; i++) {
+        for (var i = 0; i < this.domain.businessUnitList.length; i++) {
             if (this.domain.businessUnitList[i].buIsMasterBu == "T") {
                 this.parentBuList.push(this.domain.businessUnitList[i].businessUnit);
             }
@@ -332,7 +332,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         this.createToolSelect = [];
 
         let params: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.businessUnitSetupService.getToolForBuCreate(params).subscribe(data =>{

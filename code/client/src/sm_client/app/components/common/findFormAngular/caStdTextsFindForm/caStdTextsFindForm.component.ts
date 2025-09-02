@@ -32,7 +32,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -63,10 +63,10 @@ export class CaStdTextsFindFormComponent implements OnInit{
     prepareGridInfo() {
 		let gridContainer = "caStdTextsFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":        new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(),
                                                     this.multiSelect, this.clickOK.bind(this), this.getMemoTextAndAttachment.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -81,9 +81,9 @@ export class CaStdTextsFindFormComponent implements OnInit{
     getMemoTextAndAttachment (rowData) {
         this.currentStdTextCode = rowData.messagenum;
         let param = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         rowData.standMessMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": rowData.standMessMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.caStdTextAttachmentSettings.attachmentGrp = rowData.attachmentGrp;
@@ -105,12 +105,12 @@ export class CaStdTextsFindFormComponent implements OnInit{
             {
                 "alignment": 'center',
                 "dataField": 'messagenum',
-                "caption":   this.lang.STANDARD_TEXT_CODE
+                "caption": this.lang.STANDARD_TEXT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -123,7 +123,7 @@ export class CaStdTextsFindFormComponent implements OnInit{
         let params : StandardTextListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "standardText": {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             }
         };
 

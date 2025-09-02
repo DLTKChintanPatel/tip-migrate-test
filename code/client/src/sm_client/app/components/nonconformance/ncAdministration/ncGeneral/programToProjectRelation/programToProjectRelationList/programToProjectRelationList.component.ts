@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 	selector: 'program-to-project-relation-list',
 	templateUrl: './programToProjectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -29,7 +29,7 @@ export class ProgramToProjectRelationList extends BaseComponentController implem
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(programToProjectRelationListService: ProgramToProjectRelationListService, angularDataService: AngularDataService,
-        programToProjectRelationDomain: ProgramToProjectRelationDomain, 
+        programToProjectRelationDomain: ProgramToProjectRelationDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToProjectRelationList", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 

@@ -8,7 +8,7 @@ import {CaReportsLateLetter} from './caReportsLateLetter.component';
 
   name: "app.careports.careportslateletter",
   url: "/careportslateletter",
-  component: CaReportsLateLetter,
+  component: CaReportsLateLetter
 };*/
 
 // Angular Router equivalent configured in routing modules

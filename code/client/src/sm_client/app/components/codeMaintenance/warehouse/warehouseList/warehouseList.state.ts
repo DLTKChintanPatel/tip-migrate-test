@@ -8,7 +8,7 @@ import { WarehouseList } from "./warehouseList.component";
 
     name: 'app.codemaintenance.warehouse.warehouselist',
     url: '/warehouselist',
-    component: WarehouseList,
+    component: WarehouseList
 }*/
 
 // Angular Router equivalent configured in routing modules

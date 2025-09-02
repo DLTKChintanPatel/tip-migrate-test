@@ -138,12 +138,12 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
                 this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.userData.chnumber, this.angularDataService);
             }
             let params = {
-                "chType":           this.domain.userData.chType,
-                "chnumber":         this.domain.userData.chnumber,
-                "nextEscDateFrom":  this.domain.userData.nextEscDateFrom,
-                "nextEscDateTo":    this.domain.userData.nextEscDateTo,
+                "chType": this.domain.userData.chType,
+                "chnumber": this.domain.userData.chnumber,
+                "nextEscDateFrom": this.domain.userData.nextEscDateFrom,
+                "nextEscDateTo": this.domain.userData.nextEscDateTo,
                 "selectedChStatus": this.domain.userData.selectedStatus,
-                "businessUnit":     this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.chEscalationQueryService.getChEscalationList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info('chEscalationList: ', data);

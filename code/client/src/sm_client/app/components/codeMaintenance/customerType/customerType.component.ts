@@ -145,8 +145,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
                 rstatus: rStatus
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false,
-            isReactivating: false,
+            isNew: false,
+            isReactivating: false
         };
         if (rStatus == "A") {
             params.isReactivating = true;

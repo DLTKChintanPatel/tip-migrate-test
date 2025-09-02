@@ -8,7 +8,7 @@ import { GageRRAppraiser } from "./gageRRAppraiser.component";
 
     name: 'app.gagerr.gagerranalysis.gagerrappraiser',
     url: '/gagerrappraiser',
-    component: GageRRAppraiser,
+    component: GageRRAppraiser
 }*/
 
 // Angular Router equivalent configured in routing modules

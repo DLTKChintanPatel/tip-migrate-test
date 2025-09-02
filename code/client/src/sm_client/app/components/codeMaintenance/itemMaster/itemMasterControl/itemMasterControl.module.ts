@@ -28,7 +28,7 @@ import {TipInfoDrilldownModule} from 'src/sm_client/app/components/common/tipInf
         CommonModule,
         TipInfoDrilldownModule,
         ItemMasterControl
-    ],
+    ]
 })
 class ItemMasterControlModule {
 }

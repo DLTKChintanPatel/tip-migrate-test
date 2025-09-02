@@ -8,11 +8,11 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'SAVE_DATA' | 'DELETE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface {
     active: boolean,
-    queryData:  Query,
+    queryData: Query,
     userData: Query,
     originalGridData: (TmPersonnelClass) [],
     currentGridResults: (TmPersonnelClass) [],
@@ -112,5 +112,5 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
 }
 interface Query {
     personnelClass?: string, 
-    personnelClassDesc?: string, 
+    personnelClassDesc?: string 
 }

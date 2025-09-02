@@ -82,7 +82,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         this.newRecord = {
             workCenter: null,
             wcDesc: null,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {
             this.setRecord(this.newRecord);
@@ -98,8 +98,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "workRecord":   record,
+            "isNew": this.domain.newRecord,
+            "workRecord": record,
             "businessUnit": this.userData.businessUnit,
             "reactivating": false
         };
@@ -138,7 +138,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -147,8 +147,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProjectToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProjectToNcrApprovalRelationDomain extends EventQueueService<ProjectToNcrApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProjectDataDTO, ProjectToNcrApprovalRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -163,11 +163,11 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 
@@ -178,5 +178,5 @@ type ProjectToNcrApprovalRelationQueryType = {
     usingChildren?: boolean,
     project?: string,
     contract?: string,
-    priorityRating?: string,
+    priorityRating?: string
 }

@@ -19,7 +19,7 @@ import DataSource from 'devextreme/data/data_source';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
     motdListService: MotdListService,
@@ -102,7 +102,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
 
     refreshMapSource() {
         this.domain.mapSource = new DataSource( {
-            "store":    this.domain.originalGridData.slice(),
+            "store": this.domain.originalGridData.slice(),
             "paginate": false
         } );
     }
@@ -110,9 +110,9 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     loadMotdMemo() {
         if (this.domain.selectedRow && this.domain.selectedRow.motdMtsn != null && this.domain.selectedRow.motdMtsn != 0) {
             let motdTextParams = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedRow.motdMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedRow.motdMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -142,10 +142,10 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();

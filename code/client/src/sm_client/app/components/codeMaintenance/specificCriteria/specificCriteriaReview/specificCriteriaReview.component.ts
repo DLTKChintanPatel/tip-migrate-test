@@ -67,9 +67,9 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     }
     loadReviewCommentMemoText() {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.reviewCommentsMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {

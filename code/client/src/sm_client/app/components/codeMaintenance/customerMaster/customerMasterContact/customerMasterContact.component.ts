@@ -48,7 +48,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     gridListContainer: string,
     gridListGenericName: string,
     gridHelper: GridHelper,
-    gridListConfig: TipGridConfig<GCustomerSites>
+    gridListConfig: TipGridConfig<GCustomerSites>,
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
@@ -240,10 +240,10 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     getCustomerSiteContactData() : void {
         if (this.siteDataList.length > 0) {
             let params : CustomerSiteContactRequestDTO = {
-                "siteId":         this.siteData.siteId,
+                "siteId": this.siteData.siteId,
                 "customerNumber": this.siteData.customerNumber,
-                "RStatus":        "A",
-                "businessUnit":   this.userData.businessUnit
+                "RStatus": "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.customerMasterContactService.getCustomerSiteContactData(params).subscribe(data => {
                     if (data.message) {
@@ -324,7 +324,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.contactDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -333,8 +333,8 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

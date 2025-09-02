@@ -75,7 +75,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
             if(resolved) {
                 this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDate);
                 let params = {
-                    "dmDocument":   this.record,
+                    "dmDocument": this.record,
                     "businessUnit": this.userData.businessUnit
                 };
 
@@ -100,7 +100,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -109,8 +109,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -142,7 +142,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.dmEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{

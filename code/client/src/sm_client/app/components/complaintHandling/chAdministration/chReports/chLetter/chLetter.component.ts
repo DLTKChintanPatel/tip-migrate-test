@@ -23,7 +23,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         TipDownloadFileComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 
@@ -39,7 +39,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     domain: ChReportsDomain,
     loginIdFindFormComponent: LoginIdFindFormComponent,
     findFormLoaded: {
-        loginId: boolean,
+        loginId: boolean
     } = { loginId: false}
 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
@@ -71,7 +71,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         this.chNumberMRUValues = this.getMRUList('chNumberMRU');
 
         let params : BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
     
         this.chLetterService.getChLetterTypeList(params).subscribe( data => {

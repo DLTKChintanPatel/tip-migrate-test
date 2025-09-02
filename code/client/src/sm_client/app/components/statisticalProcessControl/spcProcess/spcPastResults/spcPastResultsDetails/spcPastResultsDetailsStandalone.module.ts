@@ -21,7 +21,7 @@ import { SpcPastResultsDetailsModule } from './spcPastResultsDetails.module';
     ],
     exports: [
         SpcPastResultsDetailsStandaloneComponent
-    ],
+    ]
 })
 
 class SpcPastResultsStandaloneModule { }

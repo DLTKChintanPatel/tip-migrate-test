@@ -8,7 +8,7 @@ import { RiFaiList } from "./riFaiList.component";
 
     name: "app.rifai.rifailist",
     url: "/rifailist",
-    component: RiFaiList,
+    component: RiFaiList
 };*/
 
 // Angular Router equivalent configured in routing modules

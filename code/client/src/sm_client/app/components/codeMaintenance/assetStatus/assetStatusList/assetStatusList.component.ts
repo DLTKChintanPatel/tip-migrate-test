@@ -30,7 +30,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetStatusListService: AssetStatusListService, angularDataService: AngularDataService,
-        assetStatusDomain: AssetStatusDomain, 
+        assetStatusDomain: AssetStatusDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetStatusList", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 

@@ -13,8 +13,8 @@ import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.compon
     "accessType": null,
     "data": null ,
     "ncNumber": null,
-    "ncsn": null,
-  },
+    "ncsn": null
+  }
 };*/
 
 // Angular Router equivalent configured in routing modules

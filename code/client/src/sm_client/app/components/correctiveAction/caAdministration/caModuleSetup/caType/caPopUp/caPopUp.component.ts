@@ -45,7 +45,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GridComponent,
     Popup5WhyComponent,
     DxHtmlEditorModule
-  ],
+  ]
     
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
@@ -57,7 +57,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     ca6mPopUpGridContainer: string,
 	caSupplierRecoveryGenericName: string,
 	caSupplierRecoveryGridConfig: TipGridConfig<any>,
-    ca6mPopUpGridConfig: TipTreeListConfig<any>
+    ca6mPopUpGridConfig: TipTreeListConfig<any>,
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     identPopUps: GDllForms[],
     dispPopUps: GDllForms[],
@@ -119,15 +119,15 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
 
     initAttachmentBars() {
 		this.remarksAttachmentSettings =  {
-            "isViewOnly":          true,
-            "moduleType":          "CA",
+            "isViewOnly": true,
+            "moduleType": "CA",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 	}
 
@@ -146,8 +146,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                 this.popup5WhyComponent.loadComponent().then((element) => {
                     let params = {
                         screenIsViewOnly: true,
-                        isPreview:  true,
-                        isRequired: (isRequired === 'T') ? true : false,
+                        isPreview: true,
+                        isRequired: (isRequired === 'T') ? true !: false;
                     }
                     this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
                     element.openPopup5Why(params);
@@ -169,9 +169,9 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     openTipPopup(popupId: number): void {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
-                popupId:            popupId,
-                screenIsViewOnly:   true,
-                isPreview:          true,
+                popupId: popupId,
+                screenIsViewOnly: true,
+                isPreview: true,
                 additionalParams:   this.prepareAdditionalParamsForPopup(popupId);
             }
             element.openTipPopup(params);
@@ -223,12 +223,12 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "alignment": 'left',
                 "dataField": 'codeId',
-                "caption":   lang.CA_6M_POPUP_CODE
+                "caption": lang.CA_6M_POPUP_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'codeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }
         ];
         return columns;
@@ -239,121 +239,121 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             {
                 "alignment": 'left',
                 "dataField": 'referenceDocument',
-                "caption":   lang.REFERENCE_DOCUMENT
+                "caption": lang.REFERENCE_DOCUMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'documentType',
-                "caption":   lang.DOCUMENT_TYPE
+                "caption": lang.DOCUMENT_TYPE
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateAdded',
-                "dataType":     'date',
-                "caption":      lang.DATE_ADDED,
+                "alignment": 'center',
+                "dataField": 'dateAdded',
+                "dataType": 'date',
+                "caption": lang.DATE_ADDED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'enteredBy',
-                "caption":      lang.ENTERED_BY,
+                "alignment": 'center',
+                "dataField": 'enteredBy',
+                "caption": lang.ENTERED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'enteredByName',
-                "caption":      lang.ENTERED_BY_NAME,
+                "alignment": 'center',
+                "dataField": 'enteredByName',
+                "caption": lang.ENTERED_BY_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'laborHours',
-                "dataType":  'number',
-                "caption":   lang.LABOR_HOURS,
+                "dataType": 'number',
+                "caption": lang.LABOR_HOURS,
                 "format":    {
-                    "type":      'fixedPoint',
+                    "type": 'fixedPoint',
                     "precision": 1
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'laborRate',
-                "dataType":  'number',
-                "caption":   lang.LABOR_RATE,
+                "dataType": 'number',
+                "caption": lang.LABOR_RATE,
                 "format":    {
-                    "type":      'fixedPoint',
+                    "type": 'fixedPoint',
                     "precision": 2
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'laborCost',
-                "dataType":     'number',
-                "caption":      lang.LABOR_COST,
+                "alignment": 'center',
+                "dataField": 'laborCost',
+                "dataType": 'number',
+                "caption": lang.LABOR_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'otherCost',
-                "dataType":  'number',
-                "caption":   lang.OTHER_COST,
+                "dataType": 'number',
+                "caption": lang.OTHER_COST,
                 "format":    {
-                    "type":      'fixedPoint',
+                    "type": 'fixedPoint',
                     "precision": 1
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'materialCost',
-                "dataType":  'number',
-                "caption":   lang.MATERIAL_COST,
+                "dataType": 'number',
+                "caption": lang.MATERIAL_COST,
                 "format":    {
-                    "type":      'fixedPoint',
+                    "type": 'fixedPoint',
                     "precision": 1
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'totalCost',
-                "dataType":     'number',
-                "caption":      lang.TOTAL_COST,
+                "alignment": 'center',
+                "dataField": 'totalCost',
+                "dataType": 'number',
+                "caption": lang.TOTAL_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'recoveryStatus',
-                "caption":   lang.RECOVERY_STATUS
+                "caption": lang.RECOVERY_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'recoveredAmount',
-                "dataType":  'number',
-                "caption":   lang.RECOVERED_AMOUNT,
+                "dataType": 'number',
+                "caption": lang.RECOVERED_AMOUNT,
                 "format":    {
-                    "type":      'fixedPoint',
+                    "type": 'fixedPoint',
                     "precision": 2
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'processedBy',
-                "caption":   lang.PROCESSED_BY
+                "caption": lang.PROCESSED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateProcessed',
-                "dataType":  'date',
-                "caption":   lang.DATE_PROCESSED
+                "dataType": 'date',
+                "caption": lang.DATE_PROCESSED
             }
         ];
         return columns;
@@ -386,7 +386,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     getPopupListForCa() {
         let params: GDllFormsRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "module":       "CA",
+            "module": "CA",
             "dllFormSnList": this.caTypeCaPopUpService.getCaPopupIds();
         };
         this.caTypeCaPopUpService.getPopupListData(params).subscribe(data =>{
@@ -431,18 +431,18 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     populateadditionalParamsForCaConclusionPopup(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.modalWidth = "1200px";
         additionalParams.dropDownData = {
-            "validationRequiredList": this.popupCodeSetupData.gDllCodes
+            "validationRequiredList": this.popupCodeSetupData.gDllCodes,
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "verifiedList": this.popupCodeSetupData.gDllCodes
+            "verifiedList": this.popupCodeSetupData.gDllCodes,
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "caEffectivityRequiredList": this.popupCodeSetupData.gDllCodes
+            "caEffectivityRequiredList": this.popupCodeSetupData.gDllCodes,
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
-            "adverseEffectOnDeviceList": this.popupCodeSetupData.gDllCodes
+            "adverseEffectOnDeviceList": this.popupCodeSetupData.gDllCodes,
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A');
-                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+                                .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
 

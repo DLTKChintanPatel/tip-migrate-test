@@ -14,7 +14,7 @@ import { CmTypeModuleIntegrationComponent } from "./cmTypeModuleIntegration.comp
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CmTypeModuleIntegrationComponent
-    ],
+    ]
 })
 class CmTypeModuleIntegrationModule { }
 

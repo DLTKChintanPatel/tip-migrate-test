@@ -201,15 +201,15 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     initAttachmentBars () {
         this.processingCommentAttachSettings = {
-            "isViewOnly":          this.isProcessingViewOnly(),
-            "moduleType":          "FME",
+            "isViewOnly": this.isProcessingViewOnly(),
+            "moduleType": "FME",
             "canInsertAttachment": !this.isProcessingViewOnly(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.processingCommentAttachSettings );
@@ -262,10 +262,10 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         if (!this.objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getFmeType().type,
-                    "typeRev":      this.domain.getFmeType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getFmeType().type,
+                    "typeRev": this.domain.getFmeType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -310,10 +310,10 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getFmeType().type,
-            "typeRev":      this.domain.getFmeType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getFmeType().type,
+            "typeRev": this.domain.getFmeType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -388,7 +388,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     getCategoryList() {
         this.fmeRecord.categoryList = lodash.cloneDeep(this.domain.getCategoryList());
             .map(item => ({
-                "id":   item.category,
+                "id": item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
             });
         this.fmeRecord.categoryList.sort((item1, item2) => item1.name < item2.name ? -1 : 1);
@@ -397,7 +397,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     loadMemoTextOfProcessingTab() {
         this.fmeRecord.processingComment = null;
         this.getMemoTextByMtsn(this.fmeRecord.processingMtsn).then(data => {
-            this.fmeRecord.processingComment = data.text,
+            this.fmeRecord.processingComment = data.text
         });
     }
 
@@ -420,14 +420,14 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     saveData(userAcceptedAllWarnings: boolean = false) {
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
-            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
-            "isCreating":              this.domain.isFmeCreating,
-            "isUpdating":              this.domain.isFmeUpdating,
-            "isDeleting":              false,
+            "fmeRecord": this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
+            "isCreating": this.domain.isFmeCreating,
+            "isUpdating": this.domain.isFmeUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "processingCommentText":   this.fmeRecord.processingComment
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "processingCommentText": this.fmeRecord.processingComment
         };
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
@@ -502,16 +502,16 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     setBackgroundColorForScheduleStatus() {
         let key = this.fmeRecord ? this.fmeRecord.scheduleStatus : null;
         switch (key) {
-            case 'Green':
+            case 'Green':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-green-background fme-schedule-status';
                 break;
-            case 'Yellow':
+            case 'Yellow':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-yellow-background fme-schedule-status';
                 break;
-            case 'Red':
+            case 'Red':;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-red-background-dropdown fme-schedule-status';
                 break;
-            default:
+            default:;
                 this.lookUpUIElementById.get('scheduleStatus').cssClass = 'fme-schedule-status';
                 break;
         }
@@ -534,18 +534,18 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'dueDate':  'standardView',
-            'category': 'standardView'
+            'dueDate'!: 'standardView';
+            'category'!: 'standardView';
         };
     }
 
     getFmeTaskPlanList() {
         let params: FmeTaskPlanListRequestDTO = {
-            "fmesn":        this.fmeRecord.fmesn,
+            "fmesn": this.fmeRecord.fmesn,
             "businessUnit": this.fmeRecord.businessUnit
         };
         return firstValueFrom(this.fmeProcessingService.getFmeTaskPlanList(params)).then(data => {
-            return data.fmeTaskPlanList ? data.fmeTaskPlanList : [],
+            return data.fmeTaskPlanList ? data.fmeTaskPlanList !: [];
         });
     }
 
@@ -553,156 +553,156 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.adminDrawerView = [];
         this.standardView = [
             {
-                "id":                      "dueDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           true,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.fmeRecord,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
-                "id":                      "fmeExtension",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_EXTENDED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "fmeExtension",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "fmeExtension",
+                "elementType": "date",
+                "displayLabelID": "DATE_EXTENDED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.fmeRecord,
+                "bindValue": "fmeExtension",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENSION"
+                "helpdoc_key": "DATE_EXTENSION"
             },
             {
-                "id":                      "scheduleStatus",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SCHEDULE_STATUS",
-                "isVisible":               true,
-                "isRequired":              false,
-                "isReadOnly":              false,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "scheduleStatus",
-                "dropdownselection":       "scheduleStatusList",
-                "ngChangeEvent":           this.scheduleStatusChanged.bind(this),
-                "cssClass":                "fme-schedule-status",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "scheduleStatus",
+                "elementType": "dropdown",
+                "displayLabelID": "SCHEDULE_STATUS",
+                "isVisible": true,
+                "isRequired": false,
+                "isReadOnly": false,
+                "dataSource": this.fmeRecord,
+                "bindValue": "scheduleStatus",
+                "dropdownselection": "scheduleStatusList",
+                "ngChangeEvent": this.scheduleStatusChanged.bind(this),
+                "cssClass": "fme-schedule-status",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SCHEDULE_STATUS"
+                "helpdoc_key": "SCHEDULE_STATUS"
             },
             {
-                "id":                      "category",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CATEGORY_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "drawRedBorder":           true,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "category",
-                "dropdownselection":       "categoryList",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "category",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CATEGORY_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "drawRedBorder": true,
+                "dataSource": this.fmeRecord,
+                "bindValue": "category",
+                "dropdownselection": "categoryList",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CATEGORY_CODE"
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.fmeRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.fmeRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "owner",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "OWNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "owner",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             this.validateOwner.bind(this),
-                "ngClickEvent":            this.openPersonApprovalGroupModal.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "owner",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "OWNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.fmeRecord,
+                "bindValue": "owner",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngBlurEvent": this.validateOwner.bind(this),
+                "ngClickEvent": this.openPersonApprovalGroupModal.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "OWNER"
+                "helpdoc_key": "OWNER"
             },
             {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.processingCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "processingComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "processingComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isProcessingViewOnly(),
+                "attachmentSettings": this.processingCommentAttachSettings,
+                "attachmentSaveEvent": this.saveProcessingCommentAttachments.bind(this),
+                "dataSource": this.fmeRecord,
+                "bindValue": "processingComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isProcessingViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
 
@@ -726,7 +726,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     validateOwner () {
         if (this.fmeRecord.owner) {
             let params: NcBaseDTO = {
-                "loginId":      this.fmeRecord.owner,
+                "loginId": this.fmeRecord.owner,
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeProcessingService.validateAssignToData(params).subscribe( data =>{

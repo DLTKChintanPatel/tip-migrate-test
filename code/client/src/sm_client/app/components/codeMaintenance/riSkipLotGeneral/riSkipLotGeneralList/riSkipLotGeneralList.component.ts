@@ -30,7 +30,7 @@ export class RiSkipLotGeneralList extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riSkipLotGeneralListService: RiSkipLotGeneralListService, angularDataService: AngularDataService,
-        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, 
+        riSkipLotGeneralDomain: RiSkipLotGeneralDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riSkipLotGeneralList", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
 

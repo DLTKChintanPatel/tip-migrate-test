@@ -9,7 +9,7 @@ import  {InternalCustSerialNumRelFormView} from "./internalCustSerialNumRelFormV
 export const InternalCustSerialNumRelFormViewState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
     name: "app.internalcustserialnumrel.internalcustserialnumrelformview",
     url: "/internalcustserialnumrelformview",
-    component: InternalCustSerialNumRelFormView,
+    component: InternalCustSerialNumRelFormView
 };
 */
 

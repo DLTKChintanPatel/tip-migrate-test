@@ -60,9 +60,9 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     currentAuditTrailSelectedRow: any,
     snAttachmentSettings: TipAttachmentSettings,
     snAuditTrailAttachmentSettings: TipAttachmentSettings,
-    stdTextElement:any,
+    stdTextElement: any,
     stdAuditTrailTextElement: any,
-    snComments:string,
+    snComments: string,
     snAuditTrailComments: string,
     fromModule:string;
 
@@ -108,18 +108,18 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
         this.stdTextElement = {
-            "id":            "tastdtext",
-            "isReadOnly":    false,
+            "id": "tastdtext",
+            "isReadOnly": false,
             "ngChangeEvent": this.commentChanged,
-            "dataSource":    this,
-            "bindValue":     "snComments"
+            "dataSource": this,
+            "bindValue": "snComments"
         };
 
         this.stdAuditTrailTextElement = {
-            "id":            "tastdaudittrailtext",
-            "isReadOnly":    true,
-            "dataSource":    this,
-            "bindValue":     "snAuditTrailComments"
+            "id": "tastdaudittrailtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "snAuditTrailComments"
         };
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
@@ -146,15 +146,15 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     initAttachmentBars () {
         this.snAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
+            "isViewOnly": false,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "attachmentGrp":       this.domain.selectedListRow.custSnAttachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.selectedListRow.businessUnit,
+            "attachmentGrp": this.domain.selectedListRow.custSnAttachmentGrp,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
@@ -163,15 +163,15 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     initAuditTrailAttachmentBars () {
         this.snAuditTrailAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.selectedListRow.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.selectedListRow.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.snAuditTrailAttachmentSettings );
@@ -190,9 +190,9 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.custSnMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -217,9 +217,9 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         if (this.currentAuditTrailSelectedRow) {
             this.snAuditTrailAttachmentSettings.attachmentGrp = this.currentAuditTrailSelectedRow.custSnAttachmentGrp;
             let memoTextReqDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.currentAuditTrailSelectedRow.custSnMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.currentAuditTrailSelectedRow.custSnMtsn,
                 "businessUnit": this.currentAuditTrailSelectedRow.businessUnit
             };
 
@@ -248,11 +248,11 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     openZoomMemoForm ( element ) {
         this.stdTextElement = {
-            "id":            "tastdtext",
-            "isReadOnly":    false,
+            "id": "tastdtext",
+            "isReadOnly": false,
             "ngChangeEvent": this.commentChanged.bind(this),
-            "dataSource":    this,
-            "bindValue":     "snComments"
+            "dataSource": this,
+            "bindValue": "snComments"
         };
 
         this.zoomMemoForm.openZoomMemoForm(this.stdTextElement);
@@ -261,10 +261,10 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     openAuditTrailZoomMemoForm ( element ) {
         this.stdAuditTrailTextElement = {
-            "id":            "tastdaudittrailtext",
-            "isReadOnly":    true,
-            "dataSource":    this,
-            "bindValue":     "snAuditTrailComments"
+            "id": "tastdaudittrailtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "snAuditTrailComments"
         };
 
         this.zoomMemoForm.openZoomMemoForm(this.stdAuditTrailTextElement);
@@ -332,8 +332,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     openAuditTrail() {
         let params = {
-            "partNumber":   this.domain.selectedListRow.partNumber,
-            "serialnum":    this.domain.selectedListRow.serialnum,
+            "partNumber": this.domain.selectedListRow.partNumber,
+            "serialnum": this.domain.selectedListRow.serialnum,
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
         this.internalCustSerialNumRelFormViewService.getGSerialAssignHistList(params).subscribe(data =>{
@@ -390,7 +390,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged  && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -398,13 +398,13 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

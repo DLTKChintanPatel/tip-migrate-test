@@ -8,7 +8,7 @@ import { NonTraceableResult } from "src/sm_client/app/components/receivingInspec
 
   name: "app.riparameters.uiconfiguration.nontraceableresult",
   url: "/nontraceableresult",
-  component: NonTraceableResult,
+  component: NonTraceableResult
 };*/
 
 // Angular Router equivalent configured in routing modules

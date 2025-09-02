@@ -50,7 +50,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         AssetNumberFindFormModule,
         TipZoomMemoFormModule,
         GtMasterCalibrationComponent
-    ],
+    ]
 })
 
 class GtMasterCalibrationModule {};

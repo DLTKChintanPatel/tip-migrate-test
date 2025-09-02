@@ -13,7 +13,7 @@ import { GtProcessCaliResultsComponent } from "./gtProcessCaliResults.component"
         "ncStatus": null,
         "ncNumber": null,
         "ncsn":     null
-    },
+    }
 }*/
 
 // Angular Router equivalent configured in routing modules

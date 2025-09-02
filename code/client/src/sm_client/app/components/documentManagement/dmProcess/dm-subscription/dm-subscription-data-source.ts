@@ -46,10 +46,10 @@ export class DmSubscriptionDataSource implements TipProcessSubscriptionDataSourc
     async updateSaveSubscriptionRelation(record: DmSubscriptionDTO, isNew: boolean, businessUnit: string): Promise<DmSubscriptionDTO> {
         let data: DmGetDocumentSubscriptionRelResponseDTO;
         let params: DmUpdateSubscriptionRelRequestDTO = {
-            "dmsn":              record.dmsn,
-            "isDeleting":        false,
+            "dmsn": record.dmsn,
+            "isDeleting": false,
             "dmSubscriptionRel": lodash.cloneDeep(record),
-            "businessUnit":      businessUnit,
+            "businessUnit": businessUnit
         };
         const result = await firstValueFrom(this.angularDataService.updateDmSubscription(params));
         data = result.body;
@@ -61,10 +61,10 @@ export class DmSubscriptionDataSource implements TipProcessSubscriptionDataSourc
 
     async deleteSubscriptionRelation(record: DmSubscriptionDTO): Promise<void> {
         let params: DmUpdateSubscriptionRelRequestDTO = {
-            "dmsn":              record.dmsn,
-            "isDeleting":        true,
+            "dmsn": record.dmsn,
+            "isDeleting": true,
             "dmSubscriptionRel": lodash.cloneDeep(record),
-            "businessUnit":      record.businessUnit,
+            "businessUnit": record.businessUnit
         };
         const result = await firstValueFrom(this.angularDataService.updateDmSubscription(params));
         const data = result.body;

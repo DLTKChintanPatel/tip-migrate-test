@@ -28,7 +28,7 @@ export class ChangeDispositionList extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
-        changeDispositionDomain: ChangeDispositionDomain, 
+        changeDispositionDomain: ChangeDispositionDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
 

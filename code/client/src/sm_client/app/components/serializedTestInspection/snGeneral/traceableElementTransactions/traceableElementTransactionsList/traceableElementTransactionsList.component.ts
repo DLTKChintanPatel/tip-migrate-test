@@ -75,9 +75,9 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         let workOrderOperationRecord = this.sfeDomain.currentOperationInfo.woOperationStepRecord || null;
         if (workOrderOperationRecord != null) {
             let params: SnTransactionsRequestDTO = {
-                "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber || null,
-                "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder || null,
-                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder || null,
+                "partNumber": this.sfeDomain.selectedWorkOrderData.partNumber || null,
+                "workOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder || null,
+                "stepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder || null,
                 "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub || null,
                 "businessUnit": this.userData.businessUnit
             };

@@ -122,8 +122,8 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.toolQueryFieldName = fieldName;
         let gtData = {
             "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T',
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);
@@ -146,9 +146,9 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.assetNumberChange();
         if (this.domain.userData.toolNum && this.assetNumberChanged) {
             let params : GtMasterRequestDTO = {
-                "toolNum":      this.domain.userData.toolNum,
+                "toolNum": this.domain.userData.toolNum,
                 "businessUnit": this.userData.businessUnit,
-                "RStatus":      "A"
+                "RStatus": "A"
             };
             this.assetRepairQueryService.getGTMasterRecord(params).subscribe(data => {
                 if (data) {
@@ -187,24 +187,24 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         let repairStartDate = dateToFrmtDate(this.domain.userData.repairStartDate);
         let repairEndDate = dateToFrmtDate(this.domain.userData.repairEndDate);
         let params : AssetRepairRequestDTO = {
-            "toolNum":         this.domain.userData.toolNum,
-            "workOrder":       this.domain.userData.workOrder,
+            "toolNum": this.domain.userData.toolNum,
+            "workOrder": this.domain.userData.workOrder,
             "repairStartDate": repairStartDate,
-            "repairHrs":       this.domain.userData.repairHrs,
-            "repairEndDate":   repairEndDate,
-            "repairCost":      this.domain.userData.repairCost,
-            "repairCode":      this.domain.userData.repairCode,
-            "loginid":         this.domain.userData.loginid,
-            "ncsn":            this.domain.userData.ncsn,
-            "repairedBy":      this.domain.userData.repairedBy,
+            "repairHrs": this.domain.userData.repairHrs,
+            "repairEndDate": repairEndDate,
+            "repairCost": this.domain.userData.repairCost,
+            "repairCode": this.domain.userData.repairCode,
+            "loginid": this.domain.userData.loginid,
+            "ncsn": this.domain.userData.ncsn,
+            "repairedBy": this.domain.userData.repairedBy,
             "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
-                ? this.userData.gtData.gtype : null,
-            "categoryCode":     this.domain.userData.categoryCode,
-            "purchaseOrder":    this.domain.userData.purchaseOrder,
+                ? this.userData.gtData.gtype !: null;
+            "categoryCode": this.domain.userData.categoryCode,
+            "purchaseOrder": this.domain.userData.purchaseOrder,
             "replaceByToolNum": this.domain.userData.replaceByToolNum,
-            "RStatus":          this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit,
-            "ncRequired":       this.domain.userData.ncRequired ==  true ? 'T' : this.domain.userData.ncRequired == false ? 'F' : null,
+            "RStatus":          this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "ncRequired":       this.domain.userData.ncRequired ==  true ? 'T' : this.domain.userData.ncRequired == false ? 'F' !: null;
             "replaceAction":    this.domain.userData.replaceAction == true ? 'T' : this.domain.userData.replaceAction == false ? 'F' : null            
         };
         this.assetRepairQueryService.getAssetRepairList( params ).subscribe( data => {

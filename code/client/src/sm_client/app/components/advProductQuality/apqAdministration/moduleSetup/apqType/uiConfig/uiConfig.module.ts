@@ -27,7 +27,7 @@ import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigAp
         ApqTypeUiConfigApqProcessingModule,
         ApqTypeUiConfigApqClosureModule,
         ApqTypeUiConfig
-    ],
+    ]
 })
 class ApqTypeUiConfigModule { }
 

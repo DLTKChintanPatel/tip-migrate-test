@@ -102,9 +102,9 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
     deleteSegment() {
         let params = {
-            "isNew":          false,
-            "binRecord":      this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "binRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.binRecord.RStatus = "I";
@@ -142,9 +142,9 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":          false,
-                        "binRecord":      this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "binRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.binRecord.RStatus = "A";

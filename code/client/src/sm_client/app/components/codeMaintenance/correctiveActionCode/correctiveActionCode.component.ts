@@ -81,10 +81,10 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
     deleteSegment() {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "correctiveRecord": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "isReactivating":   false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
         params.correctiveRecord.RStatus = "I";
 
@@ -106,10 +106,10 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":            false,
+                        "isNew": false,
                         "correctiveRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":     this.userData.businessUnit,
-                        "isReactivating":   true
+                        "businessUnit": this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.correctiveRecord.RStatus = "A";
 

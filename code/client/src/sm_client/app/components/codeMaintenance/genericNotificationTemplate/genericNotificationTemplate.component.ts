@@ -20,7 +20,7 @@ import DxHtmlEditor from 'devextreme/ui/html_editor';
 
 const ELEMENT_TYPE = {
     "EDITOR":  'editor',
-    "SUBJECT": 'subject',
+    "SUBJECT": 'subject'
 };
 
 interface ModGNotificationTemplate extends GNotificationTemplate {
@@ -95,11 +95,11 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     createNewTemplate() {
         this.currentSelectedTemplate = {
-            "description":  '',
-            "content":      '',
-            "subject":      '',
-            "fromEmail":    '',
-            "moduleType":   this.moduleType,
+            "description": '',
+            "content": '',
+            "subject": '',
+            "fromEmail": '',
+            "moduleType": this.moduleType,
             "businessUnit": this.userData.businessUnit
         };
         setTimeout(() => {
@@ -114,9 +114,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     copyTemplate() {
         this.currentSelectedTemplate = {
             ...this.currentSelectedTemplate,
-            "description":             '',
-            "contentMtsn":             0,
-            "gNotificationTemplatePk": 0,
+            "description": '',
+            "contentMtsn": 0,
+            "gNotificationTemplatePk": 0
         };
         this.newRecord = true;
         this.recordEdited = true;
@@ -225,9 +225,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         editorConfig.width = '100%';
         const items : any[] = this.genericNotificationTemplateService.getToolBarItems();
         items.push({
-            "widget":  "dxButton",
+            "widget": "dxButton",
             "options": {
-                "text":        this.vari[0].INSERT_FIELD,
+                "text": this.vari[0].INSERT_FIELD,
                 "stylingMode": "outlined",
                 "onClick":     () => {
                     ($(this.insertFieldModal.nativeElement) as any).modal('show');
@@ -319,7 +319,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     saveTemplateInDb(template: ModGNotificationTemplate) {
         let params : SaveNotificationTemplateDTO = {
             "template": {
-                ...template,
+                ...template
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -340,7 +340,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     getNotificationTemplates() {
         let params : GetNotificationTemplateRequestDTO = {
-            "moduleType":   this.moduleType,
+            "moduleType": this.moduleType,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.genericNotificationTemplateService.getNotificationTemplates(params))

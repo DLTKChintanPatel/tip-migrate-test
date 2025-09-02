@@ -30,7 +30,7 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(manufacturerSiteListService: ManufacturerSiteListService, angularDataService: AngularDataService,
-        manufacturerSiteDomain: ManufacturerSiteDomain, 
+        manufacturerSiteDomain: ManufacturerSiteDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("manufacturerSiteList", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
 

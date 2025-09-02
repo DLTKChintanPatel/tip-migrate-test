@@ -87,7 +87,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         result.push({ "id": "%", "name": "% -- " + this.vari[0].PERCENTAGE });
         result.push({ "id": "F", "name": "F -- " + this.vari[0].FIXED_QUANTITY });
         if (plans) {
-            for (let i = 0, i < plans.length; i++) {
+            for (let i = 0; i < plans.length; i++) {
                 let plan = plans[i].planCode;
                 if (plan !== '%' && plan !== 'F' && plans[i].tipDefault !== 'T') {
                     let name = plan + " -- " + plans[i].planName;
@@ -114,17 +114,17 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         if (this.domain.sampleLevels) {
             let filterFunc;
             switch (this.record.sampleType) {
-                case 'Z1.4':
+                case 'Z1.4':;
                     filterFunc = (item) => {
                         return item.planCode == 'Z14';
                     };
                     break;
-                case '1916':
+                case '1916':;
                     filterFunc = (item) => {
                         return item.planCode == '1916';
                     };
                     break;
-                default:
+                default:;
                     filterFunc = (item) => {
                         return !item.planCode || item.planCode == this.record.planCode;
                     };
@@ -133,7 +133,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
             let filtList = this.domain.sampleLevels.filter( filterFunc );
             if (filtList && filtList.length > 0) {
-                for (let i = 0, i < filtList.length; i++) {
+                for (let i = 0; i < filtList.length; i++) {
                     this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
@@ -142,9 +142,9 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         this.domain.aqlChoices = [];
         if (this.domain.aqlSample) {
             let filtList = this.domain.aqlSample.filter( item => {
-                return item.planCode == this.record.planCode,
+                return item.planCode == this.record.planCode
             }).map( item => {
-                return item.aql,
+                return item.aql
             });
             this.domain.aqlChoices = lodash.sortedUniq(filtList);
         }
@@ -232,7 +232,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -241,8 +241,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

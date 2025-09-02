@@ -90,10 +90,10 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             "rStatus": 'A',
             "apprRejectReason": "",
             "apprRejectDesc": "",
-            "appliesToCa":  'F',
-            "appliesToCh":  'F',
-            "appliesToDm":  'F',
-            "appliesToNc":  'F'
+            "appliesToCa": 'F',
+            "appliesToCh": 'F',
+            "appliesToDm": 'F',
+            "appliesToNc": 'F'
 
         }
     }
@@ -115,9 +115,9 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     saveData(record) {
 
         let params = {
-            "isNew":          this.domain.newRecord,
-            "apprReject":     record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "apprReject": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -149,7 +149,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -158,8 +158,8 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -9,10 +9,10 @@ import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTyp
 import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTypeSetupService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

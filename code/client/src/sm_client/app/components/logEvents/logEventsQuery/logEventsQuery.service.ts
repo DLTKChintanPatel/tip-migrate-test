@@ -8,7 +8,7 @@ import {FailureModeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
 import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LogEventsQueryService {

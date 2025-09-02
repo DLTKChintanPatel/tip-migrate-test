@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     StockRoomFindFormComponent
-  ],
+  ]
     
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

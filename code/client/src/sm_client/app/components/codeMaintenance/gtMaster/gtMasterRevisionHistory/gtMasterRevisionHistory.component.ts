@@ -69,7 +69,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
 
     getGtMasterHist() {
         let params: GtMasterHistRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params).subscribe(data => {

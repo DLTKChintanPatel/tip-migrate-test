@@ -52,7 +52,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.amTypeHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.amTypeGridData,
+            "store": this.domain.amTypeGridData,
             "paginate": false
         });
         this.domain.createMapSource();
@@ -66,7 +66,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, "AM_SHOW_HISTORY_CHANGED", () => {
             this.loadData();
             this.domain.mapSource = new DataSource({
-                "store":    this.domain.amTypeGridData,
+                "store": this.domain.amTypeGridData,
                 "paginate": false
             });
         });
@@ -83,7 +83,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.loadAuditTypeListGridData().then(() => {
             this.loadData();
             this.domain.mapSource = new DataSource({
-                "store":    this.domain.amTypeGridData,
+                "store": this.domain.amTypeGridData,
                 "paginate": false
             });
         });

@@ -63,10 +63,10 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: DmCategoryDeleteOrReactivateRequestDTO = {
-            "dmCategory":     this.domain.currentSelectedRecord,
+            "dmCategory": this.domain.currentSelectedRecord,
             "isReactivating": isReactivating,
-            "rStatus":        this.domain.currentSelectedRecord.rstatus,
-            "businessUnit":   this.userData.businessUnit
+            "rStatus": this.domain.currentSelectedRecord.rstatus,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmCategoryService.deleteOrReactivateDmCategory(params).subscribe(data => {
                 if (data.message) {

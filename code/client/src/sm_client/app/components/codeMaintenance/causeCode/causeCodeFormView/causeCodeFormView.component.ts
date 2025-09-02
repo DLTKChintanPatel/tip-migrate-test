@@ -88,22 +88,22 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
 
     getNewCauseCodeRecord() {
         return {
-            "businessUnit":         this.userData.businessUnit,
-            "chargeV":              'F',
-            "allowPortalView":      'F',
-            "ncTrace":              'F',
-            "ncTraceCauseScr":      'F',
-            "caTrace":              'F',
-            "chTrace":              'F',
-            "appliesToFracas":      'F',
-            "appliesToSpr":         'F',
-            "resetSkipLot":         'F',
-            "appliesToSampling":    'F',
-            "updateSkipLotWca":     'F',
-            "updateSkipLotWcl":     'F',
-            "updateSkipLotCls":     'F',
+            "businessUnit": this.userData.businessUnit,
+            "chargeV": 'F',
+            "allowPortalView": 'F',
+            "ncTrace": 'F',
+            "ncTraceCauseScr": 'F',
+            "caTrace": 'F',
+            "chTrace": 'F',
+            "appliesToFracas": 'F',
+            "appliesToSpr": 'F',
+            "resetSkipLot": 'F',
+            "appliesToSampling": 'F',
+            "updateSkipLotWca": 'F',
+            "updateSkipLotWcl": 'F',
+            "updateSkipLotCls": 'F',
             "costpointDisposition": 'C',
-            "preventClosureIfUsed": 'N',
+            "preventClosureIfUsed": 'N'
         };
     }
 
@@ -133,7 +133,7 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -142,8 +142,8 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -29,7 +29,7 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
 export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CaTaskPlanTemplateUpperDTO[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CaTaskPlanTemplateFindFormType,
     userData: any,
     caTaskPlanTemplateUpperGridInfo: FindFormGridInfo<CaTaskPlanTemplateUpperDTO> = {};
@@ -52,24 +52,24 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "caTaskPlanTemplateUpperListGridContainer";
         this.caTaskPlanTemplateUpperGridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getCaTaskPlanTemplateUpperListGridColumns(), 
                 this.multiSelect, 
                 this.caTaskPlanTemplateGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
 		gridContainer = "caTaskPlanTemplateLowerListGridContainer";
         this.caTaskPlanTemplateLowerGridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getCaTaskPlanTemplateLowerListGridColumns(), 
                 this.multiSelect,
                 ),
-            "gridData":         []
+            "gridData": []
         }
         this.caTaskPlanTemplateUpperGridInfo.gridConfig.onSelectionChanged = (e) => {
             if (this.findFormGridComponent.getSelectedRows().length === 1) {
@@ -88,17 +88,17 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   this.lang.TASK_PLAN_TEMPLATE
+                "caption": this.lang.TASK_PLAN_TEMPLATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -110,38 +110,38 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'correctCode',
-                "caption":   this.lang.CORRECTIVE_ACTION_CODE
+                "caption": this.lang.CORRECTIVE_ACTION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'correctDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   this.lang.TASK_SEQUENCE
+                "caption": this.lang.TASK_SEQUENCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   this.lang.REVISED_BY
+                "caption": this.lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": this.lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignedTo',
-                "caption":   this.lang.ASSIGNED_TO
+                "caption": this.lang.ASSIGNED_TO
             }
         ];
 
@@ -157,7 +157,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             "templateName": this.findFormData.templateName || null,
             "templateDesc": this.findFormData.templateDesc || null,
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "RStatus": 'A'
         };
 
         this.angularDataService.getCaTaskPlanTemplateList(params).subscribe(data => {

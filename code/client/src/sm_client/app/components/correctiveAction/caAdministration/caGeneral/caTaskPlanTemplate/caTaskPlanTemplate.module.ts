@@ -31,7 +31,7 @@ import { CaTaskPlanTemplateListModule } from "./caTaskPlanTemplateList/caTaskPla
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CaTaskPlanTemplate
-    ],
+    ]
 })
 class CaTaskPlanTemplateModule { }
 

@@ -47,11 +47,11 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     getSetupParams(): void {
         let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.tmSkillLevelService.getTmParameters(params).subscribe(data =>{
-            let response: TmParametersResponseDTO = data,
+            let response: TmParametersResponseDTO = data;
             if (response.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -76,17 +76,17 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                 this.domain.currentSelectedRecord.commentText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 this.domain.currentSelectedRecord.trainingText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.trainingText);
                 let  params: TmSkillLevelSaveUpdateDeleteRequestDTO = {
-                    "gInspSkillLevel":             this.domain.currentSelectedRecord,
-                    "businessUnit":                this.domain.currentSelectedRecord.businessUnit,
-                    "isCreating":                  ( this.domain.currentSelectedRecord.ginspSkillLevelPk != 0 && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) ? false : true,
-                    "isUpdating":                  !isDeleting && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ? true : false,
-                    "isDeleting":                  isDeleting ? true : false,
-                    "isReactivating":              isReactivating ? true : false,
-                    "isAppicableProcModified":     this.domain.isGridDataModifiedApplicableGrid,
-                    "isPreqReqSkillModified":      this.domain.isGridDataModifiedPreReqGrid,
-                    "isCourseIdModified":          this.domain.isGridDataModifiedCourseTempGrid,
-                    "tmSkillToProcList":           this.domain.applicableProcList,
-                    "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
+                    "gInspSkillLevel": this.domain.currentSelectedRecord,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "isCreating":                  ( this.domain.currentSelectedRecord.ginspSkillLevelPk != 0 && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) ? false !: true;
+                    "isUpdating": !isDeleting && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ? true : false,
+                    "isDeleting": isDeleting ? true : false,
+                    "isReactivating": isReactivating ? true : false,
+                    "isAppicableProcModified": this.domain.isGridDataModifiedApplicableGrid,
+                    "isPreqReqSkillModified": this.domain.isGridDataModifiedPreReqGrid,
+                    "isCourseIdModified": this.domain.isGridDataModifiedCourseTempGrid,
+                    "tmSkillToProcList": this.domain.applicableProcList,
+                    "tmSkillToPrereqSkillList": this.domain.preqSkillsReqList,
                     "tmSkillToCourseTemplateList": this.domain.courseTempList
                 };
                 params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
@@ -163,7 +163,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             let validData: boolean = true;
             let str: string = "";
             let errorMsg: string = "";
-            for (let i = 0, i < errors.length; i++) {
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let  element: string = this.getElementByBindValueForValidationOnly(errors[i].fieldName);

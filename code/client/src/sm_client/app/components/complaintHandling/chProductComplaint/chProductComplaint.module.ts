@@ -68,6 +68,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChProductComplaintComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ChProductComplaintModule{}

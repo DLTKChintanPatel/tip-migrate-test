@@ -21,7 +21,7 @@ import {WorkShiftFormViewModule} from './workShiftFormView/workShiftFormView.mod
         WorkShiftQueryModule, WorkShiftListModule,
         WorkShiftFormViewModule,
         WorkShift
-    ],
+    ]
 })
 
 class  WorkShiftModule { }

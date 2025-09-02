@@ -72,13 +72,13 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ChangePriorityUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "changePriorityRecord": {
                 ...this.domain.currentSelectedRecord,
-                "RStatus" : isReactivating ? "A" : "I"
+                "RStatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":         this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         this.changePriorityService.deleteReactiveChangePriority( params ).subscribe( data => {
                 if ( data.message ) {

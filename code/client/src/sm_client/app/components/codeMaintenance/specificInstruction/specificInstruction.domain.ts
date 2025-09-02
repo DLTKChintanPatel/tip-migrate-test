@@ -18,7 +18,7 @@ export type PartitionedHtmlStringsAndSpanIds = {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface, RecordLock{
     specificInstructionGridData: any[],

@@ -9,7 +9,7 @@ import { VmrQueryBuild } from "./vmrQueryBuild.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults.vmrquerybuild',
     url: '/vmrquerybuild',
-    component: VmrQueryBuild,
+    component: VmrQueryBuild
 }*/
 
 // Angular Router equivalent configured in routing modules

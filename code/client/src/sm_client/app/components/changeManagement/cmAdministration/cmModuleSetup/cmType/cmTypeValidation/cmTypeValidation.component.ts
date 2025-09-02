@@ -15,7 +15,7 @@ import { CmTypeValidationService } from "./cmTypeValidation.svc";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeValidationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
 

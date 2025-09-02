@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type QualitativeIndicatorDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class QualitativeIndicatorDomain extends EventQueueService<QualitativeIndicatorDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrQICCodes, QualitativeIndicatorDomainEventTypes> {
     currentRecordIndex: number,
@@ -160,7 +160,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             qicCode: "",
             qicDesc: ""
         };

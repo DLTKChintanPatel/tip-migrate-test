@@ -22,7 +22,7 @@ import {
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
 
@@ -67,11 +67,11 @@ export class OperationToCommonQuery extends BaseComponentController implements O
 
     performQuery () {
         let params = {
-            "operationCode":          this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
-            "operationDesc":          this.domain.queryObject.operationDesc,
-            "businessUnit":           this.userData.businessUnit,
+            "operationCode": this.domain.queryObject.operationCode ? this.domain.queryObject.operationCode.toUpperCase() : "",
+            "operationDesc": this.domain.queryObject.operationDesc,
+            "businessUnit": this.userData.businessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "queryLbu":               this.domain.usingChildren
+            "queryLbu": this.domain.usingChildren
         };
         this.operationToCommonQueryService.getOperationCodeQueryResult( params ).subscribe( data =>{
             if ( data.message ) {

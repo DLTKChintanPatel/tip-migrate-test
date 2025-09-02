@@ -73,7 +73,7 @@ type ProcessReportOption = {
         TipAttachmentBarComponent,
         TipDownloadFileComponent,
         CmSubscriptionComponent
-    ],    
+    ]    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeListGridContainer: string,
@@ -108,11 +108,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     requireGroupForProcess: boolean,
     nextTaskAfterApprovalGroupFindFormClickOk: string,
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: any,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: any;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -313,7 +313,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     findRefDocumentsOnCmCreationAndInitialize(): void {
         if (!isNullOrEmpty(this.cmTypeSelect) && this.cmTypeSelect.cmStyle) {
             switch (this.cmTypeSelect.cmStyle) {
-                case "documentManagementChangeRequest":
+                case "documentManagementChangeRequest":;
                     setTimeout(() => {
                         this.dmDocumentFindForm
                         .loadComponent().then(element => {
@@ -323,7 +323,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         });
                     }, 0);
                     break;
-                case "manufacturingPlanChangeRequest":
+                case "manufacturingPlanChangeRequest":;
                     setTimeout(() => {
                         this.mfgPlanFindForm
                         .loadComponent().then(element => {
@@ -333,7 +333,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         });
                     }, 0);
                     break;
-                default:
+                default:;
                     this.initializeCmCreation();
                     break;
             }
@@ -344,8 +344,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if (row) {
             let refDocObj = {
                 "refDocModuleCode": "DM",
-                "refDocSequence":   row[0].dmsn,
-                "refDocRevision":   row[0].docRev
+                "refDocSequence": row[0].dmsn,
+                "refDocRevision": row[0].docRev
             };
             this.initializeCmCreation(refDocObj);
         }
@@ -354,7 +354,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     mfgPlanFindFormGridClickOK(row: GManufacturingPlan[]): void {
         if (row) {
             let refDocObj = {
-                "planNumber":   row[0].planNumber,
+                "planNumber": row[0].planNumber,
                 "planRevision": row[0].planRevision
             };
             this.initializeCmCreation(refDocObj);
@@ -382,21 +382,21 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getNewCmRecord(cmType): Promise<CmRecord> {
         let newCmRecord = {
-            "revision":       1,
-            "cmStatus":       'NEW',
-            "whoModified":    '',
-            "cmWhoResp":      this.userData.loginId,
-            "cmDeptResp":     this.userData.deptResp,
-            "cmSupplier":     this.userData.restrictSupplier,
-            "siteCode":       this.userData.restrictSupplierSite,
-            "businessUnit":   this.userData.businessUnit,
-            "modLinkFrom":    '',
-            "cmnumber":       cmType ? cmType.type + '-NEW' : 'CM-NEW',
-            "cmRev":          'A',
-            "cmType":         cmType ? cmType.type : null,
-            "typeRev":        cmType ? cmType.typeRev : null,
+            "revision": 1,
+            "cmStatus": 'NEW',
+            "whoModified": '',
+            "cmWhoResp": this.userData.loginId,
+            "cmDeptResp": this.userData.deptResp,
+            "cmSupplier": this.userData.restrictSupplier,
+            "siteCode": this.userData.restrictSupplierSite,
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom": '',
+            "cmnumber": cmType ? cmType.type + '-NEW' : 'CM-NEW',
+            "cmRev": 'A',
+            "cmType": cmType ? cmType.type : null,
+            "typeRev": cmType ? cmType.typeRev : null,
             "customerNumber": this.userData.restrictCustomer,
-            "customerName":   ""
+            "customerName": ""
         };
         return new Promise((resolve) => {
             if(!isNullOrEmptyString(newCmRecord.customerNumber)) {
@@ -423,8 +423,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     doDeleteRecord (): void {
         let params : CmDeleteRequestDTO = {
-            "cmsn":         this.domain.selectedCmListRow.cmsn,
-            "businessUnit": this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
+            "cmsn": this.domain.selectedCmListRow.cmsn,
+            "businessUnit": this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit
         };
         this.changeManagementService.deleteCm(params).subscribe(data => {
             if (data.message) {
@@ -475,7 +475,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     getCmTaskPlanGridAndValidate(){
             let params: CmTaskPlanListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "cmsn":         this.domain.cmData.cmRecord.cmsn
+                "cmsn": this.domain.cmData.cmRecord.cmsn
             };
             this.angularDataService.getCmTaskPlanList(params).pipe(map(response => response.body)).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -543,10 +543,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     processToNextCmStatus (): void {
         let self = this;
         let params: CmProcessToNextStatusRequestDTO = {
-            "cmsn":                       this.domain.getCmRecord().cmsn,
-            "businessUnit":               this.userData.businessUnit,
-            "isCreateApprovalGroup":      false,
-            "loginId":                    this.userData.loginId
+            "cmsn": this.domain.getCmRecord().cmsn,
+            "businessUnit": this.userData.businessUnit,
+            "isCreateApprovalGroup": false,
+            "loginId": this.userData.loginId
         };
         this.changeManagementService.getNextStatusAssignTo( params ).subscribe( data => {
             if ( data.message ) {
@@ -555,7 +555,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
                     self.nextStatusAssignee = data.approvalGroup;
                     let approvalDataParams: ApprovalGroupRequestDTO = {
-                        "businessUnit":  self.userData.businessUnit,
+                        "businessUnit": self.userData.businessUnit,
                         "approvalGroup": self.nextStatusAssignee,
                         "module": "CM",
                         "appliesToApprovalOnly": true
@@ -643,9 +643,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             this.lockCm(cmsn);
             let reassignInfoForProcess = this.getReassignInfoForProcess();
             let params: CmProcessStatusRequestDTO = {
-                "cmsn":              cmsn,
-                "businessUnit":      this.userData.businessUnit,
-                "conditions":        this.getListQueryConditions(),
+                "cmsn": cmsn,
+                "businessUnit": this.userData.businessUnit,
+                "conditions": this.getListQueryConditions(),
                 "cmWhoResp": this.domain.getCmRecord().cmWhoResp,
                 "forceLoginidUse": this.forceLoginidUse,
                 ...reassignInfoForProcess
@@ -690,11 +690,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             let reassignInfoForProcess = this.getReassignInfoForProcess();
             let params: CmProcessStatusRequestDTO = {
 
-                "cmsn":                       this.domain.getCmRecord().cmsn,
-                "businessUnit":               this.userData.businessUnit,
-                "approvalOrLoginId":          approvalGroup,
-                "cmWhoResp":                 newWhoResp,
-                "isCreateApprovalGroup":      true,
+                "cmsn": this.domain.getCmRecord().cmsn,
+                "businessUnit": this.userData.businessUnit,
+                "approvalOrLoginId": approvalGroup,
+                "cmWhoResp": newWhoResp,
+                "isCreateApprovalGroup": true,
                 ...reassignInfoForProcess
             };
             this.changeManagementService.processToNextStatus(params).subscribe(data => {
@@ -797,7 +797,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     prepParamsForReport() : CmReportRequestDTO {
         let params: CmReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         if (this.processReport.reportOption == "selectedCurCm") {
             params.cmsnList = [];
@@ -848,9 +848,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption':            'selectedCurCm',
-            'printRelatedAttachments': false,
-            'headerImage':             true
+            'reportOption'!: 'selectedCurCm';
+            'printRelatedAttachments'!: false;
+            'headerImage'!: true;
         };
         this.cmReportOptionChanged();
         showModal("#processReport")
@@ -892,12 +892,12 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(cmRecord.cmsn)) {
             let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    newWhoResp,
-                "supplier":                   cmRecord.cmSupplier,
-                "siteCode":                   cmRecord.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": newWhoResp,
+                "supplier": cmRecord.cmSupplier,
+                "siteCode": cmRecord.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  ccLoginId
+                "ccLoginId": ccLoginId
             };
             this.changeManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                 if ( data?.message ) {
@@ -910,10 +910,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.cancelReassignModal();
                 } else {
                     let params: any = {
-                        "cmsn":                cmRecord.cmsn,
-                        "businessUnit":        cmRecord.businessUnit,
-                        "newCmWhoResp":        newWhoResp,
-                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "cmsn": cmRecord.cmsn,
+                        "businessUnit": cmRecord.businessUnit,
+                        "newCmWhoResp": newWhoResp,
+                        "ccLoginId": ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
                         "conditions":          this.getListQueryConditions();
                     };
@@ -952,19 +952,19 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
         let copiedRecord = this.getCmRecordToRead() as CmRecord;
         let params: LinkedCaCreationParams = {
-            "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "currentModule":       'CM',           //Module in which you are currently in
-            "letterFieldName":     'cmsn',    //Filed name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":   false,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":         lines[0],     //allowLetterSelect is false than set the current line as default line
-            "moduleFk":            this.domain.getCmType().cmTypePk,
-            "moduleRev":           this.domain.getCmType().typeRev,
-            "moduleName":          "CM",
-            "moduleSn":            copiedRecord.cmsn,
-            "screenName":          "cmProcessing",
+            "parentRecord": copiedRecord,     //Object from where you want to copy data to CA identification,
+            "parentLines": lines,       //Object(s) from where you want to copy data to CA Discrepancy,
+            "currentModule": 'CM',           //Module in which you are currently in,
+            "letterFieldName": 'cmsn',    //Filed name of letter eg: ncLetter, chLetter,
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false,
+            "defaultLine": lines[0],     //allowLetterSelect is false than set the current line as default line,
+            "moduleFk": this.domain.getCmType().cmTypePk,
+            "moduleRev": this.domain.getCmType().typeRev,
+            "moduleName": "CM",
+            "moduleSn": copiedRecord.cmsn,
+            "screenName": "cmProcessing",
             "skipLetterSelection": true,
-            "flowedOverCaValues":  flowedOverCaRecord
+            "flowedOverCaValues": flowedOverCaRecord
         };
 
         this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
@@ -983,7 +983,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         let flowOverParams: FlowOverParams = {
             source: this.domain.getCmRecord(),
             sourceType: ModelTypes.ExtendedCmRecord,
-            target: {},
+            target!: {};
             targetType: ModelTypes.ExtendedCaRecord,
             sourceUiConfig: this.domain.getCmType(),
             sourceUiConfigType: ModelTypes.CmType
@@ -1105,10 +1105,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     reverseCmRecord(): void {
         let params: CmReverseRequestDTO = {
-            "cmsn":            this.domain.selectedCmListRow.cmsn,
-            "businessUnit":    this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
+            "cmsn": this.domain.selectedCmListRow.cmsn,
+            "businessUnit": this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalCmStatus,
-            "comments":        this.documentReversalComment,
+            "comments": this.documentReversalComment,
             "conditions":      this.getListQueryConditions();
         };
         this.changeManagementService.reverseCmRecord(params).subscribe(data => {

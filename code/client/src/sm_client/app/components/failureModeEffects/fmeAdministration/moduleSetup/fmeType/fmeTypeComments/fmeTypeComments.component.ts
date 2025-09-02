@@ -68,15 +68,15 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
 
     initializeAttachmentBar() {
         this.fmeTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "FME",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "FME",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.fmeTypeAttachmentSettings);
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentComponent];
@@ -90,9 +90,9 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
     loadFmeTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params: MemoRequestDTO = {
-                "moduleType":   "FME",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "FME",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {

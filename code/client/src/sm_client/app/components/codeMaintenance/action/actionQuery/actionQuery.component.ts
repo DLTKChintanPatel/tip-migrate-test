@@ -55,12 +55,12 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "actionCode":          this.domain.userData.actionCode,
-            "actionCodeDesc":      this.domain.userData.actionCodeDesc,
+            "actionCode": this.domain.userData.actionCode,
+            "actionCodeDesc": this.domain.userData.actionCodeDesc,
             "isReplacementAction": this.domain.userData.isReplacementAction ? 'T' : !this.isNullOrUndefined(this.domain.userData.isReplacementAction) ? 'F' : null,
-            "rstatus":             this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "rstatus":             this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.actionQueryService.listActionCodes(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );

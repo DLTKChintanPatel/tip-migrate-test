@@ -29,7 +29,7 @@ export class PartGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PartGroupFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: PartGroupFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<GPartGroup> = {};
@@ -49,14 +49,14 @@ export class PartGroupFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "partGroupListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPartGroupListGridColumns(), 
                 this.multiSelect, 
                 this.partGroupGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class PartGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   this.lang.PART_GROUP,
+                "caption": this.lang.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroupDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -85,8 +85,8 @@ export class PartGroupFindFormComponent implements OnInit {
     findPartGroup() {
         this.gridInfo.gridData = [];
         let params = {
-            "partGroup":    this.findFormData.partGroup,
-            "description":  this.findFormData.description,
+            "partGroup": this.findFormData.partGroup,
+            "description": this.findFormData.description,
             "businessUnit": this.userData.businessUnit
         };
 

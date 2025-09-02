@@ -143,11 +143,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     getSfeSetup(): void {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
          this.gaApprovalsService.getSFEPwAdmin(params).subscribe(data => {
-                this.sfeSetup = data.sfePwAdmin,
+                this.sfeSetup = data.sfePwAdmin
             });
     }
 
@@ -169,7 +169,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
             if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS" || this.planItem == "WORK ORDER") ) {
                 let params: MfgPlanApplyRoutingStepsRequestDTO = {
-                    "planNumber":   this.planNumber,
+                    "planNumber": this.planNumber,
                     "planRevision": this.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -212,53 +212,53 @@ export class GenericApprovalComponent extends BaseComponentController implements
     setAttachmentBars() {
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
             this.commentsAttachSettings = {
-                "isViewOnly":          true,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "isViewOnly": true,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' !: 'G';
                 "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc": false
             };
     
             this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+                "isViewOnly": false,
+                "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' !: 'G';
                 "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
-                "viewingDoc":          false
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+                "viewingDoc": false
             };
             this.attachGrp = this.parentObject.attachGrpAppr;
         
         } else {
             this.commentsAttachSettings = {
-                "isViewOnly":          this.viewOnly,
-                "moduleType":          'G',
+                "isViewOnly": this.viewOnly,
+                "moduleType": 'G',
                 "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": 0,
+                "viewingDoc": false
             };
     
             this.updatecommentsAttachSettings = {
-                "isViewOnly":          false,
-                "moduleType":          'G',
+                "isViewOnly": false,
+                "moduleType": 'G',
                 "canInsertAttachment": true,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": 0,
+                "viewingDoc": false
             }
             this.attachGrp = 0;
         }
@@ -272,11 +272,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     loadGAApprovalsGrid (): void {
         let param: GPlanApprListRequestDTO = {
-            "planItem":     this.planItem,
-            "planNumber":   this.planNumber,
+            "planItem": this.planItem,
+            "planNumber": this.planNumber,
             "planRevision": this.planRevision,
-            "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
+            "itemValue": this.itemValue,
+            "specInstSn": this.specInstSn,
             "businessUnit": this.businessUnit
         };
        this.gaApprovalsService.getGAApprovalsData( param ).subscribe( data => {
@@ -369,14 +369,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
         } else {
             this.lockGenericRecord();
             let params: UpdateReadyForApprovalStatusRequestDTO = {
-                "specInstSn":            this.specInstSn,
-                "planItem":              this.planItem,
-                "planNumber":            this.planNumber,
-                "planRevision":          this.planRevision,
-                "businessUnit":          this.businessUnit,
-                "itemValue":             this.itemValue,
+                "specInstSn": this.specInstSn,
+                "planItem": this.planItem,
+                "planNumber": this.planNumber,
+                "planRevision": this.planRevision,
+                "businessUnit": this.businessUnit,
+                "itemValue": this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
-                "screenName":            this.screenName
+                "screenName": this.screenName
             };
             this.dateCompleted = null;
             this.whoCompleted = null;
@@ -417,14 +417,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.lockGenericRecord();
                 let params: CancelPlanApprovalRequestDTO = {
-                    "planItem":                  this.planItem,
-                    "itemValue":                 this.itemValue,
-                    "specInstSn":                this.specInstSn,
-                    "planNumber":                this.planNumber,
-                    "businessUnit":              this.businessUnit,
-                    "planRevision":              this.planRevision,
-                    "gPlanningApprovalType":     this.planningApprovalType,
-                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
+                    "planItem": this.planItem,
+                    "itemValue": this.itemValue,
+                    "specInstSn": this.specInstSn,
+                    "planNumber": this.planNumber,
+                    "businessUnit": this.businessUnit,
+                    "planRevision": this.planRevision,
+                    "gPlanningApprovalType": this.planningApprovalType,
+                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null
                 };
                 this.gaApprovalsService.cancelApproval(params).subscribe(data => {
                     if (data.message) {
@@ -432,7 +432,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     } else {
                         if (this.planItem == 'WORK ORDER') {
                             let params1: WorkOrderRequestDTO = {
-                                "workOrder":    this.itemValue,
+                                "workOrder": this.itemValue,
                                 "businessUnit": this.businessUnit
                             };
                             this.gaApprovalsService.getWorkOrder(params1).subscribe(data1 => {
@@ -485,22 +485,22 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     createCAApprovalGroup(newWhoResp: string): void {
         let newApproval = {
-            "planItem":     this.planItem,
-            "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn ? this.specInstSn : 0,
-            "planNumber":   this.planNumber,
+            "planItem": this.planItem,
+            "itemValue": this.itemValue,
+            "specInstSn": this.specInstSn ? this.specInstSn : 0,
+            "planNumber": this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,
-            "revision":     "" + this.revision,
-            "approvedBy":   newWhoResp,
+            "revision": "" + this.revision,
+            "approvedBy": newWhoResp
         };
         let params: CreateUpdatePlanApprovalRequestDTO = {
-            "planNumber":         this.planNumber,
-            "planRevision":       this.planRevision,
-            "businessUnit":       this.businessUnit,
+            "planNumber": this.planNumber,
+            "planRevision": this.planRevision,
+            "businessUnit": this.businessUnit,
             "planApprovalStatus": "NULL",
-            "approvalList":       [ newApproval ],
-            "screenName":         this.screenName
+            "approvalList": [ newApproval ],
+            "screenName": this.screenName
         };
        
         this.gaApprovalsService.createUpdatePlanApprovals(params).subscribe(data => {
@@ -523,7 +523,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     //                 $clonedRow = ui.helper;
     //             var $originalRowCells = $originalRow.children(),
     //                 $clonedRowCells = $clonedRow.children();
-    //             for ( var i = 0, i < $originalRowCells.length; i++ ) {
+    //             for (var i = 0; i < $originalRowCells.length; i++) {
     //                 $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
     //             }
     //             $clonedRow
@@ -545,7 +545,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     //             targetSequence = targetRowKey.asmntOrder;
     //             var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
     //             var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
-    //             for ( var dataIndex = 0, dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
+    //             for (var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++) {
     //                 if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
     //                     this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
     //                 }
@@ -598,10 +598,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
     validateApproval(status: string): void {
         this.lockGenericRecord();
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
+            "loginid": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowData.approvedBy,
-            "moduleName":         this.moduleName
+            "moduleName": this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
@@ -625,7 +625,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     markApprovalAs(status: string): void {
         if ( !this.validationFinish && this.planItem === "WORK ORDER" && this.parentObject.planApprovalStatus === "WAITING") {
             let params: WorkOrderApprovalValidationRequestDTO = {
-                "project":      this.parentObject.project,
+                "project": this.parentObject.project,
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params).subscribe(data => {
@@ -674,13 +674,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     continueMarkApprovalAs(status: string): void {
         let params: CreateUpdatePlanApprovalRequestDTO = {
-            "planNumber":         this.planNumber,
-            "planRevision":       this.planRevision,
+            "planNumber": this.planNumber,
+            "planRevision": this.planRevision,
             "planApprovalStatus": status,
-            "businessUnit":       this.businessUnit,
-            "approvalList":       [ this.selectedRowData ],
-            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null,
-            "screenName":         this.screenName
+            "businessUnit": this.businessUnit,
+            "approvalList": [ this.selectedRowData ],
+            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder !: null;
+            "screenName": this.screenName
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params).subscribe(data => {
                 if (data.message) {
@@ -712,8 +712,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.checkLoginId = false;
             hideModal("#changeApprovalModel");
             let params: WorkOrderApprovalValidationRequestDTO = {
-                "project":      this.parentObject.project,
-                "loginId":      this.ApprUserName,
+                "project": this.parentObject.project,
+                "loginId": this.ApprUserName,
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params).subscribe(data => {
@@ -738,11 +738,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 });
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.approvedBy,
-                "userChanged":        true,
+                "userChanged": true
             };
             hideModal('#changeApprovalModel');
             this.gaApprovalsService.validateApprovedGrp( params ).subscribe( data => {
@@ -771,9 +771,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     loadCommentMemoText (): void {
         let params: MemoRequestDTO = {
-            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
-            "rStatus":      "A",
-            "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
+            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' !: 'G';
+            "rStatus": "A",
+            "mtsn": this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
         this.gaApprovalsService.getMemoText( params ).subscribe( res => {
@@ -797,13 +797,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
         TipAttachmentBarComponent.saveAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             let params: SavePlanApprovalCommentsRequestDTO = {
                 "approvalDescription": this.memoTextModal,
-                "planItem":            this.planItem,
-                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
-                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
-                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
-                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
-                "gWorkOrder":          this.planItem == "WORK ORDER" ? this.parentObject : null,
-                "businessUnit":        this.userData.businessUnit
+                "planItem": this.planItem,
+                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject !: null;
+                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject !: null;
+                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject !: null;
+                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject !: null;
+                "gWorkOrder":          this.planItem == "WORK ORDER" ? this.parentObject !: null;
+                "businessUnit": this.userData.businessUnit
             };
 
             this.gaApprovalsService.updateApprovalComment( params ).subscribe( data => {
@@ -814,7 +814,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         setTimeout(() => {
                             this.memoText = this.memoTextModal;
                             let refreshData = {
-                                "gWorkOrderResponse":         data.gWorkOrder,
+                                "gWorkOrderResponse": data.gWorkOrder,
                                 "snSpecInstructionsResponse": data.snSpecInstructions
                             };
                             this.notifyParentToUpdateData(refreshData);

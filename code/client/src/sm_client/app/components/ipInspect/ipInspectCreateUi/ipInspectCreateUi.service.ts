@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { map } from 'rxjs/operators';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ipInspectCreateUiService {
 

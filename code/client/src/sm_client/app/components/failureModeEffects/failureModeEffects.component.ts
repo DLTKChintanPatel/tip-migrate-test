@@ -96,8 +96,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     reassignFindFormSettings: {
-        fromModule?: string,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {};
 
@@ -303,21 +303,21 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     getNewFmeRecord(fmeType: FmeType): Promise<FmeRecord> {
         let newFmeRecord = {
-            "revision":       1,
-            "fmeStatus":      'NEW',
-            "whoModified":    '',
-            "fmeWhoResp":     this.userData.loginId,
-            "fmeDeptResp":    this.userData.deptResp,
-            "fmeSupplier":    this.userData.restrictSupplier,
-            "siteCode":       this.userData.restrictSupplierSite,
-            "businessUnit":   this.userData.businessUnit,
-            "modLinkFrom":    '',
-            "fmenumber":      fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
-            "fmeRev":         'A',
-            "fmeType":        fmeType ? fmeType.type : null,
-            "typeRev":        fmeType ? fmeType.typeRev : null,
+            "revision": 1,
+            "fmeStatus": 'NEW',
+            "whoModified": '',
+            "fmeWhoResp": this.userData.loginId,
+            "fmeDeptResp": this.userData.deptResp,
+            "fmeSupplier": this.userData.restrictSupplier,
+            "siteCode": this.userData.restrictSupplierSite,
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom": '',
+            "fmenumber": fmeType ? fmeType.type + '-NEW' : 'FME-NEW',
+            "fmeRev": 'A',
+            "fmeType": fmeType ? fmeType.type : null,
+            "typeRev": fmeType ? fmeType.typeRev : null,
             "customerNumber": this.userData.restrictCustomer,
-            "customerName":   ""
+            "customerName": ""
         };
         return new Promise((resolve) => {
             if(!isNullOrEmptyString(newFmeRecord.customerNumber)) {
@@ -357,8 +357,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     doDeleteRecord () {
         let params = {
-            "fmesn":        this.domain.selectedFmeListRow.fmesn,
-            "businessUnit": this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit,
+            "fmesn": this.domain.selectedFmeListRow.fmesn,
+            "businessUnit": this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit
         };
         this.failureModeEffectsService.deleteFme(params).subscribe(data => {
             if (data.message) {
@@ -409,11 +409,11 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     openReportModal() {
         this.processReport = {
-            'reportOption':            'selectedCurFme',
-            'printRelatedAttachments': false,
-            'headerImage':             true,
-            'includeTaskPlanning':     true,
-            'reportType':              null
+            'reportOption'!: 'selectedCurFme';
+            'printRelatedAttachments'!: false;
+            'headerImage'!: true;
+            'includeTaskPlanning'!: true;
+            'reportType'!: null;
         };
         this.fmeReportOptionChanged();
         showModal('#processReport');
@@ -514,8 +514,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'reportBusinessUnit': this.fmeProcessReport.businessUnit,
-            'businessUnit':       this.userData.businessUnit
+            'reportBusinessUnit'!: this.fmeProcessReport.businessUnit;
+            'businessUnit'!: this.userData.businessUnit;
         } as any;
         if (this.processReport.reportOption == "selectedCurFme") {
             params.fmesnList = [];
@@ -698,10 +698,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     reverseFmeRecord() {
         let params: FmeReverseRequestDTO = {
-            "fmesn":           this.domain.selectedFmeListRow.fmesn,
-            "businessUnit":    this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit,
+            "fmesn": this.domain.selectedFmeListRow.fmesn,
+            "businessUnit": this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalFmeStatus,
-            "comments":        this.documentReversalComment,
+            "comments": this.documentReversalComment,
             "conditions":      this.getListQueryConditions();
         };
         this.failureModeEffectsService.reverseFmeRecord(params).subscribe( data => {
@@ -733,7 +733,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.reassignFindFormSettings = {
                         fromModule: "FME",
                         parentType: fmeType,
-                        showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T',
+                        showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T'
                     }
 
                     this.reassignFindForm.loadComponent().then(element => {
@@ -754,12 +754,12 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(fmeRecord.fmesn)) {
             let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    newWhoResp,
-                "supplier":                   fmeRecord.fmeSupplier,
-                "siteCode":                   fmeRecord.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": newWhoResp,
+                "supplier": fmeRecord.fmeSupplier,
+                "siteCode": fmeRecord.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  ccLoginId
+                "ccLoginId": ccLoginId
             };
             this.failureModeEffectsService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                 if ( data?.message ) {
@@ -772,10 +772,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.cancelReassignModal();
                 } else {
                     let params: ReassignFmeRequestDTO = {
-                        "fmesn":               fmeRecord.fmesn,
-                        "businessUnit":        fmeRecord.businessUnit,
-                        "newFmeWhoResp":       newWhoResp,
-                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "fmesn": fmeRecord.fmesn,
+                        "businessUnit": fmeRecord.businessUnit,
+                        "newFmeWhoResp": newWhoResp,
+                        "ccLoginId": ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
                         "conditions":          this.getListQueryConditions();
                     };
@@ -855,10 +855,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             let fmesn = this.domain.getFmeRecord().fmesn;
             this.lockFme(fmesn);
             let params: FmeProcessStatusRequestDTO = {
-                "fmesn":                   fmesn,
-                "businessUnit":            this.userData.businessUnit,
-                "conditions":              this.getListQueryConditions(),
-                "approvalOrLoginId":       approvalOrLoginId,
+                "fmesn": fmesn,
+                "businessUnit": this.userData.businessUnit,
+                "conditions": this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId,
                 "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             this.failureModeEffectsService.processToNextStatus(params).subscribe(data => {
@@ -868,7 +868,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP"
                     }
                     this.reassignFindForm.loadComponent().then(element => {
                         element.showPersonApprovalFindForm(false, supplierRestObj);

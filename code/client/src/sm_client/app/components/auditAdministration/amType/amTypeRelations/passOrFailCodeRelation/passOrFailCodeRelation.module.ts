@@ -23,7 +23,7 @@ import { PassOrFailCodeRelationComponent  } from './passOrFailCodeRelation.compo
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PassOrFailCodeRelationComponent
-    ],
+    ]
 })
 class PassOrFailCodeRelationModule { }
 

@@ -28,7 +28,7 @@ import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.m
 export class KeywordFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<KeywordFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findForm: KeyWordFindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class KeywordFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'keywordFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickKeywordOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,23 +65,23 @@ export class KeywordFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'keyword',
-                "caption":   this.lang.KEYWORD_CODE
+                "caption": this.lang.KEYWORD_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'appliesToDmViewer',
-                "caption":      this.lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS,
+                "alignment": 'center',
+                "dataField": 'appliesToDmViewer',
+                "caption": this.lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS,
                 //"gKeywordList": 258
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToDm',
-                "caption":   this.lang.APPLIES_TO_DM
+                "caption": this.lang.APPLIES_TO_DM
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -92,8 +92,8 @@ export class KeywordFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "keyword":      this.findForm.keyword ? this.findForm.keyword : null,
-            "rstatus":      "A",
+            "keyword": this.findForm.keyword ? this.findForm.keyword : null,
+            "rstatus": "A",
             "businessUnit": this.userData.businessUnit
         };
 

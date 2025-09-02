@@ -96,7 +96,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
                 dataGrid.deselectRows(selectedKeys);
             }
             const params: FmeActionHistoryListRequestDTO = {
-                "fmesn":        this.fmeRecord.fmesn,
+                "fmesn": this.fmeRecord.fmesn,
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeActionHistoryService.getFmeActionHistoryList(params).subscribe(data => {
@@ -160,9 +160,9 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
-                "mtsn":         mtsn,
-                "moduleType":   "FME",
-                "rStatus":      "A",
+                "mtsn": mtsn,
+                "moduleType": "FME",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeActionHistoryService.getMemo(params).subscribe(data => {
@@ -177,15 +177,15 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
 
     setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "FME",
+            "isViewOnly": true,
+            "moduleType": "FME",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       attachmentGrp ? attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": attachmentGrp ? attachmentGrp : 0,
+            "viewingDoc": false
         };
     }
 

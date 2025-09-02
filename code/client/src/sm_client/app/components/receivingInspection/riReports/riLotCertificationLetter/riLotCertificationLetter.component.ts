@@ -88,7 +88,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         let warnMessage;
         let params :RiRecordRequestDTO = {
             "receiverNumber": this.lotCertLetterReportParam.receiverNumber,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         let data = await this.riLotCertificationLetterService.getRiRecord(params).toPromise();
         if (data.message || isNullOrUndefined(data.riRecord)) {

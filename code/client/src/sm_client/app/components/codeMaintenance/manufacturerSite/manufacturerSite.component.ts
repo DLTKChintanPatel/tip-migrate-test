@@ -72,13 +72,13 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ManufacturerSiteUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "manufacturerSite": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus" : isReactivating ? "A" : "I"
+                "rstatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":        this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         this.manufacturerSiteService.deleteReactiveManufacturerSite( params ).subscribe( data => {
                 if ( data.message ) {

@@ -28,7 +28,7 @@ export class AssetClassificationList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetClassificationListService: AssetClassificationListService, angularDataService: AngularDataService,
-        assetClassificationDomain: AssetClassificationDomain, 
+        assetClassificationDomain: AssetClassificationDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetClassificationList", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
 

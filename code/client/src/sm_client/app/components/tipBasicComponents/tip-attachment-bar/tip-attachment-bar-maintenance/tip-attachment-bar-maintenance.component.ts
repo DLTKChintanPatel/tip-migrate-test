@@ -36,9 +36,9 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @ViewChild(TipAttachmentBarFileInsertComponent) fileInsertComponent: TipAttachmentBarFileInsertComponent;
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
   @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
-  maintenanceVisible: boolean = false,
+  maintenanceVisible: boolean = false;
   popOverPosition: PositionConfig,
-  showDelete: boolean = false,
+  showDelete: boolean = false;
   maintenanceType: TipAttachmentMaintenanceType,
   userData: any,
   businessUnitObj: any;

@@ -77,8 +77,8 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) : void {
         let params : EventUpdateRequestDTO = {
-            "isNew":        false,
-            "event":        this.domain.currentSelectedRecord,
+            "isNew": false,
+            "event": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.event.RStatus = isReactivating ? "A" : "I";

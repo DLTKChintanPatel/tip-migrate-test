@@ -30,7 +30,7 @@ import { WorkOrderStepSpecCritUsageModule } from "./workOrderStepSpecCritUsage/w
     component: WorkOrderStepSpecCritDetailModule
   }
 ])
-    ],
+    ]
   })
   class WorkOrderStepSpecificCriteriaModule { }
   

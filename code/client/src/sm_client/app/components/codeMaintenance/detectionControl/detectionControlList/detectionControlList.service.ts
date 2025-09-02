@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DetectionControlListService {
@@ -14,25 +14,25 @@ export class DetectionControlListService {
 
     let columns: Array<TipGridColumn> = [
       {
-				"id":	'detectionControlListGrid1',
+				"id": 'detectionControlListGrid1',
         "alignment": 'center',
         "dataField": 'detectionControl',
         "caption": lang["DETECTION_CONTROL"]
       },
       {
-				"id":	'detectionControlListGrid2',
+				"id": 'detectionControlListGrid2',
         "alignment": 'center',
         "dataField": 'businessUnit',
         "caption": lang["BUSINESS_UNIT"]
       },
       {
-				"id":	'detectionControlListGrid3',
+				"id": 'detectionControlListGrid3',
         "alignment": 'center',
         "dataField": 'revisedBy',
         "caption": lang["REVISED_BY"]
       },
       {
-				"id":	'detectionControlListGrid4',
+				"id": 'detectionControlListGrid4',
         "alignment": 'center',
         "dataType": 'date',
         "dataField": 'dateRevised',

@@ -8,7 +8,7 @@ import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
 
     name: "app.ipglobalparams.ipglobalparamscriteria",
     url: "/ipglobalparamscriteria",
-    component: IpGlobalParamsCriteria,
+    component: IpGlobalParamsCriteria
   };*/
 
 // Angular Router equivalent configured in routing modules

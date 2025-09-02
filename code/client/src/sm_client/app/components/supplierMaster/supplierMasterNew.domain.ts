@@ -23,7 +23,7 @@ export interface GVendorSitesExt extends GVendorSites {
     supplier?: string;
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListResultDTO, SmDomainEvents> implements DomainInterface {
     smResults: any,

@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
   }
 ]),
         CapabilityCodeQuery
-    ],
+    ]
 })
 class CapabilityCodeQueryModule { }
 

@@ -20,7 +20,7 @@ import { WorkCenterFormViewModule } from './workCenterFormView/workCenterFormVie
         WorkCenterListModule,
         WorkCenterFormViewModule,
         WorkCenter
-    ],
+    ]
 })
 class WorkCenterModule { }
  

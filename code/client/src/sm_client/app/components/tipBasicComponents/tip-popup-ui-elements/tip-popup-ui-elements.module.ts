@@ -26,7 +26,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
     exports: [
         TipPopupUiElements
-    ],
+    ]
 })
 
 export class TipPopupUiElementsModule {};

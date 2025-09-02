@@ -19,7 +19,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         TipZoomMemoFormComponent,
         LanguageOptionsComponent
-    ],    
+    ]    
 })
 export class RskTypeUiConfigComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 

@@ -24,7 +24,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain,
@@ -138,9 +138,9 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
 
     deleteIpSkipLotRecord() {
         let params: IpSkipLotSaveUpdateRequestResponseDTO = {
-            "newRecord":       false,
+            "newRecord": false,
             "ipSkipLotRecord": lodash.cloneDeep(this.formatRecordToSave(this.domain.currentSelectedRecord)),
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.ipSkipLotRecord.rStatus = "I";
 

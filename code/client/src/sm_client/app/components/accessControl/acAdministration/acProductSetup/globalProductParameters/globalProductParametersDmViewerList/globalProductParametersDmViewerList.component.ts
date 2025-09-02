@@ -18,7 +18,7 @@ import { DocumentViewerListService } from 'src/sm_client/app/components/document
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain,
@@ -83,10 +83,10 @@ export class GlobalProductParametersDmViewerListComponent extends GlobalProductP
         };
         gridConfig.allowColumnReordering = !this.domain.isViewOnly();
         gridConfig.columnChooser = {
-            "enabled":        !this.domain.isViewOnly(),
-            "height":         550,
-            "width":          400,
-            "mode":           'select',
+            "enabled": !this.domain.isViewOnly(),
+            "height": 550,
+            "width": 400,
+            "mode": 'select',
             "emptyPanelText": 'A place to hide the columns'
         };
 

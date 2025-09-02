@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAuditTypeToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmType, AmAuditTypeToCommonRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -168,34 +168,34 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             auditTypeCode: null,
-            description: null,
+            description: null
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             auditTypeCode: null,
-            description: null,
+            description: null
         };
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".amaudittypequery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + ".amaudittypequery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".amaudittypelist",
-                "title":    "AUDIT_TYPE"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + ".amaudittypelist",
+                "title": "AUDIT_TYPE"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.amaudittypetocommoncrit',
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + '.amaudittypetocommoncrit',
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }

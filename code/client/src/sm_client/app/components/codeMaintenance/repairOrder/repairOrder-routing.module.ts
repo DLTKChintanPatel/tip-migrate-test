@@ -61,13 +61,13 @@ const routes: Routes = [
           breadcrumb: 'Work Orders'
         }
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: []
 })
 export class RepairOrderRoutingModule {
   

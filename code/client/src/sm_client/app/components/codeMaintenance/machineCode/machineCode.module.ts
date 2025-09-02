@@ -21,7 +21,7 @@ import { MachineCode } from './machineCode.component';
         MachineCodeFormViewModule,
         MachineCodeListModule,
         MachineCode
-    ],
+    ]
 })
 
 class MachineCodeModule { }

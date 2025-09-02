@@ -143,74 +143,74 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE,
-                "cssClass":  'readonly'
+                "caption": lang.OPERATION_CODE,
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption": lang.DISPLAY_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption": lang.ROUTE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang.ROUTING_NUMBER
+                "caption": lang.ROUTING_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstSn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption": lang.SEQUENCE_NUMBER
             }
         ];
         return columns;
@@ -234,9 +234,9 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
     getInstructionText() {
         if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.workInstructions.specificInstructions.specInstMtsn,
                 "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
             };
 

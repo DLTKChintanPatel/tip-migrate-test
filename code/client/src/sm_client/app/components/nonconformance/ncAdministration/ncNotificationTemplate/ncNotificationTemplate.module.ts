@@ -16,7 +16,7 @@ import { NcNotificationTemplate } from "./ncNotificationTemplate.component";
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         NcNotificationTemplate
-    ],
+    ]
 })
 class NcNotificationTemplateModule { }
 

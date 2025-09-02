@@ -33,7 +33,7 @@ import { ApqTypeUiConfigModule } from './uiConfig/uiConfig.module';
         ApqTypeRelationsModule,
         ApqTypeUiConfigModule,
         ApqType
-    ],
+    ]
 })
 class ApqTypeModule { }
 

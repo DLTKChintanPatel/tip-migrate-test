@@ -30,7 +30,7 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(actionListService: ActionListService, angularDataService: AngularDataService,
-        actionDomain: ActionDomain, 
+        actionDomain: ActionDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("actionList", angularDataService, navigationService, actionDomain, tipSharedService);
 

@@ -73,13 +73,13 @@ export class EventLocation extends BaseComponentController implements OnInit, On
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : EventLocationUpdateRequestDTO = {
-            "isNew":                false,
+            "isNew": false,
             "eventLocation": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus" : isReactivating ? "A" : "I"
+                "rstatus" !: isReactivating ? "A" : "I";
             },
-            "businessUnit":        this.userData.businessUnit,
-            "isReactivating":      isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         this.eventLocationService.deleteReactiveEventLocation( params ).subscribe( data => {
                 if ( data.message ) {

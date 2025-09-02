@@ -9,7 +9,7 @@ import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice
 import { AssetInventoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AssetInventoryListService {
@@ -54,91 +54,91 @@ export class AssetInventoryListService {
     getListGridColumnsEmployee(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'assetInventoryListGrid1',
+				"id": 'assetInventoryListGrid1',
                 "alignment": 'center',
                 "dataField": 'updatedRecord',
-                "caption":   lang["UPDATED_RECORD"]
+                "caption": lang["UPDATED_RECORD"]
             },
             {
-				"id":	'assetInventoryListGrid2',
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "caption":      lang["ASSET_NUMBER"],
+				"id": 'assetInventoryListGrid2',
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption": lang["ASSET_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid3',
-                "alignment":    'center',
-                "dataField":    'toolNumStatus',
-                "caption":      lang["TOOL_STATUS"],
+				"id": 'assetInventoryListGrid3',
+                "alignment": 'center',
+                "dataField": 'toolNumStatus',
+                "caption": lang["TOOL_STATUS"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
 
             },
             {
-				"id":	'assetInventoryListGrid4',
-                "alignment":    'center',
-                "dataField":    'locationCode',
-                "caption":      lang["LOCATION_CODE"],
+				"id": 'assetInventoryListGrid4',
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption": lang["LOCATION_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid5',
-                "alignment":    'center',
-                "dataField":    'VNumber',
-                "caption":      lang["REQUESTING_EMPLOYEE"],
+				"id": 'assetInventoryListGrid5',
+                "alignment": 'center',
+                "dataField": 'VNumber',
+                "caption": lang["REQUESTING_EMPLOYEE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid6',
-                "alignment":    'center',
-                "dataField":    'invDate',
-                "caption":      lang["DATE_OF_INVENTORY"],
+				"id": 'assetInventoryListGrid6',
+                "alignment": 'center',
+                "dataField": 'invDate',
+                "caption": lang["DATE_OF_INVENTORY"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid7',
-                "alignment":    'center',
-                "dataField":    'invRefDoc',
-                "caption":      lang["AUTHORIZING_DOCUMENT_NUMBER"],
+				"id": 'assetInventoryListGrid7',
+                "alignment": 'center',
+                "dataField": 'invRefDoc',
+                "caption": lang["AUTHORIZING_DOCUMENT_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid8',
-                "alignment":    'center',
-                "dataField":    'invRefDocDate',
-                "caption":      lang["DATE_OF_AUTHORIZING_DOCUMENT"],
+				"id": 'assetInventoryListGrid8',
+                "alignment": 'center',
+                "dataField": 'invRefDocDate',
+                "caption": lang["DATE_OF_AUTHORIZING_DOCUMENT"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid9',
-                "alignment":    'center',
-                "dataField":    'testStationNum',
-                "caption":      lang["TEST_STATION_NUMBER"],
+				"id": 'assetInventoryListGrid9',
+                "alignment": 'center',
+                "dataField": 'testStationNum',
+                "caption": lang["TEST_STATION_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid10',
-                "alignment":    'center',
-                "dataField":    'toolNumDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'assetInventoryListGrid10',
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid11',
-                "alignment":    'center',
-                "dataField":    'location',
-                "caption":      lang["STOCK_ROOM_LOCATION"],
+				"id": 'assetInventoryListGrid11',
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption": lang["STOCK_ROOM_LOCATION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
 
         ];
@@ -148,98 +148,98 @@ export class AssetInventoryListService {
     getListGridColumnsSupplier(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'assetInventoryListGrid12',
+				"id": 'assetInventoryListGrid12',
                 "alignment": 'center',
                 "dataField": 'updatedRecord',
-                "caption":   lang["UPDATED_RECORD"],
+                "caption": lang["UPDATED_RECORD"]
             },
             {
-				"id":	'assetInventoryListGrid13',
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "caption":      lang["ASSET_NUMBER"],
+				"id": 'assetInventoryListGrid13',
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption": lang["ASSET_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid14',
-                "alignment":    'center',
-                "dataField":    'toolNumStatus',
-                "caption":      lang["TOOL_STATUS"],
+				"id": 'assetInventoryListGrid14',
+                "alignment": 'center',
+                "dataField": 'toolNumStatus',
+                "caption": lang["TOOL_STATUS"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid15',
-                "alignment":    'center',
-                "dataField":    'supplier',
-                "caption":      lang["SUPPLIER"],
+				"id": 'assetInventoryListGrid15',
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption": lang["SUPPLIER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid16',
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang["SITE_CODE"],
+				"id": 'assetInventoryListGrid16',
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang["SITE_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid17',
-                "alignment":    'center',
-                "dataField":    'VNumber',
-                "caption":      lang["REQUESTING_EMPLOYEE"],
+				"id": 'assetInventoryListGrid17',
+                "alignment": 'center',
+                "dataField": 'VNumber',
+                "caption": lang["REQUESTING_EMPLOYEE"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid18',
-                "alignment":    'center',
-                "dataField":    'invDate',
-                "caption":      lang["DATE_OF_INVENTORY"],
+				"id": 'assetInventoryListGrid18',
+                "alignment": 'center',
+                "dataField": 'invDate',
+                "caption": lang["DATE_OF_INVENTORY"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid19',
-                "alignment":    'center',
-                "dataField":    'invRefDoc',
-                "caption":      lang["AUTHORIZING_DOCUMENT_NUMBER"],
+				"id": 'assetInventoryListGrid19',
+                "alignment": 'center',
+                "dataField": 'invRefDoc',
+                "caption": lang["AUTHORIZING_DOCUMENT_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid20',
-                "alignment":    'center',
-                "dataField":    'invRefDocDate',
-                "caption":      lang["DATE_OF_AUTHORIZING_DOCUMENT"],
+				"id": 'assetInventoryListGrid20',
+                "alignment": 'center',
+                "dataField": 'invRefDocDate',
+                "caption": lang["DATE_OF_AUTHORIZING_DOCUMENT"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid21',
-                "alignment":    'center',
-                "dataField":    'testStationNum',
-                "caption":      lang["TEST_STATION_NUMBER"],
+				"id": 'assetInventoryListGrid21',
+                "alignment": 'center',
+                "dataField": 'testStationNum',
+                "caption": lang["TEST_STATION_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid22',
-                "alignment":    'center',
-                "dataField":    'toolNumDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'assetInventoryListGrid22',
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid23',
-                "alignment":    'center',
-                "dataField":    'location',
-                "caption":      lang["STOCK_ROOM_LOCATION"],
+				"id": 'assetInventoryListGrid23',
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption": lang["STOCK_ROOM_LOCATION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
 
         ];
@@ -249,75 +249,75 @@ export class AssetInventoryListService {
     getListGridColumnsNot(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'assetInventoryListGrid24',
+				"id": 'assetInventoryListGrid24',
                 "alignment": 'center',
                 "dataField": 'updatedRecord',
-                "caption":   lang["UPDATED_RECORD"],
+                "caption": lang["UPDATED_RECORD"]
             },
             {
-				"id":	'assetInventoryListGrid25',
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "caption":      lang["ASSET_NUMBER"],
+				"id": 'assetInventoryListGrid25',
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption": lang["ASSET_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid26',
-                "alignment":    'center',
-                "dataField":    'toolNumStatus',
-                "caption":      lang["TOOL_STATUS"],
+				"id": 'assetInventoryListGrid26',
+                "alignment": 'center',
+                "dataField": 'toolNumStatus',
+                "caption": lang["TOOL_STATUS"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
 
             },
             {
-				"id":	'assetInventoryListGrid27',
-                "alignment":    'center',
-                "dataField":    'invDate',
-                "caption":      lang["DATE_OF_INVENTORY"],
+				"id": 'assetInventoryListGrid27',
+                "alignment": 'center',
+                "dataField": 'invDate',
+                "caption": lang["DATE_OF_INVENTORY"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid28',
-                "alignment":    'center',
-                "dataField":    'invRefDoc',
-                "caption":      lang["AUTHORIZING_DOCUMENT_NUMBER"],
+				"id": 'assetInventoryListGrid28',
+                "alignment": 'center',
+                "dataField": 'invRefDoc',
+                "caption": lang["AUTHORIZING_DOCUMENT_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid29',
-                "alignment":    'center',
-                "dataField":    'invRefDocDate',
-                "caption":      lang["DATE_OF_AUTHORIZING_DOCUMENT"],
+				"id": 'assetInventoryListGrid29',
+                "alignment": 'center',
+                "dataField": 'invRefDocDate',
+                "caption": lang["DATE_OF_AUTHORIZING_DOCUMENT"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid30',
-                "alignment":    'center',
-                "dataField":    'testStationNum',
-                "caption":      lang["TEST_STATION_NUMBER"],
+				"id": 'assetInventoryListGrid30',
+                "alignment": 'center',
+                "dataField": 'testStationNum',
+                "caption": lang["TEST_STATION_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid31',
-                "alignment":    'center',
-                "dataField":    'toolNumDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'assetInventoryListGrid31',
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'assetInventoryListGrid32',
-                "alignment":    'center',
-                "dataField":    'location',
-                "caption":      lang["STOCK_ROOM_LOCATION"],
+				"id": 'assetInventoryListGrid32',
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption": lang["STOCK_ROOM_LOCATION"],
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             }
 
         ];

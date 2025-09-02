@@ -8,7 +8,7 @@ import { TmSetupEscalation } from "./tmSetupEscalation.component";
 
     name: 'app.trainingmanagement.tmsetup.tmsetupescalation',
     url: '/tmsetupescalation',
-    component: TmSetupEscalation,
+    component: TmSetupEscalation
 }*/
 
 // Angular Router equivalent configured in routing modules

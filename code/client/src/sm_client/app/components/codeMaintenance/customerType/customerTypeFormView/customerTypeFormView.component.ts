@@ -116,7 +116,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
                 rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        this.domain.newRecord
+            isNew: this.domain.newRecord
         };
 
         this.customerTypeFormViewService.updateSaveCustomerType(params).subscribe(data => {
@@ -150,7 +150,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     cleanup ( eventType, transitionInfo ) {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.recordEdited && !transitionInfo.goingToState.includes("customertypeformview")) {
@@ -159,12 +159,12 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 return false;
         }

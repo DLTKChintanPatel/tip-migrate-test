@@ -126,7 +126,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             "eventType": this.domain.userData.eventType,
             "segment": this.domain.userData.segment,
             "segmentResult": this.domain.userData.segmentResult,
-            "rStatus": this.domain.userData.active == true ? "A" : "I",
+            "rStatus": this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit
         };
         this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {

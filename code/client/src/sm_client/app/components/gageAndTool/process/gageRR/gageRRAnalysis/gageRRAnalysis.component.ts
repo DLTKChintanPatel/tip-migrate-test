@@ -18,7 +18,7 @@ import { GageRRAnalysisService } from "./gageRRAnalysis.service";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class GageRRAnalysis extends GageRRCommonController implements OnInit, OnDestroy{

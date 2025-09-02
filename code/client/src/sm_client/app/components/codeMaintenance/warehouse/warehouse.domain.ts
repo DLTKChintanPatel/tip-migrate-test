@@ -12,7 +12,7 @@ export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "R
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes, any> implements DomainInterface{
@@ -54,24 +54,24 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     getTabSettings() {
         return [
             {
-                title:'QUERY',
-                url:'query',
-                name:'query',
+                title: 'QUERY',
+                url: 'query',
+                name: 'query'
             },
             {
-                title:'LIST',
-                url:'list',
-                name:'list',
+                title: 'LIST',
+                url: 'list',
+                name: 'list'
             },
             {
-                title:'PART_NUMBER_RELATION',
-                url:'partnumber',
-                name:'partnumber',
+                title: 'PART_NUMBER_RELATION',
+                url: 'partnumber',
+                name: 'partnumber'
             },
             {
-                title:'WAREHOUSE',
-                url:'formview',
-                name:'formview',
+                title: 'WAREHOUSE',
+                url: 'formview',
+                name: 'formview'
             }]
     }
 

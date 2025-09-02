@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcVoidDTO, NcVoidDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     currentSelectedRecord: NcVoidDTO,
     originalGridData: (NcVoidDTO) [],
     newRecord: boolean,
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData;
     queryData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -45,19 +45,19 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     setCustomTabSettings() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "list",
+                "title": "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
-                "title":    "VOID_NONCONFORMANCE"
+                "name": "form",
+                "url": "form",
+                "title": "VOID_NONCONFORMANCE"
             }
         ]
     }
@@ -184,11 +184,11 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     clearQueryData(){
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
         };
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");
     }
@@ -199,7 +199,7 @@ type queryDataType = {
     usingChildren?: boolean;
     statusList?: { 
         id?: string, 
-        name?: string, 
+        name?: string 
     }[];
     [key: string]: any;
 }

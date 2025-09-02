@@ -9,7 +9,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
  
 export class CommodityCodeLoginIdRelationService {
@@ -41,61 +41,61 @@ export class CommodityCodeLoginIdRelationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'commodityCodeLoginIdRelationGrid1',
+				"id": 'commodityCodeLoginIdRelationGrid1',
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      lang['LOGIN_ID'],
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption": lang['LOGIN_ID'],
                 "cellTemplate": "loginIdViewTemplate",
                 "editCellTemplate": "loginIdEditTemplate"
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid2',
+				"id": 'commodityCodeLoginIdRelationGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang['FIRST_NAME'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang['FIRST_NAME'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid3',
+				"id": 'commodityCodeLoginIdRelationGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang['LAST_NAME'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang['LAST_NAME'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid4',
+				"id": 'commodityCodeLoginIdRelationGrid4',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'phoneNumber',
-                "caption":      lang['TELEPHONE_NUMBER'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'phoneNumber',
+                "caption": lang['TELEPHONE_NUMBER'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid5',
+				"id": 'commodityCodeLoginIdRelationGrid5',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'departmentNumber',
-                "caption":      lang['DEPARTMENT_NUMBER'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'departmentNumber',
+                "caption": lang['DEPARTMENT_NUMBER'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid6',
+				"id": 'commodityCodeLoginIdRelationGrid6',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'title',
-                "caption":      lang['TITLE_OCCUPATION'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'title',
+                "caption": lang['TITLE_OCCUPATION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'commodityCodeLoginIdRelationGrid7',
+				"id": 'commodityCodeLoginIdRelationGrid7',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
+                "cssClass": 'readonly'
             }
         ]
         return columns;

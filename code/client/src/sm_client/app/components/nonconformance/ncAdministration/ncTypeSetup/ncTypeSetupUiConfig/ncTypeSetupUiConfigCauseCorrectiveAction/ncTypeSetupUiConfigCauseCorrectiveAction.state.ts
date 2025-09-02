@@ -8,7 +8,7 @@ import { NcCauseCorrectiveActionComponent } from 'src/sm_client/app/components/n
 
   name: "app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction",
   url: "/causecorrectiveaction",
-  component: NcCauseCorrectiveActionComponent,
+  component: NcCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

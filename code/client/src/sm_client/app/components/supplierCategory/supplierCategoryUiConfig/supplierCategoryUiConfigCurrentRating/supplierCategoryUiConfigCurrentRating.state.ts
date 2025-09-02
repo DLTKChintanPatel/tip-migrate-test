@@ -8,7 +8,7 @@ import { SmCurrentRatingComponent } from "../../../supplierMaster/smCurrentRatin
 
     name: "app.suppliercategory.suppliercategoryuiconfig.currentrating",
     url: "/currentrating",
-    component: SmCurrentRatingComponent,
+    component: SmCurrentRatingComponent
   };
 */
 

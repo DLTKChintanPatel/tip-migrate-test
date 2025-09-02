@@ -61,7 +61,7 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -85,8 +85,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     ncDescAttachmentSettings: TipAttachmentSettings;
 
 	stateName: string,
-	processClick: boolean = false,
-	loginIdGridContainer: string = 'loginIdContainer',
+	processClick: boolean = false;
+	loginIdGridContainer: string = 'loginIdContainer';
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": 0, "letterHighest": "A"};
 	screenPerm: boolean,
 	hasDependency: boolean = true,
@@ -260,38 +260,38 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     initAttachmentBars(): void {
         this.causeAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.correctiveActionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.ncDescAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
          this.setupAttachBars(this.causeAttachSettings);
@@ -342,26 +342,26 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     defaultUiFields(): void {
         this.NCDrawerView = [
             {
-                "id":                      "ncDesc",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "NC_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "ncDesc",
-                "attachmentSettings":      this.ncDescAttachmentSettings,
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncDesc",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "NC_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ncDesc",
+                "attachmentSettings": this.ncDescAttachmentSettings,
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoFormCaCo.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC",
-                "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
-                "stylingMode":             "filled"
+                "helpdoc_key": "NC_DESC",
+                "width": "col-xs-12 col-sm-6 col-md-6 col-lg-6",
+                "stylingMode": "filled"
             }
         ];
 
@@ -369,140 +369,140 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
         this.generalView = [
             {
-                "id":             "ncLetter",
-                "elementType":    "input",
+                "id": "ncLetter",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource": 	  this.ncLineItem,
-                "dataSourceName":"ncLineItem",
-                "bindValue":      "ncLetter",
-                "helpdoc_key":    "LETTER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ncLetter",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource": 	  this.currentLetterScope,
-                "dataSourceName":"currentLetterScope",
-                "bindValue":      "letterHighest",
-                "helpdoc_key":    "HIGHEST_LETTER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.currentLetterScope,
+                "dataSourceName": "currentLetterScope",
+                "bindValue": "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":                      "loginId",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "loginid",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "id": "loginId",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "loginid",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "ndate",
-                "elementType":    "datetime",
-                "showSeconds":    true,
+                "id": "ndate",
+                "elementType": "datetime",
+                "showSeconds": true,
                 "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource": 	  this.ncLineItem,
-                "dataSourceName":"ncLineItem",
-                "bindValue":      "ndate",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ndate",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "caCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CAUSE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection":       "causeCodeList",
-                "bindValue":               "caCode",
-                "codePropertyName":        "causeCode",
+                "id": "caCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CAUSE_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dropdownselection": "causeCodeList",
+                "bindValue": "caCode",
+                "codePropertyName": "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
-                "ngChangeEvent":     	   this.caCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CAUSE_CODE"
+                "ngChangeEvent": this.caCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CAUSE_CODE"
             },
             {
-                "id":                      "corrCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CORRECTIVE_ACTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection":       "correctCodeList",
-                "bindValue":               "corrCode",
-                "codePropertyName":        "correctCode",
+                "id": "corrCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CORRECTIVE_ACTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dropdownselection": "correctCodeList",
+                "bindValue": "corrCode",
+                "codePropertyName": "correctCode",
                 "descriptionPropertyName": "correctLongDesc",
-                "ngChangeEvent":           this.corrCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CORRECTIVE_ACTION"
+                "ngChangeEvent": this.corrCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CORRECTIVE_ACTION"
             },
             {
-                "id":                      "subtierSupplier",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SUBTIER_SUPPLIER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "subtierSupplier",
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection":       "subtierSupplierList",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       true,
+                "id": "subtierSupplier",
+                "elementType": "dropdown",
+                "displayLabelID": "SUBTIER_SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "subtierSupplier",
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dropdownselection": "subtierSupplierList",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUB_TIER_SUPPLIER"
+                "helpdoc_key": "SUB_TIER_SUPPLIER"
             },
             {
-                "id":                      "causeDescription",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CAUSE_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-6 col-md-6',
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "causeDescription",
-                "attachmentSettings":      this.causeAttachSettings,
-                "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
-                "ngChangeEvent":           this.updateCauseDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
-                "helpdoc_key":             "CAUSE_DESCRIPTION"
+                "id": "causeDescription",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CAUSE_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-6 col-md-6',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "causeDescription",
+                "attachmentSettings": this.causeAttachSettings,
+                "attachmentSaveEvent": this.saveCauseAttachments.bind(this),
+                "ngChangeEvent": this.updateCauseDescription.bind(this),
+                "zoomMemoEvent": this.openZoomMemoFormCaCo.bind(this),
+                "helpdoc_key": "CAUSE_DESCRIPTION"
             },
             {
-                "id":                      "correctiveActionDescription",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CORRECTIVE_ACTION_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-6 col-md-6',
-                "dataSource":          	   this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "correctiveActionDescription",
-                "attachmentSettings":      this.correctiveActionAttachSettings,
-                "attachmentSaveEvent":     this.saveCorrectiveActionAttachments.bind(this),
-                "ngChangeEvent":           this.updateCorrectiveActionDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
-                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
+                "id": "correctiveActionDescription",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CORRECTIVE_ACTION_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-6 col-md-6',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "correctiveActionDescription",
+                "attachmentSettings": this.correctiveActionAttachSettings,
+                "attachmentSaveEvent": this.saveCorrectiveActionAttachments.bind(this),
+                "ngChangeEvent": this.updateCorrectiveActionDescription.bind(this),
+                "zoomMemoEvent": this.openZoomMemoFormCaCo.bind(this),
+                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
             }
     ];
 
@@ -578,7 +578,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             let obj : ExtendedStringCodes = {};
             obj.id = obj.name = "";
             this.ncLineItem.subtierSupplierList.push(obj);
-            for (let i = 0, i < this.ncDomainData.subtierSuppliers.length; i++) {
+            for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
                 obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
                 this.ncLineItem.subtierSupplierList.push(obj);
             }
@@ -590,16 +590,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
 		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
-		for (let i = 0, i < ncLineList.length; i++) {
+		for (let i = 0; i < ncLineList.length; i++) {
 			if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
 				ncLineList[i].isLetterUpdating = "T";
 			}
 		}
 		let params: NclineCListDTO = {
-			"ncLineCList":  ncLineList,
-			"ncsn":         this.ncRecord.ncsn,
+			"ncLineCList": ncLineList,
+			"ncsn": this.ncRecord.ncsn,
 			"businessUnit": this.userData.businessUnit,
-			"loginId":      this.userData.loginId
+			"loginId": this.userData.loginId
 		};
 
 		this.domain.clearMemoText();
@@ -725,9 +725,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.hasDependency = true;
             this.enableDisableFields();
             let params: NcLetterRequestDTO = {
-                "ncsn":         this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit,
-                "ncLetter":     this.ncLineItem.ncLetter
+                "ncLetter": this.ncLineItem.ncLetter
             };
             this.ncCaCoService.checkModifyNclineC(params).subscribe(data => {
                 this.hasDependency = !data.modifiable,
@@ -759,7 +759,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     getCauseCodeDesc(): void {
-        for (var i = 0, i < this.ncData.ncCauseCodes.length; i++) {
+        for (var i = 0; i < this.ncData.ncCauseCodes.length; i++) {
             if (this.ncData.ncCauseCodes[i].causeCode == this.ncLineItem.caCode) {
                 this.ncLineItem.causeDescription = (this.ncLineItem.causeDescription || '') + '\n' + (this.ncData.ncCauseCodes[i].causeLongDesc || '');
             }
@@ -768,7 +768,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     getCorrCodeDesc(): void {
-        for (var i = 0, i < this.ncData.ncCaCodes.length; i++) {
+        for (var i = 0; i < this.ncData.ncCaCodes.length; i++) {
             if (this.ncData.ncCaCodes[i].correctCode == this.ncLineItem.corrCode) {
                 this.ncLineItem.correctiveActionDescription = (this.ncLineItem.correctiveActionDescription || '') + '\n' + (this.ncData.ncCaCodes[i].correctLongDesc || '');
             }
@@ -785,9 +785,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     loadCauseTextForLetter(): Promise<void> {
         let causeMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncLineItem.causeMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": this.ncLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -813,9 +813,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     loadCorrActionMemoTextForLetter(): Promise<void> {
         let correctMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncLineItem.correctMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": this.ncLineItem.correctMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -864,7 +864,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     resetMemoTextFlags(): void  {
         if (this.ncDomainData.nclinesCaCo) {
-            for (let i = 0, i < this.ncDomainData.nclinesCaCo.length; i++) {
+            for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
                 this.ncDomainData.nclinesCaCo[i].isCauseTextRevised = 'F';
                 this.ncDomainData.nclinesCaCo[i].isCaTextRevised = 'F';
                 this.ncDomainData.nclinesCaCo[i].isCauseAttachmentRevised = 'F';
@@ -940,7 +940,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.warningMessage = '';
         this.origIdx = this.currentLetterScope.currentNumber;
 
-        for (let i = 0, i < this.ncDomainData.nclinesCaCo.length; i++) {
+        for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
             if (this.currentLetterScope.currentNumber != i) {
                 this.currentLetterScope.currentNumber = i;
                 this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
@@ -1001,12 +1001,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     processToNextNcStatus(): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                       this.ncRecord.ncsn,
-            "businessUnit":               this.userData.businessUnit,
-            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
-            "isCreateApprovalGroup":      false,
-            "loginId":                    this.userData.loginId
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+            "locateCode": this.ncRecord.ncLocation,
+            "isCreateApprovalGroup": false,
+            "loginId": this.userData.loginId
         };
         this.ncCaCoService.getNextStatusAssignTo(params).subscribe(data => {
             if (data.message) {
@@ -1019,7 +1019,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.processToNextStatus();
                     } else {
                         let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
+                            "businessUnit": this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
                         this.ncCaCoService.getApprovalData(params).subscribe(result => {
@@ -1056,7 +1056,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncRecord.ncWhoResp = nextStatusAssignee;
         } else {
             let params: ApprovalGroupRequestDTO = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
             this.ncCaCoService.getApprovalData(params).subscribe(appData => {
@@ -1103,13 +1103,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                       this.ncRecord.ncsn,
-            "businessUnit":               this.userData.businessUnit,
-            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
-            "loginId":                    this.userData.loginId,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "userAcceptedAllWarnings":    userAcceptedAllWarnings,
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+            "locateCode": this.ncRecord.ncLocation,
+            "loginId": this.userData.loginId,
+            "ncWhoResp": this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
         this.ncCaCoService.processToNextNcStatus(params).subscribe(data => {
@@ -1151,11 +1151,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         });
                     } else {
                         let reqParams: NonconformanceGetRequestDTO = {
-                            "ncnumber":       data.ncRecord.ncnumber,
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
-                            "ncsn":           data.ncRecord.ncsn,
-                            "siteCode":       data.ncRecord.siteCode,
+                            "ncnumber": data.ncRecord.ncnumber,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "ncsn": data.ncRecord.ncsn,
+                            "siteCode": data.ncRecord.siteCode,
                             "supplierNumber": data.ncRecord.ncSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
@@ -1207,10 +1207,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     ncType,
-                "typeRev":      typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": ncType,
+                "typeRev": typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1251,13 +1251,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.canEditThisStatus = (this.ncRecord.ncStatus == "WCA");
                         if (!this.canEditThisStatus) {
                             switch (this.ncRecord.ncStatus) {
-                                case "VD":
+                                case "VD":;
                                     this.canEditWithoutReverse = false;
                                     break;
-                                case "CLS":
+                                case "CLS":;
                                     this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
                                     break;
-                                default:
+                                default:;
                                     this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
                             }
                         }
@@ -1385,10 +1385,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.ncType.typeCode,
-            "typeRev":      this.ncType.typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.ncType.typeCode,
+            "typeRev": this.ncType.typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1565,7 +1565,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
-                "ncWhoResp":                  newWhoResp,
+                "ncWhoResp":                  newWhoResp
             };
             this.createApproval(params).then(data => {
                 let message = data.message,
@@ -1685,7 +1685,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}})
         };
     }
 

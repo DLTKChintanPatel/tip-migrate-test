@@ -21,6 +21,6 @@ import { RouterModule } from "@angular/router";
   }
 ]),
         CaTypeValidation
-    ],
+    ]
 })
 export class CaTypeValidationModule { }

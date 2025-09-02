@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ch-person-or-approval-group-list',
 	templateUrl: './chPersonOrApprovalGroupList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,7 +31,7 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService, angularDataService: AngularDataService,
-        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, 
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chPersonOrApprovalGroupList", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
 

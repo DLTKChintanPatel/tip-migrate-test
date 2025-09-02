@@ -119,7 +119,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.riClauseToCommonCritListGridData.slice(),
+            "store": this.riClauseToCommonCritListGridData.slice(),
             "paginate": false
         });
     }
@@ -128,9 +128,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         let currentClauseCode = this.domain.currentSelectedRecord;
         if (currentClauseCode) {
             let params : GetRiClauseToCommonCritListRequestDTO = {
-                "clauseCode":   currentClauseCode.clauseCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "clauseCode": currentClauseCode.clauseCode,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.riClauseToCommonCritService.getRiClauseToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {
@@ -160,7 +160,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
         gridConfig['height'] = 500;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": !this.domain.isViewOnly();
         };
         let superOnContentReady = gridConfig['onContentReady'];
@@ -307,16 +307,16 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                 this.relationDataEdited = true;
             } else {
                 const newCriterias : RiClauseToCommonCrit[]= [];
-                for (let i = 0,i < selectedCriterias.length ; i++) {
+                for (let i = 0; i < selectedCriterias.length ; i++) {
                     let criteriaObj :RiClauseToCommonCrit = {
-                        "critCode":         selectedCriterias[i].critCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
+                        "critCode": selectedCriterias[i].critCode,
+                        "critDesc": selectedCriterias[i].critDesc,
                         //"critCodeOrder":    selectedCriterias[i].critCodeOrder,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "clauseCode":       this.domain.currentSelectedRecord.clauseCode,
+                        "businessUnit": this.userData.businessUnit,
+                        "clauseCode": this.domain.currentSelectedRecord.clauseCode,
                        // "rStatus":          "A",
-                        "isCreating":       true
+                        "isCreating": true
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -351,8 +351,8 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     saveClauseToCommonCritList(criteriaList,isDragging?: boolean) {
         let params : RiClauseToCritSaveOrUpdateRequestDTO = {
             "clauseToCommonCritList": criteriaList,
-            "clauseCode":             this.domain.currentSelectedRecord.clauseCode,
-            "businessUnit":           this.userData.businessUnit
+            "clauseCode": this.domain.currentSelectedRecord.clauseCode,
+            "businessUnit": this.userData.businessUnit
         };
         this.riClauseToCommonCritService.riClauseToCommonCritSaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
@@ -380,14 +380,14 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
        let dataGrid = this.dataGrid.getGridInstance();
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true,
+            crit.isDeleting = true
         });
 
         if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params : RiClauseToCritSaveOrUpdateRequestDTO = {
                 "clauseToCommonCritList": selectedCriteriaRelationToBeDeactivated,
-                "clauseCode":             this.domain.currentSelectedRecord.clauseCode,
-                "businessUnit":           this.userData.businessUnit
+                "clauseCode": this.domain.currentSelectedRecord.clauseCode,
+                "businessUnit": this.userData.businessUnit
             };
             this.riClauseToCommonCritService.riClauseToCommonCritSaveOrUpdate(params).subscribe(data =>{
                 if (data.message) {
@@ -403,15 +403,15 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
     addClauseCommonCrit() {
         const newClauseToCommonCrit : RiClauseToCommonCrit = {
-            "critCode":         '',
-            "critDesc":         '',
-            "critCodeOrder":    null,
+            "critCode": '',
+            "critDesc": '',
+            "critCodeOrder": null,
             "origBusinessUnit": this.userData.businessUnit,
-            "riClauseToCritPk":   0,
-            "businessUnit":     this.userData.businessUnit,
-            "clauseCode":       this.domain.currentSelectedRecord.clauseCode,
+            "riClauseToCritPk": 0,
+            "businessUnit": this.userData.businessUnit,
+            "clauseCode": this.domain.currentSelectedRecord.clauseCode,
             //"rStatus":          "A",
-            "isCreating":       true
+            "isCreating": true
         };
 
         this.riClauseToCommonCritListGridData.push(newClauseToCommonCrit);
@@ -464,7 +464,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     cleanup(eventType: CleanUpEvents, transitionInfo: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -473,8 +473,8 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

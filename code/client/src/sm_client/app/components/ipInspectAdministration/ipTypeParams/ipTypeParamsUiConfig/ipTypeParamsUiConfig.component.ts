@@ -19,7 +19,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
-    ],    
+    ]    
   })
 export class IpTypeParamsUiConfig extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

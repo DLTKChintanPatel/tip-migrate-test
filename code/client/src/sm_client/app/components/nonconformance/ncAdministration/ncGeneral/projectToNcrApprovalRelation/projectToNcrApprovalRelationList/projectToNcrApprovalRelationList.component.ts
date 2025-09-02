@@ -15,7 +15,7 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 	selector: 'project-to-ncr-approval-relation-list',
 	templateUrl: './projectToNcrApprovalRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

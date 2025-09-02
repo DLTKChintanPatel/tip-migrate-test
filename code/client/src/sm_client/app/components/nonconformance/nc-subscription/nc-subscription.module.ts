@@ -11,6 +11,6 @@ import { NcSubscriptionComponent  } from './nc-subscription.component';
         TipProcessSubscriptionModule,
         NcSubscriptionComponent
     ],
-    exports: [NcSubscriptionComponent],
+    exports: [NcSubscriptionComponent]
 })
 export class NcSubscriptionModule {}

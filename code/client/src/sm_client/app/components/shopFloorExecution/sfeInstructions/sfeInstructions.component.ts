@@ -80,7 +80,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     retrievalMethods: {
         Method: string
     }[];
-    customeDatawarningMessage:  string,
+    customeDatawarningMessage: string,
     customElementInstSaveData: SfeSnCustomElementDataDTO[],
     dataSegmentSupOverrideGridHelper: GridHelper;
 
@@ -88,7 +88,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     fillElementsCounter: number,
     stepQty: number;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild("instructionAttachment") instructionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild(TipZoomZoomImageComponent)  instructionImageComponent: TipZoomZoomImageComponent;
     @ViewChild("dataSegmentSupOverrideGrid") dataSegmentSupOverrideDataGrid: GridComponent;
@@ -193,16 +193,16 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     initAttach(): void {
         this.initViewOverrideAttach();
         this.instructionAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "attachmentGrpList":   null,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "attachmentGrpList": null,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.domain.viewOverrideAttachSettings);
     }
@@ -239,25 +239,25 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             /*There has been another get instruction api call for operation completion process on shopFloorExecution.controller
-            (method name: loadInstCustomElements()), any parameter chagnes made to this request object should be reflected to that
+            (method name!: loadInstCustomElements()), any parameter chagnes made to this request object should be reflected to that;
             method also to keep things consistent */
             let request: SFEInstructionDataRequestDTO = {
-                "operationCode":          this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "opcodeRevision":         this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                "partNumber":             this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":           this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":              this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":           this.userData.businessUnit,
-                'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
-                'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
-                'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(this.domain.selectedWorkOrderData),
-                "changeEventNumber":      this.getChangeEventNumberForFetchingSpecInst(this.domain.selectedWorkOrderData),
-                'isFromSFEInstruction':   true,
-                'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
+                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "opcodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                "partNumber": this.domain.selectedWorkOrderData.partNumber,
+                "partRevision": this.domain.selectedWorkOrderData.partRevision,
+                "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode": this.domain.selectedWorkOrderData.templateRouterCodeUsed,
+                "routeNumber": this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit": this.userData.businessUnit,
+                'planNumber'!: this.domain.currentOperationInfo.woOperationStepRecord.planNumber;
+                'planRevision'!: this.domain.currentOperationInfo.woOperationStepRecord.planRevision;
+                'checkChangeEventNumber'!: this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(this.domain.selectedWorkOrderData);
+                "changeEventNumber": this.getChangeEventNumberForFetchingSpecInst(this.domain.selectedWorkOrderData),
+                'isFromSFEInstruction'!: true;
+                'goperationHistPk'!: this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk;
             };
 
             this.sfeInstructionsService.getSFEInstructionData( request ).subscribe( data => {
@@ -481,14 +481,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 if (element.elementType === 'timeLapseEvent') {
                     this.getMinStepSn().then(minStepSn => {
                         var dataFetchParams: TimeLapseOperationDataRequestDTO = {
-                            "businessUnit":   this.userData.businessUnit,
-                            "gOperationPk":   this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
-                            "gUiElementPk":   element.guiElementsPk,
+                            "businessUnit": this.userData.businessUnit,
+                            "gOperationPk": this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
+                            "gUiElementPk": element.guiElementsPk,
                             "opCodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                            "workOrder":      this.domain.selectedWorkOrderData.workOrder,
-                            "snsn":           minStepSn,
-                            "screenName":     "specificInstructions",
-                            "modulePk":       element.snSpecInstructionsPk
+                            "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                            "snsn": minStepSn,
+                            "screenName": "specificInstructions",
+                            "modulePk": element.snSpecInstructionsPk
                         },
                         this.sfeInstructionsService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
                             // if (data.message) {
@@ -535,11 +535,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     let gridString = JSON.stringify(customJson);
                     let snCustomDataCalc: SnCustDataCalcHistDTO = {
                         "customDataCalc": gridString,
-                        "businessUnit":   this.userData.businessUnit,
-                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
-                        "gUiElementsFk":  element.guiElementsPk,
-                        "elementId":      element.elementId,
-                        "moduleName":     "SN"
+                        "businessUnit": this.userData.businessUnit,
+                        "opCodePk": this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk": element.guiElementsPk,
+                        "elementId": element.elementId,
+                        "moduleName": "SN"
                     };
                     this.currentSnCustomData.set(element.id,  snCustomDataCalc);
                     this.customDataCalcGridData.set(element.id, lodash.cloneDeep(gridData));
@@ -555,9 +555,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 } else if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam: GetGUiAssetSpecDataRequestDTO = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
-                        "GUiElementsId":      element.elementId,
-                        "screenName":         "specificInstructions",
-                        "businessUnit":       this.userData.businessUnit
+                        "GUiElementsId": element.elementId,
+                        "screenName": "specificInstructions",
+                        "businessUnit": this.userData.businessUnit
                     };
                     this.shopFloorExecutionService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
@@ -587,7 +587,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                         this.groupToRequiredAssetValMap.get(record.groupNo).push(record.assetValue);
                                     }
                                 });
-                                for (let j = 0, j < groupsToShow.length; j++) {
+                                for (let j = 0; j < groupsToShow.length; j++) {
                                     let elem = lodash.cloneDeep(element);
                                     elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
                                     element.isRequired = element.isRequired || elem.required;
@@ -654,7 +654,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 recordAssetElements.forEach(element => {
                     if (element.subElements && element.subElements.length > 0) {
                         element.subElements.forEach(subElement => {
-                            subElement.dataSource = element.dataSource,
+                            subElement.dataSource = element.dataSource
                         });
                     }
                 });
@@ -698,7 +698,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (element.elementType === "recordAsset") {
             if (element.subElements && element.subElements.length > 0) {
                 element.subElements.forEach(subElement => {
-                    subElement.isReadOnly = element.isReadOnly,
+                    subElement.isReadOnly = element.isReadOnly
                 });
             }
         }
@@ -797,7 +797,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             "mode": "none"
         };
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
         gridConfig.filterRow = {
@@ -1027,7 +1027,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     validateCustomElementsInstData(dataToSave: SfeSnCustomElementDataDTO[]): void {
         let failed = false;
-        for (var i = 0, i < dataToSave.length - 1; i++) {
+        for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
@@ -1070,19 +1070,19 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
                 }
                 let params: CustomElementSaveRequestDto = {
-                    "customElementsData":    dataToSave,
-                    "moduleSn":              minStepSn,
-                    "loginId":               this.userData.loginId,
-                    "workOrder":             this.domain.selectedWorkOrderData.workOrder,
-                    "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                    "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                    "businessUnit":          this.userData.businessUnit,
-                    "moduleFk":              this.domain.currentOperationInfo.operation.goperationPk,
-                    "moduleRev":             this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                    "customDataEdited":      this.isCustomElementEdited || this.customCalcNeedToBeSaved || this.domain.customElementsUpdated,
-                    "screenName":            "specificInstructions",
+                    "customElementsData": dataToSave,
+                    "moduleSn": minStepSn,
+                    "loginId": this.userData.loginId,
+                    "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                    "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                    "businessUnit": this.userData.businessUnit,
+                    "moduleFk": this.domain.currentOperationInfo.operation.goperationPk,
+                    "moduleRev": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                    "customDataEdited": this.isCustomElementEdited || this.customCalcNeedToBeSaved || this.domain.customElementsUpdated,
+                    "screenName": "specificInstructions",
                     "workOrderSerializable": this.domain.workOrderSerializable,
-                    "batchRecordDTO":        batchRecordsDTO
+                    "batchRecordDTO": batchRecordsDTO
                 };
                 this.sfeInstructionsService.saveCustomElementDataForSn(params).subscribe(data => {
                     let message = data.message,
@@ -1143,14 +1143,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     let element = this.customDataCaptureInstView.find(o => o.elementId == data.elementId);
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
                         }
-                        case 'textarea':
+                        case 'textarea':;
                         case 'attachmentbarWithTextarea': {
                             data.memoText = this.customElementInstData[key];
                             if (data.memoText != element.memoTextOriginal) {
@@ -1170,7 +1170,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         case 'spcDataEntry': {
                             let fields = {
                                 "showSpcDataEntryGrid": element.showSpcDataEntryGrid,
-                                "spcDataEntryList":     element.spcDataEntryList
+                                "spcDataEntryList": element.spcDataEntryList
                             };
                             data.memoText = JSON.stringify(fields);
                             if (data.memoText != element.memoTextOriginal) {
@@ -1178,14 +1178,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             break;
                         }
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                         case 'timeLapseEvent': {
                             data.dateValue = this.customElementInstData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key], true) : null;
                             break;
                         }
-                        case 'timeControlled': {//TODO
+                        case 'timeControlled'!: {//TODO;
                             data.startTime = this.customElementInstData[key + 'ev2'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev2'], true) : null;
                             data.endTime = this.customElementInstData[key + 'ev3'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementInstData[key];
@@ -1207,7 +1207,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             if (!lodash.isEmpty(fullKey)) {
                                 let recordAssetCustData: SnAssetCustomDataSaveDTO = {
-                                    "groupNo":    fullKey.groupNo,
+                                    "groupNo": fullKey.groupNo,
                                     "assetValue": this.customElementInstData[key]
                                 };
                                 // this.groupNoToAssetVal.push(recordAssetCustData);
@@ -1276,11 +1276,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     getSavedElementsInstDataByMinStepSn(minStepSn: number, elementIdList: number[], snTransHistSn: number): Promise<void> {
         if (minStepSn) {
             let params: CustomElementGetSaveDataRequestDTO = {
-                "elementId":     elementIdList,
-                "moduleSn":      minStepSn,
+                "elementId": elementIdList,
+                "moduleSn": minStepSn,
                 "snTransHistSn": snTransHistSn,
-                "businessUnit":  this.userData.businessUnit,
-                "screenName":    "specificInstructions"
+                "businessUnit": this.userData.businessUnit,
+                "screenName": "specificInstructions"
             };
             return firstValueFrom(this.sfeInstructionsService.getSavedCustomElementDataForSn(params)).then(data => {
                 let message = data.message,
@@ -1318,8 +1318,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         //this.customElementInstData = {};
         let customDataCaptureInstViewIndexsThatHaveData = new Set();
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0, i < dataFromDb.length; i++) {
-                for (let j = 0, j < this.customDataCaptureInstView.length; j++) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
                     if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
                         customDataCaptureInstViewIndexsThatHaveData.add(j);
                         switch (this.customDataCaptureInstView[j].elementType) {
@@ -1330,7 +1330,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             }
-                            case 'textarea':
+                            case 'textarea':;
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
@@ -1367,8 +1367,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
                                 break;
                             }
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                             case 'datetimewithstamp': {
                                 this.customElementInstData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
@@ -1433,7 +1433,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             recordAssetElements.forEach(element => {
                 if (element.subElements && element.subElements.length > 0) {
                     element.subElements.forEach(subElement => {
-                        subElement.dataSource = element.dataSource,
+                        subElement.dataSource = element.dataSource
                     });
                 }
             });
@@ -1449,7 +1449,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     clearCustomDataCaptureElementValues(customDataCaptureInst: SfeTipQaUiElement): void {
         let elementId: number = customDataCaptureInst.elementId;
         switch (customDataCaptureInst.elementType) {
-            case 'textarea':
+            case 'textarea':;
             case 'attachmentbarWithTextarea': {
                 customDataCaptureInst.memoTextOriginal = "";
                 if (customDataCaptureInst.attachmentSettings) {
@@ -1620,11 +1620,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         var doLogout = true;
         switch (eventType) {
-            case "messageHandler":
+            case "messageHandler":;
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "stateChange":
+            case "stateChange":;
                 if (this.domain.customElementsUpdated) {
                     this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -1637,7 +1637,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -1720,7 +1720,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
         let params: SaveCustomDataCalcRunTimeForSnRequestDTO = {
             "snCustDataCalc": snCustomDataCalc,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.shopFloorExecutionService.saveCustomDataCalcRunTimeDataForSn(params).subscribe(data => {
             if (data.message) {
@@ -1800,16 +1800,16 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     let element = elements[0];
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
-                        case 'input':
-                        case 'dropdown':
+                        case 'input':;
+                        case 'dropdown':;
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
                         }
-                        case 'checkbox':
+                        case 'checkbox':;
                             data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
                             break;
-                        case 'textarea':
+                        case 'textarea':;
                         case 'attachmentbarWithTextarea': {
                             data.memoText = this.customElementInstData[key];
                             if (data.memoText != element.memoTextOriginal) {
@@ -1829,7 +1829,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         case 'spcDataEntry': {
                             let fields = {
                                 "showSpcDataEntryGrid": element.showSpcDataEntryGrid,
-                                "spcDataEntryList":     element.spcDataEntryList
+                                "spcDataEntryList": element.spcDataEntryList
                             };
                             data.memoText = JSON.stringify(fields);
                             if (data.memoText != element.memoTextOriginal) {
@@ -1837,14 +1837,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             break;
                         }
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimewithstamp':
+                        case 'date':;
+                        case 'datetime':;
+                        case 'datetimewithstamp':;
                         case 'timeLapseEvent': {
                             data.dateValue = this.customElementInstData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key], true) : null;
                             break;
                         }
-                        case 'timeControlled': {//TODO
+                        case 'timeControlled'!: {//TODO;
                             data.startTime = this.customElementInstData[key + 'ev2'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev2'], true) : null;
                             data.endTime = this.customElementInstData[key + 'ev3'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementInstData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementInstData[key];
@@ -1862,7 +1862,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         case 'recordAsset': {
                             if (!lodash.isEmpty(fullKey) && fullKey.groupNo) {
                                 let recordAssetCustData = {
-                                    "groupNo":    fullKey.groupNo,
+                                    "groupNo": fullKey.groupNo,
                                     "assetValue": this.customElementInstData[key]
                                 };
                                 elements[0].addedToCustomDTO = false;
@@ -1900,7 +1900,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     validateCustomElementsData(dataToSave:  SfeSnCustomElementDataDTO[]): void {
         let failed = false;
-        for (var i = 0, i < dataToSave.length - 1; i++) {
+        for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
@@ -1955,13 +1955,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     getCustomDataCalcRunTimeData(customCalcElement: SfeTipQaUiElement, stepSn: number, snTransHistSnsn: number): void {
         var gridData = [];
         let params: GetCustomDataCalcRunTimeDataForSnRequestDTO = {
-            "snsn":            stepSn,
+            "snsn": stepSn,
             // "gUiElementFk": customCalcElement.guiElementsPk,
             // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
-            "businessUnit":    this.userData.businessUnit,
-            "elementId":       customCalcElement.id as unknown as number,
+            "businessUnit": this.userData.businessUnit,
+            "elementId": customCalcElement.id as unknown as number,
             "snTransHistSnsn": snTransHistSnsn,
-            "batchNumber":     this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.batchNumber : null
+            "batchNumber": this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.batchNumber : null
         };
         this.shopFloorExecutionService.getCustomDataCalcRunTimeDataForSn(params).subscribe(data => {
             if (data.message) {
@@ -1980,13 +1980,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     let gridString = JSON.stringify(customJson);
                     let snCustomDataCalc: SnCustDataCalcHistDTO = {
                         "customDataCalc": gridString,
-                        "businessUnit":   this.userData.businessUnit,
-                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
-                        "gUiElementsFk":  customCalcElement.guiElementsPk,
-                        "elementId":      customCalcElement.elementId,
-                        "snsn":           this.elementIdSn,
-                        "moduleName":     "SN",
-                        "batchNumber":    this.domain.currentSelectedBatch.batchNumber
+                        "businessUnit": this.userData.businessUnit,
+                        "opCodePk": this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk": customCalcElement.guiElementsPk,
+                        "elementId": customCalcElement.elementId,
+                        "snsn": this.elementIdSn,
+                        "moduleName": "SN",
+                        "batchNumber": this.domain.currentSelectedBatch.batchNumber
                     };
                     this.currentSnCustomData.set(customCalcElement.id, snCustomDataCalc);
                 }

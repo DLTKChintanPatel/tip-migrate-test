@@ -184,7 +184,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     loadSummeryChanges() {
         if ( !this.objectIsEmpty(this.domain.currentSelectedRecord) && !!this.domain.currentSelectedRecord.businessUnit) {
             let params = {
-                "planNumber":   this.domain.currentSelectedRecord.planNumber,
+                "planNumber": this.domain.currentSelectedRecord.planNumber,
                 "planRevision": this.domain.currentSelectedRecord.planRevision,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
@@ -228,14 +228,14 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     initializeChangeCommentsAttachmentBar() {
         this.changeCommentsAttachmentSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
-            "moduleType":          "G",
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.changeCommentsAttachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.changeCommentsAttachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.changeCommentsAttachmentSettings);
     }
@@ -243,14 +243,14 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     initializePlanCommentsAttachmentBar() {
         this.planCommentsAttachmentSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED',
-            "moduleType":          "G",
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.planCommentsAttachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.planCommentsAttachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.planCommentsAttachmentSettings);
     }
@@ -258,22 +258,22 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     initializeSfHeaderAttachmentBar() {
         this.sfHeaderAttachmentSettings = {
             "isViewOnly":                      this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState,
-            "moduleType":                      "G",
-            "canInsertAttachment":             true,
-            "maxAttachmentSize":               0,
-            "allowProprietary":                false,
-            "canShowProprietary":              false,
-            "businessUnit":                    "",
-            "attachmentGrp":                   this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
-            "viewingDoc":                      false,
-            "maxNumberOfAttachments":          1,
+            "moduleType": "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp,
+            "viewingDoc": false,
+            "maxNumberOfAttachments": 1,
             "allowedFileTypes":                [ "png", "gif", "jpg", "jpeg", "bmp", "wmf" ],
-            "insertFileOnly":                  true,
+            "insertFileOnly": true,
             "enableDisableRemoveAttachOption": true,
-            "invalidFileMessage":              this.getVariMessage("ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED"),
-            "validateAttachmentDimension":     true,
-            "maxWidthSizeOfAttachment":        50,
-            "maxHeightSizeOfAttachment":       300,
+            "invalidFileMessage": this.getVariMessage("ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED"),
+            "validateAttachmentDimension": true,
+            "maxWidthSizeOfAttachment": 50,
+            "maxHeightSizeOfAttachment": 300,
             "invalidWidthAndHeightMessage":    this.getMessageForInvalidWidthAndHeight(50, 300);
         };
         this.setupAttachBars(this.sfHeaderAttachmentSettings);
@@ -314,9 +314,9 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         //$(commentsId).attr('contenteditable', !(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'));
         if (this.isTextAreaFieldNotEdited(commentsId)) {
             let ManufacturingPlanCommentsRequestDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.getMtsnBasedOnTextArea(commentsId),
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.getMtsnBasedOnTextArea(commentsId),
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
@@ -405,29 +405,29 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             {
                 "alignment": 'center',
                 "dataField": 'changeEvent',
-                "caption":   lang["CHANGE_EVENT"],
-                "cellTemplate" : "checkBoxViewTemplate",
+                "caption": lang["CHANGE_EVENT"],
+                "cellTemplate" !: "checkBoxViewTemplate";
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'datetime',
+                "caption": lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "caption":   lang["APPROVAL_STATUS"]
+                "caption": lang["APPROVAL_STATUS"]
             }
         ];
         return columns;
@@ -480,16 +480,16 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     saveData(setManufacturingPlanRequired?) {
         this.getStringValueFromBool();
         let params = {
-            "manufacturingPlan":            this.domain.currentSelectedRecord,
-            "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
-            "changeCommentsText":           this.domain.currentSelectedRecord.changeCommentsMemoText,
-            "changeCommentsUpdated":        this.domain.changeCommentsTextEdited,
-            "planCommentsText":             this.domain.currentSelectedRecord.planCommentsMemoText,
-            "planCommentsUpdated":          this.domain.planCommentsTextEdited,
+            "manufacturingPlan": this.domain.currentSelectedRecord,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "changeCommentsText": this.domain.currentSelectedRecord.changeCommentsMemoText,
+            "changeCommentsUpdated": this.domain.changeCommentsTextEdited,
+            "planCommentsText": this.domain.currentSelectedRecord.planCommentsMemoText,
+            "planCommentsUpdated": this.domain.planCommentsTextEdited,
             "setManufacturingPlanRequired": setManufacturingPlanRequired,
-            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType,
-            "shopFloorHeaderText":          this.domain.currentSelectedRecord.sfHeaderMemoText,
-            "shopFloorHeaderTextUpdated":   this.domain.sfHeaderTextEdited
+            "planningApprovalType": setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType,
+            "shopFloorHeaderText": this.domain.currentSelectedRecord.sfHeaderMemoText,
+            "shopFloorHeaderTextUpdated": this.domain.sfHeaderTextEdited
 
         };
         this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).subscribe(data => {
@@ -539,7 +539,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     cleanup(eventType, transitionInfo?) {
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.recordEdited &&  transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -550,8 +550,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                     this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
                     if (this.domain.lockedSn > 0) {
@@ -578,7 +578,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     loadPartNumberDetails() {
         if (this.domain.currentSelectedRecord.partNumber) {
             let params = {
-                "partNumber":   this.domain.currentSelectedRecord.partNumber,
+                "partNumber": this.domain.currentSelectedRecord.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getItemMaster(params).pipe(map(response => response.body)).subscribe(data => {
@@ -603,7 +603,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     openAuditTrailModal() {
         let params = {
-            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planNumber": this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -636,26 +636,26 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     isTextAreaFieldNotEdited(commentsId) {
         switch (commentsId) {
-            case "#changeComments":
+            case "#changeComments":;
                 return this.domain.currentSelectedRecord && !this.domain.changeCommentsTextEdited;
-            case "#planComments":
+            case "#planComments":;
                 return this.domain.currentSelectedRecord && !this.domain.planCommentsTextEdited;
-            case "#sfHeaderText":
+            case "#sfHeaderText":;
                 return this.domain.currentSelectedRecord && !this.domain.sfHeaderTextEdited;
-            default:
+            default:;
                 return false;
         }
     }
 
     getMtsnBasedOnTextArea(commentsId) {
         switch (commentsId) {
-            case "#changeComments":
+            case "#changeComments":;
                 return this.domain.currentSelectedRecord.changeCommentsMtsn;
-            case "#planComments":
+            case "#planComments":;
                 return this.domain.currentSelectedRecord.planCommentsMtsn;
-            case "#sfHeaderText":
+            case "#sfHeaderText":;
                 return this.domain.currentSelectedRecord.shopFloorHeaderMtsn;
-            default:
+            default:;
                 return 0;
         }
     }

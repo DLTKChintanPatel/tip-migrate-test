@@ -42,6 +42,6 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
   }
 ]),
         DmRelease
-    ],
+    ]
 })
 export class DmReleaseModule { }

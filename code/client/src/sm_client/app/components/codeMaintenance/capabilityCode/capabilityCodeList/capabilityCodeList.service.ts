@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CapabilityCodeListService {
@@ -13,40 +13,40 @@ export class CapabilityCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> =[
             {
-				"id":	'capabilityCodeListGrid1',
-                "allowEditing":     false,
-                "alignment":        'center',
-                "dataField":        'statusCode',
-                "caption":          lang['CAPABILITY_CODE']
+				"id": 'capabilityCodeListGrid1',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'statusCode',
+                "caption": lang['CAPABILITY_CODE']
             },
             {
-				"id":	'capabilityCodeListGrid2',
-                "allowEditing":     false,
-                "alignment":        'center',
-                "dataField":        'statusDesc',
-                "caption":          lang['DESCRIPTION']
+				"id": 'capabilityCodeListGrid2',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'statusDesc',
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'capabilityCodeListGrid3',
-                "allowEditing":     false,
-                "alignment":        'center',
-                "dataField":        'businessUnit',
-                "caption":          lang['BUSINESS_UNIT']
+				"id": 'capabilityCodeListGrid3',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'capabilityCodeListGrid4',
-                "allowEditing":     false,
-                "alignment":        'center',
-                "dataField":        'dateRevised',
-                "caption":          lang['DATE_REVISED'],
-                "dataType":         'date'
+				"id": 'capabilityCodeListGrid4',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date'
             },
             {
-				"id":	'capabilityCodeListGrid5',
-                "allowEditing":     false,
-                "alignment":        'center',
-                "dataField":        'revisedBy',
-                "caption":          lang['REVISED_BY'],
+				"id": 'capabilityCodeListGrid5',
+                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang['REVISED_BY']
             }];
         return columns;
     }

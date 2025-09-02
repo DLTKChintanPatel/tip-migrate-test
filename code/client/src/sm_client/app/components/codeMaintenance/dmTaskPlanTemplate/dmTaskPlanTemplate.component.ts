@@ -70,13 +70,13 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
         let params: GTaskPlanTemplateUpperResponseDTO = {
             "taskTemplate": {
                 ...this.domain.currentSelectedRecord,
-                "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM,
+                "appliesToDM": this.domain.currentSelectedRecord.appliesToDM,
                 "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ,
-                "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM,
-                "rstatus":      isReactivating ? 'A' : 'I',
+                "appliesToCM": this.domain.currentSelectedRecord.appliesToCM,
+                "rstatus": isReactivating ? 'A' : 'I'
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(params).subscribe(data => {
                 if (data.message) {

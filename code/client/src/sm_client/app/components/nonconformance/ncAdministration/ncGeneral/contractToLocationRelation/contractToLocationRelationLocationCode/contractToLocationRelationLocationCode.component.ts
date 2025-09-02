@@ -116,8 +116,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -223,8 +223,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "origBusinessUnit":       this.userData.businessUnit,
-            "businessUnit":           this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "gcontractLocationRelPk": 0
         };
         this.contractToLocationRelationGridData.push(params);
@@ -244,9 +244,9 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     deleteRelation() {
         let params: ContractLocationRelDeleteRequestDTO = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
-            "contract":               this.domain.currentSelectedRecord.contract,
-            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "contract": this.domain.currentSelectedRecord.contract,
+            "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.contractToLocationRelationLocationCodeService.deleteContractToLocationCode(params).subscribe(data => {
             if (data.message) {
@@ -264,8 +264,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         let data: LocationCodeToSave[] = [];
         let param: LocationCodeToSave = {
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
-            "locateCode":             this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
-            "businessUnit":           this.selectedRelation.origBusinessUnit
+            "locateCode": this.selectedRelation.locateCode ? lodash.toUpper(this.selectedRelation.locateCode) : null,
+            "businessUnit": this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -311,7 +311,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     isNewLocationCodeAlreadyExists(newLocateCode: string) {
         let exists = false;
-        for (let j = 0, j < this.contractToLocationRelationGridData.length; j++) {
+        for (let j = 0; j < this.contractToLocationRelationGridData.length; j++) {
             exists = this.multiSelectLocationFindForm ? this.contractToLocationRelationGridData[j].locateCode == newLocateCode 
                 : this.originalContractToLocRelGridData[j].locateCode == newLocateCode;
             if (exists) {
@@ -331,18 +331,18 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         let exists = false;
-        for (let i = 0, i < recordsToSave.length; i++) {
+        for (let i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].locateCode) {
                 exists = this.isNewLocationCodeAlreadyExists(recordsToSave[i].locateCode);
                 if (!exists) {
                     let contractLocationRel = {
                         "gcontractLocationRelPk": recordsToSave[i].gcontractLocationRelPk ? recordsToSave[i].gcontractLocationRelPk : 0,
-                        "contract":               this.domain.currentSelectedRecord.contract,
-                        "locateCode":             recordsToSave[i].locateCode,
-                        "whoModified":            this.userData.loginId,
-                        "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           this.userData.businessUnit,
-                        "origBusinessUnit":       recordsToSave[i].businessUnit,
+                        "contract": this.domain.currentSelectedRecord.contract,
+                        "locateCode": recordsToSave[i].locateCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": recordsToSave[i].businessUnit
                     };
                     params.gContractLocationRel.push(contractLocationRel);
                     params.oldRecordKey = this.oldRecord.gcontractLocationRelPk ? this.oldRecord.gcontractLocationRelPk : 0;
@@ -369,7 +369,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         let exists = requestParams.exists;
 
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.contractToLocationRelationLocationCodeService.saveContractToLocationCode(params).subscribe(data => {
                 if (data.message) {
@@ -465,7 +465,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -474,8 +474,8 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

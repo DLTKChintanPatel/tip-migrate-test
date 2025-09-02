@@ -129,15 +129,15 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.domain.viewOnly,
-            "moduleType":          "NC",
+            "isViewOnly": this.domain.viewOnly,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachGrpTaskPlan', 0),
-            "viewingDoc":          false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -145,9 +145,9 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     getCommentsMemoText() {
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
-                "rStatus":      "A",
-                "mtsn":         this.record.taskPlanMtsn,
-                "moduleType":   "NC",
+                "rStatus": "A",
+                "mtsn": this.record.taskPlanMtsn,
+                "moduleType": "NC",
                 "businessUnit": this.record.businessUnit
             };
             this.taskCodeFormViewService.getMemo( params ).subscribe( data => {
@@ -205,26 +205,26 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
 	getTaskCodeAttachSettings() {
 		return {
-            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.viewOnly,
-            "moduleType":          "NC",
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.viewOnly;
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  true,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 	}
 
 	createRecord() {
         this.record = {
-            "businessUnit":            this.userData.businessUnit,
-            "taskPlanMtsn":            0,
-            "attachGrpTaskPlan":       0,
-            "taskPlanType":            "B",
+            "businessUnit": this.userData.businessUnit,
+            "taskPlanMtsn": 0,
+            "attachGrpTaskPlan": 0,
+            "taskPlanType": "B",
             "preventPriorTaskEditSeq": "N",
-            "revisedBy":               this.userData.loginId
+            "revisedBy": this.userData.loginId
         };
         this.commentEdited = false;
         this.commentsText = "";
@@ -259,10 +259,10 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 	saveData(record, memoText, textUpdated) {
         
         let params = {
-            "isNew":        this.domain.newRecord,
-            "taskRecord":   record,
-            "memoText":     memoText,
-            "textUpdated":  textUpdated,
+            "isNew": this.domain.newRecord,
+            "taskRecord": record,
+            "memoText": memoText,
+            "textUpdated": textUpdated,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -320,7 +320,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 	cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -329,8 +329,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

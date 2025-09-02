@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -37,41 +37,41 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelCauseCodeGrid1',
+				"id": 'ChTypeRelCauseCodeGrid1',
                 alignment: 'center',
                 dataField: 'causeCode',
                 caption: lang['CAUSE_CODE'],
                 "cellTemplate": "causeCodeViewTemplate",
                 "editCellTemplate": "causeCodeEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_CAUSE_CODE']
                     }]
             },
             {
-				"id":	'ChTypeRelCauseCodeGrid2',
+				"id": 'ChTypeRelCauseCodeGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelCauseCodeGrid3',
+				"id": 'ChTypeRelCauseCodeGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelCauseCodeGrid4',
+				"id": 'ChTypeRelCauseCodeGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ]
         return columns;

@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetClassificationDomain extends EventQueueService<AssetClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolClass, AssetClassificationDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,7 +118,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

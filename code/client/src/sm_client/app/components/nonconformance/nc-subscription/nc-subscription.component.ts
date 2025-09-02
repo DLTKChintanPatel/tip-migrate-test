@@ -16,7 +16,7 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
         CommonModule,
         FormsModule,
         TipProcessSubscriptionComponent
-    ],
+    ]
     
 })
 export class NcSubscriptionComponent {

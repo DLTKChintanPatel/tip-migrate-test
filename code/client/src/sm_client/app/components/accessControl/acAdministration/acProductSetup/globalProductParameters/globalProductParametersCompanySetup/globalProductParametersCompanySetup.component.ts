@@ -18,7 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
 	domain: GlobalProductParametersDomain,
@@ -75,7 +75,7 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 		};
 		gridConfig.editing = {
 			"mode": 'cell',
-			'allowUpdating': !this.domain.viewOnly
+			'allowUpdating'!: !this.domain.viewOnly;
 		};
 		gridConfig.height = 500;
 		let superOnContentReady = gridConfig.onContentReady;

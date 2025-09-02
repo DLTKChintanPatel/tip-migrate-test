@@ -121,7 +121,7 @@ export class ChangeManagementModuleComponent {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            "moduleType":    this.parentScope.domain.currentSelectedModule
+            "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
         this.changeManagementModuleService.getModuleSetupDataForCM(params).subscribe(data => {

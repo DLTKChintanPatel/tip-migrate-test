@@ -11,8 +11,8 @@ import { TcList } from "./tcList.component";
   url: "/tclist",
   component: TcList,
   params:   {
-    "accessType": null,
-  },
+    "accessType": null
+  }
   
 };*/
 

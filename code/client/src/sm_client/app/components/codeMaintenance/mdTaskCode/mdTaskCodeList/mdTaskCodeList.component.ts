@@ -33,7 +33,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     taskPlanCompletionRadioItems: BasicDropdownElement[];
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
-        mdTaskCodeDomain: MdTaskCodeDomain, 
+        mdTaskCodeDomain: MdTaskCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("mdTaskCodeList", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 

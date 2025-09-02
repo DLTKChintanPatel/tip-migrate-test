@@ -23,7 +23,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService,
@@ -33,7 +33,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -108,8 +108,8 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.cmProcessReportTypeService.updateSaveCmProcessReportRecord( params ).subscribe( data => {
@@ -157,7 +157,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: CmProcessReportDeleteRequestDTO = {
-            "cmRptType":   this.domain.currentSelectedRecord.cmRptType,
+            "cmRptType": this.domain.currentSelectedRecord.cmRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

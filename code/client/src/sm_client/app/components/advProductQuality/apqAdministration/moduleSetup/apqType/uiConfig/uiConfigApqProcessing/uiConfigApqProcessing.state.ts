@@ -8,7 +8,7 @@ import { ApqProcessingComponent } from 'src/sm_client/app/components/advProductQ
 
   name: "app.apqtype.apqtypeuiconfig.apqprocessing",
   url: "/apqprocessing",
-  component: ApqProcessingComponent,
+  component: ApqProcessingComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

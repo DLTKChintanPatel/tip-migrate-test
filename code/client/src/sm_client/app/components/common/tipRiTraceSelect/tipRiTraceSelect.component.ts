@@ -29,7 +29,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     enums: Enums,
     riTraceListGridContainer: string,
     messageDialogBoxService: MessageDialogBoxService,
-    tipRiTraceSelectService: TipRiTraceSelectService
+    tipRiTraceSelectService: TipRiTraceSelectService,
     riTraceListGridConfig: TipGridConfig<RiTransact>,
     riTraceListGridData: RiTransact[],
     receiverNum: string,
@@ -55,7 +55,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         ($(this.riTraceSelect.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
         $(this.riTraceSelect.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
         $(this. riTraceSelect.nativeElement).on('shown.bs.modal', function () {
@@ -70,20 +70,20 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         this.receiverNum = receiverNum;
         let params: RiRecordRequestDTO = {
             "receiverNumber": receiverNum,
-            "partNumber":     partNumber,
-            "useAllMbuCbu":   true,
-            "businessUnit":   this.userData.businessUnit
+            "partNumber": partNumber,
+            "useAllMbuCbu": true,
+            "businessUnit": this.userData.businessUnit
         };
         this.tipRiTraceSelectService.getRiRecord(params).subscribe(data => {
             if (data.riRecord) {
                 let params1: GetRiTransactListRequestDTO = {
-                    "receiverNum":  receiverNum,
-                    "partNumber":   partNumber,
+                    "receiverNum": receiverNum,
+                    "partNumber": partNumber,
                     "useAllMbuCbu": true,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tipRiTraceSelectService.getRiTransactList(params1).subscribe(data => {
-                    let rows: RiTransact[] = data.riTransactList,
+                    let rows: RiTransact[] = data.riTransactList;
                     if (field) {
                         rows = rows.filter(row => row[field] == value);
                     }

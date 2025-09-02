@@ -20,7 +20,7 @@ import {programCodeListRoute} from './programCodeList.state';
   }
 ]),
         ProgramCodeList
-    ],
+    ]
 })
 class ProgramCodeListModule { }
 

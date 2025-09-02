@@ -43,7 +43,7 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -111,11 +111,11 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     clear () {
         this.active = true;
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.recordEdited = false;

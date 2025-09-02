@@ -119,29 +119,29 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.defectList = [];
         for (let defectData of defectList) {
             let param = {
-                "critCode":        defectData.critCode,
-                "critSN":          defectData.critSN,
-                "critType":        defectData.critType,
-                "defectCode":      defectData.defectCode,
-                "defectQty":       defectData.failQty,
-                "instructions":    defectData.instructions,
-                "defectLocation":  defectData.defectLocation,
-                "remarks":         defectData.remarks,
+                "critCode": defectData.critCode,
+                "critSN": defectData.critSN,
+                "critType": defectData.critType,
+                "defectCode": defectData.defectCode,
+                "defectQty": defectData.failQty,
+                "instructions": defectData.instructions,
+                "defectLocation": defectData.defectLocation,
+                "remarks": defectData.remarks,
                 "measurementText": defectData.measurementText,
-                "loginId":         defectData.loginId,
-                "modLinkFrom":     defectData.modLinkFrom,
-                "modLinkSn":       defectData.modLinkSn,
-                "serials":         defectData.serials,
-                "componentPart":   defectData.componentPart,
+                "loginId": defectData.loginId,
+                "modLinkFrom": defectData.modLinkFrom,
+                "modLinkSn": defectData.modLinkSn,
+                "serials": defectData.serials,
+                "componentPart": defectData.componentPart,
                 "componentSerial": defectData.componentSerial,
-                "refDesignator":   defectData.refDesignator,
-                "supplier":        defectData.supplier,
-                "siteCode":        defectData.siteCode,
-                "serial":          null,
-                "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
+                "refDesignator": defectData.refDesignator,
+                "supplier": defectData.supplier,
+                "siteCode": defectData.siteCode,
+                "serial": null,
+                "lineQty": (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
             };
             if (this.serialNums && this.serialNums.length > 0) {
-                for (let i = 0, i < this.serialNums.length; i++) {
+                for (let i = 0; i < this.serialNums.length; i++) {
                     let tempParam = lodash.cloneDeep(param);
                     tempParam.serial = this.serialNums[i];
                     this.defectList.push(tempParam);
@@ -157,7 +157,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
             "mode": 'row',
-            "allowUpdating": this.sourceNcgridCanEdit,
+            "allowUpdating": this.sourceNcgridCanEdit
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -296,7 +296,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.ncLineList = [];
         //this.ncLineCritQtyCalc();
-        for (let i = 0, i < this.defects.length; i++) {
+        for (let i = 0; i < this.defects.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
@@ -319,7 +319,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];
-        for (let i = 0, i < this.defectList.length; i++) {
+        for (let i = 0; i < this.defectList.length; i++) {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
@@ -329,9 +329,9 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
                 this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: {
-                    "ncType":               this.domain.getNcType( }),
-                    "stateToReturn":        "app.testinspect.testinspectcreate",
-                    "fromModule":           "SN",
+                    "ncType": this.domain.getNcType( }),
+                    "stateToReturn": "app.testinspect.testinspectcreate",
+                    "fromModule": "SN",
                     "ncDataInfo":           { "ncRecordParams": this.ncRecordParams, "screenName": "TEST_INSPECTION" },
                     "isCreateFromOtherMod": true });
             }, 0);
@@ -341,10 +341,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true;
             setTimeout(() => {
                 this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: {
-                    "ncType":               this.domain.getNcType( }),
-                    "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
-                    "fromModule":           "SN",
-                    "ncDataInfo":           { "ncRecordParams": this.ncRecordParams},
+                    "ncType": this.domain.getNcType( }),
+                    "stateToReturn": "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
+                    "fromModule": "SN",
+                    "ncDataInfo": { "ncRecordParams": this.ncRecordParams},
                     "isCreateFromOtherMod": true });
             }, 0);
             return;
@@ -364,11 +364,11 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     getNcRecord(ncnumber: string, ncsn: number) {
         let reqParams: NonconformanceGetRequestDTO = {
-            "ncnumber":       ncnumber,
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "ncsn":           ncsn,
-            "siteCode":       this.ncRecord.siteCode,
+            "ncnumber": ncnumber,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "ncsn": ncsn,
+            "siteCode": this.ncRecord.siteCode,
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
@@ -405,7 +405,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             let errorMsg: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0],
+                let valType: string = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                      this.validData = false;
                     str =  this.vari[0].ENTER_VALID_VARIABLE;
@@ -465,7 +465,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             case this.vari[0].DELETE_RECORD_CONFIRM:;
                 // this.deleteDataFromDb(); //! TODO Migration No function definition Need to test
                 break;
-            default:
+            default:;
             {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
@@ -486,7 +486,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         switch ( this.warningMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 break;
-            default:
+            default:;
                 this.doFocus('#' + this.domain.focusId);
                 break;
         }
@@ -501,38 +501,38 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
         let currentNumber: number = index;
         this.ncLineItem = {
-                "ncsn":                       this.ncRecord.ncsn,
-                "ncLetter":                   this.getLetterFromNumber(currentNumber),
-                "lineQty":                    this.defects[index].lineQty,
-                "causeCode":                  '',
-                "disposition":                '',
-                "defectCode":                 this.defects[index].defectCode,
-                "ncDesc":                     this.defects[index].remarks,
-                "loginid":                    null,
-                "ndate":                      null,
-                "canumber":                   '',
-                "ncLetterOrd":                0,
-                "popupComplete":              'F',
-                "defectQty":                  this.defects[index].failQty,
-                "businessUnit":               this.userData.businessUnit,
-                "defectLocation":             '',
-                "revision":                   1,
-                "isTextRevised":              'F',
-                "dispPn":                     '',
-                "dispPnSn":                   '',
-                "childDocNcsn":               0,
-                "processCode":                '',
-                "isPopupRevised":             'F',
-                "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
-                "isLetterDeleted":            'F',
-                "referenceDesignator":        this.defects[index].refDesignator,
-                "investigationMtsn":          0,
+                "ncsn": this.ncRecord.ncsn,
+                "ncLetter": this.getLetterFromNumber(currentNumber),
+                "lineQty": this.defects[index].lineQty,
+                "causeCode": '',
+                "disposition": '',
+                "defectCode": this.defects[index].defectCode,
+                "ncDesc": this.defects[index].remarks,
+                "loginid": null,
+                "ndate": null,
+                "canumber": '',
+                "ncLetterOrd": 0,
+                "popupComplete": 'F',
+                "defectQty": this.defects[index].failQty,
+                "businessUnit": this.userData.businessUnit,
+                "defectLocation": '',
+                "revision": 1,
+                "isTextRevised": 'F',
+                "dispPn": '',
+                "dispPnSn": '',
+                "childDocNcsn": 0,
+                "processCode": '',
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis !: 'F';
+                "isLetterDeleted": 'F',
+                "referenceDesignator": this.defects[index].refDesignator,
+                "investigationMtsn": 0,
                 "attachmentGrpInvestigation": 0,
-                "isInvestTextRevised":        'F',
-                "isInvestAttachmentRevised":  'F',
-                "modLinkFrom":                'SN',
-                "modLinkSn":                  0
+                "isInvestTextRevised": 'F',
+                "isInvestAttachmentRevised": 'F',
+                "modLinkFrom": 'SN',
+                "modLinkSn": 0
             };
         this.ncRecordParams.ncLineList.push(this.ncLineItem);
     }
@@ -558,9 +558,9 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 let param: TraceableElementDTO = {
                     "businessUnit": this.userData.businessUnit,
                     "serialNumber": serial,
-                    "quantity":     1,
-                    "modLinkFrom":  'SN',
-                    "receiverNum":  '0'
+                    "quantity": 1,
+                    "modLinkFrom": 'SN',
+                    "receiverNum": '0'
                 };
                 this.ncRecordParams.serialMaster.push(param);   
             }
@@ -572,10 +572,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             let serial = this.defectList[index].serial;
             let letter = this.ncRecordParams.ncLineList[index].ncLetter;
             let param: NcCreateRequestDTO = {
-                "ncsn":         this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit,
                 "serialNumber": serial,
-                "ncLetter":     letter,
+                "ncLetter": letter
             };
             this.ncRecordParams.serialCreate.push(param);
         }
@@ -584,10 +584,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     createNcDefects(index: number): void {
         this.ncdefects =
             {
-                "ncsn":        this.ncRecord.ncsn,
-                "defectCode":  this.defectList[index].defectCode,
+                "ncsn": this.ncRecord.ncsn,
+                "defectCode": this.defectList[index].defectCode,
                 "modLinkFrom": 'SN',
-                "modLinkSn":   0
+                "modLinkSn": 0
             };
 
         this.ncRecordParams.defects.push(this.ncdefects);

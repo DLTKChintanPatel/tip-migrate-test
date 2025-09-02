@@ -13,7 +13,7 @@ import {ProductSubgroupFormView} from './productSubgroupFormView.component';
         TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        ProductSubgroupFormView],
+        ProductSubgroupFormView]
 })
 class ProductSubgroupFormViewModule { }
 

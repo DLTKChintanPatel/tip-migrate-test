@@ -9,7 +9,7 @@ import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
     name: "app.ricommoncriteria.ricommoncriteriaquery",
     url: "/ricommoncriteriaquery",
     component: RiCommonCriteriaQuery,
-    params:   {"accessType": null},
+    params:   {"accessType": null}
 };*/
 
 // Angular Router equivalent configured in routing modules

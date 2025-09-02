@@ -71,8 +71,8 @@ export class AllocationStatusList extends BaseComponentController implements OnI
             // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
-                'rStatus':      "A",
-                'businessUnit': this.userData.businessUnit
+                'rStatus'!: "A";
+                'businessUnit'!: this.userData.businessUnit;
             };
             this.allocationStatusListService.getAllocationStatusList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'actionList: ', data );

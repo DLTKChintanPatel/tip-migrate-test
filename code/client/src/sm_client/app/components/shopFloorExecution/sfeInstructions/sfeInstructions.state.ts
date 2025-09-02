@@ -8,7 +8,7 @@ import { SfeInstructionsComponent } from "./sfeInstructions.component";
 
   name: "app.shopfloorexecution.sfeinstructions",
   url: "/sfeinstructions",
-  component: SfeInstructionsComponent,
+  component: SfeInstructionsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

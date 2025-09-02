@@ -17,7 +17,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-main-list',
     templateUrl: './ipMainList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
+    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent]
     
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -69,14 +69,14 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         this.addCol = {};
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.queryArg = {
-            "queryType":    'IP',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     (this.domain.ipMaintenanceListGridData.length > 0) ? false : true,
-            "addCol":       this.addCol
+            "queryType": 'IP',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": (this.domain.ipMaintenanceListGridData.length > 0) ? false : true,
+            "addCol": this.addCol
         };
         this.domain.createMapSource();
         this.activate();
@@ -145,7 +145,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         };
       
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
       

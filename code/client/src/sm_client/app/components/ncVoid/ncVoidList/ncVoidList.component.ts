@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'nc-void-list',
 	templateUrl: './ncVoidList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -30,7 +30,7 @@ export class NcVoidList extends BaseComponentController implements OnInit, OnDes
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(ncVoidListService: NcVoidListService, angularDataService: AngularDataService,
-        ncVoidDomain: NcVoidDomain, 
+        ncVoidDomain: NcVoidDomain,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncVoidList", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 

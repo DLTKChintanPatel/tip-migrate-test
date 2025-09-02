@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RskVoidDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskVoidDTO, RskVoidDomainEventTypes> {
     currentRecordIndex: number,
@@ -23,7 +23,7 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     originalGridData: (RskVoidDTO) [],
     newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -168,11 +168,11 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

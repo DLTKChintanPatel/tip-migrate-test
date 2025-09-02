@@ -25,7 +25,7 @@ export interface TmTrainingClassRecord extends Omit<TmClassScheduleDTO, DateType
     isInstCommentsRevised?: string;
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmClassSchedulingDomain extends EventQueueService<TmClassSchedulingDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -176,21 +176,21 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
 
     getNewRecord(userData: any): TmTrainingClassRecord {
         return {
-            "businessUnit":                 userData.businessUnit,
-            "updatePersonnelToSkillRel":    'F',
-            "followupSurveyReq":            'F',
-            "refresherCourseOnly":          'F',
-            "certificateReq":               'F',
-            "gradeReq":                     'F',
-            "testingReq":                   'F',
+            "businessUnit": userData.businessUnit,
+            "updatePersonnelToSkillRel": 'F',
+            "followupSurveyReq": 'F',
+            "refresherCourseOnly": 'F',
+            "certificateReq": 'F',
+            "gradeReq": 'F',
+            "testingReq": 'F',
             "registrationNotificationSent": 'F',
-            "attachmentGrp2":               0,
-            "budgetApproved":               'F',
-            "trainingClassSn":              0,
-            "tmTrainingClassPk":            0,
-            "attachmentGrp":                0,
-            "surveyReq":                    'F',
-            "RStatus":                      'A'
+            "attachmentGrp2": 0,
+            "budgetApproved": 'F',
+            "trainingClassSn": 0,
+            "tmTrainingClassPk": 0,
+            "attachmentGrp": 0,
+            "surveyReq": 'F',
+            "RStatus": 'A'
         };
     }
 

@@ -44,11 +44,11 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     goingToStateWithoutSaving: string,
-    criticalView: TipQaUiElement[] = [],
-    calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray(),
-    passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray(),
-    freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray(),
-    siteCodeList: TipQaDropDownSelectOptions[] = [],
+    criticalView: TipQaUiElement[] = [];
+    calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
+    passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
+    freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
+    siteCodeList: TipQaDropDownSelectOptions[] = [];
     tabViewOnly: boolean,
     sortableOptionsGTDrawer: TipUiSortableOptions,
     sortableOptionsCriticalView: TipUiSortableOptions,
@@ -253,7 +253,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
+            }
         };
         this.sortableOptionsCriticalView = {
             "stop":        () => {
@@ -278,10 +278,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -398,11 +398,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let gtType = this.tipSharedService.navigationService.getCurrentState().name.includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.currentScreenName,
+                "loginId": this.userData.loginId,
+                "screenName": this.currentScreenName,
                 //"typeCode": this.gtType.gtType,
-                "typeCode":     gtType.gtype,
-                "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
+                "typeCode": gtType.gtype,
+                "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout,
                 "businessUnit": gtType.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -501,7 +501,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0, i < this.GTDrawerView.length; i++) {
+            for (let i = 0; i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -574,308 +574,308 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     defaultUiFields() {
         this.criticalView = [
             {
-                "id":                      "commRefNum",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROCEDURE_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "commRefNum",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openProcedureCodeFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "commRefNum",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROCEDURE_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "commRefNum",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openProcedureCodeFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               81,
-                "helpdoc_key":             "PROCEDURE_CODE"
+                "maxlength": 81,
+                "helpdoc_key": "PROCEDURE_CODE"
             },
             {
-                "id":                      "calIntOrExt",
-                "elementType":             "dropdown",
-                "displayLabelID":          "CALIBRATE_INTERNAL_EXTERNAL",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       this.calibrateCateogory,
-                "bindValue":               "calIntOrExt",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "calIntOrExt",
+                "elementType": "dropdown",
+                "displayLabelID": "CALIBRATE_INTERNAL_EXTERNAL",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": this.calibrateCateogory,
+                "bindValue": "calIntOrExt",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CALIBRATION_INTERNAL_EXTERNAL"
+                "helpdoc_key": "CALIBRATION_INTERNAL_EXTERNAL"
             },
             {
-                "id":                      "frequency",
-                "elementType":             "number",
-                "displayLabelID":          "CURRENT_FREQUENCY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "frequency",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "frequency",
+                "elementType": "number",
+                "displayLabelID": "CURRENT_FREQUENCY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "frequency",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CURRENT_FREQUENCY"
+                "helpdoc_key": "CURRENT_FREQUENCY"
             },
             {
-                "id":                      "origFrequency",
-                "elementType":             "number",
-                "displayLabelID":          "ORIGINAL_FREQUENCY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "origFrequency",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "origFrequency",
+                "elementType": "number",
+                "displayLabelID": "ORIGINAL_FREQUENCY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "origFrequency",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ORIGINAL_FREQUENCY"
+                "helpdoc_key": "ORIGINAL_FREQUENCY"
             },
             {
-                "id":                      "frequencyType",
-                "elementType":             "dropdown",
-                "displayLabelID":          "FREQUENCY_TYPE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       this.freqTypeList,
-                "bindValue":               "frequencyType",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "frequencyType",
+                "elementType": "dropdown",
+                "displayLabelID": "FREQUENCY_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": this.freqTypeList,
+                "bindValue": "frequencyType",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "FREQUENCY_TYPE"
+                "helpdoc_key": "FREQUENCY_TYPE"
             },
             {
-                "id":                      "lastCalDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_LAST_CALIBRATED",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "lastCalDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "lastCalDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_LAST_CALIBRATED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "lastCalDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_LAST_CALIBRATION"
+                "helpdoc_key": "DATE_LAST_CALIBRATION"
             },
             {
-                "id":                      "calDueDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_NEXT_CALIBRATION_DUE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              this.domain.gtType.lockCalDueMaint == 'T',
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "calDueDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "calDueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_NEXT_CALIBRATION_DUE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly":              this.domain.gtType.lockCalDueMaint == 'T';
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "calDueDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_NEXT_CALIBRATION_DUE"
+                "helpdoc_key": "DATE_NEXT_CALIBRATION_DUE"
             },
             {
-                "id":                      "calUses",
-                "elementType":             "number",
-                "displayLabelID":          "USES_SINCE_LAST_CALIBRATION_INSPECTION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "calUses",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "calUses",
+                "elementType": "number",
+                "displayLabelID": "USES_SINCE_LAST_CALIBRATION_INSPECTION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "calUses",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "USES_SINCE_LAST_CALIB_INSP"
+                "helpdoc_key": "USES_SINCE_LAST_CALIB_INSP"
             },
             {
-                "id":                      "totalNumUses",
-                "elementType":             "number",
-                "displayLabelID":          "TOTALUSES_TO_DATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "totalNumUses",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "totalNumUses",
+                "elementType": "number",
+                "displayLabelID": "TOTALUSES_TO_DATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "totalNumUses",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "TOTAL_USES_TO_DATE"
+                "helpdoc_key": "TOTAL_USES_TO_DATE"
             },
             {
-                "id":                      "certificateNum",
-                "elementType":             "input",
-                "displayLabelID":          "CERTIFICATION_NUMBER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "certificateNum",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "certificateNum",
+                "elementType": "input",
+                "displayLabelID": "CERTIFICATION_NUMBER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "certificateNum",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "CERTIFICATE_NUMBER"
+                "maxlength": 60,
+                "helpdoc_key": "CERTIFICATE_NUMBER"
             },
             {
-                "id":                      "freqChangeDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_FREQUENCY_CHANGED",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "freqChangeDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "freqChangeDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_FREQUENCY_CHANGED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "freqChangeDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_FREQUENCY_CHANGED"
+                "helpdoc_key": "DATE_FREQUENCY_CHANGED"
             },
             {
-                "id":                      "vnumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CALIBRATION_SUPPLIER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "vnumber",
-                "ngChangeEvent":           this.supplierUpdated.bind(this),
-                "ngClickEvent":            this.openSupplierFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "vnumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CALIBRATION_SUPPLIER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "vnumber",
+                "ngChangeEvent": this.supplierUpdated.bind(this),
+                "ngClickEvent": this.openSupplierFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
-                "maxlength":               30,
-                "helpdoc_key":             "SUPPLIER"
+                "isDrilldown": true,
+                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
+                "maxlength": 30,
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":                      "siteCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SITE_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "siteCodeList",
-                "bindValue":               "siteCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "siteCodeList",
+                "bindValue": "siteCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SITE_CODE"
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                      "calibrationCost",
-                "elementType":             "number",
-                "displayLabelID":          "CALIBRATION_COST",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "calibrationCost",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "calibrationCost",
+                "elementType": "number",
+                "displayLabelID": "CALIBRATION_COST",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "calibrationCost",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CALIBRATION_COST",
-                "numMaxValue":             99999999999.9999,
-                "numMinValue":             0
+                "helpdoc_key": "CALIBRATION_COST",
+                "numMaxValue": 99999999999.9999,
+                "numMinValue": 0
             },
             {
-                "id":                      "toolFamily",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "ASSET_FAMILY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "toolFamily",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openAssetFamilyFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "toolFamily",
+                "elementType": "searchableinput",
+                "displayLabelID": "ASSET_FAMILY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "toolFamily",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openAssetFamilyFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               80,
-                "helpdoc_key":             "ASSET_FAMILY"
+                "maxlength": 80,
+                "helpdoc_key": "ASSET_FAMILY"
             },
             {
-                "id":                      "passFail",
-                "elementType":             "dropdown",
-                "displayLabelID":          "PASS_OR_FAIL",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       this.passFailList,
-                "bindValue":               "passFail",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "passFail",
+                "elementType": "dropdown",
+                "displayLabelID": "PASS_OR_FAIL",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": this.passFailList,
+                "bindValue": "passFail",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PASS_OR_FAIL_CODE"
+                "helpdoc_key": "PASS_OR_FAIL_CODE"
             },
             {
-                "id":                      "useAsFreqAdj",
-                "elementType":             "checkbox",
-                "displayLabelID":          "USE_AS_AUTOMATIC_FREQUENCY_ADJUSTMENT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "useAsFreqAdj",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "useAsFreqAdj",
+                "elementType": "checkbox",
+                "displayLabelID": "USE_AS_AUTOMATIC_FREQUENCY_ADJUSTMENT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "useAsFreqAdj",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "USE_AUTOMATIC_FREQ_ADJ"
+                "helpdoc_key": "USE_AUTOMATIC_FREQ_ADJ"
             }
     ];
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
@@ -894,7 +894,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
+    /** bindDataToScreen binds the CH information to the UI!: Fields, grids and the CH Objective attachment bar. */;
     bindDataToScreen() {
         this.populateCodes();
         // getDefaultContacts
@@ -943,10 +943,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.currentScreenName,
-            "typeCode":     gtType,
-            "typeRev":      1,
+            "loginId": this.userData.loginId,
+            "screenName": this.currentScreenName,
+            "typeCode": gtType,
+            "typeRev": 1,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -982,7 +982,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         let goingToState = transitionInfo.goingToState;
         if (this.domain.gtMaster) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
                                 (goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
@@ -1002,14 +1002,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
@@ -1052,8 +1052,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     openSupplierFindForm() {
         setTimeout(() => {
             let params: any = {
-                'mfgOnly':          true,
-                'isMfgReadOnly':    false
+                'mfgOnly'!: true;
+                'isMfgReadOnly'!: false;
             }
             this.supplierFindForm.loadComponent().then(component => {
                 component.showFindForm(undefined, params);
@@ -1083,10 +1083,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     validateSupplierAndGetSiteCodes() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.gtMaster.vnumber
+            "supplier": this.domain.gtMaster.vnumber
         };
         return firstValueFrom(this.gtMasterCalibrationService.getSupplierName(params)).then(data => {
-            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             if (this.domain.gtMaster.siteCodeList && this.domain.gtMaster.siteCode && this.domain.gtMaster.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
                 this.domain.gtMaster.siteCode = "";
             }

@@ -9,7 +9,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GtEscalationDomain } from '../gtEscalation.domain';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GtEscalationFormViewService {
     angularDataService: AngularDataService,
@@ -37,29 +37,29 @@ export class GtEscalationFormViewService {
     getListGridColumns (lang: Map<string, string>, readOnly?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'gtEscalationFormViewGrid1',
-                "alignment":    'center',
-                "dataField":    'pmType',
-                "caption":      lang['PREVENTIVE_MAINTENANCE_TYPE'],
-                "cssClass":     'readonly',
-                "allowEditing": false,
+				"id": 'gtEscalationFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'pmType',
+                "caption": lang['PREVENTIVE_MAINTENANCE_TYPE'],
+                "cssClass": 'readonly',
+                "allowEditing": false
             },
             {
-				"id":	'gtEscalationFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'escPmDate',
-                "caption":      lang['DATE_NEXT_PM_ESC_DUE'],
-                "dataType":     'date',
+				"id": 'gtEscalationFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'escPmDate',
+                "caption": lang['DATE_NEXT_PM_ESC_DUE'],
+                "dataType": 'date',
                 "allowEditing": !readOnly
             },
             {
-				"id":	'gtEscalationFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'escPmLoginid',
-                "caption":      lang['LAST_PM_ESC_ID'],
+				"id": 'gtEscalationFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'escPmLoginid',
+                "caption": lang['LAST_PM_ESC_ID'],
                 "allowEditing": !readOnly,
                 "cellTemplate": "loginIdViewTemplate",
-                "editCellTemplate": "loginIdEditTemplate",
+                "editCellTemplate": "loginIdEditTemplate"
             }];
         return columns;
     }

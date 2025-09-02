@@ -50,8 +50,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain,
     record: QueryValues,
-    fmeTypes: string[] = [],
-    fmeStatuses: (FmeStatus)[] = [],
+    fmeTypes: string[] = [];
+    fmeStatuses: (FmeStatus)[] = [];
     siteCodeList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -179,7 +179,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
 
     validate() {
         let result = {
-            "success":  true,
+            "success": true,
             "messages": []
         };
 
@@ -231,12 +231,12 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
         ];
 
         let params: FmeTrackingReportRequestDTO = {
-            "fmeStatusList":       this.record.fmeStatus,
-            "fmeTypeList":         this.record.fmeType,
-            "owner":               this.record.owner ? this.record.owner : null,
-            "poLine":              this.record.poLine ? this.record.poLine : null,
-            "groupBy":             this.record.groupBy,
-            "businessUnit":        this.userData.businessUnit,
+            "fmeStatusList": this.record.fmeStatus,
+            "fmeTypeList": this.record.fmeType,
+            "owner": this.record.owner ? this.record.owner : null,
+            "poLine": this.record.poLine ? this.record.poLine : null,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -257,7 +257,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null,
+            this.record[fieldName] = null
         });
 
         this.record.groupBy = "fmeType";
@@ -284,10 +284,10 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     getSiteCodeList() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplierNumber
+            "supplier": this.record.supplierNumber
         };
         this.fmeTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -460,11 +460,11 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     loadPartNumberDetails(partNumber: string): void {
         if (lodash.size(partNumber)) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
            this.fmeTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer,
+                this.record.partBuyer = data?.itemMaster?.partBuyer
             });
         }
     }

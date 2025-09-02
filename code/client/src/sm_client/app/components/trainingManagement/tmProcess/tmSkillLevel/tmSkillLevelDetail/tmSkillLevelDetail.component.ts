@@ -29,7 +29,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService,
@@ -91,15 +91,15 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
     initAttachmentBars (): void {
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.isTmSkillLevelViewOnly(),
-            "moduleType":          "G",
+            "isViewOnly": this.isTmSkillLevelViewOnly(),
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             // "isNotLegacy":         true
         };
 
@@ -115,14 +115,14 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
             if (this.domain.currentSelectedRecord.isCommentTextRevised != "T" && this.domain.saveDataDisable) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.skillLevelMtsn > 0) {
                     let memoRequestDto: MemoRequestDTO = {
-                        "moduleType":   "G",
-                        "rStatus":      "A",
-                        "mtsn":         this.domain.currentSelectedRecord.skillLevelMtsn,
+                        "moduleType": "G",
+                        "rStatus": "A",
+                        "mtsn": this.domain.currentSelectedRecord.skillLevelMtsn,
                         "businessUnit": this.domain.currentSelectedRecord.businessUnit
                     };
                     if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                         this.tmSkillLevelService.getMemo( memoRequestDto ).subscribe( data => {
-                                let response: MemoResponseDTO = data,
+                                let response: MemoResponseDTO = data;
                                 this.commentsText = response.memoHtml;
                             } );
                     } else {
@@ -229,7 +229,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(!this.domain.saveDataDisable &&!transitionInfo.goingToState.includes("tmskillleveldetail") && !transitionInfo.goingToState.includes("tmskillleveltraining")) {
@@ -238,8 +238,8 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

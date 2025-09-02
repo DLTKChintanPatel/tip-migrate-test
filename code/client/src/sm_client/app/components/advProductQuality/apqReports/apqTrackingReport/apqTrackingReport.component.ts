@@ -87,14 +87,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         LoginIdFindFormComponent
-    ],    
+    ]    
 })
 
 export class ApqTrackingReport extends ApqReportsCommonController implements OnInit, OnDestroy{
     record: QueryValues,
-    apqTypes: string[] = [],
-    apqStatuses: (ApqStatus)[] = [],
-    siteCodeList: string[] = [],
+    apqTypes: string[] = [];
+    apqStatuses: (ApqStatus)[] = [];
+    siteCodeList: string[] = [];
     riskAssessmentLevelList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -226,7 +226,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
 
     validate() {
         let result = {
-            "success":  true,
+            "success": true,
             "messages": []
         };
 
@@ -279,11 +279,11 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
 
         let params: ApqTrackingReportRequestDTO = {
             "apqStatusList": this.record.apqStatus,
-            "apqTypeList":   this.record.apqType,
-            "whoModified":   this.record.whoModified ? this.record.whoModified : null,
-            "poLine":        this.record.poLine ? this.record.poLine : null,
-            "groupBy":       this.record.groupBy,
-            "businessUnit":  this.userData.businessUnit,
+            "apqTypeList": this.record.apqType,
+            "whoModified": this.record.whoModified ? this.record.whoModified : null,
+            "poLine": this.record.poLine ? this.record.poLine : null,
+            "groupBy": this.record.groupBy,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
@@ -304,7 +304,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null,
+            this.record[fieldName] = null
         });
 
         this.record.groupBy = "apqType";
@@ -331,10 +331,10 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     getSiteCodeList() {
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplierNumber
+            "supplier": this.record.supplierNumber
         };
         this.apqTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -351,7 +351,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     getRiskAssessmentLevelList() {
         let params : RiskAssessmentLevelListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
+            "RStatus": "A"
         };
         this.apqTrackingReportService.getRiskAssessmentLevelList(params).subscribe(data => {
             if (data.message) {
@@ -530,11 +530,11 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     loadPartNumberDetails(partNumber: string): void {
         if (lodash.size(partNumber)) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
            this.apqTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer,
+                this.record.partBuyer = data?.itemMaster?.partBuyer
             });
         }
     }

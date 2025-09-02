@@ -46,7 +46,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipQaUiModule,
         DxNumberBoxModule,
         AuditResultComponent
-    ],
+    ]
 })
 class AuditResultModule {};
 export { AuditResultModule };

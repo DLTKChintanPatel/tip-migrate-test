@@ -89,12 +89,12 @@ export class DmEscalationQuery extends BaseComponentController {
                 this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.userData.dmsn, this.angularDataService);
             }
             let params = {
-                "dmTypeCode":          this.domain.userData.dmTypeCode ? this.domain.userData.dmTypeCode : null,
-                "dmsn":                this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
-                "nextEscDateFrom":     nextEscDateFrom,
-                "nextEscDateTo":       nextEscDateTo,
-                "businessUnit":        this.userData.businessUnit,
-                "dmStatusList":        this.domain.userData.selectedStatus,
+                "dmTypeCode": this.domain.userData.dmTypeCode ? this.domain.userData.dmTypeCode : null,
+                "dmsn": this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
+                "nextEscDateFrom": nextEscDateFrom,
+                "nextEscDateTo": nextEscDateTo,
+                "businessUnit": this.userData.businessUnit,
+                "dmStatusList": this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dmEscalationQueryService.getDmEscalationList(params).subscribe(data => {

@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {ProgramCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProgramCodeQueryService {

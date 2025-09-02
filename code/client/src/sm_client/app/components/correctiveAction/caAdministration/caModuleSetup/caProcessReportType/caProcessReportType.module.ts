@@ -24,6 +24,6 @@ import { FormsModule } from '@angular/forms';
     CaProcessReportTypeListModule,
     CaProcessReportTypeGeneralModule,
     CaProcessReportType
-],
+]
 })
 export class CaProcessReportTypeModule { }

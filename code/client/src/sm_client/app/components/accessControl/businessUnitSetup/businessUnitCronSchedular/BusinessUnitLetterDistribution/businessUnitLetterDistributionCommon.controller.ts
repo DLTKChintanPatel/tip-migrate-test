@@ -36,8 +36,8 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
     getResults(): void {
         let params: AgentsInfoRequestDTO = {
             "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-            "serviceType":  SERVICE_TYPE,
-            "agentType":    AGENT_TYPE,
+            "serviceType": SERVICE_TYPE,
+            "agentType": AGENT_TYPE
         };
 
         this.businessUnitLetterDistributionService.getAgentDetail(params).subscribe(data => {
@@ -72,12 +72,12 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
     changeAgentStatus(): void {
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TSRLetterDistOptions.Data'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['TSRLetterDistOptions.Data'].ScheduleType,
-            "businessUnit":     this.businessSetupDomain.currentBuRecord.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus,
+            "scheduleType": agent.agentOptions['TSRLetterDistOptions.Data'].ScheduleType,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "mrpType": agent.mrpType,
+            "status": agent.agentStatus
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
@@ -98,7 +98,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -107,8 +107,8 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

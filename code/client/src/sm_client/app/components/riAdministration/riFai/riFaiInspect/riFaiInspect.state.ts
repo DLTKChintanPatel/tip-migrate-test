@@ -8,7 +8,7 @@ import { RiFaiInspect } from "./riFaiInspect.component";
 
     name: "app.rifai.rifaiinspect",
     url: "/rifaiinspect",
-    component: RiFaiInspect,
+    component: RiFaiInspect
 };*/
 
 // Angular Router equivalent configured in routing modules

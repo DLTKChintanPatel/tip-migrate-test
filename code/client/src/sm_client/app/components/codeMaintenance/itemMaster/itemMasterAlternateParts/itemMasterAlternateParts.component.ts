@@ -33,7 +33,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     alternatePartsListGridContainer: string,
     alternatePartsListGenericName: string,
     gridHelper: GridHelper,
-    alternatePartsListGridConfig: TipGridConfig<GAltItem>
+    alternatePartsListGridConfig: TipGridConfig<GAltItem>,
     alternatePartsList: GAltItem[],
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
@@ -167,7 +167,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -176,8 +176,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

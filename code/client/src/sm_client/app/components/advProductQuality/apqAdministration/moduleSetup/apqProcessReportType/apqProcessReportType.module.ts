@@ -27,7 +27,7 @@ import {FormsModule} from '@angular/forms';
         ApqProcessReportTypeGeneralModule,
         ApqProcessReportTypeBodyAndClosingModule,
         ApqProcessReportType
-    ],
+    ]
 })
 class ApqProcessReportTypeModule { }
 

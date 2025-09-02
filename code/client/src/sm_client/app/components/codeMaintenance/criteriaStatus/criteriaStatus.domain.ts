@@ -11,7 +11,7 @@ export type CriteriaStatusDomainEventTypes =
     'SAVE_CRITERIA_STATUS_CHANGES';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number,
@@ -65,11 +65,11 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.saveDataDisable = true;

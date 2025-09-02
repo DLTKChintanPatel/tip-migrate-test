@@ -16,7 +16,7 @@ import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.comp
     "snPwadmin":  null,
     "ulsn":       null,
     "accessType": null
-   },
+   }
 };*/
 
 // Angular Router equivalent configured in routing modules

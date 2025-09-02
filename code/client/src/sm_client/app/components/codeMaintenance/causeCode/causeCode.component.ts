@@ -27,11 +27,11 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
     ]
 })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
-    domain : CauseCodeDomain,
-    angularDataService : AngularDataService,
-    causeCodeService : CauseCodeService,
-    vari : any[],
-    messageDialogBoxService : MessageDialogBoxService,
+    domain !: CauseCodeDomain;
+    angularDataService !: AngularDataService;
+    causeCodeService !: CauseCodeService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
     navigationService : NavigationService;
 
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
@@ -72,9 +72,9 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     saveData(record) {
         let params: CauseCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "causeRecord":    record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "causeRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -135,9 +135,9 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     }
     deleteSegment() {
         let params: CauseCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "causeRecord":    this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "causeRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.causeRecord.RStatus = "I";
@@ -160,9 +160,9 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: CauseCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "causeRecord":    this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "causeRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.causeRecord.RStatus = "A";

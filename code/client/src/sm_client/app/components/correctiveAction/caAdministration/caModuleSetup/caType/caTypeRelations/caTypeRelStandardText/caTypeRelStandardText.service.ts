@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CaTypeRelStandardTextService implements RelationTabServiceInterface {
@@ -31,28 +31,28 @@ export class CaTypeRelStandardTextService implements RelationTabServiceInterface
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'caTypeRelStandardTextGrid1',
+				"id": 'caTypeRelStandardTextGrid1',
                 "alignment": 'center',
                 "dataField": 'messagenum',
-                "caption":   lang.STANDARD_TEXT,
+                "caption": lang.STANDARD_TEXT,
                 "cellTemplate": "standardTextViewTemplate",
-                "editCellTemplate": "standardTextEditTemplate",
+                "editCellTemplate": "standardTextEditTemplate"
             },
             {
-				"id":	'caTypeRelStandardTextGrid2',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+				"id": 'caTypeRelStandardTextGrid2',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTypeRelStandardTextGrid3',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+				"id": 'caTypeRelStandardTextGrid3',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

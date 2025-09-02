@@ -13,7 +13,7 @@ import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCatego
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ViewMonthlyResultsService {
     angularDataService: AngularDataService,
@@ -197,8 +197,8 @@ export class ViewMonthlyResultsService {
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
         };
     }

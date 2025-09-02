@@ -32,7 +32,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     angularDataService: AngularDataService,
     userData: any,
     vari: any[],
@@ -118,7 +118,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
             } else {
                 this.gtStockRoomListWithDups = data?.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
-                for (let i = 0, i < this.gtStockRoomListWithDups.length; i++) {
+                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
                     let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
                     if (!this.stockRoomMap[key]) {
                         this.stockRoomMap[key] = [];
@@ -128,7 +128,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                     }
                 }
-                for (let i = 0, i < gtStockRoomList.length; i++) {
+                for (let i = 0; i < gtStockRoomList.length; i++) {
                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                 }

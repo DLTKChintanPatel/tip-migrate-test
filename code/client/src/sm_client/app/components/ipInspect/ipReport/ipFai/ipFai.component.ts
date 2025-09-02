@@ -102,8 +102,8 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   getFaiReport(params: IpFaiReportRequestDTO) {
     this.tipDowloadFileComponent.downloadFileFromServer( 
       {
-        method: "PUT", 
-        name: 'ip/getFaiReport', 
+        method: "PUT",
+        name: 'ip/getFaiReport',
         fields: params
       });
   }

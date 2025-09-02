@@ -40,7 +40,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule,
         FormsModule,
         AssetNumberFindFormComponent
-    ],    
+    ]    
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService,
@@ -95,16 +95,16 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     getGtType(): void {
         let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         this.checkOutTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType,
+            this.domain.gtSetup = data.gtType
         });
     }
 
     getCurrentLoggedInUserData(): void {
         let params: FindFormLoginIdRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.checkOutTransactionService.getLoginIdList(params).subscribe(data => {
@@ -138,7 +138,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 }
             } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
                 let params: FindFormLoginIdRequestDTO = {
-                    "loginId":      this.domain.header.loginId,
+                    "loginId": this.domain.header.loginId,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.checkOutTransactionService.getLoginIdList(params).subscribe(data => {
@@ -169,8 +169,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.header = {
             ...this.domain.header,
             "firstName": '',
-            "lastName":  '',
-            "deptNum":   '',
+            "lastName": '',
+            "deptNum": '',
             "workShift": ''
         };
     }
@@ -226,7 +226,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     validatePassword(): void {
         let params: ValidatePasswordRequestDTO = {
-            "loginId":  this.domain.requestingEmployee.loginId,
+            "loginId": this.domain.requestingEmployee.loginId,
             "password": this.domain.requestingEmployee.password
         };
 
@@ -288,7 +288,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -302,7 +302,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 super.cleanup("unloadHandler");
                 break;
             }
-            default:
+            default:;
                 break;
         }
         return doLogout;
@@ -311,11 +311,11 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     createRecord(): void {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
             let params: FindFormAssetNumberRequestDTO = {
-                "toolNum":      this.domain.header.toolNum,
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "toolNum": this.domain.header.toolNum,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit,
-                "statusList":   this.domain.statusList
+                "statusList": this.domain.statusList
             };
             this.checkOutTransactionService.validateAssetNumberWithStatus(params).subscribe(data => {
                 if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
@@ -346,16 +346,16 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             }
             let params: SaveGtTransactionOutRequestDTO = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
-                "gtType":                  this.userData.gtData.gtype,
-                "stockRoom":               this.userData.gtData.stockRoom,
-                "employee":                this.domain.header.loginId,
-                "warningAccepted":         warningAccepted,
-                "businessUnit":            this.userData.businessUnit,
-                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? lodash.cloneDeep(this.domain.outByEmployeeInfo) : null,
-                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? lodash.cloneDeep(this.domain.outToSupplierInfo) : null,
-                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? lodash.cloneDeep(this.domain.outToCustomerInfo) : null,
-                "transferScreenInfo":      this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
-                "continueCheckOut":        contDespiteFails,
+                "gtType": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "employee": this.domain.header.loginId,
+                "warningAccepted": warningAccepted,
+                "businessUnit": this.userData.businessUnit,
+                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? lodash.cloneDeep(this.domain.outByEmployeeInfo) !: null;
+                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? lodash.cloneDeep(this.domain.outToSupplierInfo) !: null;
+                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? lodash.cloneDeep(this.domain.outToCustomerInfo) !: null;
+                "transferScreenInfo":      this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo !: null;
+                "continueCheckOut": contDespiteFails,
                 "assetValidationAccepted": assetValidationAccepted
             };
             this.formatDatesToString(params);
@@ -533,20 +533,20 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.recalcList = null;
         let preventToolList= [];
         this.fieldLabels = {
-            "locationCode":        this.vari[0].LOCATION_CODE,
-            "workOrder":           this.vari[0].WORK_ORDER,
-            "project":             this.vari[0].PROJECT,
-            "contract":            this.vari[0].CONTRACT,
-            "programCode":         this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
-            "supplier":            this.vari[0].SUPPLIER,
+            "locationCode": this.vari[0].LOCATION_CODE,
+            "workOrder": this.vari[0].WORK_ORDER,
+            "project": this.vari[0].PROJECT,
+            "contract": this.vari[0].CONTRACT,
+            "programCode": this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project,
+            "supplier": this.vari[0].SUPPLIER,
             "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
-            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION,
-            "supplierToolManf":    this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
-            "customer":            this.vari[0].CUSTOMER,
-            "owningContract":      this.vari[0].OWNING_CONTRACT,
-            "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
-            "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE,
-            "requestingEmployee":  this.vari[0].REQUESTING_EMPLOYEE
+            "supplierAndPoNum": this.vari[0].SUPPLIER_PO_NUM_RELEASE_NUM_PO_LINE_NUM_COMBINATION,
+            "supplierToolManf": this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
+            "customer": this.vari[0].CUSTOMER,
+            "owningContract": this.vari[0].OWNING_CONTRACT,
+            "recalculate": this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
+            "recalculateDate": this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE,
+            "requestingEmployee": this.vari[0].REQUESTING_EMPLOYEE
         };
         for (let field in fails) {
             if (fails[field] == VALIDATION_TYPE.VALIDATION || fails[field] == VALIDATION_TYPE.NULL_ALLOW) {
@@ -635,9 +635,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: GtType = {
-            "gtype":     this.userData.gtData.gtype,
+            "gtype": this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true
+            "readOnly": true
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true, gtData, {
@@ -650,9 +650,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: GtType = {
-            "gtype":     this.userData.gtData.gtype,
+            "gtype": this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true
+            "readOnly": true
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
@@ -751,39 +751,39 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo, messageInfoProp: string): string {
         let message: string = "\n";
         switch (toolInfoObj[messageInfoProp]) {
-            case "TOOL_DOES_NOT_EXIST":
+            case "TOOL_DOES_NOT_EXIST":;
                 message = message.concat(this.getVariMessage('PLEASE_ENTER_VALID_ASSET_NUMBER').replace('%1%', toolInfoObj.toolNum));
                 message = message.concat("\n ");
                 break;
-            case "CALIB_DUE_DATE_IS_PASS":
+            case "CALIB_DUE_DATE_IS_PASS":;
                 message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.calibDueDate ? dateToFrmtDate(toolInfoObj.calibDueDate) : '' ).replace("%4%", toolInfoObj.pmDueDate ? dateToFrmtDate(toolInfoObj.pmDueDate) : ''));
                 message = message.concat("\n ");
                 break;
-            case "FAILED_CALIB_INSP_STATUS":
+            case "FAILED_CALIB_INSP_STATUS":;
                 message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECK_OUT_CALIB_INSP_STATUS_FAILED').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || ""));
                 message = message.concat("\n ");
                 break;
-            case "DOES_NOT_HAVE_SKILL":
+            case "DOES_NOT_HAVE_SKILL":;
                 message = message.concat(this.getVariMessage('SKILL_LEVEL_REQUIRED_FOR_THIS_ASSET_HAS_NOT_BEEN_OBTAINED_OR_HAVE_EXPIRED_FOR_REQUESTING_EMP').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.skillLevel));
                 message = message.concat("\n ");
                 break;
-            case "TOOL_STATUS_PREVENT_CHECK_OUT":
+            case "TOOL_STATUS_PREVENT_CHECK_OUT":;
                 message = message.concat(this.getVariMessage('ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.assetStatus));
                 message = message.concat("\n ");
                 break;
-            case "PART_OF_TEST_STATION":
+            case "PART_OF_TEST_STATION":;
                 message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION').replace('%1%', toolInfoObj.subToolNum).replace("%2%", toolInfoObj.subToolNumDesc || ""));
                 message = message.concat("\n ");
                 break;
-            case "SUB_TOOLS_NOT_AT_SAME_STATUS":
+            case "SUB_TOOLS_NOT_AT_SAME_STATUS":;
                 message = message.concat(this.getVariMessage('YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.subToolNum).replace("%5%", toolInfoObj.subToolNumDesc).replace("%6%", toolInfoObj.subToolStatus));
                 message = message.concat("\n ");
                 break;
-            case "NEXT_DUE_DATE_RECALCULATED_MESSAGE":
+            case "NEXT_DUE_DATE_RECALCULATED_MESSAGE":;
                 message = message.concat(this.getVariMessage('NEXT_DUE_DATE_RECALCULATED_MESSAGE').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.calibDueDate ? dateToFrmtDate(toolInfoObj.calibDueDate) : '').replace("%5%", toolInfoObj.newCalibDueDate ? dateToFrmtDate(toolInfoObj.newCalibDueDate) : ''));
                 message = message.concat("\n ");
                 break;
-            default:
+            default:;
                 message =  message.concat("Asset Number: ").concat(toolInfoObj.toolNum).concat(" ").concat(toolInfoObj[messageInfoProp]);
                 message = message.concat("\n ");
                 break;

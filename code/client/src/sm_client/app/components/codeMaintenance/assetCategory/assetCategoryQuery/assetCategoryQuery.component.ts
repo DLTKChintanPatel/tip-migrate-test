@@ -47,11 +47,11 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "category":     this.domain.userData.category,
+            "category": this.domain.userData.category,
             "categoryDesc": this.domain.userData.categoryDesc,
-            "status":       this.domain.userData.active == true ? "A" : "I",
+            "status":       this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.assetCategoryQueryService.listAssetCategory(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCategoryList: ', data );

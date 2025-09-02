@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProjectToPlanApprovalRelationDomain extends EventQueueService<ProjectToPlanApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProjectToPlanApprovalRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -171,7 +171,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             project: "",
             contract: "",
             priorityRating: "",
@@ -179,7 +179,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             project: "",
             contract: "",
             priorityRating: "",

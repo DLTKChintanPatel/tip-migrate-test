@@ -77,7 +77,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
         let params = {
             "sfeWorkOrderPriority": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": isReactivating == true ? "A" : "I",
+                "rstatus": isReactivating == true ? "A" !: "I";
             }
         };
 

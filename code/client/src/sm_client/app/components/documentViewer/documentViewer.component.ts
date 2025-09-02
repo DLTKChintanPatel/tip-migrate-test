@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
@@ -67,9 +67,9 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     getPwadmin(): void {
         if (!lodash.isEmpty(this.userData)) {
             let params = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
-                "forDmViewerQuery": true,
+                "forDmViewerQuery": true
             };
 
             this.documentViewerService.getDmPwAdmin(params).subscribe(data => {

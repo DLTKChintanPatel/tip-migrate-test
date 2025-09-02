@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceFormViewComponent,
         TipDateFieldModule
-    ],
+    ]
     
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -55,9 +55,9 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
         this.record = {};
         this.dateOptions = {
             "weekday": 'long',
-            "year":    'numeric',
-            "month":   'long',
-            "day":     'numeric',
+            "year": 'numeric',
+            "month": 'long',
+            "day": 'numeric'
         };
     }
 
@@ -111,7 +111,7 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -120,8 +120,8 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

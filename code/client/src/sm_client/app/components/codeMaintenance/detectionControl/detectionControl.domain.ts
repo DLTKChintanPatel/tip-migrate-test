@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DetectionControlDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DetectionControlDomain extends EventQueueService<DetectionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeDetectionControl, DetectionControlDomainEventTypes> {
     currentRecordIndex: number,
@@ -74,8 +74,8 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "RStatus":              'A',
+            "businessUnit": userData.businessUnit,
+            "RStatus": 'A',
             "whoModified": userData.loginId
         };
     }

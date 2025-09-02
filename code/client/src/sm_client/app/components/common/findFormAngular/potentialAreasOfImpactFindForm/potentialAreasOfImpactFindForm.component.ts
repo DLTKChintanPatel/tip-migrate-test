@@ -27,7 +27,7 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
 export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: PotentialAreasOfImpactFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<RskPotAreaOfImpact> = {};
@@ -48,14 +48,14 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "potentialAreasOfImpactListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPotentialAreasOfImpactListGridColumns(), 
                 this.multiSelect, 
                 this.potentialAreasOfImpactGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'potAreaOfImpactName',
-                "caption":   this.lang.POTENTIAL_AREA_OF_IMPACT
+                "caption": this.lang.POTENTIAL_AREA_OF_IMPACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -83,8 +83,8 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
         }
         let params = {
             "potAreaOfImpactName": this.findFormData.potentialAreasOfImpact,
-            "rStatus":             'A',
-            "businessUnit":        this.userData.businessUnit
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getPotentialAreasOfImpactList(params).subscribe(data =>{
                 if (data.message) {

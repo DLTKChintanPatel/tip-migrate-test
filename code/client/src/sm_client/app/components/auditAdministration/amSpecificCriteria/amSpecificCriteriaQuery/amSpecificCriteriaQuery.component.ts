@@ -93,16 +93,16 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "critCode":     this.domain.userData.critCode,
-            "partNumber":   this.domain.userData.partNumber,
-            "supplier":     this.domain.userData.supplierNumber,
-            "siteCode":     this.domain.userData.siteCode,
-            "location":     this.domain.userData.locationCode,
-            "auditType":    this.domain.userData.auditType,
-            "orderBy":      this.domain.userData.orderBy,
-            "rStatus":      this.domain.userData.active ? 'A' : 'I',
-            "queryLbu":     this.domain.userData.usingChildren,
-            "processCode":  this.domain.userData.processCode,
+            "critCode": this.domain.userData.critCode,
+            "partNumber": this.domain.userData.partNumber,
+            "supplier": this.domain.userData.supplierNumber,
+            "siteCode": this.domain.userData.siteCode,
+            "location": this.domain.userData.locationCode,
+            "auditType": this.domain.userData.auditType,
+            "orderBy": this.domain.userData.orderBy,
+            "rStatus": this.domain.userData.active ? 'A' : 'I',
+            "queryLbu": this.domain.userData.usingChildren,
+            "processCode": this.domain.userData.processCode
         };
         this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
             .subscribe( data => {
@@ -131,11 +131,11 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     validateSupplierAndGetSiteCodes() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.userData.supplierNumber
+            "supplier": this.domain.userData.supplierNumber
         };
         this.amSpecificCriteriaQueryService.getSupplierName(params)
             .subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodeList && this.siteCodeList.length == 1) {
                     this.domain.userData.siteCode = this.siteCodeList[0];
                 }

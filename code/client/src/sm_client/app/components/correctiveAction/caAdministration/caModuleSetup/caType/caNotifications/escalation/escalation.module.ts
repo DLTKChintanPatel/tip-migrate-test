@@ -27,6 +27,6 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
   }
 ]),
         CaEscalation
-    ],
+    ]
 })
 export class CaEscalationModule { }

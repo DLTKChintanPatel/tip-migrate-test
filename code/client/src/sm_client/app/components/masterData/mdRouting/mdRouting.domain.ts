@@ -14,7 +14,7 @@ export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     'RECORD_REFRESHED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType, any> implements DomainInterface, RecordLock{
     mapSource: any,
@@ -90,7 +90,7 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
             routeDesc: null,
             alternate: null,
             hostOrganization: null,
-            planRevision: null,
+            planRevision: null
         };
     }
 

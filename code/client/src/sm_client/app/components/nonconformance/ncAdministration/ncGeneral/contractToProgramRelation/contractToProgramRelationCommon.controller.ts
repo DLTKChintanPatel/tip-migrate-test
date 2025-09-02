@@ -41,9 +41,9 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
         } else {
             let params = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                    contractData.businessUnit : this.userData.businessUnit,
-                "contract":     contractData.contract,
-                "queryLbu":     this.domain.userData.usingChildren
+                    contractData.businessUnit !: this.userData.businessUnit;
+                "contract": contractData.contract,
+                "queryLbu": this.domain.userData.usingChildren
             };
             return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params)).then(data => {
                     // TODO: Fix hlog usage - $log.info('contractProgramData: ', data);

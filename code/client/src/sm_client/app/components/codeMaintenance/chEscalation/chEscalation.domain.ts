@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChIdentification, ChEscalationDomainEventTypes> {
     currentRecordIndex: number,

@@ -30,7 +30,7 @@ import DevExpress from "devextreme";
         GridComponent,
         FormsModule,
         CommonCriteriaFindFormComponent
-    ],    
+    ]    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string,
@@ -42,7 +42,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     domain: OperationToCommonRelationDomain,
     queryInactiveCriterias: boolean,
     operationToCommonCritGridHelper: GridHelper,
-    relationNewRecord:boolean,
+    relationNewRecord: boolean,
     originalGridData: OperationCodeToCommonCriteriaResponseDTO[],
     locationGridKey: OperationCodeToCommonCriteriaResponseDTO,
     oldRecord: OperationCodeToCommonCriteriaResponseDTO,
@@ -120,9 +120,9 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.relationNewRecord = false;
         if ( this.domain.currentSelectedOperationRecord ) {
             let params = {
-                "operation":    this.domain.currentSelectedOperationRecord.operationCode,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "operation": this.domain.currentSelectedOperationRecord.operationCode,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.usingChildren
             };
             this.operationToCommonCritService.getOperationToCommonCriteriaList( params ).subscribe(data =>{
                 if (data.message) {
@@ -155,8 +155,8 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         };
         gridConfig['height'] = 500;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.screenIsViewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.screenIsViewOnly
         };
 
         let superOnContentReady = gridConfig['onContentReady'];
@@ -260,15 +260,15 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         } else {
             const newCriterias = [];
             const maxCritCodeOrder = this.getMaxCritCodeOrder();
-            for (let i = 0,i < selectedCriterias.length ; i++) {
+            for (let i = 0; i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "criteriaCode":            selectedCriterias[i].critCode,
-                    "critDesc":                selectedCriterias[i].critDesc,
-                    "critCodeOrder":           maxCritCodeOrder + 1 + i,
+                    "criteriaCode": selectedCriterias[i].critCode,
+                    "critDesc": selectedCriterias[i].critDesc,
+                    "critCodeOrder": maxCritCodeOrder + 1 + i,
                     "originatingBusinessUnit": selectedCriterias[i].businessUnit,
-                    "businessUnit":            this.userData.businessUnit,
-                    "loginId":                 this.userData.loginId,
-                    "operationCode":           this.domain.currentSelectedOperationRecord.operationCode
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId": this.userData.loginId,
+                    "operationCode": this.domain.currentSelectedOperationRecord.operationCode
                 };
                 newCriterias.push(criteriaObj);
             }
@@ -306,14 +306,14 @@ export class OperationToCommonCrit extends BaseComponentController implements On
 
     saveOperationToCommonCrit(row) {
         let params = {
-            "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
-            "criteriaCode":        row.criteriaCode.toUpperCase(),
-            "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
-            "warehouse":           row.warehouse ? row.warehouse : null,
-            "businessUnit":        this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
-            "loginId":             this.userData.loginId,
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "criteriaCode": row.criteriaCode.toUpperCase(),
+            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+            "warehouse": row.warehouse ? row.warehouse : null,
+            "businessUnit":        this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit !: this.userData.businessUnit;
+            "loginId": this.userData.loginId,
             "ipOperationToCritPk": row.ipOperationToCritPk ? row.ipOperationToCritPk : 0,
-            "isNew":               row.isNew ? row.isNew : false
+            "isNew": row.isNew ? row.isNew : false
         };
         this.operationToCommonCritService.saveOperationToCommonCritData(params).subscribe(data =>{
             if (data.message) {
@@ -345,7 +345,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         if (selectedCriterias && selectedCriterias.length > 0) {
             let params = {
                 "opToCritList": selectedCriterias,
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit : this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedOperationRecord.businessUnit !: this.userData.businessUnit;
             };
             this.operationToCommonCritService.saveMultipleOperationToCommonCriteria(params).subscribe(data => {
                 if (data.message) {
@@ -373,16 +373,16 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true,
+            crit.isDeleting = true
         });
 
         if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-                "criteriaCode":  selectedCriteriaRelationToBeDeactivated[0].criteriaCode,
-                "businessUnit":  selectedCriteriaRelationToBeDeactivated[0].businessUnit,
-                "warehouse":     selectedCriteriaRelationToBeDeactivated[0].warehouse,
-                "loginId":       this.userData.loginId
+                "criteriaCode": selectedCriteriaRelationToBeDeactivated[0].criteriaCode,
+                "businessUnit": selectedCriteriaRelationToBeDeactivated[0].businessUnit,
+                "warehouse": selectedCriteriaRelationToBeDeactivated[0].warehouse,
+                "loginId": this.userData.loginId
             };
             this.operationToCommonCritService.deleteOperationToCommonCriteria(params).subscribe(data =>{
                 if (data.message) {
@@ -407,9 +407,9 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     addOperationCommonCrit() {
         const newOperationToCommonCrit = {
             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId,
-            "isNew":         true
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "isNew": true
         };
 
         this.domain.operationToCommonCritListGridData.push(newOperationToCommonCrit);

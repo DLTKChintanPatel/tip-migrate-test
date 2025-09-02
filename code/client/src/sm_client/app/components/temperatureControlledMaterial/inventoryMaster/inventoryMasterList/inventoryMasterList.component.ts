@@ -52,7 +52,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     TipConditionFormatComponent,
     DxHtmlEditorModule,
     TipAttributeDirectivesModule
-  ],
+  ]
     
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -124,17 +124,17 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
         this.mapSource = new DataSource({
-            "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
+            "store": this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
             "paginate": false
         });
 
         this.autoLoad = ((this.domain.inventoryMasterListGridData && this.domain.inventoryMasterListGridData.length > 0)) ? false : true;
         this.queryArg = {
-            "queryType":           'TCM',
-            "accessName":          '',
-            "useDefault":          true,
-            "autoLoad":            this.autoLoad,
-            "addCol":              this.domain.addCol
+            "queryType": 'TCM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoLoad,
+            "addCol": this.domain.addCol
         };
     }
 
@@ -178,15 +178,15 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     loadAttachmentSettings() {
         this.attachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TCM",
+            "isViewOnly": false,
+            "moduleType": "TCM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.attachmentSettings );
@@ -234,7 +234,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.updateDateGridColumns();
 
                     this.mapSource = new DataSource({
-                        "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData : [],
+                        "store": this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData : [],
                         "paginate": false
                     });
                     if (this.domain.inventoryMasterListGridData.length) {
@@ -256,15 +256,15 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let columnCount = dataGrid.columnCount();
         let dateFields = [];
 
-        for (let i = 0, i < columnCount; i++) {
+        for (let i = 0; i < columnCount; i++) {
             let column = dataGrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
             }
         }
 
-        for (let j = 0, j < this.domain.inventoryMasterListGridData.length; j++) {
-            for (let k = 0, k < dateFields.length; k++) {
+        for (let j = 0; j < this.domain.inventoryMasterListGridData.length; j++) {
+            for (let k = 0; k < dateFields.length; k++) {
                 if (this.domain.inventoryMasterListGridData[j][dateFields[k]]) {
                     this.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(this.domain.inventoryMasterListGridData[j][dateFields[k]]);
                 }
@@ -287,7 +287,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'infinite',
             // "showScrollbar": 'always',
             // "useNative": false,
             // "scrollByContent": true,
@@ -371,8 +371,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    'TCM'
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'TCM'
         };
         let self = this;
         this.inventoryMasterListService.getModuleSetupData(params).subscribe(result => {
@@ -569,32 +569,32 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params: TCMInventoryMassUpdateRequestDTO = {
-                    "newInvnStatus":                 this.newInvnStatus,
-                    "massComments":                  this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+                    "newInvnStatus": this.newInvnStatus,
+                    "massComments": this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
                     "inverntoryPkList":              this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk);
                                                      : this.enabledSelectedRowsForMassReqalification.map(row=> row.tcmInventoryPk),
-                    "businessUnit":                  this.userData.businessUnit,
-                    "attachmentGroup":               this.massAttachmentGrp,
-                    "newShelfLifeExpirationDate":    dateToFrmtDate(this.newShelfLifeExpirationDate),
-                    "newStorageLifeExpirationDate":  dateToFrmtDate(this.newStorageLifeExpirationDate),
+                    "businessUnit": this.userData.businessUnit,
+                    "attachmentGroup": this.massAttachmentGrp,
+                    "newShelfLifeExpirationDate": dateToFrmtDate(this.newShelfLifeExpirationDate),
+                    "newStorageLifeExpirationDate": dateToFrmtDate(this.newStorageLifeExpirationDate),
                     "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
-                    "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
+                    "newRemainingRoomMinutes": this.newRemainingRoomMinutes,
                     "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes,
                     "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?;
-                                                     (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
-                                                     : this.remainingRoomMinutesUpdate,
+                                                     (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate !: (-1 * this.remainingRoomMinutesUpdate));
+                                                     !: this.remainingRoomMinutesUpdate;
 		            "remainingHandlingLifeMinutesUpdate":    this.remainingHandlingLifeMinutesUpdate ?;
-                        (this.increaseRemHandlingLifeMins ? this.remainingHandlingLifeMinutesUpdate : (-1 * this.remainingHandlingLifeMinutesUpdate))
-                        : this.remainingHandlingLifeMinutesUpdate,
-                    "massUpdateType":                this.massUpdateType,
-                    "commentUpdated":                true,
-                    "preReleaseNumber":              this.preReleaseNumberUpdate,
-                    "clearPreReleaseNumber":         this.clearPreReleaseNumber,
-                    "shelfLifeCalcDateType":         this.shelfLifeCalcDateType,
-                    "manufactureDate":               dateToFrmtDate(this.dateOfInvManRecShi),
-                    "newRemainingContainerQty":      this.newRemainingContainerQty,
+                        (this.increaseRemHandlingLifeMins ? this.remainingHandlingLifeMinutesUpdate !: (-1 * this.remainingHandlingLifeMinutesUpdate));
+                        !: this.remainingHandlingLifeMinutesUpdate;
+                    "massUpdateType": this.massUpdateType,
+                    "commentUpdated": true,
+                    "preReleaseNumber": this.preReleaseNumberUpdate,
+                    "clearPreReleaseNumber": this.clearPreReleaseNumber,
+                    "shelfLifeCalcDateType": this.shelfLifeCalcDateType,
+                    "manufactureDate": dateToFrmtDate(this.dateOfInvManRecShi),
+                    "newRemainingContainerQty": this.newRemainingContainerQty,
                     "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?;
-                                                     null : (this.increaseRemContainerQty ? 
+                                                     null !: (this.increaseRemContainerQty ? ;
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
 					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
 					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate);
@@ -610,7 +610,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         this.tipSharedService
                             .messageDialogBoxService
                             .show(this.getVariMessage(this.massUpdateType == "update" ? 
-                                "MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY" : "MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY"), 
+                                "MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY" !: "MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY");
                                 this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -684,7 +684,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     validateAllStatusTypeEqual(selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[]) {
-        for (let element = 0, element < selectedRowsDataForMassUpdate.length; element++) {
+        for (let element = 0; element < selectedRowsDataForMassUpdate.length; element++) {
             if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
                 return false;
             }
@@ -754,10 +754,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
-                        seqSuppNum:    prevRow.inventoryItemNumber,
-                        partAssetNum:  prevRow.partNumber,
+                        moduleType: this.inventoryMassUpdateAttachementComponent.settings.moduleType,
+                        businessUnit: this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum: prevRow.inventoryItemNumber,
+                        partAssetNum: prevRow.partNumber,
                         attachBarName: "Requal/Mass Update Comments"
                     });
                 }

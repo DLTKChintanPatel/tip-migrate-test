@@ -8,7 +8,7 @@ import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.componen
 
   name: "app.approvalgroup.approvalgroupformview",
   url: "/approvalgroupformview",
-  component: ApprovalGroupFormViewComponent,
+  component: ApprovalGroupFormViewComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

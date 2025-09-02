@@ -10,7 +10,7 @@ import { SaveRiCommentRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ReceivingInspectionTraceableCodesService {
     constructor(public angularDataService: AngularDataService) {}
@@ -34,78 +34,78 @@ export class ReceivingInspectionTraceableCodesService {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'beginningSn',
-                "caption":      lang["SERIAL_NUMBER"]
+                "alignment": 'center',
+                "dataField": 'beginningSn',
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'inventoryItemNumber',
-                "caption":      lang["INVENTORY_ITEM_NUMBER"]
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption": lang["INVENTORY_ITEM_NUMBER"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "caption":      lang["DATE_CODE"]
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption": lang["DATE_CODE"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "caption":      lang["LOT_CODE"]
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption": lang["LOT_CODE"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "caption":      lang["HEAT_CODE"]
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption": lang["HEAT_CODE"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataType":     'date',
-                "dataField":    'shelfLifeExpire',
-                "caption":      lang["SHELF_LIFE_EXPIRATION"]
+                "alignment": 'center',
+                "dataType": 'date',
+                "dataField": 'shelfLifeExpire',
+                "caption": lang["SHELF_LIFE_EXPIRATION"]
             },
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'manufacturer',
-                "caption":      lang["MANUFACTURER"],
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption": lang["MANUFACTURER"],
                 "cellTemplate": "manufacturerViewTemplate",
-                "editCellTemplate": "manufacturerEditTemplate",
+                "editCellTemplate": "manufacturerEditTemplate"
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'manufacturerDesc',
-                "caption":      lang["MANUFACTURER_DESCRIPTION"]
+                "alignment": 'center',
+                "dataField": 'manufacturerDesc',
+                "caption": lang["MANUFACTURER_DESCRIPTION"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'systemLot',
-                "caption":      lang["SYSTEM_LOT"]
+                "alignment": 'center',
+                "dataField": 'systemLot',
+                "caption": lang["SYSTEM_LOT"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'traceCode',
-                "caption":      lang["TRACE_CODE"]
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "caption": lang["TRACE_CODE"]
             },
             {
-                "allowEditing": domain.riPwAdmin ? (domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
-                "alignment":    'center',
-                "dataField":    'qtySn',
-                "caption":      lang["QUANTITY"]
+                "allowEditing": domain.riPwAdmin ? (domain.riPwAdmin.editQtysOnMaint != 'T' ? false !: true) : false;
+                "alignment": 'center',
+                "dataField": 'qtySn',
+                "caption": lang["QUANTITY"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'supplierSn',
-                "caption":      lang["SUPPLIER_SERIAL_NUMBER"]
+                "alignment": 'center',
+                "dataField": 'supplierSn',
+                "caption": lang["SUPPLIER_SERIAL_NUMBER"]
             },
             // {
             //     alignment: 'center',
@@ -114,52 +114,52 @@ export class ReceivingInspectionTraceableCodesService {
             // },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'riNcsn',
-                "caption":      lang["NC_NUMBER"]
+                "alignment": 'center',
+                "dataField": 'riNcsn',
+                "caption": lang["NC_NUMBER"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'action',
-                "caption":      lang["STATUS"]
+                "alignment": 'center',
+                "dataField": 'action',
+                "caption": lang["STATUS"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'dateTransact',
-                "dataType":     'date',
-                "caption":      lang["DATE_TRANSACTED"]
+                "alignment": 'center',
+                "dataField": 'dateTransact',
+                "dataType": 'date',
+                "caption": lang["DATE_TRANSACTED"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'rawUid',
-                "caption":      lang["STORED_UID"]
+                "alignment": 'center',
+                "dataField": 'rawUid',
+                "caption": lang["STORED_UID"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'concatenatedUid',
-                "caption":      lang["CONCATENATED_UID"]
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
+                "caption": lang["CONCATENATED_UID"]
             },
             {
-                "alignment":    "center",
-                "dataField":    "custom1",
+                "alignment": "center",
+                "dataField": "custom1",
                 "allowEditing": true,
-                "caption":      domain.riSetup.custom1Label || lang["CUSTOM1_LABEL"]
+                "caption": domain.riSetup.custom1Label || lang["CUSTOM1_LABEL"]
             },
             {
-                "alignment":    "center",
-                "dataField":    "custom2",
+                "alignment": "center",
+                "dataField": "custom2",
                 "allowEditing": true,
-                "caption":      domain.riSetup.custom2Label || lang["CUSTOM2_LABEL"]
+                "caption": domain.riSetup.custom2Label || lang["CUSTOM2_LABEL"]
             },
             {
-                "alignment":    "center",
-                "dataField":    "custom3",
+                "alignment": "center",
+                "dataField": "custom3",
                 "allowEditing": true,
-                "caption":      domain.riSetup.custom3Label || lang["CUSTOM3_LABEL"]
+                "caption": domain.riSetup.custom3Label || lang["CUSTOM3_LABEL"]
             }];
         return columns;
     }

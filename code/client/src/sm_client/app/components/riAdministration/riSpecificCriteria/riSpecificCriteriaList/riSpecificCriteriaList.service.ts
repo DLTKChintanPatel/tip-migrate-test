@@ -6,7 +6,7 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiSpecificCriteriaListService {
     constructor(private angularDataService: AngularDataService) {
@@ -20,379 +20,379 @@ export class RiSpecificCriteriaListService {
     getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'riSpecificCriteriaListGrid1',
+				"id": 'riSpecificCriteriaListGrid1',
                 "alignment": 'center',
                 "dataField": 'error',
-                "caption":   lang['ERROR'],
-                "visible":   errorVisible ? true : false
+                "caption": lang['ERROR'],
+                "visible": errorVisible ? true : false
             },
             {
-				"id":	'riSpecificCriteriaListGrid2',
+				"id": 'riSpecificCriteriaListGrid2',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRITERIA_CODE']
+                "caption": lang['SPECIFIC_CRITERIA_CODE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid3',
+				"id": 'riSpecificCriteriaListGrid3',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid4',
+				"id": 'riSpecificCriteriaListGrid4',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['CRITERIA_REVISION']
+                "caption": lang['CRITERIA_REVISION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid5',
+				"id": 'riSpecificCriteriaListGrid5',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid6',
+				"id": 'riSpecificCriteriaListGrid6',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid7',
+				"id": 'riSpecificCriteriaListGrid7',
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid8',
+				"id": 'riSpecificCriteriaListGrid8',
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang['SITE_CODE']
+                "caption": lang['SITE_CODE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid9',
+				"id": 'riSpecificCriteriaListGrid9',
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   lang['MANUFACTURER']
+                "caption": lang['MANUFACTURER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid10',
+				"id": 'riSpecificCriteriaListGrid10',
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang['PO_NUMBER']
+                "caption": lang['PO_NUMBER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid11',
+				"id": 'riSpecificCriteriaListGrid11',
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   lang['PO_LINE_NUMBER']
+                "caption": lang['PO_LINE_NUMBER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid12',
+				"id": 'riSpecificCriteriaListGrid12',
                 "alignment": 'center',
                 "dataField": 'aql',
-                "caption":   lang['AQL']
+                "caption": lang['AQL']
             },
             {
-				"id":	'riSpecificCriteriaListGrid13',
+				"id": 'riSpecificCriteriaListGrid13',
                 "alignment": 'center',
                 "dataField": 'measurementReq',
-                "caption":   lang['MEASUREMENT_REQUIRED']
+                "caption": lang['MEASUREMENT_REQUIRED']
             },
             {
-				"id":	'riSpecificCriteriaListGrid14',
+				"id": 'riSpecificCriteriaListGrid14',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
-                "visible":   false,
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
+                "visible": false
             },
             {
-				"id":	'riSpecificCriteriaListGrid15',
+				"id": 'riSpecificCriteriaListGrid15',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'riSpecificCriteriaListGrid16',
+				"id": 'riSpecificCriteriaListGrid16',
                 "alignment": 'center',
                 "dataField": 'minimumDecimalPrecision',
-                "caption":   lang['MINIMUM_DECIMAL_PRECISION']
+                "caption": lang['MINIMUM_DECIMAL_PRECISION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid17',
+				"id": 'riSpecificCriteriaListGrid17',
                 "alignment": 'center',
                 "dataField": 'specMin',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
-				"id":	'riSpecificCriteriaListGrid18',
+				"id": 'riSpecificCriteriaListGrid18',
                 "alignment": 'center',
                 "dataField": 'specMax',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
-				"id":	'riSpecificCriteriaListGrid19',
+				"id": 'riSpecificCriteriaListGrid19',
                 "alignment": 'center',
                 "dataField": 'target',
-                "caption":   lang['TARGET']
+                "caption": lang['TARGET']
             },
             {
-				"id":	'riSpecificCriteriaListGrid20',
+				"id": 'riSpecificCriteriaListGrid20',
                 "alignment": 'center',
                 "dataField": 'negativeTolerance',
-                "caption":   lang['NEGATIVE_TOLERANCE']
+                "caption": lang['NEGATIVE_TOLERANCE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid21',
+				"id": 'riSpecificCriteriaListGrid21',
                 "alignment": 'center',
                 "dataField": 'bilateralTolerance',
-                "caption":   lang['BILETERAL_TOLERANCE']
+                "caption": lang['BILETERAL_TOLERANCE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid22',
+				"id": 'riSpecificCriteriaListGrid22',
                 "alignment": 'center',
                 "dataField": 'positiveTolerance',
-                "caption":   lang['POSITIVE_TOLERANCE']
+                "caption": lang['POSITIVE_TOLERANCE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid23',
+				"id": 'riSpecificCriteriaListGrid23',
                 "alignment": 'center',
                 "dataField": 'measurementType',
-                "caption":   lang['ATTRIBUTE_VARIABLE']
+                "caption": lang['ATTRIBUTE_VARIABLE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid24',
+				"id": 'riSpecificCriteriaListGrid24',
                 "alignment": 'center',
                 "dataField": 'toleranceControl',
-                "caption":   lang['TOLERANCE_CONTROL']
+                "caption": lang['TOLERANCE_CONTROL']
             },
             {
-				"id":	'riSpecificCriteriaListGrid25',
+				"id": 'riSpecificCriteriaListGrid25',
                 "alignment": 'center',
                 "dataField": 'units2',
-                "caption":   lang['UNIT_OF_MEASURE'],
-                "visible":   false,
+                "caption": lang['UNIT_OF_MEASURE'],
+                "visible": false
             },
             {
-				"id":	'riSpecificCriteriaListGrid26',
+				"id": 'riSpecificCriteriaListGrid26',
                 "alignment": 'center',
                 "dataField": 'firstarticle',
-                "caption":   lang['FIRST_ARTICLE']
+                "caption": lang['FIRST_ARTICLE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid27',
+				"id": 'riSpecificCriteriaListGrid27',
                 "alignment": 'center',
                 "dataField": 'engineering',
-                "caption":   lang['ENGINEERING']
+                "caption": lang['ENGINEERING']
             },
             {
-				"id":	'riSpecificCriteriaListGrid28',
+				"id": 'riSpecificCriteriaListGrid28',
                 "alignment": 'center',
                 "dataField": 'lotByLot',
-                "caption":   lang['STANDARD_LOT']
+                "caption": lang['STANDARD_LOT']
             },
             {
-				"id":	'riSpecificCriteriaListGrid29',
+				"id": 'riSpecificCriteriaListGrid29',
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   lang['CLASSIFICATION_CODE']
+                "caption": lang['CLASSIFICATION_CODE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid30',
+				"id": 'riSpecificCriteriaListGrid30',
                 "alignment": 'center',
                 "dataField": 'inspectionLevel',
-                "caption":   lang['INSPECTION_LEVEL']
+                "caption": lang['INSPECTION_LEVEL']
             },
             {
-				"id":	'riSpecificCriteriaListGrid31',
+				"id": 'riSpecificCriteriaListGrid31',
                 "alignment": 'center',
                 "dataField": 'displayOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid32',
+				"id": 'riSpecificCriteriaListGrid32',
                 "alignment": 'center',
                 "dataField": 'periodicInspection',
-                "caption":   lang['PERIODIC_INSPECTION'],
-                "visible":   false,
+                "caption": lang['PERIODIC_INSPECTION'],
+                "visible": false
             },
             {
-				"id":	'riSpecificCriteriaListGrid33',
+				"id": 'riSpecificCriteriaListGrid33',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
-				"id":	'riSpecificCriteriaListGrid34',
+				"id": 'riSpecificCriteriaListGrid34',
                 "alignment": 'center',
                 "dataField": 'critSn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "caption": lang['SEQUENCE_NUMBER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid35',
+				"id": 'riSpecificCriteriaListGrid35',
                 "alignment": 'center',
                 "dataField": 'method',
-                "caption":   lang['METHOD']
+                "caption": lang['METHOD']
             },
             {
-				"id":	'riSpecificCriteriaListGrid36',
+				"id": 'riSpecificCriteriaListGrid36',
                 "alignment": 'center',
                 "dataField": 'appliesToCertify',
-                "caption":   lang['CERTIFIED']
+                "caption": lang['CERTIFIED']
             },
             {
-				"id":	'riSpecificCriteriaListGrid37',
+				"id": 'riSpecificCriteriaListGrid37',
                 "alignment": 'center',
                 "dataField": 'sourceInsp',
-                "caption":   lang['SOURCE_INSPECTION']
+                "caption": lang['SOURCE_INSPECTION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid38',
+				"id": 'riSpecificCriteriaListGrid38',
                 "alignment": 'center',
                 "dataField": 'spcCritSn',
-                "caption":   lang['SPC_CRITERIA_SN']
+                "caption": lang['SPC_CRITERIA_SN']
             },
             {
-				"id":	'riSpecificCriteriaListGrid39',
+				"id": 'riSpecificCriteriaListGrid39',
                 "alignment": 'center',
                 "dataField": 'periodType',
-                "caption":   lang['SCHEDULE_TYPE']
+                "caption": lang['SCHEDULE_TYPE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid40',
+				"id": 'riSpecificCriteriaListGrid40',
                 "alignment": 'center',
                 "dataField": 'frequencyType',
-                "caption":   lang['FREQUENCY_TYPE']
+                "caption": lang['FREQUENCY_TYPE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid41',
+				"id": 'riSpecificCriteriaListGrid41',
                 "alignment": 'center',
                 "dataField": 'frequency',
-                "caption":   lang['FREQUENCY']
+                "caption": lang['FREQUENCY']
             },
             {
-				"id":	'riSpecificCriteriaListGrid42',
+				"id": 'riSpecificCriteriaListGrid42',
                 "alignment": 'center',
                 "dataField": 'quantityType',
-                "caption":   lang['PEICES_AND_LOTS']
+                "caption": lang['PEICES_AND_LOTS']
             },
             {
-				"id":	'riSpecificCriteriaListGrid43',
+				"id": 'riSpecificCriteriaListGrid43',
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
-				"id":	'riSpecificCriteriaListGrid44',
+				"id": 'riSpecificCriteriaListGrid44',
                 "alignment": 'center',
                 "dataField": 'dateExpires',
-                "dataType":  "date",
-                "caption":   lang['DATE_EXPIRES']
+                "dataType": "date",
+                "caption": lang['DATE_EXPIRES']
             },
             {
-				"id":	'riSpecificCriteriaListGrid45',
+				"id": 'riSpecificCriteriaListGrid45',
                 "alignment": 'center',
                 "dataField": 'critStatus',
-                "caption":   lang['CRITERIA_STATUS']
+                "caption": lang['CRITERIA_STATUS']
             },
             {
-				"id":	'riSpecificCriteriaListGrid46',
+				"id": 'riSpecificCriteriaListGrid46',
                 "alignment": 'center',
                 "dataField": 'approvedBy',
-                "caption":   lang['APPROVED_BY']
+                "caption": lang['APPROVED_BY']
             },
             {
-				"id":	'riSpecificCriteriaListGrid47',
+				"id": 'riSpecificCriteriaListGrid47',
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  "date",
-                "caption":   lang['DATE_APPROVED']
+                "dataType": "date",
+                "caption": lang['DATE_APPROVED']
             },
             {
-				"id":	'riSpecificCriteriaListGrid48',
+				"id": 'riSpecificCriteriaListGrid48',
                 "alignment": 'center',
                 "dataField": 'accountability',
-                "caption":   lang['ACCOUNTABILITY_TYPE']
+                "caption": lang['ACCOUNTABILITY_TYPE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid49',
+				"id": 'riSpecificCriteriaListGrid49',
                 "alignment": 'center',
                 "dataField": 'referenceLocation',
-                "caption":   lang['REFERENCE_LOCATION']
+                "caption": lang['REFERENCE_LOCATION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid50',
+				"id": 'riSpecificCriteriaListGrid50',
                 "alignment": 'center',
                 "dataField": 'preloadDataCaptureGrid',
-                "caption":   lang['PRELOAD_DATA_CAPTURE_GRID']
+                "caption": lang['PRELOAD_DATA_CAPTURE_GRID']
             },
             {
-				"id":	'riSpecificCriteriaListGrid51',
+				"id": 'riSpecificCriteriaListGrid51',
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
-                "caption":   lang['NUMBER_OF_ROWS_PER_PIECE']
+                "caption": lang['NUMBER_OF_ROWS_PER_PIECE']
             },
             {
-				"id":	'riSpecificCriteriaListGrid52',
-                "alignment":        'center',
-                "dataField":        'gdtPrimary',
-                "caption":          lang['GDT'],
-                "cellTemplate":     "gdtPrimaryTemplate",
-                "editCellTemplate": "gdtPrimaryTemplate",
+				"id": 'riSpecificCriteriaListGrid52',
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption": lang['GDT'],
+                "cellTemplate": "gdtPrimaryTemplate",
+                "editCellTemplate": "gdtPrimaryTemplate"
             },
             {
-				"id":	'riSpecificCriteriaListGrid53',
+				"id": 'riSpecificCriteriaListGrid53',
                 "alignment": 'center',
                 "dataField": 'gdtDescription',
-                "caption":   lang['GDT_DESC']
+                "caption": lang['GDT_DESC']
             },
             {
-				"id":	'riSpecificCriteriaListGrid54',
+				"id": 'riSpecificCriteriaListGrid54',
                 "alignment": 'center',
                 "dataField": 'toolNumbersRequired',
-                "caption":   lang['REQUIRE_TOOL_NUMBER_ENTRY']
+                "caption": lang['REQUIRE_TOOL_NUMBER_ENTRY']
             },
             {
-				"id":	'riSpecificCriteriaListGrid55',
+				"id": 'riSpecificCriteriaListGrid55',
                 "alignment": 'center',
                 "dataField": 'minimumNumberToolsRequired',
-                "caption":   lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
+                "caption": lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
             },
             {
-				"id":	'riSpecificCriteriaListGrid56',
+				"id": 'riSpecificCriteriaListGrid56',
                 "alignment": 'center',
                 "dataField": 'componentPartNumber',
-                "caption":   lang['COMPONENT_PART_NUMBER']
+                "caption": lang['COMPONENT_PART_NUMBER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid57',
+				"id": 'riSpecificCriteriaListGrid57',
                 "alignment": 'center',
                 "dataField": 'showMeasurementLimits',
-                "caption":   lang['SHOW_MEASUREMENT_LIMITS']
+                "caption": lang['SHOW_MEASUREMENT_LIMITS']
             },
             {
-				"id":	'riSpecificCriteriaListGrid58',
+				"id": 'riSpecificCriteriaListGrid58',
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "caption":   lang['CUSTOMER']
+                "caption": lang['CUSTOMER']
             },
             {
-				"id":	'riSpecificCriteriaListGrid59',
+				"id": 'riSpecificCriteriaListGrid59',
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   lang['DEFECT_LOCATION']
+                "caption": lang['DEFECT_LOCATION']
             },
             {
-				"id":	'riSpecificCriteriaListGrid60',
+				"id": 'riSpecificCriteriaListGrid60',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
 			{
-				"id":	'specificCriteriaListGridPercentQty',
+				"id": 'specificCriteriaListGridPercentQty',
                 "alignment": 'center',
                 "dataField": 'percentQty',
-                "caption":   lang['QUANTITY_OR_PERCENTAGE']
+                "caption": lang['QUANTITY_OR_PERCENTAGE']
             }];
         return columns;
     }

@@ -8,7 +8,7 @@ import { IpMainSerialComponent } from "./ipMainSerial.component";
 
     name: 'app.ipmain.ipmainserial',
     url: '/ipmainserial',
-    component: IpMainSerialComponent,
+    component: IpMainSerialComponent
 }
 
 */

@@ -36,7 +36,7 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         FormsModule,
         TipTwoPaneFormComponent,
         DefectLocationFindFormComponent
-    ],    
+    ]    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 
@@ -68,10 +68,10 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     levelList: GSampleLevels[],
     levelElementArrayList: elementType[],
     okExecute: string,
-    aqlArrayList: aqlType[] = [],
-    aqlDisable : boolean,
-    inspectionLevelDisable : boolean,
-    percentageQtyDisable : boolean,
+    aqlArrayList: aqlType[] = [];
+    aqlDisable !: boolean;
+    inspectionLevelDisable !: boolean;
+    percentageQtyDisable !: boolean;
     aql: aqlType,
     measurementReqDisable: boolean,
     specMinDisable: boolean,
@@ -79,7 +79,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     bilateralToleranceDisable: boolean,
     positiveToleranceDisable: boolean,
     negativeToleranceDisable: boolean,
-    targetDisable : boolean,
+    targetDisable !: boolean;
     htmlEditor: dxHtmlEditor,
     expanded: boolean,
     methodDesc: string,
@@ -176,8 +176,8 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     getDefaultCriteria() {
         let params = {
-            "critSn":       1,
-            "parentBu":     this.userData.masterBusinessUnit,
+            "critSn": 1,
+            "parentBu": this.userData.masterBusinessUnit,
             "businessUnit": this.userData.businessUnit
         };
         this.ipDefaultCriteriaService.getIpDefaultCriteria(params).subscribe(data => {
@@ -248,45 +248,45 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "IP",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -350,9 +350,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     loadInstructionMemoText() {
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.instMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit
         };
 
@@ -413,9 +413,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             this.critRecord.critDate = dateToFrmtDate(this.critRecord.critDate);
             this.critRecord.dateExpires = this.critRecord.dateExpires ? dateToFrmtDate(this.critRecord.dateExpires) : null;
             let params = {
-                "critRecord":   this.critRecord,
+                "critRecord": this.critRecord,
                 "businessUnit": this.userData.businessUnit,
-                "parentBu":     this.userData.masterBusinessUnit
+                "parentBu": this.userData.masterBusinessUnit
             };
             this.ipDefaultCriteriaService.updateIpDefaultCriteriaRecord(params).subscribe(data => {
                 this.updateDmWhereUsedList();
@@ -488,7 +488,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -500,7 +500,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -530,7 +530,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         if (this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit) {
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
-                "planCode":     this.critRecord.planCode
+                "planCode": this.critRecord.planCode
             };
             return firstValueFrom(this.ipDefaultCriteriaService.getAqlSampleList(params)).then(data => {
                 if (data.message) {
@@ -550,7 +550,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                     this.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }
@@ -584,13 +584,13 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             let cls = this.critRecord.classification;
             let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
             switch (level) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
+                case 'Minor':;
+                case 'Major':;
+                case 'Critical':;
                     this.aqlDisable = true;
                     // this.percentageQtyDisable = true;
                     break;
-                default:
+                default:;
                     this.aqlDisable = false;
                     // this.percentageQtyDisable = false;
                     break;
@@ -620,29 +620,29 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
 
                 switch (level) {
-                    case 'Minor':
+                    case 'Minor':;
                         if (!this.dataLoading) {
                             this.critRecord.inspectionLevel = this.ipDefaultCriteriaDomain.ipSetup.initMinorSampLvl1916;
                         }
                         break;
-                    case 'Major':
+                    case 'Major':;
                         if (!this.dataLoading) {
                             this.critRecord.inspectionLevel = this.ipDefaultCriteriaDomain.ipSetup.initMajorSampLvl1916;
                         }
                         break;
-                    case 'Critical':
+                    case 'Critical':;
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                         this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
-                    default:
+                    default:;
                         break;
                 }
 
                 break;
             }
-            case "Z14":
-            default:
+            case "Z14":;
+            default:;
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification", "description");
                 tarr = this.levelList.filter(item => item.planCode == pcode);
                 this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
@@ -766,7 +766,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 setTimeout(() => this.doFocus('#numberRowsPerPiece'), 10);
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -876,7 +876,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             removeFontOnPasteFromHtml(quillInstance);
         };
         editorConfig.bindingOptions = {
-            "value":    'this.critRecord.instText',
+            "value": 'this.critRecord.instText',
             "readOnly": 'this.isScreenReadOnly',
             "disabled": 'false'
         };
@@ -905,7 +905,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     updateDmWhereUsedList(): void {
         this.ipDefaultCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp,
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null);
@@ -918,7 +918,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -927,8 +927,8 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

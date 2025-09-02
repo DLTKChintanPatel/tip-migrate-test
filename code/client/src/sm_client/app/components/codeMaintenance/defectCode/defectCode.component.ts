@@ -23,11 +23,11 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
         FormsModule
     ],  })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
-    domain : DefectCodeDomain,
-    angularDataService : AngularDataService,
-    defectCodeService : DefectCodeService,
-    vari : any[],
-    messageDialogBoxService : MessageDialogBoxService,
+    domain !: DefectCodeDomain;
+    angularDataService !: AngularDataService;
+    defectCodeService !: DefectCodeService;
+    vari !: any[];
+    messageDialogBoxService !: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(defectCodeService: DefectCodeService, angularDataService: AngularDataService,
@@ -87,9 +87,9 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     saveData(record) {
         let params : DefectCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "defectRecord":   record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "defectRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
@@ -128,9 +128,9 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     deleteSegment() {
         let params : DefectCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "defectRecord":   this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "defectRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.defectRecord.RStatus = "I";
@@ -154,9 +154,9 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : DefectCodeUpdateRequestDTO = {
-                        "isNew":          false,
-                        "defectRecord":   this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "defectRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.defectRecord.RStatus = "A";

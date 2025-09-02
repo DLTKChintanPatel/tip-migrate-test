@@ -26,7 +26,7 @@ import { DefectLocationFindFormModule } from 'src/sm_client/app/components/commo
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DefectLocationToDefectRelationQuery
-    ],
+    ]
 })
 class DefectLocationToDefectRelationQueryModule { }
 

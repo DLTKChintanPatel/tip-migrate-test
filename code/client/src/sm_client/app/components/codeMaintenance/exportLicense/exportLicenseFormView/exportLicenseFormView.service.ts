@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ExportLicenseFormViewService {
     angularDataService: AngularDataService;
@@ -45,91 +45,91 @@ export class ExportLicenseFormViewService {
     getExportLicenseAuditGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseFormViewGrid1',
+				"id": 'exportLicenseFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'exportLicenseFormViewGrid2',
+				"id": 'exportLicenseFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'exportLicense',
-                "caption":   lang['EXPORT_LICENSE']
+                "caption": lang['EXPORT_LICENSE']
             },
             {
-				"id":	'exportLicenseFormViewGrid3',
+				"id": 'exportLicenseFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'exportLicenseDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'exportLicenseFormViewGrid4',
+				"id": 'exportLicenseFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'exportAgency',
-                "caption":   lang['ISSUING_AGENCY']
+                "caption": lang['ISSUING_AGENCY']
             },
             {
-				"id":	'exportLicenseFormViewGrid5',
+				"id": 'exportLicenseFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'exportDestCountry',
-                "caption":   lang['DESTINATION_COUNTRY']
+                "caption": lang['DESTINATION_COUNTRY']
             },
             {
-				"id":	'exportLicenseFormViewGrid6',
+				"id": 'exportLicenseFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'exportDatePrepared',
-                "caption":   lang['DATE_PREPARED'],
-                "dataType":  'date'
+                "caption": lang['DATE_PREPARED'],
+                "dataType": 'date'
             },
             {
-				"id":	'exportLicenseFormViewGrid7',
+				"id": 'exportLicenseFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'exportDateValid',
-                "caption":   lang['LICENSE_VALID_UNTIL']
+                "caption": lang['LICENSE_VALID_UNTIL']
             },
             {
-				"id":	'exportLicenseFormViewGrid8',
+				"id": 'exportLicenseFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'exportType',
-                "caption":   lang['LICENSE_TYPE']
+                "caption": lang['LICENSE_TYPE']
             },
             {
-				"id":	'exportLicenseFormViewGrid9',
+				"id": 'exportLicenseFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'pmddtcCode',
-                "caption":   lang['PM_DDTC_APPLICANT_REGISTRANT_CODE']
+                "caption": lang['PM_DDTC_APPLICANT_REGISTRANT_CODE']
             },
             {
-				"id":	'exportLicenseFormViewGrid10',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang['DATE_REVISED'],
+				"id": 'exportLicenseFormViewGrid10',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified),
-                "dataType":           'date'
+                "dataType": 'date'
             },
             {
-				"id":	'exportLicenseFormViewGrid11',
+				"id": 'exportLicenseFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'exportLicenseFormViewGrid12',
+				"id": 'exportLicenseFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'isLicenseDeleted',
-                "caption":   lang['IS_LICENSE_DELETED']
+                "caption": lang['IS_LICENSE_DELETED']
             },
             {
-				"id":	'exportLicenseFormViewGrid13',
+				"id": 'exportLicenseFormViewGrid13',
                 "alignment": 'center',
                 "dataField": 'exportClassificationUs',
-                "caption":   lang['EXPORT_CLASSIFICATION_US']
+                "caption": lang['EXPORT_CLASSIFICATION_US']
             },
             {
-				"id":	'exportLicenseFormViewGrid14',
+				"id": 'exportLicenseFormViewGrid14',
                 "alignment": 'center',
                 "dataField": 'exportClassificationUk',
-                "caption":   lang['EXPORT_CLASSIFICATION_UK']
+                "caption": lang['EXPORT_CLASSIFICATION_UK']
             }
         ]
         return columns;
@@ -138,18 +138,18 @@ export class ExportLicenseFormViewService {
     getAuditLoginIdRelationListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseFormViewGrid15',
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang['LOGIN_ID'],
-                "allowEditing": false,
+				"id": 'exportLicenseFormViewGrid15',
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang['LOGIN_ID'],
+                "allowEditing": false
             },
             {
-				"id":	'exportLicenseFormViewGrid16',
-                "alignment":          'center',
-                "dataField":          'permission',
-                "dataType":           'boolean',
-                "caption":            lang['PERMISSION'],
+				"id": 'exportLicenseFormViewGrid16',
+                "alignment": 'center',
+                "dataField": 'permission',
+                "dataType": 'boolean',
+                "caption": lang['PERMISSION'],
                 // "calculateCellValue": function (data) {
                 //     let cellvalue = (data.permission == 'T' || data.permission == true) ? true : false;
                 //     return cellvalue;
@@ -161,23 +161,23 @@ export class ExportLicenseFormViewService {
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang['REVISION'],
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption": lang['REVISION'],
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "dataType":           'date',
-                "caption":            lang['DATE_REVISED'],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
+                "allowEditing": false,
                 // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false
             }
         ]
@@ -187,53 +187,53 @@ export class ExportLicenseFormViewService {
     getAuditUpperPartNumRelListColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseFormViewGrid17',
-                "alignment":    'center',
-                "dataField":    'partNumber',
+				"id": 'exportLicenseFormViewGrid17',
+                "alignment": 'center',
+                "dataField": 'partNumber',
                 "allowEditing": false,
-                "caption":      lang['UPPER_PART_NUM'],
+                "caption": lang['UPPER_PART_NUM']
             },
             {
-				"id":	'exportLicenseFormViewGrid18',
-                "alignment":    'center',
-                "dataField":    'partDesc',
+				"id": 'exportLicenseFormViewGrid18',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid19',
-                "alignment":    'center',
-                "dataField":    'partType',
+				"id": 'exportLicenseFormViewGrid19',
+                "alignment": 'center',
+                "dataField": 'partType',
                 "allowEditing": false,
-                "caption":      lang['PART_TYPE'],
-                "cssClass":     'readonly'
+                "caption": lang['PART_TYPE'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid20',
-                "alignment":    'center',
-                "dataField":    'revision',
+				"id": 'exportLicenseFormViewGrid20',
+                "alignment": 'center',
+                "dataField": 'revision',
                 "allowEditing": false,
-                "caption":      lang['REVISION'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid21',
-                "alignment":          'center',
-                "dataField":          'dateRevised',
-                "allowEditing":       false,
-                "caption":            lang['DATE_REVISED'],
-                "dataType":           'date',
-                "cssClass":           'readonly',
+				"id": 'exportLicenseFormViewGrid21',
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "allowEditing": false,
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
+                "cssClass": 'readonly',
                 // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-				"id":	'exportLicenseFormViewGrid22',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'exportLicenseFormViewGrid22',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISED_BY'],
+                "cssClass": 'readonly'
             }
         ]
         return columns;
@@ -242,45 +242,45 @@ export class ExportLicenseFormViewService {
     getAuditLowerPartNumRelListColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseFormViewGrid23',
-                "alignment":    'center',
-                "dataField":    'partNumber',
+				"id": 'exportLicenseFormViewGrid23',
+                "alignment": 'center',
+                "dataField": 'partNumber',
                 "allowEditing": false,
-                "caption":      lang['LOWER_PART_NUM']
+                "caption": lang['LOWER_PART_NUM']
             },
             {
-				"id":	'exportLicenseFormViewGrid24',
-                "alignment":    'center',
-                "dataField":    'partDesc',
+				"id": 'exportLicenseFormViewGrid24',
+                "alignment": 'center',
+                "dataField": 'partDesc',
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid25',
-                "alignment":    'center',
-                "dataField":    'revision',
+				"id": 'exportLicenseFormViewGrid25',
+                "alignment": 'center',
+                "dataField": 'revision',
                 "allowEditing": false,
-                "caption":      lang['REVISION'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid26',
-                "alignment":          'center',
-                "dataField":          'dateRevised',
-                "allowEditing":       false,
-                "caption":            lang['DATE_REVISED'],
-                "dataType":           'date',
-                "cssClass":           'readonly',
+				"id": 'exportLicenseFormViewGrid26',
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "allowEditing": false,
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
+                "cssClass": 'readonly',
                 // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-				"id":	'exportLicenseFormViewGrid27',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'exportLicenseFormViewGrid27',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISED_BY'],
+                "cssClass": 'readonly'
             }
         ]
         return columns;
@@ -289,45 +289,45 @@ export class ExportLicenseFormViewService {
     getCountryCodeExportRelListColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'exportLicenseFormViewGrid28',
-                "alignment":    'center',
-                "dataField":    'countryCode',
+				"id": 'exportLicenseFormViewGrid28',
+                "alignment": 'center',
+                "dataField": 'countryCode',
                 "allowEditing": false,
-                "caption":      lang['COUNTRY_CODE']
+                "caption": lang['COUNTRY_CODE']
             },
             {
-				"id":	'exportLicenseFormViewGrid29',
-                "alignment":    'center',
-                "dataField":    'countryName',
+				"id": 'exportLicenseFormViewGrid29',
+                "alignment": 'center',
+                "dataField": 'countryName',
                 "allowEditing": false,
-                "caption":      lang['COUNTRY_NAME'],
-                "cssClass":     'readonly'
+                "caption": lang['COUNTRY_NAME'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid30',
-                "alignment":    'center',
-                "dataField":    'revision',
+				"id": 'exportLicenseFormViewGrid30',
+                "alignment": 'center',
+                "dataField": 'revision',
                 "allowEditing": false,
-                "caption":      lang['REVISION'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'exportLicenseFormViewGrid31',
-                "alignment":          'center',
-                "dataField":          'dateRevised',
-                "allowEditing":       false,
-                "caption":            lang['DATE_REVISED'],
-                "dataType":           'date',
-                "cssClass":           'readonly',
+				"id": 'exportLicenseFormViewGrid31',
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "allowEditing": false,
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
+                "cssClass": 'readonly',
                 // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-				"id":	'exportLicenseFormViewGrid32',
-                "alignment":    'center',
-                "dataField":    'whoModified',
+				"id": 'exportLicenseFormViewGrid32',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "caption":      lang['REVISED_BY'],
-                "cssClass":     'readonly'
+                "caption": lang['REVISED_BY'],
+                "cssClass": 'readonly'
             }
         ]
         return columns;

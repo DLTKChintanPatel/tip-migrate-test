@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         FactoryCodeQuery
-    ],
+    ]
 })
 
 class FactoryCodeQueryModule { }

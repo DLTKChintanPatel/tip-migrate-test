@@ -45,7 +45,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
   }
 ]),
         RiSpecificCriteriaQuery
-    ],
+    ]
 })
 class RiSpecificCriteriaQueryModule { }
 

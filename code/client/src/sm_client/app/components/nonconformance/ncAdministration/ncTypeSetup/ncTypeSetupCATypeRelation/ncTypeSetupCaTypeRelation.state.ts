@@ -8,7 +8,7 @@ import { NcTypeSetupCaTypeRelation } from './ncTypeSetupCaTypeRelation.component
 
   name: "app.nctypesetup.nctypesetupcatyperelation",
   url: "/catyperelation",
-  component: NcTypeSetupCaTypeRelation,
+  component: NcTypeSetupCaTypeRelation
 };
 */
 

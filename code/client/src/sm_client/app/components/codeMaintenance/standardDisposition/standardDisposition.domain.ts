@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StandardDispositionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StandardDispositionDomain extends EventQueueService<StandardDispositionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardDisp, StandardDispositionDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,10 +118,10 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":          userData.businessUnit,
-            "standDispMtsn":         0,
-            "attachmentGrp":         0,
-            "attachmentGrpTemplate": 0,
+            "businessUnit": userData.businessUnit,
+            "standDispMtsn": 0,
+            "attachmentGrp": 0,
+            "attachmentGrpTemplate": 0
         };
     }
 

@@ -121,15 +121,15 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     loadData () {
         this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setScreenIsViewOnly();
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
@@ -140,7 +140,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     getClauseList() {
         let params : ClauseCodeListRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "rStatus":      'A'
+            "rStatus": 'A'
         };
         this.commodityCodeClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
             let message = data.message,
@@ -172,8 +172,8 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
       
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum ) {
             let params : CommCodeClauseCodeRelationListRequestDTO = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.commodityCodeClauseCodeRelationService.listCommodityCodeClauseCodeRelations( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -197,7 +197,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig.export = {
             "enabled": true
@@ -288,8 +288,8 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
             let entry : CommCodeClauseCodeRelationDTO = {
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "clauseCode":   '',
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "clauseCode": '',
                 "businessUnit": this.userData.businessUnit
             };
             this.commodityCodeClauseCodeRelationListData.push(entry);
@@ -306,9 +306,9 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
 
     loadMemoAndAttachment(mtsn: number, attachmentGrp: number, businessUnit: string) {
         let memoRequestDto : MemoRequestDTO = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -337,7 +337,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params : ClauseCodeListRequestDTO = {
                     "businessUnit": this.userData.businessUnit,
-                    "RStatus":      'A'
+                    "RStatus": 'A'
                 },
                 this.commodityCodeClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
@@ -389,14 +389,14 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     saveData (origBusinessUnit?: string) {
         if ( this.domain.recordEdited && this.clauseCode ) {
             let params : CommCodeClauseCodeRelationUpdateRequestDTO = {
-                "isNew":                  this.newRelation,
-                "isUpdate":               !this.newRelation,
-                "isDelete":               false,
-                "commRefNum":             this.domain.currentSelectedRecord.commRefNum,
+                "isNew": this.newRelation,
+                "isUpdate": !this.newRelation,
+                "isDelete": false,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                 "gcommCodeToClauseRelPk": this.gcommCodeToClauseRelPk,
-                "clauseCode":             this.clauseCode,
-                "businessUnit":           this.userData.businessUnit,
-                "origBusinessUnit":       origBusinessUnit ? origBusinessUnit : this.selectedRelationKey.origBusinessUnit
+                "clauseCode": this.clauseCode,
+                "businessUnit": this.userData.businessUnit,
+                "origBusinessUnit": origBusinessUnit ? origBusinessUnit : this.selectedRelationKey.origBusinessUnit
             };
             this.commodityCodeClauseCodeRelationService.saveUpdateCommodityCodeClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
@@ -426,11 +426,11 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     deleteRelation () {
         if (!this.domain.recordEdited && this.selectedRelationKey.clauseCode) {
             let params : CommCodeClauseCodeRelationUpdateRequestDTO = {
-                "isNew":        false,
-                "isUpdate":     false,
-                "isDelete":     true,
-                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
-                "clauseCode":   this.selectedRelationKey.clauseCode,
+                "isNew": false,
+                "isUpdate": false,
+                "isDelete": true,
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "clauseCode": this.selectedRelationKey.clauseCode,
                 "businessUnit": this.selectedRelationKey.businessUnit
             };
             this.commodityCodeClauseCodeRelationService.saveUpdateCommodityCodeClauseCodeRelation(params).subscribe(data => {
@@ -491,7 +491,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -500,8 +500,8 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

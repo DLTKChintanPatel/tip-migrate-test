@@ -72,10 +72,10 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
             this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
         }
         let params : ListCommCodeRequestDTO = {
-            "commDesc":     this.domain.userData.description,
-            "commRefNum":   this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : this.domain.userData.commodityCode,
+            "commDesc": this.domain.userData.description,
+            "commRefNum": this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : this.domain.userData.commodityCode,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.riCommodityQueryService.listCommodityCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);

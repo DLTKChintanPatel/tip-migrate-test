@@ -9,7 +9,7 @@ import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 
   name: "app.canotificationtemplate",
   url: "/canotificationtemplate",
-  component: CaNotificationTemplate,
+  component: CaNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelApprovalGroupService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -37,29 +37,29 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelApprovalGroupGrid1',
+				"id": 'ChTypeRelApprovalGroupGrid1',
                 alignment: 'center',
                 dataField: 'groupId',
                 caption: lang['APPROVAL_GROUP'],
                 "cellTemplate": "approvalGroupViewTemplate",
                 "editCellTemplate": "approvalGroupEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_APPROVAL_GROUP']
                     }]
             },
             {
-				"id":	'ChTypeRelApprovalGroupGrid2',
+				"id": 'ChTypeRelApprovalGroupGrid2',
                 alignment: 'center',
                 dataField: 'asmntOrder',
                 caption: lang['ASSIGNMENT_ORDER'],
                 dataType: 'number',
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelApprovalGroupGrid3',
+				"id": 'ChTypeRelApprovalGroupGrid3',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -67,20 +67,20 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelApprovalGroupGrid4',
+				"id": 'ChTypeRelApprovalGroupGrid4',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelApprovalGroupGrid5',
+				"id": 'ChTypeRelApprovalGroupGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

@@ -9,7 +9,7 @@ export type AssetInstructionEventTypes = 'UPDATE_LANG' | 'SAVE_DATA' | 'RECORD_C
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AssetTransactionDomain extends EventQueueService<AssetInstructionEventTypes, any> implements DomainInterface{
     mapSource: DataSource,

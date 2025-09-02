@@ -27,7 +27,7 @@ export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController i
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amSpecificCriteriaListService: AmSpecificCriteriaListService, angularDataService: AngularDataService,
-        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, 
+        amSpecificCriteriaDomain: AmSpecificCriteriaDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amSpecificCriteriaList", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
 

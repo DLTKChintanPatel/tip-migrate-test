@@ -8,7 +8,7 @@ import { CaIdentificationComponent } from "src/sm_client/app/components/correcti
 
   name: "app.catype.catypeuiconfig.caidentification",
   url: "/caidentification",
-  component: CaIdentificationComponent,
+  component: CaIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

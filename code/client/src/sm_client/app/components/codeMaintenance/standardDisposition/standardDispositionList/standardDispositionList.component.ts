@@ -28,7 +28,7 @@ export class StandardDispositionList extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(standardDispositionListService: StandardDispositionListService, angularDataService: AngularDataService,
-        standardDispositionDomain: StandardDispositionDomain, 
+        standardDispositionDomain: StandardDispositionDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
 

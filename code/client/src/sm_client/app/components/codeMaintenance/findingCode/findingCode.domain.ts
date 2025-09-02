@@ -11,13 +11,13 @@ export type FindingCodeDomainEventTypes = 'CREATE_RECORD' |
     'SAVE_FINDING_CODE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean,
     recordEdited: boolean,
-    queryData:  Query,
+    queryData: Query,
     userData: Query,
     originalGridData: (GFindingCodes) [],
     originalGridDataResults: (GFindingCodes) [],
@@ -91,11 +91,11 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active":       true,
+            "active": true,
             "includeChild": false
         };
         this.userData = {
-            "active":       true,
+            "active": true,
             "includeChild": false
         };
 
@@ -114,5 +114,5 @@ interface Query {
     findingCodeDesc?: string, 
     includeChild?: boolean, 
     isReplacementFinding?: boolean, 
-    isDfltReplacementFinding?: boolean,
+    isDfltReplacementFinding?: boolean
 }

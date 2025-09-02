@@ -28,7 +28,7 @@ import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTr
 export class TrainingTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -52,10 +52,10 @@ export class TrainingTypeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'trainingTypeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class TrainingTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE,
+                "caption": this.lang.TRAINING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -86,9 +86,9 @@ export class TrainingTypeFindFormComponent implements OnInit {
         
         this.gridInfo.gridData = [];
         let params = {
-            "trainingType":     this.findFormData.trainingType,
+            "trainingType": this.findFormData.trainingType,
             "trainingTypeDesc": this.findFormData.trainingTypeDesc,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getTmTrainingTypeList(params).subscribe(data =>{

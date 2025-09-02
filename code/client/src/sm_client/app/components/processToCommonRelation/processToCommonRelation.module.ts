@@ -29,7 +29,7 @@ import { ProcessToCommonCriteriaModule } from './processToCommonCriteria/process
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ProcessToCommonRelation
-    ],
+    ]
 })
 class ProcessToCommonRelationModule { }
 

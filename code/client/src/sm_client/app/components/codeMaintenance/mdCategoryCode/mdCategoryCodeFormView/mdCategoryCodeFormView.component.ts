@@ -153,22 +153,22 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
     setAppliesToCheckBox() {
         switch (this.domain.module) {
-            case "CA":
+            case "CA":;
                 this.segmentRecord.appliesToCa = 'T';
                 break;
-            case "APQ":
+            case "APQ":;
                 this.segmentRecord.appliesToApq  = 'T';
                 break;
-            case "FME":
+            case "FME":;
                 this.segmentRecord.appliesToFme  = 'T';
                 break;
-            case "RSK":
+            case "RSK":;
                 this.segmentRecord.appliesToRsk  = 'T';
                 break;
-            case "CM":
+            case "CM":;
                 this.segmentRecord.appliesToCm  = 'T';
                 break;
-            case "SFE":
+            case "SFE":;
                 this.segmentRecord.appliesToSfe = 'T';
                 break;
         }
@@ -177,7 +177,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -186,8 +186,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

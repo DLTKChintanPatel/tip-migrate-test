@@ -11,6 +11,6 @@ import { FmeSubscriptionComponent  } from './fme-subscription.component';
         TipProcessSubscriptionModule,
         FmeSubscriptionComponent
     ],
-    exports: [FmeSubscriptionComponent],
+    exports: [FmeSubscriptionComponent]
 })
 export class FmeUsubscriptionModule {}

@@ -37,8 +37,8 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     getResults(): void {
         let params: AgentsInfoRequestDTO = {
             "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-            "serviceType":  SERVICE_TYPE,
-            "agentType":    AGENT_TYPE,
+            "serviceType": SERVICE_TYPE,
+            "agentType": AGENT_TYPE
         };
 
         this.businessUnitSrMonthlyResultService.getAgentDetail(params).subscribe(data => {
@@ -73,12 +73,12 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     changeAgentStatus(): void {
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus,
+            "scheduleType": agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleType,
+            "businessUnit": this.userData.businessUnit,
+            "mrpType": agent.mrpType,
+            "status": agent.agentStatus
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
@@ -99,7 +99,7 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -108,8 +108,8 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

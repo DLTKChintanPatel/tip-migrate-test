@@ -65,10 +65,10 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                   false,
+            "isNew": false,
             "changeDispositionRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
-            "businessUnit":            this.userData.businessUnit,
-            "isReactivating":          isReactivating,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.changeDispositionRecord.RStatus = isReactivating ? "A" : "I";
 

@@ -91,10 +91,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
     deleteSegment() {
         let params: DesignAuthorityUpdateRequestDTO = {
-            "isNew":         false,
-            "designRecord":  this.domain.currentSelectedRecord,
-            "businessUnit":  this.userData.businessUnit,
-            "isReacivating": false,
+            "isNew": false,
+            "designRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isReacivating": false
         };
         params.designRecord.RStatus = "I";
 
@@ -117,10 +117,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DesignAuthorityUpdateRequestDTO = {
-                        "isNew":         false,
-                        "designRecord":  this.domain.currentSelectedRecord,
-                        "businessUnit":  this.userData.businessUnit,
-                        "isReacivating": true,
+                        "isNew": false,
+                        "designRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
+                        "isReacivating": true
                     };
                     params.designRecord.RStatus = "A";
 

@@ -36,7 +36,7 @@ export interface ExtendedRskRecord extends Omit<RskRecord, RskDateTypeKeys>, Rsk
 }
 
 export interface RskData extends Omit<RiskManagementResponseDTO, "rskRecord"> {
-    rskRecord?: ExtendedRskRecord,
+    rskRecord?: ExtendedRskRecord
 }
 
 export type RskProcessHeaderInfo = {
@@ -85,7 +85,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     userHasEditAccess: boolean,
     subscribedRecords: number[],
     showDetail: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [],
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: boolean,
     supplierRestrictionObj: any,
     defaultContacts: any[],
@@ -95,9 +95,9 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     rskTaskPlanGridData: RskTaskPlan[],
     potentialAreasOfImpactList: RskPotAreaOfImpact[],
     showDetailed: boolean,
-    topicSubscribers: any[] = [],
-    isRecordRefreshing: boolean = false,
-    allowNavigatingtoIdentification: boolean = false,
+    topicSubscribers: any[] = [];
+    isRecordRefreshing: boolean = false;
+    allowNavigatingtoIdentification: boolean = false;
     gridSettings: any;
     
     constructor () {

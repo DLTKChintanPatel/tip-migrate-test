@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'view-consumable-transactions-list',
 	templateUrl: './viewConsumableTransactionsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -32,7 +32,7 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, angularDataService: AngularDataService,
-        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, 
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("viewConsumableTransactionsList", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
 

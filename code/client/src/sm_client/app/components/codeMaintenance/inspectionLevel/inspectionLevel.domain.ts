@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type InspectionLevelDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class InspectionLevelDomain extends EventQueueService<InspectionLevelDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSampleLevelsDTO, InspectionLevelDomainEventTypes> {
     currentRecordIndex: number,
@@ -23,7 +23,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     originalGridData: (GSampleLevelsDTO) [],
     newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -48,12 +48,12 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
             {
                 "name": CODE_MAINTENANCE_TABS.LIST,
                 "url": "list",
-                "title": "LIST",
+                "title": "LIST"
             },
             {
                 "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
                 "url": "formview",
-                "title": "INSPECTION_LEVEL",
+                "title": "INSPECTION_LEVEL"
             }
         ]
     }
@@ -137,7 +137,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
         return {
             businessUnit: userData.businessUnit,
             whoModified: userData.loginId,
-            tipDefault: 'F',
+            tipDefault: 'F'
         };
     }
 
@@ -176,11 +176,11 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

@@ -21,7 +21,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'class-scheduling-list',
     templateUrl: './classSchedulingList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent],
+    imports: [QueryBuilderComponent, GridComponent]
     
 })
 export class ClassSchedulingListComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -44,11 +44,11 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         this.tmTrainingClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_LIST_GRID_CONTAINER;
         this.tmTrainingClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_LIST_GENERIC_NAME;
         this.queryArg = {
-            "queryType":    'TM_CLS',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     true,
-            "addCol":       this.domain.addCol
+            "queryType": 'TM_CLS',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": true,
+            "addCol": this.domain.addCol
         };
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.tmTrainingClassListDataSource.refreshMapSource();
@@ -95,15 +95,15 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             "mode": 'row'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.scrolling = {
             "mode": 'standard',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -111,7 +111,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             // TODO: Fix hlog usage - $log.info(`onContentReady, start: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             this.tmTrainingClassListDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
+                forceSelection!: true, changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.tmTrainingClassListDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.updateGridRow.bind(this);

@@ -93,7 +93,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     getPwAdmin() {
         if (objectIsEmpty(this.domain.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
@@ -167,16 +167,16 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         let record: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);
         this.convertDataForServer(record);
         let params: RiMasterSaveUpdateDeleteRequestDTO = {
-            "riMaster":                 record,
-            "businessUnit":             this.userData.businessUnit,
-            "isCreating":               false,
-            "isUpdating":               false,
-            "isDeleting":               !isReactivating,
-            "isReactivating":           isReactivating,
-            "manufacturerDisabled":     this.domain.manufacturerDisabled,
-            "partFamilyDisabled":       this.domain.partFamilyDisabled,
+            "riMaster": record,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating": false,
+            "isUpdating": false,
+            "isDeleting": !isReactivating,
+            "isReactivating": isReactivating,
+            "manufacturerDisabled": this.domain.manufacturerDisabled,
+            "partFamilyDisabled": this.domain.partFamilyDisabled,
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
-            "partNumberDisabled":       this.domain.partNumberDisabled
+            "partNumberDisabled": this.domain.partNumberDisabled
         };
         this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params).subscribe(data => {
                 if (data.message) {
@@ -193,7 +193,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         if (this.domain.record?.supplier && !this.domain.supplierSiteCodeDisabled) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.record.supplier
+                "supplier": this.domain.record.supplier
             };
             this.riMasterRelationService.getSupplierName(params).subscribe(data => {
                 if (checkSupplier && data.message == "Invalid Supplier") {
@@ -219,7 +219,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             return;
         }
         const params: ItemMasterRequestDTO = {
-            "partNumber":   this.domain.record.partNumber,
+            "partNumber": this.domain.record.partNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.riMasterRelationService.getPartNumberInfo(params).subscribe(data => {

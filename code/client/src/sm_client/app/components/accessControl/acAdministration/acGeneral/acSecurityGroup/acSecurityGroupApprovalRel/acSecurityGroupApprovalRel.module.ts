@@ -33,7 +33,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         AcSecurityGroupApprovalRelComponent
-    ],
+    ]
 })
  
  class AcSecurityGroupApprovalRelModule { }

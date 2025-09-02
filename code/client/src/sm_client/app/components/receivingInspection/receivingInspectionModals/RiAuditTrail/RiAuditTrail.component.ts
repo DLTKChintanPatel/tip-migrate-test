@@ -83,7 +83,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         }
 
         let params = {
-            "risn":         this.modalParams.risn,
+            "risn": this.modalParams.risn,
             "businessUnit": this.modalParams.businessUnit
         };
         this.riAuditTrailService.getRiRecordAuditList(params).subscribe(data => {
@@ -217,14 +217,14 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
 
     loadEditReversalCommentMemo(editReversalMtsn: number) {
         let params = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         editReversalMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": editReversalMtsn,
             "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
         };
 
         this.riAuditTrailService.getMemoText( params ).subscribe( data => {
-            this.editReversalCommentMemoText = data.text,
+            this.editReversalCommentMemoText = data.text
         } );
     }
 }

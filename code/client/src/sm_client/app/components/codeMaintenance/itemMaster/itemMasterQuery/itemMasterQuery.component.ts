@@ -74,8 +74,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     itemMasterQueryService: ItemMasterQueryService;
 
     cureTypeArray: cureType[],
-    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray(),
-    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray(),
+    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
     handlingEnter: boolean,
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
@@ -93,22 +93,22 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     sortableOptionsSnControlView: TipUiSortableOptions,
     sortableOptionsPrvntWoCloseView: TipUiSortableOptions;
 
-    durationView: TipQaUiElement[] = [],
-    temperatureControlView: TipQaUiElement[] = [],
-    revisionView: TipQaUiElement[] = [],
-    traceView: TipQaUiElement[] = [],
-    extraView: TipQaUiElement[] = [],
-    softwareTypeView: TipQaUiElement[] = [],
-    riPlanningView: TipQaUiElement[] = [],
-    prvntWoCloseView: TipQaUiElement[] = [],
-    itemTypeView: TipQaUiElement[] = [],
-    exportView: TipQaUiElement[] = [],
-    snControlView: TipQaUiElement[] = [],
-    generalView: TipQaUiElement[] = [],
+    durationView: TipQaUiElement[] = [];
+    temperatureControlView: TipQaUiElement[] = [];
+    revisionView: TipQaUiElement[] = [];
+    traceView: TipQaUiElement[] = [];
+    extraView: TipQaUiElement[] = [];
+    softwareTypeView: TipQaUiElement[] = [];
+    riPlanningView: TipQaUiElement[] = [];
+    prvntWoCloseView: TipQaUiElement[] = [];
+    itemTypeView: TipQaUiElement[] = [];
+    exportView: TipQaUiElement[] = [];
+    snControlView: TipQaUiElement[] = [];
+    generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
 
-    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949
-    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
+    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949;
+    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group;
 
     isScreenReadOnly: boolean,
     receiving: boolean,
@@ -285,7 +285,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             "prvntWoCloseView": prvntWoCloseView,
             "exportView": exportView,
             "snControlView": snControlView,
-            "adminDrawerView": adminDrawerView,
+            "adminDrawerView": adminDrawerView
         };
         let uiLayoutString = JSON.stringify(uiLayout);
 
@@ -460,19 +460,19 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
             || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsGeneralView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsRevisionView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsDurationView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsTraceView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsExtraView = {
                 "disabled": true
@@ -1203,7 +1203,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id": "availableForMtbfReporting",
@@ -1220,7 +1220,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false,
+                "isValidationIconVisible": false
             },
             {
                 "id": "segmentName",
@@ -2366,7 +2366,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                'helpdoc_key': "TARIFF_CODE"
+                'helpdoc_key'!: "TARIFF_CODE";
             },
             {
                 "id": "countryCode",
@@ -2925,7 +2925,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     dataSegmentFindFormGridClickOK(rows) : void {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
-                this.domain.userData.segmentName = row.label,
+                this.domain.userData.segmentName = row.label
             });
         }
     }
@@ -2980,7 +2980,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -2989,8 +2989,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

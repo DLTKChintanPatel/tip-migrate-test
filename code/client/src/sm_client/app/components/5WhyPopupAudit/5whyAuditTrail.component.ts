@@ -106,7 +106,7 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
 
     get5WhyPopupData(moduleParams) {
         let params: Get5WhyPopupRequestDTO = {
-            "modulesn":        moduleParams.modulesn,
+            "modulesn": moduleParams.modulesn,
             "businessUnit": moduleParams.businessUnit,
             "letter": moduleParams.letter,
             "moduleName": moduleParams.moduleName,

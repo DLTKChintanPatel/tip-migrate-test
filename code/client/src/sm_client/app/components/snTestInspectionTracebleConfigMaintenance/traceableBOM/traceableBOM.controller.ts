@@ -68,7 +68,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
     getSnPwAdmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.traceableBOMService.getSnPwAdmin(params).subscribe(data => {
@@ -131,14 +131,14 @@ export class TraceableBOMCommonController extends BaseComponentController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulsn ) {
             this.isReadOnly();
             const params: TcBOMRequestDTO = {
-                "ulsn":         this.domain.currentSelectedRecord.ulsn,
-                "rev":          this.domain.currentSelectedRecord.ulRev,
-                "bomConfigId":  this.domain.currentSelectedRecord.bomConfigId,
-                "bomRevision":  this.domain.currentSelectedRecord.bomRevision,
+                "ulsn": this.domain.currentSelectedRecord.ulsn,
+                "rev": this.domain.currentSelectedRecord.ulRev,
+                "bomConfigId": this.domain.currentSelectedRecord.bomConfigId,
+                "bomRevision": this.domain.currentSelectedRecord.bomRevision,
                 "ulPartNumber": this.domain.currentSelectedRecord.ulPartNumber,
-                "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
-                "workOrder":    this.domain.currentSelectedRecord.workOrder,
-                "rStatus":      this.domain.currentSelectedRecord.rstatus,
+                "ulPartRev": this.domain.currentSelectedRecord.ulPartRev,
+                "workOrder": this.domain.currentSelectedRecord.workOrder,
+                "rStatus": this.domain.currentSelectedRecord.rstatus,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
@@ -173,9 +173,9 @@ export class TraceableBOMCommonController extends BaseComponentController {
     loadUlMemoText () {
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "SN",
-            "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
+            "moduleType": "SN",
+            "rStatus": "A",
+            "mtsn": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
             "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
         };
 
@@ -202,7 +202,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
     loadBomUpperMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.traceableBOMUpperListGridData.slice(),
+            "store": this.domain.traceableBOMUpperListGridData.slice(),
             "paginate": false,
             "pageSize": 8
         });

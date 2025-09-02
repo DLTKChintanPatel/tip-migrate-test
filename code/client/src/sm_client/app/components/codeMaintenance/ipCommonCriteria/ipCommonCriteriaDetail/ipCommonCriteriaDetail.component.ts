@@ -55,8 +55,8 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
-    ipCommonCriteriaDetailService : IpCommonCriteriaDetailService,
-    ipCommonCriteriaDomain : IpCommonCriteriaDomain,
+    ipCommonCriteriaDetailService !: IpCommonCriteriaDetailService;
+    ipCommonCriteriaDomain !: IpCommonCriteriaDomain;
     gdtPrimaryList: string[],
     searchOnAssetType: string,
     reqToolsDuplicateWarning: string,
@@ -84,44 +84,44 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     methodElementArrayList: selectType[],
     levelList: GSampleLevels[],
     levelElementArrayList: selectType[],
-    aqlDisable : boolean,
-    inspectionLevelDisable : boolean,
-    percentQtyDisable : boolean,
+    aqlDisable !: boolean;
+    inspectionLevelDisable !: boolean;
+    percentQtyDisable !: boolean;
     instructionMemoText: string,
     aqlArrayList: aqlType[],
     isDataModified: boolean,
-    specMinDisable : boolean,
-    specMaxDisable : boolean,
-    bilateralToleranceDisable : boolean,
-    positiveToleranceDisable : boolean,
-    negativeToleranceDisable : boolean,
-    targetDisable : boolean,
-    methodDesc : string,
-    classificationCodeDesc : string,
-    skillLevelDesc : string,
-    inspectionLevelDesc : string,
+    specMinDisable !: boolean;
+    specMaxDisable !: boolean;
+    bilateralToleranceDisable !: boolean;
+    positiveToleranceDisable !: boolean;
+    negativeToleranceDisable !: boolean;
+    targetDisable !: boolean;
+    methodDesc !: string;
+    classificationCodeDesc !: string;
+    skillLevelDesc !: string;
+    inspectionLevelDesc !: string;
     okExecute: string,
-    customDataCalcGridData : any[],
+    customDataCalcGridData !: any[];
     customDataCalcGridContainer: string,
     customDataCalcGridGenericName: string,
     editCustomDataRow: boolean,
     customDataCalcGridConfig: any,
-    currentCustomGrid : any,
+    currentCustomGrid !: any;
     retrievalMethods: retrievalMethodsType[],
     customDataCaptureView: any,
     newCustomRowData: any,
     expanded: boolean,
     ipCommonCriteriaHistoryList: IpCommCritHist[],
     ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>,
-    dmTemplateAttachmentSettings: TipAttachmentSettings
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
     visibleAttachmentSettings: TipAttachmentSettings,
     instructionAttachSettings: TipAttachmentSettings,
     auditTrailAttachmentSettings: TipAttachmentSettings,
     currentCommCritHistRecord: IpCommCritHist,
     ipCritInst: string,
     htmlEditor: dxHtmlEditor,
-    searchOnAssetNumber : boolean
-    searchOnAssetFamily : boolean,
+    searchOnAssetNumber !: boolean;
+    searchOnAssetFamily !: boolean;
     drawRedBorder: boolean,
     isRequired: boolean,
     qtyTypeList: string[];
@@ -251,9 +251,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     getToolNumberBtnDisable() {
        return {
-        "add":    true,
+        "add": true,
         "delete": true,
-        "save":   true,
+        "save": true,
         "cancel": true
        }
     }
@@ -267,56 +267,56 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
+            "isViewOnly": false,
+            "moduleType": "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "IP",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly,
-            "moduleType":          "IP",
+            "isViewOnly": this.isScreenReadOnly,
+            "moduleType": "IP",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.auditTrailAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "IP",
+            "isViewOnly": true,
+            "moduleType": "IP",
             "canInsertAttachment": false,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -447,7 +447,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     checkAssetName(value: string) {
         let index = lodash.findIndex(this.ipCommonCriteriaDomain.requiredToolsList, (data => {
-            return data.assetName === value,
+            return data.assetName === value
         });
 
         return index != -1;
@@ -685,7 +685,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916":;
                 let tempArray = this.classCodeList.filter( item => item.classification );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
@@ -693,23 +693,23 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
                 // if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch (level) {
-                    case 'Minor':
+                    case 'Minor':;
                         this.critRecord.inspectionLevel = this.ipCommonCriteriaDomain.ipSetup.initMinorSampLvl1916;
                         break;
-                    case 'Major':
+                    case 'Major':;
                         this.critRecord.inspectionLevel = this.ipCommonCriteriaDomain.ipSetup.initMajorSampLvl1916;
                         break;
-                    case 'Critical':
+                    case 'Critical':;
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                         this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
-                    default:
+                    default:;
                         break;
                 }
                 break;
-            case "Z14":
-            default:
+            case "Z14":;
+            default:;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
@@ -792,11 +792,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     loadInstructionMemoText (useHistory: string = 'F') {
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.instMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+            "mtsn": this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit,
-            "useHistory":   useHistory
+            "useHistory": useHistory
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -823,7 +823,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         if ( this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit ) {
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
-                "planCode":     this.critRecord.planCode
+                "planCode": this.critRecord.planCode
             };
          return firstValueFrom(this.ipCommonCriteriaDetailService.getAqlSampleList( params )).then( data =>{
                 if ( (data as any).message ) {
@@ -843,7 +843,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     this.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }
@@ -861,7 +861,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
@@ -873,7 +873,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -1160,17 +1160,17 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     isPlanCodeSpecial () {
         switch (this.critRecord.planCode) {
-            case "F":
+            case "F":;
                 return true;
-            case "%":
+            case "%":;
                 return true;
-            case "AUTO":
+            case "AUTO":;
                 return true;
-            case "Z14":
+            case "Z14":;
                 return true;
-            case "1916":
+            case "1916":;
                 return true;
-            default:
+            default:;
                 return false;
         }
     }
@@ -1178,7 +1178,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     openIpCommonCriteriaHistory () {
         if ( this.critRecord && this.critRecord.critCode ) {
             let params = {
-                "critCode":     this.critRecord.critCode,
+                "critCode": this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.ipCommonCriteriaDetailService.getIpCommonCriteriaHistory( params ).subscribe( data =>{
@@ -1253,10 +1253,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     warnClickOK () {
         switch ( this.okExecute ) {
-            case "methodReset":
+            case "methodReset":;
                 this.resetMethod();
                 break;
-            default:
+            default:;
                 break;
         }
         this.okExecute = null;
@@ -1279,10 +1279,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownSn":    fieldData,
+                "drilldownSn": fieldData,
                 "drilldownValue": "COM",
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             
             this.infoDrillDown.loadComponent().then(element => {
@@ -1328,7 +1328,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig.filterRow = {
             "visible": false
@@ -1340,12 +1340,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "mode": "none"
         };
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig.selection = { "mode": 'single' };
         gridConfig.onContentReady = ( e ) => {
@@ -1411,9 +1411,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     loadCustomElements() {
         this.editCustomDataRow = false;
         let params = {
-            "moduleFk":   this.critRecord.ipCommCritPk,
-            "moduleRev":  this.critRecord.critRev,
-            "moduleName": "IPC",
+            "moduleFk": this.critRecord.ipCommCritPk,
+            "moduleRev": this.critRecord.critRev,
+            "moduleName": "IPC"
         };
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -1460,27 +1460,27 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     createNewCustomElement() {
         this.ipCommonCriteriaDomain.segmentRecord = {
-            "guiElementsPk":      0,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         "IPC",
-            "loginId":            this.userData.loginId,
-            "elementType":        "customDataCalculation",
-            "label":              'IP - ' + this.critRecord.critCode,
-            "isVisible":          true,
-            "canDelete":          true,
-            "mruCapable":         'F',
+            "guiElementsPk": 0,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": "IPC",
+            "loginId": this.userData.loginId,
+            "elementType": "customDataCalculation",
+            "label": 'IP - ' + this.critRecord.critCode,
+            "isVisible": true,
+            "canDelete": true,
+            "mruCapable": 'F',
             "appliesToOperation": 'F',
-            "appliesToAM":        'F',
-            "appliesToDM":        'F',
-            "appliesToGT":        'F',
-            "appliesToSN":        'F',
-            "appliesToCA":        'F',
-            "appliesToNC":        'F',
-            "appliesToCH":        'F',
-            "appliesToRI":        'T',
-            "appliesToIP":        'F',
-            "appliesToSR":        'F',
-            "dataCaptureLevel":   'O'
+            "appliesToAM": 'F',
+            "appliesToDM": 'F',
+            "appliesToGT": 'F',
+            "appliesToSN": 'F',
+            "appliesToCA": 'F',
+            "appliesToNC": 'F',
+            "appliesToCH": 'F',
+            "appliesToRI": 'T',
+            "appliesToIP": 'F',
+            "appliesToSR": 'F',
+            "dataCaptureLevel": 'O'
         };
     }
 
@@ -1628,9 +1628,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
-                "deviceId":      this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
-                "testName":      this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
-                "orderNumber":   "",
+                "deviceId": this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
+                "testName": this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
+                "orderNumber": "",
                 "operationCode": ""
             };
             this.ipCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
@@ -1651,9 +1651,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.auditTrailAttachmentSettings.businessUnit = this.currentCommCritHistRecord.businessUnit;
             if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
                 let params = {
-                    "moduleType":   "IP",
-                    "rStatus":      "A",
-                    "mtsn":         this.currentCommCritHistRecord.instMtsn,
+                    "moduleType": "IP",
+                    "rStatus": "A",
+                    "mtsn": this.currentCommCritHistRecord.instMtsn,
                     "businessUnit": this.currentCommCritHistRecord.businessUnit
                 };
                 this.ipCommonCriteriaDetailService.getMemoHistText(params).subscribe(data => {
@@ -1709,7 +1709,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.ipCommonCriteriaDomain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1718,8 +1718,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     return false;
                 } 
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -1729,26 +1729,26 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 }
 
 type customEditFieldType = {
-    assetName?: string
+    assetName?!: string;
 }
 
 type toolNumberBtnDisableType = {
-    add?: boolean,
-    delete?: boolean,
-    save?: boolean,
-    cancel?: boolean
+    add?!: boolean;
+    delete?!: boolean;
+    save?!: boolean;
+    cancel?!: boolean;
 }
 
 type selectType = {
-    label?: string,
-    value?: string
+    label?!: string;
+    value?!: string;
 }
 
 type aqlType = {
-    order?: number,
-    aql?: string
+    order?!: number;
+    aql?!: string;
 }
 
 type retrievalMethodsType = {
-    method?: string
+    method?!: string;
 }// Missing CommonModule export

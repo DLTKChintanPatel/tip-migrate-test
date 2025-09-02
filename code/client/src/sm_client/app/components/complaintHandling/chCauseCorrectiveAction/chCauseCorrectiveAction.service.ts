@@ -78,44 +78,44 @@ export class ChCauseCorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "dataType":  'string',
-                "caption":   lang["APPROVAL_GROUP"],
+                "dataType": 'string',
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "dataType":  'string',
-                "caption":   lang["LOGIN_ID"],
+                "dataType": 'string',
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "dataType":  'string',
-                "caption":   lang["FIRST_NAME"],
+                "dataType": 'string',
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "dataType":  'string',
-                "caption":   lang["LAST_NAME"],
+                "dataType": 'string',
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'string',
-                "caption":   lang["DATE_MODIFIED"],
+                "dataType": 'string',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "dataType":  'string',
-                "caption":   lang["WHO_MODIFIED"],
+                "dataType": 'string',
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

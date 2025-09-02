@@ -71,7 +71,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
             // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.inventoryStatusListService.getAllInventoryStatusData(params).subscribe( response => {

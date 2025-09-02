@@ -32,7 +32,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -107,8 +107,8 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.fmeProcessReportTypeService.updateSaveFmeProcessReportRecord( params ).subscribe( data => {
@@ -156,7 +156,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     deleteSegment() {
         let params: FmeProcessReportDeleteRequestDTO = {
-            "fmeRptType":   this.domain.currentSelectedRecord.fmeRptType,
+            "fmeRptType": this.domain.currentSelectedRecord.fmeRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

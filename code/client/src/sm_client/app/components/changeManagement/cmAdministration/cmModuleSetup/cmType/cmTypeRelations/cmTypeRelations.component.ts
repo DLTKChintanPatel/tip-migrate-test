@@ -19,7 +19,7 @@ import { CmTypeRelationsService } from "./cmTypeRelations.svc";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeRelationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     constructor(public cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService) {

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FmeEscalationListService {
@@ -14,48 +14,48 @@ export class FmeEscalationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'fmeEscalationListGrid1',
+				"id": 'fmeEscalationListGrid1',
             "alignment": 'center',
             "dataField": 'fmenumber',
-            "caption":   lang['FME_NUMBER'],
+            "caption": lang['FME_NUMBER']
         },
         {
-				"id":	'fmeEscalationListGrid2',
+				"id": 'fmeEscalationListGrid2',
             "alignment": 'center',
             "dataField": 'fmeStatus',
-            "caption":   lang['STATUS'],
+            "caption": lang['STATUS']
         },
         {
-				"id":	'fmeEscalationListGrid3',
+				"id": 'fmeEscalationListGrid3',
             "alignment": 'center',
             "dataField": 'nextEscDate',
-            "dataType":  'date',
-            "caption":   lang['DATE_NEXT_ESC_DUE'],
+            "dataType": 'date',
+            "caption": lang['DATE_NEXT_ESC_DUE']
         },
         {
-				"id":	'fmeEscalationListGrid4',
+				"id": 'fmeEscalationListGrid4',
             "alignment": 'center',
             "dataField": 'lastEscLoginid',
-            "caption":   lang['LAST_ESC_ID'],
+            "caption": lang['LAST_ESC_ID']
         },
         {
-				"id":	'fmeEscalationListGrid5',
+				"id": 'fmeEscalationListGrid5',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang['REVISED_BY'],
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'fmeEscalationListGrid6',
+				"id": 'fmeEscalationListGrid6',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "dataType":  'date',
-            "caption":   lang['DATE_REVISED'],
+            "dataType": 'date',
+            "caption": lang['DATE_REVISED']
         },
         {
-				"id":	'fmeEscalationListGrid7',
+				"id": 'fmeEscalationListGrid7',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT'],
+            "caption": lang['BUSINESS_UNIT']
         }]
         return columns;
     }

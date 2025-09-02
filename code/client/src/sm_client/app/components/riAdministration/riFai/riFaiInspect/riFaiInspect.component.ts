@@ -119,7 +119,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             "mode": 'cell'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false
         };
         gridConfig.scrolling = {
             "mode": 'virtual'
@@ -169,15 +169,15 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
 
     initAttachmentBars(): void {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          this.userViewOnly,
-            "moduleType":          "RI",
+            "isViewOnly": this.userViewOnly,
+            "moduleType": "RI",
             "canInsertAttachment": !this.userViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.faiScopeAttachSettings );
@@ -352,8 +352,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
 
     getLinkedNCCount (): Promise<void> {
         let params: GetTotalNcQtyForLinkedNCRequestDTO = {
-            "modLinkFrom":  "RI",
-            "modLinkSN":    this.domain.currentRecord.risn,
+            "modLinkFrom": "RI",
+            "modLinkSN": this.domain.currentRecord.risn,
             "businessUnit": this.domain.currentRecord.businessUnit
         };
         return firstValueFrom(this.riFaiInspectService.getLinkedNCCount( params )).then( data =>{
@@ -399,7 +399,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             let ekey: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0],
+                let valType: string = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     ekey = errors[key][1];
@@ -443,7 +443,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     let index: number = this.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.focusId,
+                        return element[0] == this.focusId
                     } );
                     if ( index > -1 ) {
                         this.savedDataWarningMsgs.splice( index, 1 );
@@ -547,8 +547,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 }
             }
             break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

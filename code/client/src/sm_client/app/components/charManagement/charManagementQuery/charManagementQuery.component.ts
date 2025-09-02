@@ -58,29 +58,29 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
     queryData() {
         let params : CharManagementQueryRequestDTO = {
-            "rStatus":        this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit,
-            "drawingNo":      this.domain.userData.drawingNo,
-            "drawingRev":     this.domain.userData.drawingRev,
-            "partNumber":     this.domain.userData.partNumber,
-            "partRevision":   this.domain.userData.partRevision,
-            "supplier":       this.domain.userData.supplier,
-            "siteCode":       this.domain.userData.siteCode,
+            "rStatus":        this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "drawingNo": this.domain.userData.drawingNo,
+            "drawingRev": this.domain.userData.drawingRev,
+            "partNumber": this.domain.userData.partNumber,
+            "partRevision": this.domain.userData.partRevision,
+            "supplier": this.domain.userData.supplier,
+            "siteCode": this.domain.userData.siteCode,
             "customerNumber": this.domain.userData.customerNumber,
-            "manufacturer":   this.domain.userData.manufacturer,
-            "poNumber":       this.domain.userData.poNumber,
-            "poLine":         this.domain.userData.poLine,
-            "operationCode":  this.domain.userData.operationCode,
-            "stepOrder":      this.domain.userData.stepOrder,
-            "processCode":    this.domain.userData.processCode,
-            "critStatus":     this.domain.userData.critStatus,
-            "critDesc":       this.domain.userData.critDesc,
-            "uomType":        this.domain.userData.uomType,
-            "units2":         this.domain.userData.units2,
-            "stepOrderSub":   this.domain.userData.stepOrderSub,
-            "isComplete":     this.domain.userData.charManagementStatus,
-            "critCode":       this.domain.userData.critCode,
-            "refLocation":    this.domain.userData.refLocation
+            "manufacturer": this.domain.userData.manufacturer,
+            "poNumber": this.domain.userData.poNumber,
+            "poLine": this.domain.userData.poLine,
+            "operationCode": this.domain.userData.operationCode,
+            "stepOrder": this.domain.userData.stepOrder,
+            "processCode": this.domain.userData.processCode,
+            "critStatus": this.domain.userData.critStatus,
+            "critDesc": this.domain.userData.critDesc,
+            "uomType": this.domain.userData.uomType,
+            "units2": this.domain.userData.units2,
+            "stepOrderSub": this.domain.userData.stepOrderSub,
+            "isComplete": this.domain.userData.charManagementStatus,
+            "critCode": this.domain.userData.critCode,
+            "refLocation": this.domain.userData.refLocation
         };
 
         this.charManagementQueryService.queryCharManagement(params).subscribe(data => {
@@ -98,30 +98,30 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     initDropdownList() {
         this.queryDropDown.uomTypeList = [
             {
-                "id":   "A",
+                "id": "A",
                 "name": "Any"
             },
             {
-                "id":   "M",
+                "id": "M",
                 "name": "Metric"
             },
             {
-                "id":   "I",
+                "id": "I",
                 "name": "Imperial"
             } ];
 
         this.queryDropDown.siteCodeList = [];
         this.queryDropDown.statusList = [
             {
-                "id":   "N",
+                "id": "N",
                 "name": "NEW"
             },
             {
-                "id":   "F",
+                "id": "F",
                 "name": "WIP"
             },
             {
-                "id":   "T",
+                "id": "T",
                 "name": "CMP"
             } ];
     }
@@ -136,5 +136,5 @@ type QueryDropDownType = {
     statusList?: {
         id ?: string,
         name?: string
-    }[],
+    }[]
 }

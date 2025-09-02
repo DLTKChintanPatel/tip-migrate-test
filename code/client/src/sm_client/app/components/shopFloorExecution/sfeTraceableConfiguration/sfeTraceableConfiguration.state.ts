@@ -8,7 +8,7 @@ import { TraceableConfiguration } from "../../traceableConfiguration/traceableCo
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration',
   url:  '/sfetraceableconfiguration',
-  component: TraceableConfiguration,
+  component: TraceableConfiguration
 };*/
 
 // Angular Router equivalent configured in routing modules

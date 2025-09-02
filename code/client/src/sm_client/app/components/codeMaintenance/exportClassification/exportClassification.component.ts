@@ -66,8 +66,8 @@ export class ExportClassification extends ExportClassificationCommonController i
                 ...record,
                 RStatus: this.domain.newRecord ? 'A' : record.RStatus
             },
-            "isNew":                      this.domain.newRecord,
-            "isReactivating":             false
+            "isNew": this.domain.newRecord,
+            "isReactivating": false
         };
 
         this.exportClassificationService.saveUpdateDeleteOrReactivateExportClassificationRecord(params)
@@ -136,7 +136,7 @@ export class ExportClassification extends ExportClassificationCommonController i
                             ...this.domain.currentSelectedRecord,
                             "RStatus": 'A'
                         },
-                        "isNew":          false,
+                        "isNew": false,
                         "isReactivating": true
                     };
 

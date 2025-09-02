@@ -30,7 +30,7 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService, angularDataService: AngularDataService,
-        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, 
+        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caHumanFactoryCategoryList", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService);
 

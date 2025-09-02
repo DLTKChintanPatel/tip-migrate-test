@@ -24,6 +24,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
   }
 ]),
         ChTypeCommentsComponent
-    ],
+    ]
 })
 export class ChTypeCommentsModule {  }

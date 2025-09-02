@@ -19,7 +19,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+    ]    
 })
 
 export class TmSetupComments extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -75,15 +75,15 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     
     initAttachmentBars () {
         this.setupAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TM",
+            "isViewOnly": false,
+            "moduleType": "TM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.setupAttachSettings );
@@ -96,9 +96,9 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
             this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             this.setupAttachSettings.isViewOnly = this.domain.accessType != 'E';
             let memoTextReqDto = {
-                "moduleType":   "TM",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "TM",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
@@ -143,7 +143,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 //, TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentSelectedRecord) {
@@ -165,13 +165,13 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 }
 
                 break;
-            case "tip: download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 //, TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 super.cleanup();
                 break;

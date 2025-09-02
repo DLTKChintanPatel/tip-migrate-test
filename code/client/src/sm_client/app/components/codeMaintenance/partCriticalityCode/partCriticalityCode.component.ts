@@ -107,7 +107,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     deleteOrReactivatePartCriticality() {
         let params : PartCriticalityUpdateRequestDTO = {
             partCriticality: this.domain.currentSelectedRecord,
-            businessUnit:    this.domain.currentSelectedRecord.businessUnit,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit,
             isReactivating:  this.domain.currentSelectedRecord.RStatus === "I" ? true : false
         };
         if (this.domain.currentSelectedRecord.RStatus === "A") {

@@ -22,7 +22,7 @@ import { CmTrackingReportModule } from './cmTrackingReport/cmTrackingReport.modu
   }
 ]),
         CmReports
-    ],
+    ]
 })
 
 export class CmReportsModule {};

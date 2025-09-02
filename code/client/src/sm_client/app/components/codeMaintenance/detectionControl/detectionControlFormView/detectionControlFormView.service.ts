@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import { DetectionControlUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/detectionControlUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class DetectionControlFormViewService {

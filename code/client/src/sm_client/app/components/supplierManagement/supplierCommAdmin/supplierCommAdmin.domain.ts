@@ -10,7 +10,7 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SupplierCommAdminDomain implements DomainInterface {
     currentRecordIndex: number,

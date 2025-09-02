@@ -142,39 +142,39 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     getAttachmentSettings() {
         this.instructionAttachSettings = {
-            isViewOnly:          this.readOnly,
-            moduleType:          "AM",
+            isViewOnly: this.readOnly,
+            moduleType: "AM",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly:          this.readOnly,
-            moduleType:          "AM",
+            isViewOnly: this.readOnly,
+            moduleType: "AM",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false,
-            useDmTemplate:       true,
-            excludeDocRev:       true
+            viewingDoc: false,
+            useDmTemplate: true,
+            excludeDocRev: true
         };
         this.auditTextHistAttachSettings = {
-            isViewOnly:          true,
-            moduleType:          "AM",
+            isViewOnly: true,
+            moduleType: "AM",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.dmTemplateAttachSettings);
@@ -253,12 +253,12 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         let recordCopy: AmCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.critDate = dateToFrmtDateDetailedWithoutAmPm( recordCopy.critDate);
         let params: AuditSpecificCriteriaUpdateRequestDTO = {
-            "amCriteria":     recordCopy,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
+            "amCriteria": recordCopy,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting":     false,
-            "histReactivate": "",
+            "isDeleting": false,
+            "histReactivate": ""
         };
         this.amSpecificCriteriaFormViewService.updateAmSpecificCriteria(params)
             .subscribe(data => {
@@ -288,9 +288,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.domain.memoTextEdited = false;
         if (this.domain.record.instMtsn && this.domain.record.instMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      "A",
-                "mtsn":         this.domain.record.instMtsn,
-                "moduleType":   "AM",
+                "rStatus": "A",
+                "mtsn": this.domain.record.instMtsn,
+                "moduleType": "AM",
                 "businessUnit": this.domain.record.businessUnit
             };
             this.amSpecificCriteriaFormViewService.getMemo( params )
@@ -319,7 +319,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     openAmSpecificCriteriaHistory () {
         if ( this.domain.record && this.domain.record.critCode ) {
             let params = {
-                "critSn":       this.domain.record.critSn,
+                "critSn": this.domain.record.critSn,
                 "businessUnit": this.domain.record.businessUnit
             };
             this.amSpecificCriteriaFormViewService.getAmSpecificCriteriaHistory( params )
@@ -379,16 +379,16 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     loadAuditInstructionMemoText (rowData: AmCriteria) {
         if (rowData.instMtsn && rowData.instMtsn != 0) {
             let memoTextReqDto: MemoRequestDTO = {
-                "moduleType":   "AM",
-                "rStatus":      "A",
-                "mtsn":         rowData.instMtsn,
+                "moduleType": "AM",
+                "rStatus": "A",
+                "mtsn": rowData.instMtsn,
                 "businessUnit": rowData.businessUnit
             };
             this.auditTextHistAttachSettings.attachmentGrp = rowData.attachmentGrp;
             this.auditTextHistAttachSettings.businessUnit = rowData.businessUnit;
             return this.amSpecificCriteriaFormViewService.getMemoText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text,
+                    this.auditMemoText = data.text
                 });
         } else {
             this.auditMemoText = "";
@@ -407,7 +407,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -416,8 +416,8 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -441,7 +441,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp,
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;

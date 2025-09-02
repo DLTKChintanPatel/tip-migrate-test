@@ -19,7 +19,7 @@ import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-a
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
     domain: ChTypeDomain,
@@ -122,8 +122,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
                     screenIsViewOnly: true,
-                    isPreview:  true,
-                    isRequired: (isRequired === 'T') ? true : false,
+                    isPreview: true,
+                    isRequired: (isRequired === 'T') ? true !: false;
                 }
                 element.openPopup5Why(params);
              });

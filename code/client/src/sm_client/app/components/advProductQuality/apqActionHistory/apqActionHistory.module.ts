@@ -32,6 +32,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         ApqActionHistoryComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ApqActionHistoryModule {}

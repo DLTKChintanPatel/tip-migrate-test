@@ -34,7 +34,7 @@ export type PartitionedHtmlStringsAndSpanIds = {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class WorkInstructionDomain extends EventQueueService<WorkInstructionDomainEventTypes, any> implements DomainInterface {
 
@@ -168,8 +168,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.recordEdited = false;
         // this.screenIsViewOnly = false;
         this.workInstructions = {
-            header: {},
-            selectedWo:{},
+            header!: {};
+            selectedWo!: {};
         };
         this.active = true;
         this.moduleSetupCanEdit = false;

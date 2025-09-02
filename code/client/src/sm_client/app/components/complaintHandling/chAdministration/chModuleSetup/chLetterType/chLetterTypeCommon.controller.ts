@@ -58,7 +58,7 @@ export class ChLetterTypeCommonController extends BaseComponentController {
 
     convertStringToBoolean(data) {
         this.checkBoxes.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'T' ? true : false,
+            data[checkBox] = data[checkBox] == 'T' ? true !: false;
         });
         return data;
     }

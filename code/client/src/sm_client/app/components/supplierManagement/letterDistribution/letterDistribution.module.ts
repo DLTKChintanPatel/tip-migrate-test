@@ -30,7 +30,7 @@ import { LetterdistributionListModule } from "./letterDistributionList/letterDis
         LetterdistributionListModule,
         LetterDistributionFormViewModule,
         LetterDistributionComponent
-    ],
+    ]
 })
 
 class LetterDistributionModule {}

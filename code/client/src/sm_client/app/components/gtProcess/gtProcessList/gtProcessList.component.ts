@@ -78,36 +78,36 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         this.addCol = {};
         this.addCol.gtTypeStockroom = {
-            "display":        true,
-            "gtType":         this.domain.gtData.gtype,
-            "stockroom":      this.domain.gtData.stockroom,
-            "gtTypeList":     this.gtTypeList,
-            "stockroomList":  this.stockroomList,
-            "gtTypeLabel":    'GTYPE',
+            "display": true,
+            "gtType": this.domain.gtData.gtype,
+            "stockroom": this.domain.gtData.stockroom,
+            "gtTypeList": this.gtTypeList,
+            "stockroomList": this.stockroomList,
+            "gtTypeLabel": 'GTYPE',
             "stockroomLabel": 'STOCK_ROOM'
         };
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.addCol.scheduledAssetsOnly = {
             "display": true,
-            "label":   'SCHEDULED_ASSETS_ONLY',
-            "val":     true
+            "label": 'SCHEDULED_ASSETS_ONLY',
+            "val": true
         };
 
         this.queryArg = {
-            "queryType":    'GT_PR',
-            "accessName":   '',
-            "useDefault":   true,
+            "queryType": 'GT_PR',
+            "accessName": '',
+            "useDefault": true,
             // "loadFunction": this.loadGTProcessGrid,
-            "autoLoad":     (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
+            "autoLoad": (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
             // "ctx":          this,
-            "addCol":       this.addCol
+            "addCol": this.addCol
         };
 
         this.domain.gtMapSource = new DataSource( {
-            "store":    this.domain.gtProcessListGridData,
+            "store": this.domain.gtProcessListGridData,
             "paginate": false
         } );
 
@@ -190,7 +190,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
-                for (let i = 0, i < this.gtStockRoomListWithDups.length; i++) {
+                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
                     let key: string = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
                     if (!this.stockRoomMap[key]) {
                         this.stockRoomMap[key] = [];
@@ -200,7 +200,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                     }
                 }
-                for (let i = 0, i < gtStockRoomList.length; i++) {
+                for (let i = 0; i < gtStockRoomList.length; i++) {
                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                 }
@@ -233,7 +233,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildProcessChoices(): void {
         let lang: any = this.vari[0];
         this.domain.processChoices = [];
-        for (let i = 0, i < gtProcessChoice.length; i++) {
+        for (let i = 0; i < gtProcessChoice.length; i++) {
             if (gtProcessChoice[i].key == 'C' && this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
@@ -258,7 +258,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildCalStatusChoices(): void {
         let lang = this.vari[0];
         this.domain.calStatusChoices = [];
-        for (let i = 0, i < gtCalibrationChoice.length; i++) {
+        for (let i = 0; i < gtCalibrationChoice.length; i++) {
             let entry: any = {};
             entry.id = gtCalibrationChoice[i].key;
             entry.name = lang[gtCalibrationChoice[i].display];
@@ -272,7 +272,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildPmStatusChoices(): void {
         let lang: any = this.vari[0];
         this.domain.pmStatusChoices = [];
-        for (let i = 0, i < gtPmChoice.length; i++) {
+        for (let i = 0; i < gtPmChoice.length; i++) {
             let entry: any = {};
             entry.id = gtPmChoice[i].key;
             entry.name = lang[gtPmChoice[i].display];
@@ -286,7 +286,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildPmTypeChoices(): void {
         let lang: any = this.vari[0];
         this.domain.pmTypeChoices = [];
-        for (let i = 0, i < gtPmType.length; i++) {
+        for (let i = 0; i < gtPmType.length; i++) {
             let entry: any = {};
             entry.id = gtPmType[i].key;
             entry.name = lang[gtPmType[i].display];
@@ -344,7 +344,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         // gridConfig.paginate = false;
         gridConfig.paging /* TODO: insted of paginate */ = {
-            "enabled": false,
+            "enabled": false
         }
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
@@ -455,7 +455,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 }
                 this.domain.currentProcessChoice = this.domain.processChoice;
                 this.domain.gtMapSource = new DataSource( {
-                    "store":    this.domain.gtProcessListGridData,
+                    "store": this.domain.gtProcessListGridData,
                     "paginate": false
                 } );
                 if ( lodash.size(this.domain.gtProcessListGridData) > 0 ) {
@@ -481,7 +481,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             let request: GtProcessRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "gtsn":         rowData.gtsn,
+                "gtsn": rowData.gtsn
             };
             this.gtProcessListService.getgtProcessData(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getgtProcessData: ", data);
@@ -520,7 +520,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                     this.clearStatusList();
@@ -563,9 +563,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         let previouslock = (lodash.cloneDeep(this.domain.lockedByOther) || this.domain.wasRecordLockbyOther) ? true : false;
         let params : RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "GT"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "GT"
         };
         return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
             map(response => response.body)

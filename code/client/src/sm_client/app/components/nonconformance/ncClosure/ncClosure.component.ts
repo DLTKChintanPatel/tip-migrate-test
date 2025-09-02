@@ -73,7 +73,7 @@ interface NcSerialClosure extends NcSerialMaster {
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
     @ViewChild('standardClosureGrid') standardClosureGrid: GridComponent;
@@ -100,14 +100,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     sortableOptionsGeneralView: TipUiSortableOptions,
     sortableOptionsPopupView: TipUiSortableOptions,
     sortableOptionsStandardView: TipUiSortableOptions,
-	generalView: TipQaUiElement[] = [],
+	generalView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 
-    standardClosureGridContainer: string = 'standardClosureGridContainer',
-    serialAssignGridContainer: string = 'serialAssignGridContainer',
-    traceGridContainer: string = 'traceGridContainer',
-    assignGridContainer: string = 'assignGridContainer',
-    loginIdContainer: string = 'loginIdContainer',
+    standardClosureGridContainer: string = 'standardClosureGridContainer';
+    serialAssignGridContainer: string = 'serialAssignGridContainer';
+    traceGridContainer: string = 'traceGridContainer';
+    assignGridContainer: string = 'assignGridContainer';
+    loginIdContainer: string = 'loginIdContainer';
     stateName: string,
     processClick: boolean = false;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
@@ -128,10 +128,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[] = [],
     userAcceptedAllWarnings: boolean = false,
     closureTextElement: TipQaUiElement = {
-        "id":         "taclosuretext",
+        "id": "taclosuretext",
         "isReadOnly": true,
         "dataSource": this,
-        "bindValue":  "standardClosureModalValue"
+        "bindValue": "standardClosureModalValue"
     };
     dataLoading: boolean,
     isNcNonTraceable: boolean,
@@ -347,39 +347,39 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     initAttachmentBars () {
         this.clsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.standardClosureAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.ncDescAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.clsAttachSettings);
@@ -396,14 +396,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             } else {
                 if (this.ncType.activateDis == 'F') {
-                    for (let i = 0,i < this.ncData.nclines.length;i++) {
+                    for (let i = 0; i < this.ncData.nclines.length; i++) {
                         if (this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclines[i].ncLetter == this.ncLineItem.ncLetter) {
                             this.ncLineItem.isTaskPlanEnable = true;
                             break;
                         }
                     }
                 } else {
-                    for (let i = 0,i < this.ncData.nclinesD.length;i++) {
+                    for (let i = 0; i < this.ncData.nclinesD.length; i++) {
                         if (this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && (this.ncData.nclinesD[i].ncLetter == this.ncLineItem.ncLetter  && this.ncData.nclinesD[i].lineNumber == this.ncLineItem.lineNumber))  {
                             this.ncLineItem.isTaskPlanEnable = true;
                             break;
@@ -445,26 +445,26 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     defaultUiFields(): void {
         this.NCDrawerView = [
             {
-                "id":                      "ncDesc",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "NC_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "ncDesc",
-                "attachmentSettings":      this.ncDescAttachmentSettings,
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormClosure.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncDesc",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "NC_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ncDesc",
+                "attachmentSettings": this.ncDescAttachmentSettings,
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoFormClosure.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC",
-                "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
-                "stylingMode":             "filled"
+                "helpdoc_key": "NC_DESC",
+                "width": "col-xs-12 col-sm-6 col-md-6 col-lg-6",
+                "stylingMode": "filled"
             }
         ];
         this.popupView = [
@@ -472,103 +472,103 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         ];
         this.generalView = [
             {
-                "id":             "letterAndLine",
-                "elementType":    "input",
+                "id": "letterAndLine",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
-                "dataSource":      this.ncLineItem,
-                "bindValue":      "letterAndLine",
-                "helpdoc_key":    "LETTER"
+                "dataSource": this.ncLineItem,
+                "bindValue": "letterAndLine",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "currentLetterScope",
-                "dataSource":     this.currentLetterScope,
-                "bindValue":      "highestLine",
-                "helpdoc_key":    "HIGHEST_LETTER"
+                "dataSource": this.currentLetterScope,
+                "bindValue": "highestLine",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":                      "loginId",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName":          "ncLineItem",
-                "dataSource":              this.ncLineItem,
-                "bindValue":               "loginid",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "helpdoc_key":             "REVISION_BY"
+                "id": "loginId",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "ncLineItem",
+                "dataSource": this.ncLineItem,
+                "bindValue": "loginid",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "helpdoc_key": "REVISION_BY"
             },
             {
-                "id":             "ndate",
-                "elementType":    "datetime",
-                "showSeconds":    true,
+                "id": "ndate",
+                "elementType": "datetime",
+                "showSeconds": true,
                 "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
-                "dataSource":     this.ncLineItem,
-                "bindValue":      "ndate",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "dataSource": this.ncLineItem,
+                "bindValue": "ndate",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "lineQty",
-                "elementType":    "number",
+                "id": "lineQty",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
-                "dataSource":     this.ncLineItem,
-                "bindValue":      "lineQty",
-                "drawRedBorder":  false,
-                "helpdoc_key":    "QUANTITY"
+                "dataSource": this.ncLineItem,
+                "bindValue": "lineQty",
+                "drawRedBorder": false,
+                "helpdoc_key": "QUANTITY"
             },
             {
-                "id":                "physicalQty",
-                "elementType":       "number",
-                "displayLabelID":    "PHYSICAL_QUANTITY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName":    "ncLineItem",
-                "dataSource":        this.ncLineItem,
-                "bindValue":         "physicalQty",
-                "drawRedBorder":     false,
-                "ngChangeEvent":     this.convertToNumberAndCallDataModified.bind(this),
-                "ngBlurEvent":       this.isPhysicalQtyPositive.bind(this),
-                "helpdoc_key":       "PHYSICAL_QUANTITY"
+                "id": "physicalQty",
+                "elementType": "number",
+                "displayLabelID": "PHYSICAL_QUANTITY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName": "ncLineItem",
+                "dataSource": this.ncLineItem,
+                "bindValue": "physicalQty",
+                "drawRedBorder": false,
+                "ngChangeEvent": this.convertToNumberAndCallDataModified.bind(this),
+                "ngBlurEvent": this.isPhysicalQtyPositive.bind(this),
+                "helpdoc_key": "PHYSICAL_QUANTITY"
             }
         ];
 
         this.standardView = [
             {
-                "id":                      "clsCommentsText",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLS_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "dataSourceName":          "ncLineItem",
-                "dataSource":              this.ncLineItem,
-                "bindValue":               "clsCommentsText",
-                "attachmentSettings":      this.clsAttachSettings,
-                "attachmentSaveEvent":     this.saveClsCommentsAttachments.bind(this),
-                "ngChangeEvent":           this.updateClsCommentsText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormClosure.bind(this),
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "id": "clsCommentsText",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLS_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "dataSourceName": "ncLineItem",
+                "dataSource": this.ncLineItem,
+                "bindValue": "clsCommentsText",
+                "attachmentSettings": this.clsAttachSettings,
+                "attachmentSaveEvent": this.saveClsCommentsAttachments.bind(this),
+                "ngChangeEvent": this.updateClsCommentsText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoFormClosure.bind(this),
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
     ];
 
@@ -589,7 +589,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
+    /** bindDataToScreen binds the Nc Dispsotion information to the UI!: Fields, grids and the Nc Dispsotion Objective attachment bar. */;
     bindDataToScreen(): void {
         if (!this.isFromNcUIConfig && this.ncRecord) {
             this.sortLines();
@@ -684,7 +684,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     validateNcLinesData(continueWithEmptyComments: boolean = false): boolean {
         this.origIdx = this.currentLetterScope.currentNumber;
-        for (let i = 0, i < this.ncData.nclinesCls.length; i++) {
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             this.currentLetterScope.currentNumber = i;
             this.ncLineItem = this.getNCLineCls(i);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
@@ -743,7 +743,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         //Total physical qty must be equal to nonconforming qty
         let physicalQty = 0;
-        for (let i = 0, i < this.ncData.nclinesCls.length; i++) {
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
         if (!this.compareDecimalEqual(physicalQty, this.ncRecord.ncQtyNc)) {
@@ -762,7 +762,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     updatePhysicalQtyForLineLetterDetails(ncLineClsList: NclineCls[]): void {
         ncLineClsList.forEach( element => {
-            for( let i = 0, i < this.domain.ncData.viewLetterList.length; i++ ) {
+            for (let i = 0; i < this.domain.ncData.viewLetterList.length; i++) {
                 if(element.ncLetter == this.domain.ncData.viewLetterList[i].ncLetter && element.lineNumber == this.domain.ncData.viewLetterList[i].lineNumber) {
                     this.domain.ncData.viewLetterList[i].physicalQty = element.physicalQty;
                 }
@@ -774,7 +774,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let promise = (!cleanup) ? this.saveConfigFromNcClosure() : Promise.resolve();
         return promise.then(() => {
             let ncLineList = lodash.cloneDeep(this.ncData.nclinesCls);
-            for (var i = 0, i < ncLineList.length; i++) {
+            for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
                 if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
@@ -783,9 +783,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             }
             let params: NclineClsListDTO = {
                 "ncLineClsList": ncLineList,
-                "ncsn":          this.ncRecord.ncsn,
-                "businessUnit":  this.userData.businessUnit,
-                "loginId":       this.userData.loginId
+                "ncsn": this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId
             };
 
             if (cleanup) {
@@ -851,7 +851,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     isPhysicalQtyGreaterThanNcQty(): boolean {
         let physicalQty = 0;
-        for (let i = 0, i < this.ncData.nclinesCls.length; i++) {
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
         //TWJ-9488 - removed changes from TWJ-8783 and changed to use parseFloat.
@@ -899,9 +899,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     processToNextStatus(): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                    this.ncRecord.ncsn,
-            "businessUnit":            this.userData.businessUnit,
-            "loginId":                 this.userData.loginId,
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
@@ -958,11 +958,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                     if (data.ncRecord) {
                         let reqParams: NonconformanceGetRequestDTO = {
-                            "ncnumber":       data.ncRecord.ncnumber,
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
-                            "ncsn":           data.ncRecord.ncsn,
-                            "siteCode":       data.ncRecord.siteCode,
+                            "ncnumber": data.ncRecord.ncnumber,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "ncsn": data.ncRecord.ncsn,
+                            "siteCode": data.ncRecord.siteCode,
                             "supplierNumber": data.ncRecord.ncSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
@@ -1006,14 +1006,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     getLineQtyFromNcLineD(letterAndLine: string): number {
         let lineQty = 0;
         if (this.ncData.nclinesD) {
-            for (let i = 0, i < this.ncData.nclinesD.length; i++) {
+            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
                 if (this.ncData.nclinesD[i].letterAndLine == letterAndLine) {
                     lineQty = this.ncData.nclinesD[i].lineQty;
                     break;
                 }
             }
         } else {
-            for (let i = 0, i < this.ncData.nclines.length; i++) {
+            for (let i = 0; i < this.ncData.nclines.length; i++) {
                 if ((this.ncData.nclines[i].ncLetter + "1") == letterAndLine) {
                     lineQty = this.ncData.nclines[i].lineQty;
                     break;
@@ -1025,7 +1025,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     getCurrentLineIndex(letterAndLine: string): number {
         let index = 0;
-        for (let i = 0, i < this.ncData.nclinesCls.length; i++) {
+        for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             if (this.ncData.nclinesCls[i].letterAndLine == letterAndLine) {
                 index = i;
             }
@@ -1119,9 +1119,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     loadMemoTextForLetter(): Promise<void> {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncLineItem.closeMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": this.ncLineItem.closeMtsn,
             "businessUnit": this.ncLineItem.businessUnit
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
@@ -1156,7 +1156,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     resetMemoTextFlags(): void {
         if (this.ncData.nclinesCls) {
-            for (let i = 0, i < this.ncData.nclinesCls.length; i++) {
+            for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
                 this.ncData.nclinesCls[i].isTextRevised = 'F';
                 this.ncData.nclinesCls[i].isAttachmentRevised = 'F';
             }
@@ -1193,10 +1193,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     ncType,
-                "typeRev":      typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": ncType,
+                "typeRev": typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1300,11 +1300,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     openTaskPlanning(): void {
         this.saveData().then(() => {
             let params = {
-                "currentLetter":    this.ncLineItem.ncLetter,
-                "fromState":        this.stateName,
+                "currentLetter": this.ncLineItem.ncLetter,
+                "fromState": this.stateName,
                 "recordIsViewOnly": this.getIsStatusViewOnly(),
-                "lineNumber":       this.ncLineItem.lineNumber,
-                "currentNumber":    this.currentLetterScope.currentNumber
+                "lineNumber": this.ncLineItem.lineNumber,
+                "currentNumber": this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
                 this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfenctaskplan')], { queryParams: params });
@@ -1317,8 +1317,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     getDefaultContacts(): void {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.ncClosureService.getSupplierDefaultContacts(params).subscribe(data =>{
@@ -1354,10 +1354,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": ncType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1475,16 +1475,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[]): void {
         this.traceGridData = [];
         if (ncSerialMasterListBasedOnLetterForTrace) {
-            for (var i = 0, i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
+            for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                 let element: NcSerialClosure = {
-                    "ncsn":         ncSerialMasterListBasedOnLetterForTrace[i].ncsn,
-                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "ncsn": ncSerialMasterListBasedOnLetterForTrace[i].ncsn,
+                    "ncLetter": this.ncLineItem.ncLetter,
                     "serialNumber": ncSerialMasterListBasedOnLetterForTrace[i].sn,
-                    "lotCode":      ncSerialMasterListBasedOnLetterForTrace[i].lotCode,
-                    "dateCode":     ncSerialMasterListBasedOnLetterForTrace[i].dateCode,
-                    "heatCode":     ncSerialMasterListBasedOnLetterForTrace[i].heatCode,
+                    "lotCode": ncSerialMasterListBasedOnLetterForTrace[i].lotCode,
+                    "dateCode": ncSerialMasterListBasedOnLetterForTrace[i].dateCode,
+                    "heatCode": ncSerialMasterListBasedOnLetterForTrace[i].heatCode,
                     "businessUnit": ncSerialMasterListBasedOnLetterForTrace[i].businessUnit,
-                    "quantity":     ncSerialMasterListBasedOnLetterForTrace[i].quantity,
+                    "quantity": ncSerialMasterListBasedOnLetterForTrace[i].quantity,
                     "ncTransactSn": ncSerialMasterListBasedOnLetterForTrace[i].ncTransactSn
                 };
                 this.traceGridData.push(element);
@@ -1495,16 +1495,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     loadAllocateDeallocateAssign (ncSerialMasterListBasedOnLetterForAssign) {
         this.assignGridData = [];
         if (ncSerialMasterListBasedOnLetterForAssign) {
-            for (var i = 0, i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
+            for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                 let element = {
-                    "ncsn":         ncSerialMasterListBasedOnLetterForAssign[i].ncsn,
-                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "ncsn": ncSerialMasterListBasedOnLetterForAssign[i].ncsn,
+                    "ncLetter": this.ncLineItem.ncLetter,
                     "serialNumber": ncSerialMasterListBasedOnLetterForAssign[i].sn,
-                    "lotCode":      ncSerialMasterListBasedOnLetterForAssign[i].lotCode,
-                    "dateCode":     ncSerialMasterListBasedOnLetterForAssign[i].dateCode,
-                    "heatCode":     ncSerialMasterListBasedOnLetterForAssign[i].heatCode,
+                    "lotCode": ncSerialMasterListBasedOnLetterForAssign[i].lotCode,
+                    "dateCode": ncSerialMasterListBasedOnLetterForAssign[i].dateCode,
+                    "heatCode": ncSerialMasterListBasedOnLetterForAssign[i].heatCode,
                     "businessUnit": ncSerialMasterListBasedOnLetterForAssign[i].businessUnit,
-                    "quantity":     ncSerialMasterListBasedOnLetterForAssign[i].quantity,
+                    "quantity": ncSerialMasterListBasedOnLetterForAssign[i].quantity,
                     "ncTransactSn": ncSerialMasterListBasedOnLetterForAssign[i].ncTransactSn
                 };
                 this.assignGridData.push(element);
@@ -1516,10 +1516,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     getAllocatedBasedOnLetter(notUpdateViews: boolean = false): void {
         if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
             let params = {
-                "ncsn":         this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit,
-                "ncLetter":     this.ncLineItem.ncLetter,
-                "lineNumber":   this.ncLineItem.lineNumber
+                "ncLetter": this.ncLineItem.ncLetter,
+                "lineNumber": this.ncLineItem.lineNumber
             };
             this.ncClosureService.getAllocatedBasedOnLetterForCls(params)
                 .subscribe(data => {
@@ -1544,14 +1544,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     insertNcSerialCls(moveData: NcSerialClosure[]): void {
         let ncSerialClsList = [];
-        for (var i = 0, i < moveData.length; i++) {
+        for (var i = 0; i < moveData.length; i++) {
             let element: NcSerialCls = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
+                "ncsn": moveData[i].ncsn,
+                "ncLetter": moveData[i].ncLetter,
                 "businessUnit": moveData[i].businessUnit,
                 "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
-                "lineNumber":   this.ncLineItem.lineNumber
+                "quantity": moveData[i].quantity,
+                "lineNumber": this.ncLineItem.lineNumber
             };
             ncSerialClsList.push(element);
         }
@@ -1571,13 +1571,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     deleteNcSerialCls(moveData: NcSerialClosure[]): void {
         let ncSerialClsList = [];
-        for (var i = 0, i < moveData.length; i++) {
+        for (var i = 0; i < moveData.length; i++) {
             let element: NcSerialCls = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
+                "ncsn": moveData[i].ncsn,
+                "ncLetter": moveData[i].ncLetter,
                 "businessUnit": moveData[i].businessUnit,
                 "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
+                "quantity": moveData[i].quantity
             };
             ncSerialClsList.push(element);
         }
@@ -1598,7 +1598,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     updateQuantityBasedOnGrid(): void {
         if (!listNullOrEmpty(this.serialAssignGridData)) {
             let quantity = 0;
-            for (let i = 0, i < this.serialAssignGridData.length; i++) {
+            for (let i = 0; i < this.serialAssignGridData.length; i++) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
             this.ncLineItem.physicalQty = quantity;
@@ -1651,14 +1651,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     getStandardClosureMemoText(selectedRowData: GStandardClosure): void {
         let standardClosureMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standCloseMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": selectedRowData.standCloseMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
         if (standardClosureMemoReqDto.mtsn != null && standardClosureMemoReqDto.mtsn != 0) {
             this.ncClosureService.getMemoText(standardClosureMemoReqDto).subscribe(data => {
-                    this.standardClosureModalValue = data.text,
+                    this.standardClosureModalValue = data.text
                 });
         } else {
             this.standardClosureModalValue = '';
@@ -1704,13 +1704,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 });
         }
         switch (appendOrReplace) {
-            case "A":
+            case "A":;
                 this.ncLineItem.clsCommentsText = (this.ncLineItem.clsCommentsText  || '') + '\n' + (this.standardClosureModalValue || '');
                 break;
-            case "R":
+            case "R":;
                 this.ncLineItem.clsCommentsText =  (this.standardClosureModalValue || '');
                 break;
-            default:
+            default:;
                 break;
         }
         this.updateClsCommentsText();
@@ -1722,7 +1722,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncRecord.ncWhoResp = nextStatusAssignee;
         } else {
             let params: ApprovalGroupRequestDTO = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
             this.ncClosureService.getApprovalData(params).subscribe(appData => {
@@ -1842,7 +1842,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                     break;
                 }
-                case "tip:download":
+                case "tip!: download":;
                     if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
                         this.clsAttachSettings.viewingDoc = false;
                         this.standardClosureAttachSettings.viewingDoc = false;
@@ -1853,7 +1853,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveData(true);
@@ -2097,17 +2097,17 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     let tempObjForDmWhereDTO = {
-                        moduleType:     clsAttachment.settings.moduleType,
-                        businessUnit:   clsAttachment.settings.businessUnit,
-                        partAssetNum:   this.domain.ncData.ncPn,
+                        moduleType: clsAttachment.settings.moduleType,
+                        businessUnit: clsAttachment.settings.businessUnit,
+                        partAssetNum: this.domain.ncData.ncPn,
                         critTaskSerial: null,
-                        seqSuppNum:     this.ncRecord.ncsn.toString(),
-                        attachBarName:  "Closure Comments",
+                        seqSuppNum: this.ncRecord.ncsn.toString(),
+                        attachBarName: "Closure Comments"
                     };
                     clsAttachment.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        ...tempObjForDmWhereDTO,
+                        ...tempObjForDmWhereDTO
                     });
                 }
             };
@@ -2202,7 +2202,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     getUserPreference (): Promise<any[]>{
         let params = {
-            "loginId": this.userData.loginId,
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.ncClosureService.getUserPref( params )).then( data =>{
             if ( data.ldata ) {

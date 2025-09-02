@@ -149,12 +149,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     loadSupplierStatus() {
         let request: BaseSupplierRequestDTO = {
-            "loginId":                     this.userData.loginId,
-            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-            "siteCode":                    this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
-            "businessUnit":                this.userData.businessUnit,
-            "masterBusinessUnit":          this.userData.masterBusinessUnit,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "loginId": this.userData.loginId,
+            "supplierNumber": this.suppliermasterSelectedRow.supplier,
+            "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         this.supplierMasterService.getSupplierStatus(request).subscribe(data => {
@@ -174,11 +174,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     async loadStatusCodeList() {
         let params: CodeRequestDTO = {
-            "loginId":           this.userData.loginId,
-            "businessUnit":      this.userData.businessUnit,
-            "statusCodeType":    STATUS_CODE_TYPE.SUPPLIER,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "statusCodeType": STATUS_CODE_TYPE.SUPPLIER,
             "appliesToSupplier": 'T',
-            "RStatus":           'A'
+            "RStatus": 'A'
         };
         const data = await firstValueFrom(this.supplierMasterService.getSupplierStatusList(params));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -194,7 +194,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         let gridConfig: TipGridConfig<SupplierStatusDTO> = GridComponent.getGridDefaultConfig(this.smSupStatusGridContainer, true);
         gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.statusCodes);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.isGridEditable.bind(this),
             "selectTextOnEditStart": true,
             "startEditAction": "click"
@@ -258,14 +258,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     clickAdd(): void {
         // TODO: Fix hlog usage - $log.info('clickAdd');
         let newSupplierStatus = {
-            "loginId":                     this.userData.loginId,
-            "businessUnit":                this.userData.businessUnit,
-            "masterBusinessUnit":          "",
-            "supplierNumber":              "",
-            "siteCode":                    !this.userData.businessUnitObj.activateSupplierBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : this.domain.getCurrentSiteCode(),
-            "manageSupplierBySiteCode":    "",
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": "",
+            "supplierNumber": "",
+            "siteCode": !this.userData.businessUnitObj.activateSupplierBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : this.domain.getCurrentSiteCode(),
+            "manageSupplierBySiteCode": "",
             "defaultBusinessUnitSiteCode": "",
-            "supplierStatus":              ""
+            "supplierStatus": ""
         };
         this.smSupplierStatusGridData.push(newSupplierStatus);
         this.statusToBeSaved = newSupplierStatus;
@@ -287,14 +287,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     rowData.siteCode = this.domain.getCurrentSiteCode();
                     }
                     let request: SupplierStatusUpdateRequestDTO = {
-                        "loginId":                     this.userData.loginId,
-                        "businessUnit":                this.userData.businessUnit,
-                        "masterBusinessUnit":          this.userData.masterBusinessUnit,
-                        "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-                        "siteCode":                    this.domain.getCurrentSiteCode(),
-                        "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "masterBusinessUnit": this.userData.masterBusinessUnit,
+                        "supplierNumber": this.suppliermasterSelectedRow.supplier,
+                        "siteCode": this.domain.getCurrentSiteCode(),
+                        "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
                         "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
-                        "supplierStatus":              rowData
+                        "supplierStatus": rowData
                     };
                     return this.smStatusUpdateService.saveSupplierStatus(request, true).subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -388,7 +388,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
@@ -404,8 +404,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

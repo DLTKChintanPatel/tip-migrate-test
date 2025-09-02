@@ -25,7 +25,7 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.compone
         CommonModule,
         FormsModule,
         DxHtmlEditorModule
-    ],    
+    ]    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -109,7 +109,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     prepareParamsFor5WhyOkFunction() {
         return {
-            businessUnit: this.record.businessUnit, 
+            businessUnit: this.record.businessUnit,
             module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0,
             moduleType: this.moduleType,
             letter: this.letter,
@@ -134,7 +134,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
             fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
             fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null,
             fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null,
-            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null,
+            rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null
         };
     }
 
@@ -144,11 +144,11 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     getPopupData() {
         let params: Get5WhyPopupRequestDTO = {
-            "modulesn":         this.moduleSn,
-            "businessUnit": this.record.businessUnit, 
+            "modulesn": this.moduleSn,
+            "businessUnit": this.record.businessUnit,
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "fromAuditTrail": false, 
+            "fromAuditTrail": false,
             "rStatus": "A"
         };
 
@@ -287,11 +287,11 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     clickAudit() {
         let params: any = {
-            "modulesn":         this.moduleSn,
-            "businessUnit":  this.record?.businessUnit, 
+            "modulesn": this.moduleSn,
+            "businessUnit": this.record?.businessUnit,
             "letter": this.letter,
             "moduleName": this.moduleType,
-            "isPreview" : this.isPreview,
+            "isPreview" !: this.isPreview;
         };
         this.auditTrailModal.loadComponent().then((element) => {
             element.showAuditTrail(params);

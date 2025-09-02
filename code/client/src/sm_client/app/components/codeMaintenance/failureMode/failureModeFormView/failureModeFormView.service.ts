@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import { FailureModeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/failureModeUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class FailureModeFormViewService {

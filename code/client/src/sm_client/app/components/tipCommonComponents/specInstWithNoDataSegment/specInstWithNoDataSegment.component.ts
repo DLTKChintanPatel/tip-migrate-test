@@ -12,7 +12,7 @@ import { SafeHtml } from "@angular/platform-browser";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class SpecInstWithNoDataSegmentComponent extends BaseComponentController {
     @Input() innerHtmlContent: string | SafeHtml;

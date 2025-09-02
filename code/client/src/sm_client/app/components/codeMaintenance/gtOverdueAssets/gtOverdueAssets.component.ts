@@ -137,17 +137,17 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 
     prepParamsForReport() {
         let params: GtOverdueAssetsReportRequestDTO = {
-            "dateCreatedFrom":   this.record.dateCreatedFrom,
-            "dateCreatedTo":     this.record.dateCreatedTo,
-            "locationCode":      this.record.locationCode ? this.record.locationCode : "",
-            "employee":          this.record.employee ? this.record.employee.toLowerCase() : "",
-            "supplier":          this.record.supplier ? this.record.supplier : "",
-            "assetType":         this.record.gtype ? this.record.gtype : "",
+            "dateCreatedFrom": this.record.dateCreatedFrom,
+            "dateCreatedTo": this.record.dateCreatedTo,
+            "locationCode": this.record.locationCode ? this.record.locationCode : "",
+            "employee": this.record.employee ? this.record.employee.toLowerCase() : "",
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "assetType": this.record.gtype ? this.record.gtype : "",
             "stockRoomLocation": this.record.stockRoomlocation ? this.record.stockRoomlocation : "",
-            "stockRoom":         this.record.stockRoom ? this.record.stockRoom : "",
-            "transactionBy":     this.record.transactionBy,
-            "showSqlQuery":      this.record.showSqlQuery,
-            "businessUnit":      this.userData.businessUnit,
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "transactionBy": this.record.transactionBy,
+            "showSqlQuery": this.record.showSqlQuery,
+            "businessUnit": this.userData.businessUnit,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -192,7 +192,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 
     openLocationCodeFindForm() {
         let findFormParams = {
-            moduleType: "GT",
+            moduleType: "GT"
         };
         this.locationFindForm.loadComponent().then(component => {
             component.showFindForm(findFormParams, false);
@@ -231,7 +231,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

@@ -8,7 +8,7 @@ import { SfeLoginIdRelationComponent } from './sfeLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.sfeloginidrelation",
   url: "/sfeloginidrelation",
-  component: SfeLoginIdRelationComponent,
+  component: SfeLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

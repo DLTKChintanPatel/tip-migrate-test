@@ -64,10 +64,10 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.domain.query.appliesToIp = getStringValueForTriStateCheckbox(this.appliesToIp);
         this.domain.query.appliesToRi = getStringValueForTriStateCheckbox(this.appliesToRi);
         let params: SampleMethodListRequestDTO = {
-            "planCode":     this.domain.query.planCode,
-            "planName":     this.domain.query.planName,
-            "appliesToRi":  this.domain.query.appliesToRi,
-            "appliesToIp":  this.domain.query.appliesToIp,
+            "planCode": this.domain.query.planCode,
+            "planName": this.domain.query.planName,
+            "appliesToRi": this.domain.query.appliesToRi,
+            "appliesToIp": this.domain.query.appliesToIp,
             "businessUnit": this.userData.businessUnit
         };
         this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params).subscribe(data => {

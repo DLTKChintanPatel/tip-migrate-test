@@ -5,7 +5,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class NcProcessReportTypeService {

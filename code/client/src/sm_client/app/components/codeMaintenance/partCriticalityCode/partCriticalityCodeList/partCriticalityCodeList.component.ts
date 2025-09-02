@@ -33,7 +33,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     domain: PartCriticalityCodeDomain,
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService,
-    vari: any[]
+    vari: any[],
 
     partCriticalityCodeRowData: any,
     partCriticalityCodeGridData: any[],
@@ -42,7 +42,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     partCriticalityCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     partCriticalityGridHelper: GridHelper,
-    partCriticalityGridDataSource: TipGridDataSource<any>
+    partCriticalityGridDataSource: TipGridDataSource<any>,
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeList", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);

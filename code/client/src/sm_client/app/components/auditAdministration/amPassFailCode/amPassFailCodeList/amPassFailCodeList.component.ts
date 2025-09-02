@@ -29,7 +29,7 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amPassFailCodeListService: AmPassFailCodeListService, angularDataService: AngularDataService,
-        amPassFailCodeDomain: AmPassFailCodeDomain, 
+        amPassFailCodeDomain: AmPassFailCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPassFailCodeList", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 

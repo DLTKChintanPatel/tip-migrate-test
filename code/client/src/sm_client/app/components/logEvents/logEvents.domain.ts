@@ -26,7 +26,7 @@ export type LogEventsDomainEventTypes = DomainEventTypes
     | "UI_CONFIG_EDITED";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, LogEventsDomainEventTypes> {
@@ -42,11 +42,11 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     originalGridData: (SnLogEventSummaryDTO) [],
     newRecord: boolean,
     queryData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
-        segment:string,
+        segment: string,
         segmentResult:string;
     };
     userData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
-        segment:string,
+        segment: string,
         segmentResult:string;
     };
     businessUnit: string,
@@ -108,21 +108,21 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     clear (): void {
         this.queryData = {
             active: true,
-            partNumber:"",
-            serialNumber:"",
-            workOrder:"",
-            eventType:"",
-            segment:"",
-            segmentResult:"",
+            partNumber: "",
+            serialNumber: "",
+            workOrder: "",
+            eventType: "",
+            segment: "",
+            segmentResult: ""
         };
         this.userData = {
             active: true,
-            partNumber:"",
-            serialNumber:"",
-            workOrder:"",
-            eventType:"",
-            segment:"",
-            segmentResult:"",
+            partNumber: "",
+            serialNumber: "",
+            workOrder: "",
+            eventType: "",
+            segment: "",
+            segmentResult: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -240,21 +240,21 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     clearQueryData(){
         this.queryData = {
             active: true,
-            partNumber:"",
-            serialNumber:"",
-            workOrder:"",
-            eventType:"",
-            segment:"",
-            segmentResult:"",
+            partNumber: "",
+            serialNumber: "",
+            workOrder: "",
+            eventType: "",
+            segment: "",
+            segmentResult: ""
         };
         this.userData = {
             active: true,
-            partNumber:"",
-            serialNumber:"",
-            workOrder:"",
-            eventType:"",
-            segment:"",
-            segmentResult:"",
+            partNumber: "",
+            serialNumber: "",
+            workOrder: "",
+            eventType: "",
+            segment: "",
+            segmentResult: ""
         };
     }
 

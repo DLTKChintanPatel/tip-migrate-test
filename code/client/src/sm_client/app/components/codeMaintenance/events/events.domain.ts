@@ -15,7 +15,7 @@ export type EventsDomainEventTypes = DomainEventTypes
     | 'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SnEvent, EventsDomainEventTypes> {
     currentRecordIndex: number,
@@ -94,7 +94,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
             active: true,
             usingChildren: false,
             eventType: "",
-            description: "",
+            description: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -223,7 +223,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             eventType: "",
             description: ""
         };

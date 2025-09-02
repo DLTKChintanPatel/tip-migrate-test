@@ -28,7 +28,7 @@ import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binL
 export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -51,10 +51,10 @@ export class BinLocationFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'binLocationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.binLocationClickOk.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,12 +63,12 @@ export class BinLocationFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'binLocationCode',
-                caption:   this.lang.BIN_LOCATION
+                caption: this.lang.BIN_LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'binLocationCodeDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             }
 
         ];
@@ -79,9 +79,9 @@ export class BinLocationFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : BinLocationDTO = {
-            binLocationCode:     this.findFormData.binLocationCode,
+            binLocationCode: this.findFormData.binLocationCode,
             binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
-            locationCode:        ""
+            locationCode: ""
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{
             if ( data?.message ) {

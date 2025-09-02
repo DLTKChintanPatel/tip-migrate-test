@@ -20,7 +20,7 @@ import { CauseCode }  from './causeCode.component';
         CauseCodeListModule,
         CauseCodeFormViewModule,
         CauseCode
-    ],
+    ]
 })
 class CauseCodeModule { }
 

@@ -80,9 +80,9 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
         
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":           false,
+            "isNew": false,
             "roomSetupRecord": record,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.roomSetupRecord.RStatus = isReactivating == true ? "A" : "I";
 

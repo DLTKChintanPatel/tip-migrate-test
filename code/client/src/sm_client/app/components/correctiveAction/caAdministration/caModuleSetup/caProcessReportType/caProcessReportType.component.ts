@@ -23,7 +23,7 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService,
@@ -33,7 +33,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
     messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -109,8 +109,8 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
                 ...this.domain.record,
                 ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
         this.caProcessReportTypeService.updateSaveCaProcessReportRecord( params ).subscribe( data => {
@@ -158,7 +158,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: CaProcessReportRequestDTO = {
-            "caRptType":   this.domain.currentSelectedRecord.caRptType,
+            "caRptType": this.domain.currentSelectedRecord.caRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 

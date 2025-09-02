@@ -11,7 +11,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StandardClosureDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StandardClosureDomain extends EventQueueService<StandardClosureDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardClosure, StandardClosureDomainEventTypes> {
     currentRecordIndex: number,
@@ -118,10 +118,10 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":          userData.businessUnit,
-            "standCloseMtsn":        0,
-            "attachmentGrp":         0,
-            "attachmentGrpTemplate": 0,
+            "businessUnit": userData.businessUnit,
+            "standCloseMtsn": 0,
+            "attachmentGrp": 0,
+            "attachmentGrpTemplate": 0
         };
     }
 

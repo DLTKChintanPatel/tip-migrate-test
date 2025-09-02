@@ -110,7 +110,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     transform: {};
     cornerScale: number,
     panRectangleCommand: any,
-    charDimensionsList: any[] = [],
+    charDimensionsList: any[] = [];
     currentBubbleRow: any,
     panStage: any,
     activeBubbleColor: string,
@@ -150,21 +150,21 @@ export class CharManagementFormView extends CharManagementCommonController imple
     manualScanLabel: string,
     autoScanLabel: string,
     mappedHeaderList: {
-        "headerField":      string,
-        "headerValue":      any,
-        "bubbleNo":         number,
-        "mappedFieldRelPk": number,
+        "headerField": string,
+        "headerValue": any,
+        "bubbleNo": number,
+        "mappedFieldRelPk": number
     }[];
-    charManageDrawerView: TipQaUiElement[] = [],
+    charManageDrawerView: TipQaUiElement[] = [];
     lookUpUIElementById: Map<string | number, TipQaUiElement>;
     sortableOptionsHeaderDrawer: { disabled: boolean; };
     methodElementArrayList: { id: string; name: string; }[] = [];
-    frequencyTypeList: string[] = [],
-    qtyTypeList: string[] = [],
+    frequencyTypeList: string[] = [];
+    qtyTypeList: string[] = [];
     toleranceTypeList: { id: string; name: string; }[] = [];
     charDropDownList: { name: string; symbol: string; fontSymbol: string; }[] = [];
     headerFields: {
-        "id":   TipQaUiElementId
+        "id": TipQaUiElementId,
         "name": string
     }[];
     accountabilityValues: { label: string; value: string; }[] = [];
@@ -184,17 +184,17 @@ export class CharManagementFormView extends CharManagementCommonController imple
     xAxisSegCnt: number,
     yAxisSegCnt: number,
     aqlArrayList: {
-        "aql":   GAqlSample,
+        "aql": GAqlSample,
         "order": number
     }[] = [];
     levelList: GSampleLevels[],
     levelElementArrayList: {
-        "value"?: string,
-        "label"?: string
+        "value"?!: string;
+        "label"?!: string;
     }[] = [];
     classCodeElementArrayList: {
-        "value"?: string,
-        "label"?: string
+        "value"?!: string;
+        "label"?!: string;
     }[] = [];
     classCodeList: GClassCode[],
     charDimEdited: boolean,
@@ -205,11 +205,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
     isScreenReadOnly: boolean,
     critRecordList: any,
     segX: {
-        "val":   any,
+        "val": any,
         "coord": any
     }[];
     segY: {
-        "val":   any,
+        "val": any,
         "coord": any
     }[];
     minTop: number,
@@ -283,8 +283,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.closeCharDimensionPane();
             }
             this.saveRecord(this.charManagementRecord, {
-                "savePartNumberRelList":        this.partNumberHeaderInfo.savePartNumberRelList,
-                "partNumberRelList":            this.partNumberHeaderInfo.partNumberList,
+                "savePartNumberRelList": this.partNumberHeaderInfo.savePartNumberRelList,
+                "partNumberRelList": this.partNumberHeaderInfo.partNumberList,
                 "partNumberListUpdateCallback": (updatedPartNumbers) => {
                     this.partNumberHeaderInfo.savePartNumberRelList = false;
                     this.partNumberHeaderInfo.partNumberList = updatedPartNumbers;
@@ -359,7 +359,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -368,8 +368,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -380,7 +380,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
-                "businessUnit":     this.charManagementRecord.businessUnit,
+                "businessUnit": this.charManagementRecord.businessUnit
             };
             this.charManagementFormViewService.getCharManagementPartNumbers(params).subscribe(data => {
                     if (data.message) {
@@ -408,7 +408,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
         if (!this.pageChanging) {
             this.partNumberHeaderInfo = {
-                "partNumberList":        [],
+                "partNumberList": [],
                 "savePartNumberRelList": false
             };
         }
@@ -516,15 +516,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     initPanZoom() {
         this.panZoomInstance = createPanZoom(this.zoomElement as HTMLElement, {
-            "bounds":               true,
-            "boundsPadding":        0.1,
-            "maxZoom":              1,
-            "minZoom":              0.25,
-            "initialX":             0,
-            "initialY":             0,
-            "initialZoom":          0.5,
+            "bounds": true,
+            "boundsPadding": 0.1,
+            "maxZoom": 1,
+            "minZoom": 0.25,
+            "initialX": 0,
+            "initialY": 0,
+            "initialZoom": 0.5,
             "zoomDoubleClickSpeed": 1,
-            "zoomSpeed":            0.050,
+            "zoomSpeed": 0.050,
             "beforeMouseDown":      (e) => {
                 let evt : any = e;
                 if (this.listElement.style.display != "none") {
@@ -584,161 +584,161 @@ export class CharManagementFormView extends CharManagementCommonController imple
     initDropDownLists() {
         this.charManagementRecord.uomTypeList = [
             {
-                "id":   "M",
+                "id": "M",
                 "name": "Metric"
             },
             {
-                "id":   "I",
+                "id": "I",
                 "name": "Imperial"
             } ];
         this.charManagementRecord.siteCodeList = [];
         this.methodElementArrayList = [
             {
-                "id":   "%",
+                "id": "%",
                 "name": "%-Percent"
             },
             {
-                "id":   "1916",
+                "id": "1916",
                 "name": "1916 - MIL-STD 1916 Sampling Procedure"
             },
             {
-                "id":   "AUTO",
+                "id": "AUTO",
                 "name": "AUTO - Automatic Sampling Code"
             },
             {
-                "id":   "F",
+                "id": "F",
                 "name": "F -Fixed Quantity"
             },
             {
-                "id":   "Z14",
+                "id": "Z14",
                 "name": "Z14 - ANSI/ASQC Z1.4 Sampling Procedure"
             } ];
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
         this.toleranceTypeList = [
             {
-                "id":   "A",
+                "id": "A",
                 "name": this.getVariMessage("ATTRIBUTE");
             },
             {
-                "id":   "B",
+                "id": "B",
                 "name": this.getVariMessage("BI_LATETERAL");
             },
             {
-                "id":   "U",
+                "id": "U",
                 "name": this.getVariMessage("UNILATERAL");
             },
             {
-                "id":   "N",
+                "id": "N",
                 "name": this.getVariMessage("UNILATERAL_MIN_ONLY");
             },
             {
-                "id":   "X",
+                "id": "X",
                 "name": this.getVariMessage("UNILATERAL_MAX_ONLY");
             },
             {
-                "id":   "M",
+                "id": "M",
                 "name": this.getVariMessage("UNILATERAL_MIN_MAX");
             },
             {
-                "id":   "T",
+                "id": "T",
                 "name": this.getVariMessage("TARGET_ONLY");
             },
             {
-                "id":   "D",
+                "id": "D",
                 "name": this.getVariMessage("DATA_COLLECTION");
             },
             {
-                "id":   "P",
+                "id": "P",
                 "name": this.getVariMessage("POSITION");
             }
         ];
 
         this.charDropDownList = [
             {
-                "name":       "Straightness",
-                "symbol":     "¥",
-                "fontSymbol": "_",
+                "name": "Straightness",
+                "symbol": "¥",
+                "fontSymbol": "_"
             },
             {
-                "name":       "Flatness",
-                "symbol":     "è",
-                "fontSymbol": "[",
+                "name": "Flatness",
+                "symbol": "è",
+                "fontSymbol": "["
             },
             {
-                "name":       "Circularity",
-                "symbol":     "£",
-                "fontSymbol": "{",
+                "name": "Circularity",
+                "symbol": "£",
+                "fontSymbol": "{"
             },
             {
-                "name":       "Cylindricity",
-                "symbol":     "µ",
-                "fontSymbol": "}",
+                "name": "Cylindricity",
+                "symbol": "µ",
+                "fontSymbol": "}"
             },
             {
-                "name":       "Profile: Surface",
-                "symbol":     "Æ",
-                "fontSymbol": "~",
+                "name": "Profile: Surface",
+                "symbol": "Æ",
+                "fontSymbol": "~"
             },
             {
-                "name":       "Profile: Line",
-                "symbol":     "Ç",
-                "fontSymbol": "!",
+                "name": "Profile: Line",
+                "symbol": "Ç",
+                "fontSymbol": "!"
             },
             {
-                "name":       "Perpendicularity",
-                "symbol":     "à",
-                "fontSymbol": "&",
+                "name": "Perpendicularity",
+                "symbol": "à",
+                "fontSymbol": "&"
             },
             {
-                "name":       "Angularity",
-                "symbol":     "ß",
+                "name": "Angularity",
+                "symbol": "ß",
                 "fontSymbol": "^"
             },
             {
-                "name":       "Parallelism",
-                "symbol":     "æ",
-                "fontSymbol": "*",
+                "name": "Parallelism",
+                "symbol": "æ",
+                "fontSymbol": "*"
             },
             {
-                "name":       "Position",
-                "symbol":     "È",
-                "fontSymbol": "#",
+                "name": "Position",
+                "symbol": "È",
+                "fontSymbol": "#"
             },
             {
-                "name":       "Concentricity",
-                "symbol":     "Ì",
-                "fontSymbol": "$",
+                "name": "Concentricity",
+                "symbol": "Ì",
+                "fontSymbol": "$"
             },
             {
-                "name":       "Symmetry",
-                "symbol":     "Ð",
-                "fontSymbol": "%",
+                "name": "Symmetry",
+                "symbol": "Ð",
+                "fontSymbol": "%"
             },
             {
-                "name":       "Runout: Circle",
-                "symbol":     "Ý",
-                "fontSymbol": ";",
+                "name": "Runout: Circle",
+                "symbol": "Ý",
+                "fontSymbol": ",";
             },
             {
-                "name":       "Runout: Total",
-                "symbol":     "Þ",
-                "fontSymbol": "\\",
+                "name": "Runout: Total",
+                "symbol": "Þ",
+                "fontSymbol": "\\"
             },
             {
-                "name":       "Diameter",
-                "symbol":     "À",
-                "fontSymbol": ":",
+                "name": "Diameter",
+                "symbol": "À",
+                "fontSymbol": ":"
             },
             {
-                "name":       "Radius",
-                "symbol":     "R",
-                "fontSymbol": "R",
+                "name": "Radius",
+                "symbol": "R",
+                "fontSymbol": "R"
             },
             {
-                "name":       "Other",
-                "symbol":     "",
-                "fontSymbol": "",
+                "name": "Other",
+                "symbol": "",
+                "fontSymbol": ""
             }
         ];
 
@@ -747,16 +747,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charManageDrawerView.forEach(fields => {
             if (fields.id == "partNumberGrid") {
                 this.headerFields.push({
-                    "id":   "partNumber",
+                    "id": "partNumber",
                     "name": this.getVariMessage("PART_NUMBER");
                 });
                 this.headerFields.push({
-                    "id":   "partRevision",
+                    "id": "partRevision",
                     "name": this.getVariMessage("PART_REVISION");
                 });
             } else {
                 this.headerFields.push({
-                    "id":   fields.id,
+                    "id": fields.id,
                     "name": this.getVariMessage(fields.displayLabelID);
                 });
             }
@@ -764,27 +764,27 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.headerFields = this.headerFields.concat([
             {
-                "id":   "decimalTol",
+                "id": "decimalTol",
                 "name": this.getVariMessage("DECIMAL_TOL");
             },
             {
-                "id":   "decimalTolX",
+                "id": "decimalTolX",
                 "name": this.getVariMessage("DECIMAL_TOL_X");
             },
             {
-                "id":   "decimalTolXX",
+                "id": "decimalTolXX",
                 "name": this.getVariMessage("DECIMAL_TOL_XX");
             },
             {
-                "id":   "decimalTolXXX",
+                "id": "decimalTolXXX",
                 "name": this.getVariMessage("DECIMAL_TOL_XXX");
             },
             {
-                "id":   "angleTol",
+                "id": "angleTol",
                 "name": this.getVariMessage("ANGLE_TOL");
             },
             {
-                "id":   "angleTolX",
+                "id": "angleTolX",
                 "name": this.getVariMessage("ANGLE_TOL_X");
             }
         ]);
@@ -817,16 +817,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "greyScaleParam":        this.getGreyScaleValueForAutoScan();
         };
         this.nameplateDetectionParams = {
-            "whiteSpaceParam":       25,
+            "whiteSpaceParam": 25,
             "maxFontLineWidthParam": 20,
-            "minTextWidthParam":     20,
-            "greyScaleParam":        100
+            "minTextWidthParam": 20,
+            "greyScaleParam": 100
         };
         this.drawingSegmentsDetectionParams = {
-            "whiteSpaceParam":       18,
+            "whiteSpaceParam": 18,
             "maxFontLineWidthParam": 20,
-            "minTextWidthParam":     20,
-            "greyScaleParam":        150
+            "minTextWidthParam": 20,
+            "greyScaleParam": 150
         };
     }
 
@@ -969,14 +969,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.cropInBufferCanvas(x, y, height, width, scan.fromNamePlate ? this.namePlateCanvas : this.originalCanvas);
 
         this.detectionParams = {
-            "x":             scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
-            "y":             scan.fromNamePlate ? (y / this.namePlateScale) + scan.namePlateY : y,
-            "circleX":       scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
-            "height":        scan.fromNamePlate ? height / this.namePlateScale : height,
-            "width":         scan.fromNamePlate ? width / this.namePlateScale : width,
-            "rectangle":     rectangle,
+            "x": scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
+            "y": scan.fromNamePlate ? (y / this.namePlateScale) + scan.namePlateY : y,
+            "circleX": scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
+            "height": scan.fromNamePlate ? height / this.namePlateScale : height,
+            "width": scan.fromNamePlate ? width / this.namePlateScale : width,
+            "rectangle": rectangle,
             "selectCommand": selectCommand,
-            "bubbleState":   "N",
+            "bubbleState": "N",
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y);
         };
 
@@ -1040,12 +1040,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let bubbleElement = this.getBubbleElement(this.newBubbleNo);
         if (!bubbleElement) {
             bubbleElement = {
-                'id':          this.newBubbleNo,
-                'value':       textVal,
-                'location':    this.detectionParams,
-                'rStatus':     'A',
-                'bubbleState': this.detectionParams.bubbleState,
-                'pageNo':      this.currentPage
+                'id'!: this.newBubbleNo;
+                'value'!: textVal;
+                'location'!: this.detectionParams;
+                'rStatus'!: 'A';
+                'bubbleState'!: this.detectionParams.bubbleState;
+                'pageNo'!: this.currentPage;
             };
             this.bubbleElements.push(bubbleElement);
         }
@@ -1204,15 +1204,15 @@ export class CharManagementFormView extends CharManagementCommonController imple
         for (let seg of segments) {
             if (seg.height >= 12 && seg.height < 100) {
                 let newSeg = {
-                    "x":             seg.x1 - 3,
-                    "y":             seg.y1 - 3,
-                    "height":        seg.height + 5,
-                    "width":         seg.width - 3,
-                    "rectangle":     null,
+                    "x": seg.x1 - 3,
+                    "y": seg.y1 - 3,
+                    "height": seg.height + 5,
+                    "width": seg.width - 3,
+                    "rectangle": null,
                     "selectCommand": null,
                     "fromNamePlate": seg.fromNamePlate ? true : false,
-                    "namePlateX":    seg.namePlateX,
-                    "namePlateY":    seg.namePlateY
+                    "namePlateX": seg.namePlateX,
+                    "namePlateY": seg.namePlateY
                 };
 
                 let merged = false;
@@ -1256,7 +1256,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let combinedHeight = bubble.location.height;
         let combinedWidth = bubble.location.width;
         let removeList = [];
-        for (let i = 0, i < this.bubblesToCombine.length; i++) {
+        for (let i = 0; i < this.bubblesToCombine.length; i++) {
             bubble = this.getBubbleElement(this.bubblesToCombine[i]);
             combinedText = bubble.value + combinedText;
             let values = this.updateCombinedParams(bubble.location.x, combinedX,
@@ -1274,14 +1274,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 this.stage.removeChild(bubble.rectangle);
                 this.stage.removeChild(bubble.container);
                 this.detectionParams = {
-                    "x":             combinedX,
-                    "y":             combinedY,
-                    "circleX":       combinedX,
-                    "height":        combinedHeight,
-                    "width":         combinedWidth,
-                    "rectangle":     null,
+                    "x": combinedX,
+                    "y": combinedY,
+                    "circleX": combinedX,
+                    "height": combinedHeight,
+                    "width": combinedWidth,
+                    "rectangle": null,
                     "selectCommand": null,
-                    "bubbleState":   "N"
+                    "bubbleState": "N"
                 };
                 this.newBubbleNo = bubble.id;
                 this.bubblesToCombine = [];
@@ -1392,207 +1392,207 @@ export class CharManagementFormView extends CharManagementCommonController imple
     headerUiFields() {
         this.charManageDrawerView = [
             {
-                "id":                "drawingNo",
-                "elementType":       "input",
-                "displayLabelID":    "DRAWING_NO",
-                "drawRedBorder":     true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "drawingNo",
+                "id": "drawingNo",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_NO",
+                "drawRedBorder": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "drawingNo",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         30,
+                "maxlength": 30
             },
             {
-                "id":                "drawingRev",
-                "elementType":       "input",
-                "displayLabelID":    "DRAWING_REV",
-                "drawRedBorder":     true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "drawingRev",
+                "id": "drawingRev",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_REV",
+                "drawRedBorder": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "drawingRev",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         10,
+                "maxlength": 10
             }, {
-                "id":                   "partNumberGrid",
-                "elementType":          "tipgrid",
-                "displayLabelID":       "ASSOCIATED_PART_NUMBERS",
-                "isVisible":            true,
-                "isReadOnly":           false,
-                "dataSource":       this.partNumberHeaderInfo,
-                "bindValue":            "partNumberList",
-                "isDeleteEnabled":      true,
-                "isAddEnabled":         true,
-                "addClickEvent":    this.insertHeaderPartNumber.bind(this),
+                "id": "partNumberGrid",
+                "elementType": "tipgrid",
+                "displayLabelID": "ASSOCIATED_PART_NUMBERS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.partNumberHeaderInfo,
+                "bindValue": "partNumberList",
+                "isDeleteEnabled": true,
+                "isAddEnabled": true,
+                "addClickEvent": this.insertHeaderPartNumber.bind(this),
                 "deleteClickEvent": this.deletePartNum.bind(this),
-                "gridConfig":           this.partNumberHeaderGridConfig,
-                "gridContainer":        this.partNumberHeaderGridContainer,
-                "isRequired":           true
+                "gridConfig": this.partNumberHeaderGridConfig,
+                "gridContainer": this.partNumberHeaderGridContainer,
+                "isRequired": true
             },
             {
-                "id":                "supplier",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "SUPPLIER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "ngClickEvent":  this.openSupplierFindForm.bind(this),
-                "bindValue":         "supplier",
+                "id": "supplier",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "ngClickEvent": this.openSupplierFindForm.bind(this),
+                "bindValue": "supplier",
                 "ngChangeEvent": this.supplierUpdated.bind(this),
-                "maxlength":         30,
+                "maxlength": 30
             },
             {
-                "id":                "siteCode",
-                "elementType":       "dropdown",
-                "displayLabelID":    "SITE_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "siteCode",
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "siteCode",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "dropdownselection": "siteCodeList",
+                "dropdownselection": "siteCodeList"
             },
             {
-                "id":                "customerNumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CUSTOMER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "customerNumber",
-                "ngClickEvent":  this.openCustomerFindForm.bind(this),
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "customerNumber",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         30,
+                "maxlength": 30
             },
             {
-                "id":                "manufacturer",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "MANUFACTURER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "manufacturer",
-                "ngClickEvent":  this.openManufacturerFindForm.bind(this),
+                "id": "manufacturer",
+                "elementType": "searchableinput",
+                "displayLabelID": "MANUFACTURER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "manufacturer",
+                "ngClickEvent": this.openManufacturerFindForm.bind(this),
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         25,
+                "maxlength": 25
             },
             {
-                "id":                "poNumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PO_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "poNumber",
-                "ngClickEvent":  this.insertPoNumber.bind(this),
+                "id": "poNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "poNumber",
+                "ngClickEvent": this.insertPoNumber.bind(this),
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         20,
+                "maxlength": 20
             },
             {
-                "id":                "poLine",
-                "elementType":       "number",
-                "displayLabelID":    "PO_LINE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "poLine",
+                "id": "poLine",
+                "elementType": "number",
+                "displayLabelID": "PO_LINE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "poLine",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "integerLen":        10,
-                "floatLen":          0
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                "operationCode",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "OPERATION_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "operationCode",
-                "ngClickEvent":  this.openOperationFindForm.bind(this),
+                "id": "operationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "operationCode",
+                "ngClickEvent": this.openOperationFindForm.bind(this),
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         15,
+                "maxlength": 15
             },
             {
-                "id":                "stepOrder",
-                "elementType":       "number",
-                "displayLabelID":    "STEP_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "stepOrder",
+                "id": "stepOrder",
+                "elementType": "number",
+                "displayLabelID": "STEP_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "stepOrder",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "integerLen":        10,
-                "floatLen":          0
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                "stepOrderSub",
-                "elementType":       "number",
-                "displayLabelID":    "SUB_STEP_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "stepOrderSub",
+                "id": "stepOrderSub",
+                "elementType": "number",
+                "displayLabelID": "SUB_STEP_ORDER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "stepOrderSub",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "integerLen":        10,
-                "floatLen":          0
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                "processCode",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PROCESS_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "processCode",
-                "ngClickEvent":  this.openProcessCodeFindForm.bind(this),
+                "id": "processCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROCESS_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "processCode",
+                "ngClickEvent": this.openProcessCodeFindForm.bind(this),
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         20,
+                "maxlength": 20
             },
             {
-                "id":                "critStatus",
-                "elementType":       "input",
-                "displayLabelID":    "CRITERIA_STATUS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "critStatus",
+                "id": "critStatus",
+                "elementType": "input",
+                "displayLabelID": "CRITERIA_STATUS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "critStatus",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         1,
+                "maxlength": 1
             },
             {
-                "id":                "critDesc",
-                "elementType":       "textareaForTextSummary",
-                "displayLabelID":    "DESCRIPTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "critDesc",
+                "id": "critDesc",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "critDesc",
                 "ngChangeEvent": this.dataModified.bind(this),
                 "zoomMemoEvent": this.openZoomMemoForm.bind(this),
-                "maxlength":         30,
+                "maxlength": 30
             },
             {
-                "id":                "uomType",
-                "elementType":       "dropdownExtended",
-                "displayLabelID":    "UOM_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "uomType",
+                "id": "uomType",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "UOM_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "uomType",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "dropdownselection": "uomTypeList",
+                "dropdownselection": "uomTypeList"
             },
             {
-                "id":                "units2",
-                "elementType":       "input",
-                "displayLabelID":    "UOM",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":    this.charManagementRecord,
-                "bindValue":         "units2",
+                "id": "units2",
+                "elementType": "input",
+                "displayLabelID": "UOM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.charManagementRecord,
+                "bindValue": "units2",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "maxlength":         4
+                "maxlength": 4
             }
         ];
     }
@@ -1692,8 +1692,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.partNumberHeaderInfo.partNumberList.push({
             partNumber,
             partRevision,
-            "gCharManagementPk":       this.charManagementRecord.gCharManagementPk,
-            "businessUnit":            this.charManagementRecord.businessUnit,
+            "gCharManagementPk": this.charManagementRecord.gCharManagementPk,
+            "businessUnit": this.charManagementRecord.businessUnit,
             "gCharMngmntPartNumRelPk": id
         });
         return id;
@@ -1744,7 +1744,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
             let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
-                "businessUnit":     this.charManagementRecord.businessUnit
+                "businessUnit": this.charManagementRecord.businessUnit
             };
             this.charManagementFormViewService.getCharManagementDrawingFile(params).subscribe(async response => {
                     let message = response.headers.get('Warning');
@@ -1772,7 +1772,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             && this.charManagementRecord.gCharManagementPk && !this.pageChanging && !this.toggledOverlay) {
             let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
-                "businessUnit":     this.charManagementRecord.businessUnit
+                "businessUnit": this.charManagementRecord.businessUnit
             };
             this.charManagementFormViewService.getCharManagementBubbles(params).subscribe(data => {
                     if (data.message) {
@@ -1820,10 +1820,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.charManagementRecord && this.charManagementRecord.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.charManagementRecord.supplier
+                "supplier": this.charManagementRecord.supplier
             };
             this.charManagementFormViewService.validateSupplier(params).subscribe(data => {
-                this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
+                this.charManagementRecord.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.charManagementRecord.siteCodeList.sort();
             });
         }
@@ -1834,7 +1834,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.charManagementRecord && this.charManagementRecord.planCode && this.charManagementRecord.businessUnit) {
             let params : GetAQLListRequestDTO = {
                 "businessUnit": this.charManagementRecord.businessUnit,
-                "planCode":     this.charManagementRecord.planCode
+                "planCode": this.charManagementRecord.planCode
             };
             this.charManagementFormViewService.getAqlSampleList(params).subscribe(data =>{
                 if (data.message) {
@@ -1850,7 +1850,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     this.aqlArrayList = [];
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            "aql":   item,
+                            "aql": item,
                             "order": index++
                         });
                     }
@@ -1901,7 +1901,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for (let i = 0, i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -1913,7 +1913,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 if (includeBlank) {
                     resultElementArrayList.push("");
                 }
-                for (let i = 0, i < objectArrayToBeConverted.length; i++) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
                 }
                 resultElementArrayList.sort();
@@ -1929,21 +1929,21 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.newBubbleNo = this.getNewBubbleId();
 
         let bubbleLocation = {
-            "x":       this.detectionParams.x,
-            "y":       this.detectionParams.y,
-            "height":  this.detectionParams.height,
-            "width":   this.detectionParams.width,
+            "x": this.detectionParams.x,
+            "y": this.detectionParams.y,
+            "height": this.detectionParams.height,
+            "width": this.detectionParams.width,
             "circleX": this.detectionParams.circleX
         };
         let bubble = {
-            "gCharManagementPk":          this.domain.currentSelectedRecord.gCharManagementPk,
-            "bubbleNo":                   this.newBubbleNo,
-            "bubbleLocation":             JSON.stringify(bubbleLocation),
-            "bubbleState":                "N",
-            "bubbleText":                 text,
-            "businessUnit":               this.userData.businessUnit,
-            "rStatus":                    "A",
-            "pageNo":                     this.currentPage,
+            "gCharManagementPk": this.domain.currentSelectedRecord.gCharManagementPk,
+            "bubbleNo": this.newBubbleNo,
+            "bubbleLocation": JSON.stringify(bubbleLocation),
+            "bubbleState": "N",
+            "bubbleText": text,
+            "businessUnit": this.userData.businessUnit,
+            "rStatus": "A",
+            "pageNo": this.currentPage,
             "bubbleAdditionalProperties": this.getDefaultBubbleAdditionalProperties();
         };
         this.initCharDimProperties(text, bubble, this.newBubbleNo);
@@ -1986,7 +1986,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let removeIndexList = [];
         let acceptedBubbles = [];
 
-        for (let i = index, i < this.bubbleElements.length; i++) {
+        for (let i = index; i < this.bubbleElements.length; i++) {
             let bubble = this.bubbleElements[i];
             let findIndex = removeList.findIndex(b => b.id == bubble.id);
             if (findIndex > -1 || bubble.rStatus == 'I') {
@@ -2062,10 +2062,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let bubbleIndex = this.getBubbleIndex(id, this.domain.bubbleList);
         if (bubbleIndex > -1) {
             let bubbleLocation = {
-                "x":       this.detectionParams.x,
-                "y":       this.detectionParams.y,
-                "height":  this.detectionParams.height,
-                "width":   this.detectionParams.width,
+                "x": this.detectionParams.x,
+                "y": this.detectionParams.y,
+                "height": this.detectionParams.height,
+                "width": this.detectionParams.width,
                 "circleX": this.detectionParams.circleX
             };
             this.domain.bubbleList[bubbleIndex].bubbleText = text;
@@ -2110,20 +2110,20 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 let datum = this.parseDatum(row);
                 let referenceLocation = this.getReferenceLocation(bubbleId);
                 let propertyRow = {
-                    "rowText":            textRow,
-                    "characteristic":     this.parseCharacteristics(row),
-                    "toleranceType":      this.checkMultipleNumeric(row) ? null : "T",
-                    "multi":              this.parseMulti(row),
-                    "valueType":          "V",
-                    "critInstruction":    this.parseNotes(row),
-                    "primary":            datum.length > 0 ? datum[0] : "",
-                    "secondary":          datum.length > 1 ? datum[1] : "",
-                    "tertiary":           datum.length > 2 ? datum[2] : "",
-                    "target":             this.parseTarget(row),
+                    "rowText": textRow,
+                    "characteristic": this.parseCharacteristics(row),
+                    "toleranceType": this.checkMultipleNumeric(row) ? null : "T",
+                    "multi": this.parseMulti(row),
+                    "valueType": "V",
+                    "critInstruction": this.parseNotes(row),
+                    "primary": datum.length > 0 ? datum[0] : "",
+                    "secondary": datum.length > 1 ? datum[1] : "",
+                    "tertiary": datum.length > 2 ? datum[2] : "",
+                    "target": this.parseTarget(row),
                     "bilateralTolerance": this.parseTolerance(row),
-                    "accountability":     "C",
-                    "referenceLocation":  referenceLocation,
-                    "critCode":           referenceLocation
+                    "accountability": "C",
+                    "referenceLocation": referenceLocation,
+                    "critCode": referenceLocation
                 };
                 if (hasMultiple) {
                     propertyRow.critCode += "." + index;
@@ -2158,7 +2158,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (self.charDimTextEdited) {
                 let updatedText = "";
                 self.charDimensionsList.forEach(row => {
-                    updatedText += row.rowText + '\n',
+                    updatedText += row.rowText + '\n'
                 });
                 self.currentBubbleRecord.bubbleText = updatedText;
                 self.charDimTextEdited = false;
@@ -2228,7 +2228,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let gdt = [ ":", "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
         let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
         text = text.replace(/<\/?span[^>]*>/g, "");
-        for (let i = 0, i < gdt.length; i++) {
+        for (let i = 0; i < gdt.length; i++) {
             if (text.includes(gdt[i])) {
                 text = text.replaceAll(gdt[i], subst[i]);
             }
@@ -2248,7 +2248,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let gdt = [ ":", "~", "!", "#", "$", "%", ">", "<", "?", "]", ";", "\\", "^", "&", "*", "[", "_", "{", "}" ];
         let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
 
-        for (let i = 0, i < gdt.length; i++) {
+        for (let i = 0; i < gdt.length; i++) {
             if (text.includes(subst[i])) {
                 text = text.replaceAll(subst[i], "<span class='gdtSymbolSpan'>" + gdt[i] + "</span>");
             }
@@ -2259,7 +2259,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     //Finds and returns the first gdt symbol found in the string.
     parseCharacteristics(text) {
         // let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
-        for (let i = 0, i < text.length; i++) {
+        for (let i = 0; i < text.length; i++) {
             let findIndex = this.charDropDownList.findIndex(c => c.symbol == text[i]);
             if (findIndex > -1) {
                 if (this.charDropDownList[findIndex].fontSymbol != "R") {
@@ -2516,10 +2516,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (!this.isPartRelatedHeader(this.headerToMap)) {
                 this.charManagementRecord[this.headerToMap] = headerValue;
                 this.mappedHeaderList.push({
-                    "headerField":      this.headerToMap,
-                    "headerValue":      headerValue,
-                    "bubbleNo":         self.currentBubbleId,
-                    "mappedFieldRelPk": mappedFieldRelPk,
+                    "headerField": this.headerToMap,
+                    "headerValue": headerValue,
+                    "bubbleNo": self.currentBubbleId,
+                    "mappedFieldRelPk": mappedFieldRelPk
                 });
             }
             bubble.bubbleType = "H";
@@ -2640,8 +2640,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
         bubbleList.sort((a, b) => a.bubbleNo - b.bubbleNo);
         let params = {
             "charManagement": this.charManagementRecord,
-            "newRecord":      false,
-            "businessUnit":   this.userData.businessUnit,
+            "newRecord": false,
+            "businessUnit": this.userData.businessUnit,
             "bubbles":        bubbleList.map(bubble => {
                 const clonedBubble = lodash.cloneDeep(bubble);
                 clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
@@ -2796,16 +2796,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 let file = new File([ blob ], "visibleAttachment.jpg", { "type": "image/jpeg" });
                 let attachParams = {
                     "attachmentFile": file,
-                    "moduleType":     moduleType,
-                    "updateKind":     "Insert",
-                    "filename":       "visibleAttachment.jpg",
-                    "storeFile":      "T",
-                    "businessUnit":   self.userData.businessUnit,
-                    "storeDoc":       "F",
-                    "proprietary":    "T",
-                    "docViewed":      "F",
+                    "moduleType": moduleType,
+                    "updateKind": "Insert",
+                    "filename": "visibleAttachment.jpg",
+                    "storeFile": "T",
+                    "businessUnit": self.userData.businessUnit,
+                    "storeDoc": "F",
+                    "proprietary": "T",
+                    "docViewed": "F",
                     "reuseAttachGrp": false,
-                    "isDmTemplate":   false
+                    "isDmTemplate": false
                 };
                 return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true).toPromise().then(response => {
                         if ( response.body.attachmentGrp != null && response.body.attachmentGrp > 0 ) {
@@ -2870,7 +2870,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
             let renderContext = {
                 "canvasContext": context,
-                "viewport":      viewport
+                "viewport": viewport
             };
 
             let renderTask = page.render(renderContext);
@@ -2962,7 +2962,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     checkHeaderChanged() {
-        for (let i = 0, i < this.mappedHeaderList.length; i++) {
+        for (let i = 0; i < this.mappedHeaderList.length; i++) {
             if (this.charManagementRecord[this.mappedHeaderList[i].headerField] != this.mappedHeaderList[i].headerValue) {
                 this.removeIfPreviousHeaderExist(this.mappedHeaderList[i].headerField, true, this.mappedHeaderList[i].mappedFieldRelPk, true);
                 return;
@@ -2988,11 +2988,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 for (let seg of segments) {
                     if (seg.height >= 10 && seg.height < 200) {
                         let newSeg = {
-                            "x":             seg.x1 - self.textDetectAreaPadding,
-                            "y":             seg.y1 - self.textDetectAreaPadding,
-                            "height":        seg.height + self.textDetectAreaPadding,
-                            "width":         seg.width + self.textDetectAreaPadding,
-                            "rectangle":     null,
+                            "x": seg.x1 - self.textDetectAreaPadding,
+                            "y": seg.y1 - self.textDetectAreaPadding,
+                            "height": seg.height + self.textDetectAreaPadding,
+                            "width": seg.width + self.textDetectAreaPadding,
+                            "rectangle": null,
                             "selectCommand": null
                         };
     
@@ -3047,7 +3047,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (self.detectionParams.x < self.minLeft) {
                 if (val >= "A" && val <= "Z") {
                     self.segY.push({
-                        "val":   val,
+                        "val": val,
                         "coord": self.detectionParams.y
                     });
                 }
@@ -3055,7 +3055,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (self.detectionParams.y < self.minTop) {
                 if (val > 0 && val < 100) {
                     self.segX.push({
-                        "val":   val,
+                        "val": val,
                         "coord": self.detectionParams.x
                     });
                 }
@@ -3073,8 +3073,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (length < 2) {
             return;
         }
-        for (let i = 0, i < length; i++) {
-            for (let j = i + 1, j < length; j++) {
+        for (let i = 0; i < length; i++) {
+            for (let j = i + 1; j < length; j++) {
                 let charDifference = segs[i].val.charCodeAt(0) - segs[j].val.charCodeAt(0);
                 let coordDistance = segs[i].coord - segs[j].coord;
 
@@ -3126,7 +3126,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             totalSegCntMap[index].count++;
         } else {
             totalSegCntMap.push({
-                "val":   segCnt,
+                "val": segCnt,
                 "count": 1
             });
         }
@@ -3403,9 +3403,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getCriteriaAndShowModal(critSn, inspectionType) {
         let params = {
-            "critSn":       critSn,
+            "critSn": critSn,
             "businessUnit": this.userData.businessUnit,
-            "parentBu":     this.userData.businessUnit
+            "parentBu": this.userData.businessUnit
         };
         firstValueFrom(this.charManagementFormViewService.getCriteriaByCritSn(params, inspectionType)).then(data => {
             if (data.message) {
@@ -3611,10 +3611,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     initiateCritInstructionElement() {
         this.critInstructionElement = {
-            "id":         "critInstruction",
+            "id": "critInstruction",
             "isReadOnly": !this.charDimEnabled,
             "dataSource": this.currentBubbleRow,
-            "bindValue":  "critInstruction"
+            "bindValue": "critInstruction"
         };
     }
 
@@ -3786,16 +3786,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         } else {
             switch (decCnt) {
-                case 0:
+                case 0:;
                     this.charManagementRecord.decimalTol = tolerance;
                     break;
-                case 1:
+                case 1:;
                     this.charManagementRecord.decimalTolX = tolerance;
                     break;
-                case 2:
+                case 2:;
                     this.charManagementRecord.decimalTolXX = tolerance;
                     break;
-                case 3:
+                case 3:;
                     this.charManagementRecord.decimalTolXXX = tolerance;
                     break;
             }
@@ -3859,13 +3859,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.groupPanel = {
             "visible": false
         };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
 
@@ -3942,7 +3942,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.groupPanel = {
             "visible": false
@@ -4001,7 +4001,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.groupPanel = {
             "visible": false
@@ -4080,13 +4080,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let sensitivityLevel = lodash.get(this.charManagementRecord, 'sensitivityLevel');
         let greyScaleValue;
         switch (sensitivityLevel) {
-            case 'L':
+            case 'L':;
                 greyScaleValue = 50;
                 break;
-            case 'H':
+            case 'H':;
                 greyScaleValue = 200;
                 break;
-            default:
+            default:;
                 greyScaleValue = 100;
                 break;
         }
@@ -4338,7 +4338,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return Promise.resolve(substPartRev);
         }
         let params = {
-            "partNumber":   partNumber,
+            "partNumber": partNumber,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.charManagementFormViewService.getItemMaster(params)).then(data => {

@@ -30,7 +30,7 @@ export class WorkCenterFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WorkCenterFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -59,10 +59,10 @@ export class WorkCenterFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'workCenterFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.workCenterGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -72,17 +72,17 @@ export class WorkCenterFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'workCenter',
-                caption:   this.lang.WORK_CENTER,
+                caption: this.lang.WORK_CENTER
             },
             {
                 alignment: 'center',
                 dataField: 'wcDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption: this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -97,10 +97,10 @@ export class WorkCenterFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params: FindFormWorkCenterRequestDTO = {
-            "workCenter":   this.findFormData.workCenter,
-            "description":  this.findFormData.description,
+            "workCenter": this.findFormData.workCenter,
+            "description": this.findFormData.description,
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.locateCode,
+            "locateCode": this.locateCode
         };
 
         this.angularDataService.findWorkCenterListFindForm(params).subscribe(data =>{

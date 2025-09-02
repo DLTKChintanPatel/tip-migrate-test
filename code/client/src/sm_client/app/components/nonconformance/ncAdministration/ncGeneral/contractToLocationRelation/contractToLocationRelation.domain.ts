@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     currentSelectedRecord: NcGeneralContractDataDTO,
     originalGridData: (NcGeneralContractDataDTO) [],
     newRecord: boolean,
-    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean; usingChildren: boolean; contract: string;};
     businessUnit: string,
     dataGrid: GridComponent,
@@ -167,12 +167,12 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             contract: ''
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             contract: ''
         };
     }
@@ -182,19 +182,19 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "locationcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "locationcode",
+                "title": formViewTitle
             }
         ]
     }

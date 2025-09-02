@@ -50,7 +50,7 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
         TipInfoDrilldownComponent,
         TipQaUiComponent,
         TipAttachmentBarComponent
-    ],
+    ]
     
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -58,7 +58,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     updating: boolean,
     sortableOptionsCriticalView: TipUiSortableOptions,
     sortableOptionsSMDrawer: TipUiSortableOptions,
-    criticalView: TipQaUiElement[] = [],
+    criticalView: TipQaUiElement[] = [];
     viewlooker: TipQaUiElement[],
     addressEdited: boolean,
     addressIdx: number,
@@ -258,10 +258,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -299,7 +299,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout: Record<string, TipQaUiElement[]> = {
-            "criticalView":    criticalView,
+            "criticalView": criticalView,
             "adminDrawerView": adminDrawerView
         };
         let uiLayoutString: string = JSON.stringify(uiLayout);
@@ -339,433 +339,433 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         ];
         this.criticalView = [
             {
-                "id":               "siteCode",
-                "elementType":      "input",
-                "displayLabelID":   "SITE_CODE",
-                "isVisible":        true,
-                "isReadOnly":       true,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "siteCode",
-                "maxlength":        15,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "SITE_CODE"
+                "id": "siteCode",
+                "elementType": "input",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "siteCode",
+                "maxlength": 15,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                  "internalContact",
-                "elementType":         "mixedcasesearchableinput",
-                "displayLabelID":      "INTERNAL_CONTACT",
-                "isVisible":           true,
-                "isReadOnly":          false,
-                "isRequired":          false,
-                "drawRedBorder":       false,
-                "dataSource":          this.smRecord,
-                "bindValue":           "defaultInternalContact1",
-                "ngClickEvent":        this.openLoginIdFindFormForPrimaryInternalContact.bind(this),
-                "isDrilldown":         true,
+                "id": "internalContact",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "INTERNAL_CONTACT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "defaultInternalContact1",
+                "ngClickEvent": this.openLoginIdFindFormForPrimaryInternalContact.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownInternalContact1.bind(this),
-                "ngBlurEvent":         this.validateInternalContact1.bind(this),
-                "maxlength":           8,
-                "ngChangeEvent":       this.dataModified.bind(this),
-                "cssClass":            'lowercase',
-                "helpdoc_key":         "INTERNAL_CONTACT"
+                "ngBlurEvent": this.validateInternalContact1.bind(this),
+                "maxlength": 8,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "cssClass": 'lowercase',
+                "helpdoc_key": "INTERNAL_CONTACT"
             },
             {
-                "id":                 "internalContact2",
-                "elementType":        "mixedcasesearchableinput",
-                "displayLabelID":     "INTERNAL_CONTACT2",
-                "isVisible":           true,
-                "isReadOnly":          false,
-                "isRequired":          false,
-                "drawRedBorder":       false,
-                "dataSource":          this.smRecord,
-                "bindValue":           "defaultInternalContact2",
-                "ngClickEvent":        this.openLoginIdFindFormForSecondaryInternalContact.bind(this),
-                "isDrilldown":         true,
+                "id": "internalContact2",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "INTERNAL_CONTACT2",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "defaultInternalContact2",
+                "ngClickEvent": this.openLoginIdFindFormForSecondaryInternalContact.bind(this),
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownInternalContact2.bind(this),
-                "ngBlurEvent":         this.validateInternalContact2.bind(this),
-                "maxlength":           8,
-                "ngChangeEvent":       this.dataModified.bind(this),
-                "cssClass":            'lowercase',
-                "helpdoc_key":         "INTERNAL_CONTACT_2"
+                "ngBlurEvent": this.validateInternalContact2.bind(this),
+                "maxlength": 8,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "cssClass": 'lowercase',
+                "helpdoc_key": "INTERNAL_CONTACT_2"
             },
             {
-                "id":               "hostSiteId",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "HOST_SITE_ID",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "hostSiteId",
-                "maxlength":        40,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "HOST_SITE_ID"
+                "id": "hostSiteId",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "HOST_SITE_ID",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "hostSiteId",
+                "maxlength": 40,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "HOST_SITE_ID"
             },
             {
-                "id":               "phone",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "PHONE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "phone",
-                "maxlength":        32,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "PHONE"
+                "id": "phone",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "PHONE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "phone",
+                "maxlength": 32,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PHONE"
             },
             {
-                "id":               "entidLdDoDaac",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "IAC_LD_DO_DAAC",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "entidLdDoDaac",
-                "maxlength":        10,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "LD_DO_DAAC"
+                "id": "entidLdDoDaac",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "IAC_LD_DO_DAAC",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "entidLdDoDaac",
+                "maxlength": 10,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "LD_DO_DAAC"
             },
             {
-                "id":               "add1",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "ADDRESS_LINE_1",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "add1",
-                "maxlength":        80,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "ADDRESS"
+                "id": "add1",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_1",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add1",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":               "fax",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "FAX",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "fax",
-                "maxlength":        32,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "FAX"
+                "id": "fax",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "FAX",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "fax",
+                "maxlength": 32,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "FAX"
             },
             {
-                "id":               "entidUnDuns",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "IAC_UN_DUNS",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "entidUnDuns",
-                "maxlength":        10,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "UN_DUNS"
+                "id": "entidUnDuns",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "IAC_UN_DUNS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "entidUnDuns",
+                "maxlength": 10,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "UN_DUNS"
             },
             {
-                "id":               "add2",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "ADDRESS_LINE_2",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "add2",
-                "maxlength":        80,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "ADDRESS"
+                "id": "add2",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_2",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add2",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":               "contact1",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "CONTACT1",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "contact1",
-                "maxlength":        80,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "PURCHASING_CONTACT"
+                "id": "contact1",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT1",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact1",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PURCHASING_CONTACT"
             },
             {
-                "id":               "entidDCageCode",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "IAC_D_CAGE_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "entidDCageCode",
-                "maxlength":        10,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "D_CAGE_CODE"
+                "id": "entidDCageCode",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "IAC_D_CAGE_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "entidDCageCode",
+                "maxlength": 10,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "D_CAGE_CODE"
             },
             {
-                "id":                "add3",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_3",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
-                "bindValue":         "add3",
-                "maxlength":         80,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "id": "add3",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_3",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add3",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                "contact1Phone",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT1_PHONE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "contact1Phone",
-                "maxlength":         32,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "PURCHASING_CONTACT_PHONE"
+                "id": "contact1Phone",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT1_PHONE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact1Phone",
+                "maxlength": 32,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PURCHASING_CONTACT_PHONE"
             },
             {
-                "id":                "city",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CITY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "city",
-                "maxlength":         30,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "CITY"
+                "id": "city",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CITY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "city",
+                "maxlength": 30,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "CITY"
             },
             {
-                "id":                "add4",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_4",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "add4",
-                "maxlength":         35,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "id": "add4",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_4",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add4",
+                "maxlength": 35,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                "contact1Email",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT1_EMAIL",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "contact1Email",
-                "maxlength":         100,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "PURCHASING_CONTACT_EMAIL"
+                "id": "contact1Email",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT1_EMAIL",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact1Email",
+                "maxlength": 100,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PURCHASING_CONTACT_EMAIL"
             },
             {
-                "id":                "state",
-                "elementType":       "input",
-                "displayLabelID":    "STATE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "state",
-                "maxlength":         2,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "STATE"
+                "id": "state",
+                "elementType": "input",
+                "displayLabelID": "STATE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "state",
+                "maxlength": 2,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "STATE"
             },
             {
-                "id":                "add5",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_5",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "add5",
-                "maxlength":         35,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "id": "add5",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_5",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add5",
+                "maxlength": 35,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                "qualityContact",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT2",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "contact2",
-                "maxlength":         80,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "QUALITY_CONTACT"
+                "id": "qualityContact",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT2",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact2",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "QUALITY_CONTACT"
             },
             {
-                "id":                "county",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "COUNTY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "county",
-                "maxlength":         25,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "COUNTY"
+                "id": "county",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "COUNTY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "county",
+                "maxlength": 25,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "COUNTY"
             },
             {
-                "id":                "add6",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_6",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "add6",
-                "maxlength":         35,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "id": "add6",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_LINE_6",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "add6",
+                "maxlength": 35,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                "contact2Phone",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT2_PHONE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "contact2Phone",
-                "maxlength":         32,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "QUALITY_CONTACT_PHONE"
+                "id": "contact2Phone",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT2_PHONE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact2Phone",
+                "maxlength": 32,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "QUALITY_CONTACT_PHONE"
             },
             {
-                "id":                "zip",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ZIP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "zip",
-                "maxlength":         20,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "ZIP"
+                "id": "zip",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ZIP",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "zip",
+                "maxlength": 20,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "ZIP"
             },
             {
-                "id":                "contact2Email",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT2_EMAIL",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "contact2Email",
-                "maxlength":         100,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "QUALITY_CONTACT_EMAIL"
+                "id": "contact2Email",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT2_EMAIL",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "contact2Email",
+                "maxlength": 100,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "QUALITY_CONTACT_EMAIL"
             },
             {
-                "id":                "province",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "PROVINCE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "province",
-                "maxlength":         25,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "PROVINCE"
+                "id": "province",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "PROVINCE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "province",
+                "maxlength": 25,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "PROVINCE"
             },
             {
-                "id":                "country",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "COUNTRY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "country",
-                "maxlength":         25,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "COUNTRY"
+                "id": "country",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "COUNTRY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "country",
+                "maxlength": 25,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "COUNTRY"
             },
             {
-                "id":                "www",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "WWW",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "www",
-                "maxlength":         80,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "WEB_SITE_ADDRESS"
+                "id": "www",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "WWW",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "www",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "WEB_SITE_ADDRESS"
             },
             {
-                "id":                "useForReports",
-                "elementType":       "checkbox",
-                "displayLabelID":    "USE_FOR_REPORTS",
-                "isVisible":         true,
-                "isReadOnly":        (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode),
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.smRecord,
-                "bindValue":         "useForReports",
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "USE_FOR_REPORTS"
+                "id": "useForReports",
+                "elementType": "checkbox",
+                "displayLabelID": "USE_FOR_REPORTS",
+                "isVisible": true,
+                "isReadOnly":        (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode);
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "useForReports",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "USE_FOR_REPORTS"
             },
             {
-                "id":               "vName2",
-                "elementType":      "mixedcaseinput",
-                "displayLabelID":   "V_NAME_2",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.smRecord,
-                "bindValue":        "vname2",
-                "maxlength":        80,
-                "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":      "V_NAME_2"
+                "id": "vName2",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "V_NAME_2",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.smRecord,
+                "bindValue": "vname2",
+                "maxlength": 80,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "V_NAME_2"
             }
 
         ];
@@ -790,7 +790,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
+    /** bindDataToScreen binds the SM information to the UI!: Fields, grids and the SM Objective attachment bar. */;
     bindDataToScreen(): void {
         this.smRecord = this.smAddressData.smResults ? this.smAddressData.smResults : this.smRecord;
         this.formatDate();
@@ -906,12 +906,12 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.showMessageBox("REACTIVATE_SITE_CODE", MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == MESSAGE_DIALOG_BOX.YES) {
                 let params: SiteDetailsReactivateRequestDTO = {
-                    "siteCode":     this.smRecord.siteCode,
-                    "vnumber":      this.smRecord.vnumber,
+                    "siteCode": this.smRecord.siteCode,
+                    "vnumber": this.smRecord.vnumber,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.smAddressService.reactivateSmAddress(params).subscribe(data => {
-                    let newrec: GVendorSites = data.smRecord,
+                    let newrec: GVendorSites = data.smRecord;
                     let customDataParam: GVendorSitesExt = lodash.cloneDeep(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
                     this.saveCustomElementsData(customDataParam, false).then(() => {
@@ -1038,10 +1038,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.defaultUiFields();
         return this.loadCustomElements().then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   'smAddress',
-                "typeCode":     srCategory,
-                "typeRev":      typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": 'smAddress',
+                "typeCode": srCategory,
+                "typeRev": typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1111,10 +1111,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         let uiLayoutString: string = JSON.stringify(uiLayout);  // Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     srCategory,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": srCategory,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1187,7 +1187,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
         // SrSetup for default contact info
         let params: SrCategoryRequestDTO = {
-            "businessUnit":     this.domain.supplierBusinessUnit,
+            "businessUnit": this.domain.supplierBusinessUnit,
             "supplierCategory": this.domain.currentSupplier.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
@@ -1303,8 +1303,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     getSiteDetails(): void {
         // TODO: Fix hlog usage - $log.info("getSiteDetails");
         let params: SiteDetailsRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "siteCode":       this.domain.currentSiteCode,
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "siteCode": this.domain.currentSiteCode,
             "supplierNumber": this.domain.currentSupplierNumber
         };
         this.smAddressService.getSiteDetails(params).subscribe(data => {
@@ -1322,7 +1322,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     getSiteDetailsList(): void {
         // TODO: Fix hlog usage - $log.info("getSiteDetailsList");
         let params: BaseSupplierRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
+            "businessUnit": this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber
         };
         this.smAddressService.getSiteDetailsList(params).subscribe(data => {
@@ -1463,7 +1463,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
@@ -1480,8 +1480,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

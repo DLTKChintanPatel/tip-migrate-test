@@ -8,7 +8,7 @@ import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 
   name: "app.apqtype.apqtyperelations.apqtyperelprocessreport",
   url: "/apqtyperelprocessreport",
-  component: ApqTypeRelProcessReport,
+  component: ApqTypeRelProcessReport
 };*/
 
 // Angular Router equivalent configured in routing modules

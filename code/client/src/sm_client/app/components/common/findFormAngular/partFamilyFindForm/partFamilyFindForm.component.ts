@@ -28,7 +28,7 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
 export class PartFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GItemMaster[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: PartFamilyFindFormType,
     userData: any,
     gridInfo: FindFormGridInfo<GItemMaster> = {};
@@ -48,14 +48,14 @@ export class PartFamilyFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "partFamilyFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPartFamilyListGridColumns(), 
                 this.multiSelect, 
                 this.partFamilyGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,12 +64,12 @@ export class PartFamilyFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partFamily',
-                "caption":   this.lang.PART_FAMILY
+                "caption": this.lang.PART_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -79,7 +79,7 @@ export class PartFamilyFindFormComponent implements OnInit {
     findPartFamily() {
         this.gridInfo.gridData = [];
         let params = {
-            "partNumber":   this.findFormData.partFamily,
+            "partNumber": this.findFormData.partFamily,
             "businessUnit": this.userData.businessUnit
         };
 

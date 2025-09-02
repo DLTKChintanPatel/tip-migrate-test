@@ -27,7 +27,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService,
@@ -36,7 +36,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     angularDataService: AngularDataService,
     messageDialogBoxService: MessageDialogBoxService,
     useHistory: boolean | null,
-    domain: ApqTypeDomain
+    domain: ApqTypeDomain,
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("apqType", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
@@ -69,7 +69,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -144,7 +144,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     deleteSelectedRecord() {
         let params = {
-            "type":         this.domain.currentSelectedRecord.type,
+            "type": this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.apqTypeService.deleteApqType(params).subscribe(data => {
@@ -195,11 +195,11 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
             this.domain.currentSelectedRecord = this.populateNotNullableData(this.domain.currentSelectedRecord);
             let params = {
-                "apqType":           this.domain.currentSelectedRecord,
-                "isNew":             this.domain.newRecord,
+                "apqType": this.domain.currentSelectedRecord,
+                "isNew": this.domain.newRecord,
                 "isCommentsUpdated": this.domain.isCommentsUpdated,
-                "comments":          this.domain.comments,
-                "useHistory":        this.useHistory
+                "comments": this.domain.comments,
+                "useHistory": this.useHistory
             };
             if (this.validateApqType(params)) {
                 this.apqTypeService.saveOrUpdateApqType(params).subscribe(data => {
@@ -283,7 +283,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         if (!this.domain.showHistory) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params = {
-                    "type":         this.domain.currentSelectedRecord.type,
+                    "type": this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.apqTypeService.getApqTypeHistList(params).subscribe(data => {
@@ -327,76 +327,76 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     getNewApqType() {
         return {
-            "type":                      "",
-            "typeRev":                   0,
-            "typeDesc":                  null,
-            "typeOrder":                 null,
-            "autoAssignAuthorWa":        'F',
-            "autoAssignAuthorWcl":       'F',
-            "approveAssignmnt":          null,
-            "waitClsAssignmnt":          null,
-            "alwVdFromNew":              'T',
-            "alwVdFromWp":               'T',
-            "alwVdFromWa":               'T',
-            "alwVdFromWcl":              'T',
-            "alwVdFromCls":              'T',
-            "restrictTaskCompletion":    'F',
-            "editTaskPlanDateComplete":  'F',
-            "activateParallelEmails":    'F',
-            "restrictCls":               'F',
-            "alwRvrsFromCls":            'F',
-            "rvrsCmntPrmpt":             'F',
-            "forceReverseComment":       'F',
-            "reasCmntPrmpt":             'F',
-            "forceReassignComment":      'F',
-            "resetEscIfReassign":        'T',
-            "limitReassignToAuthor":     'F',
-            "sendEmailReassigned":       'T',
-            "notifiTempltReassigned":    'Default APQ Reassignment Template',
-            "notifiTempltWarnUser":      'Default APQ Warn User Template',
-            "notifiTempltEscalation":    'Default APQ Escalation Template',
+            "type": "",
+            "typeRev": 0,
+            "typeDesc": null,
+            "typeOrder": null,
+            "autoAssignAuthorWa": 'F',
+            "autoAssignAuthorWcl": 'F',
+            "approveAssignmnt": null,
+            "waitClsAssignmnt": null,
+            "alwVdFromNew": 'T',
+            "alwVdFromWp": 'T',
+            "alwVdFromWa": 'T',
+            "alwVdFromWcl": 'T',
+            "alwVdFromCls": 'T',
+            "restrictTaskCompletion": 'F',
+            "editTaskPlanDateComplete": 'F',
+            "activateParallelEmails": 'F',
+            "restrictCls": 'F',
+            "alwRvrsFromCls": 'F',
+            "rvrsCmntPrmpt": 'F',
+            "forceReverseComment": 'F',
+            "reasCmntPrmpt": 'F',
+            "forceReassignComment": 'F',
+            "resetEscIfReassign": 'T',
+            "limitReassignToAuthor": 'F',
+            "sendEmailReassigned": 'T',
+            "notifiTempltReassigned": 'Default APQ Reassignment Template',
+            "notifiTempltWarnUser": 'Default APQ Warn User Template',
+            "notifiTempltEscalation": 'Default APQ Escalation Template',
             "notifiTempltTaskCompleted": 'Default APQ Task Plan Template',
-            "escNotifyNew":              null,
-            "escOverdueNew":             null,
-            "escNotifyWp":               null,
-            "escOverdueWp":              null,
-            "escNotifyWa":               null,
-            "escOverdueWa":              null,
-            "escNotifyWcl":              null,
-            "escOverdueWcl":             null,
-            "reqTaskActionDueDate":      'T',
-            "sendTaskEmailAssigned":     'T',
-            "sendTaskEmailPrior":        'T',
-            "commentsMtsn":              0,
-            "attachmentGrp":             0,
-            "forceApqSummary":           'F',
-            "lockSupplierFld":           'F',
-            "lockPnFld":                 'F',
-            "lockContractFld":           'F',
-            "lockProjectFld":            'F',
-            "lockPoFld":                 'F',
-            "lockPlannerFld":            'F',
-            "lockProgramFld":            'F',
-            "lockCustomerNumber":        'F',
-            "lockPoLineFld":             'F',
-            "lockSiteCode":              'F',
-            "lockBuyerFld":              'F',
-            "poNumberValidate":          'O',
-            "snValidate":                'O',
-            "pnValidate":                'O',
-            "contractValidate":          'O',
-            "projectValidate":           'O',
-            "customerNumberValidate":    'O',
-            "programValidate":           'O',
-            "ownerValidate":             'O',
-            "businessUnit":              this.userData.businessUnit,
-            "useEmailForApq":            'T',
-            "scheduleAutomation":        'M',
-            "nextRunDate":               null,
+            "escNotifyNew": null,
+            "escOverdueNew": null,
+            "escNotifyWp": null,
+            "escOverdueWp": null,
+            "escNotifyWa": null,
+            "escOverdueWa": null,
+            "escNotifyWcl": null,
+            "escOverdueWcl": null,
+            "reqTaskActionDueDate": 'T',
+            "sendTaskEmailAssigned": 'T',
+            "sendTaskEmailPrior": 'T',
+            "commentsMtsn": 0,
+            "attachmentGrp": 0,
+            "forceApqSummary": 'F',
+            "lockSupplierFld": 'F',
+            "lockPnFld": 'F',
+            "lockContractFld": 'F',
+            "lockProjectFld": 'F',
+            "lockPoFld": 'F',
+            "lockPlannerFld": 'F',
+            "lockProgramFld": 'F',
+            "lockCustomerNumber": 'F',
+            "lockPoLineFld": 'F',
+            "lockSiteCode": 'F',
+            "lockBuyerFld": 'F',
+            "poNumberValidate": 'O',
+            "snValidate": 'O',
+            "pnValidate": 'O',
+            "contractValidate": 'O',
+            "projectValidate": 'O',
+            "customerNumberValidate": 'O',
+            "programValidate": 'O',
+            "ownerValidate": 'O',
+            "businessUnit": this.userData.businessUnit,
+            "useEmailForApq": 'T',
+            "scheduleAutomation": 'M',
+            "nextRunDate": null,
             "validateAssignedToDueDateWp": 'F',
             "requireCommentOnDateExtended": 'F',
-            "lockCustomerName":          'F',
-            "customerNameValidate":      'O',
+            "lockCustomerName": 'F',
+            "customerNameValidate": 'O'
         };
     }
 

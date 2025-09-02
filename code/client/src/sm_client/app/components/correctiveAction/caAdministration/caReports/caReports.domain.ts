@@ -3,7 +3,7 @@ import {Injectable} from "@angular/core";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaReportsDomain implements DomainInterface{
     businessUnit: string,

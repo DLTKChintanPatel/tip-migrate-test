@@ -22,7 +22,7 @@ import { PlanningType }  from './planningType.component';
         PlanningTypeQueryModule, PlanningTypeListModule,
         PlanningTypeFormViewModule,
         PlanningType
-    ],
+    ]
 })
 class PlanningTypeModule { }
 

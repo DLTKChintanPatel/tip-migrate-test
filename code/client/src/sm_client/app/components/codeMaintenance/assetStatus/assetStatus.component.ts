@@ -76,18 +76,18 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "gtStatusCode":           this.domain.currentSelectedRecord.gtStatusCode,
-            "statusDesc":             this.domain.currentSelectedRecord.statusDesc,
-            "status":                 isReactivating ? "A" : "I" ,
-            "preventModUsage":        this.domain.currentSelectedRecord.preventModUsage,
-            "preventTransChkOut":     this.domain.currentSelectedRecord.preventTransChkOut,
-            "recalcCalDueChkOutEmp":  this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
-            "recalcCalDueChkOutSup":  this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
-            "recalcCalDueTransOut":   this.domain.currentSelectedRecord.recalcCalDueTransOut,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "gtStatusCode": this.domain.currentSelectedRecord.gtStatusCode,
+            "statusDesc": this.domain.currentSelectedRecord.statusDesc,
+            "status": isReactivating ? "A" : "I" ,
+            "preventModUsage": this.domain.currentSelectedRecord.preventModUsage,
+            "preventTransChkOut": this.domain.currentSelectedRecord.preventTransChkOut,
+            "recalcCalDueChkOutEmp": this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
+            "recalcCalDueChkOutSup": this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
+            "recalcCalDueTransOut": this.domain.currentSelectedRecord.recalcCalDueTransOut,
             "preventToolsFromReport": this.domain.currentSelectedRecord.preventToolsFromReport,
-            "preventCalib":           this.domain.currentSelectedRecord.preventCalib
+            "preventCalib": this.domain.currentSelectedRecord.preventCalib
         };
 
         this.assetStatusService.deleteOrReactivateAssetStatus( params ).subscribe( data => {

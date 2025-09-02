@@ -73,11 +73,11 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":        false,
-            "repairCode":   this.domain.currentSelectedRecord.repairCode,
-            "repairDesc":   this.domain.currentSelectedRecord.repairDesc,
+            "isNew": false,
+            "repairCode": this.domain.currentSelectedRecord.repairCode,
+            "repairDesc": this.domain.currentSelectedRecord.repairDesc,
             "businessUnit": this.userData.businessUnit,
-            "status":       isReactivating ? "A" : "I"
+            "status": isReactivating ? "A" : "I"
         };
 
         this.repairService.deleteRepair(params).subscribe(data => {

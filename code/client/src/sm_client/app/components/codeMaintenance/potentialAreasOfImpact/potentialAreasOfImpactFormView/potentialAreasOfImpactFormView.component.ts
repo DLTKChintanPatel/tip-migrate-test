@@ -67,9 +67,9 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             return;
         }
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
-            "rskPotAreaOfImpact":   this.record,
-            "reactivate":           false,
-            "businessUnit":         this.userData.businessUnit,
+            "rskPotAreaOfImpact": this.record,
+            "reactivate": false,
+            "businessUnit": this.userData.businessUnit
         };
         this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params).subscribe(data => {
                 if (data.message) {
@@ -100,7 +100,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -109,8 +109,8 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

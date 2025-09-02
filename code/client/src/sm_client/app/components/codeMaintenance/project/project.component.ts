@@ -139,13 +139,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         let params = {
             "contract": {
                 ...this.domain.currentSelectedRecord,
-                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
-                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                "rStatus":         reactivate ? 'A' : 'I',
-                "businessUnit": this.userData.businessUnit,
+                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' !: 'F';
+                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' !: 'F';
+                "rStatus": reactivate ? 'A' : 'I',
+                "businessUnit": this.userData.businessUnit
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.projectService.saveOrUpdateRecord(params).subscribe(data => {
@@ -205,7 +205,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -214,8 +214,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

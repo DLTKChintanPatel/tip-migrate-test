@@ -8,7 +8,7 @@ import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 
   name: "app.chtype.chtyperelations.chtyperelcausecode",
   url: "/chtyperelcausecode",
-  component: ChTypeRelCauseCodeComponent,
+  component: ChTypeRelCauseCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

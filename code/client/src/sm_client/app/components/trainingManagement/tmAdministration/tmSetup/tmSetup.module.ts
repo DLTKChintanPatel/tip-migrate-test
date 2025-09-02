@@ -32,7 +32,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
   }
 ]),
         TmSetupComponent
-    ],
+    ]
 })
 
 export class TmSetupModule {};

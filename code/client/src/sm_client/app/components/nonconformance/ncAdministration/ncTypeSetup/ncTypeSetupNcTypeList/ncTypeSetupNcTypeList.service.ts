@@ -6,7 +6,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTypeSetupNcTypeListService {
     constructor(private angularDataService: AngularDataService, 
@@ -28,35 +28,35 @@ export class NcTypeSetupNcTypeListService {
     getNcTypeListGridColumns ( lang ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupNcTypeListGrid1',
+				"id": 'ncTypeSetupNcTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
+                "caption": lang.NC_TYPE
             },
             {
-				"id":	'ncTypeSetupNcTypeListGrid2',
+				"id": 'ncTypeSetupNcTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
-				"id":	'ncTypeSetupNcTypeListGrid3',
+				"id": 'ncTypeSetupNcTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.REVISION,
+                "caption": lang.REVISION,
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
-				"id":	'ncTypeSetupNcTypeListGrid4',
+				"id": 'ncTypeSetupNcTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'typeAdmin',
-                "caption":   lang.ADMINISTRATOR
+                "caption": lang.ADMINISTRATOR
             },
             {
-				"id":	'ncTypeSetupNcTypeListGrid5',
+				"id": 'ncTypeSetupNcTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption": lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;

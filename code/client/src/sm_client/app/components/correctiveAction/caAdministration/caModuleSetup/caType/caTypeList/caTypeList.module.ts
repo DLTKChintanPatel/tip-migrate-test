@@ -28,6 +28,6 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         CaTypeList
-    ],
+    ]
 })
 export class CaTypeListModule { }

@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FederalSupplyClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FederalSupplyClassificationDomain extends EventQueueService<FederalSupplyClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, FederalSupplyClassificationDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     currentSelectedRecord: TempEmptyModel,
     originalGridData: (TempEmptyModel) [],
     newRecord: boolean,
-    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
+    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData;
     userData: FederalSupplyClassificationQueryType,
     businessUnit: string,
     dataGrid: GridComponent,

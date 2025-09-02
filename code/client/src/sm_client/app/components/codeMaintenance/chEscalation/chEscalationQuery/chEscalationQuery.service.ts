@@ -6,7 +6,7 @@ import { ChEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChEscalationQueryService {

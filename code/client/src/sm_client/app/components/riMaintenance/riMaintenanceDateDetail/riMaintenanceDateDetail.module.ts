@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipQaUiModule,
         TipValidationTypeInfoModule,
         RiMaintenanceDateDetail
-    ],
+    ]
 })
 class RiMaintenanceDateDetailModule { }
 

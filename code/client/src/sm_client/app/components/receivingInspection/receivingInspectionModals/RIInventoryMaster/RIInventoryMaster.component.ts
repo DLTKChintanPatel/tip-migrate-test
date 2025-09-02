@@ -47,10 +47,10 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
         const self = this;
         const params: AssociatedInventoryRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     this.domain.currentSelectedRI.poNumber,
-            "poLine":       this.domain.currentSelectedRI.lineNumber,
+            "poNumber": this.domain.currentSelectedRI.poNumber,
+            "poLine": this.domain.currentSelectedRI.lineNumber,
             "poReleaseNum": this.domain.currentSelectedRI.releaseNum,
-            "partNumber":   this.domain.currentSelectedRI.partNumber
+            "partNumber": this.domain.currentSelectedRI.partNumber
         };
 
         let transactList = self.domain.riIdentRec.transactList ? self.domain.riIdentRec.transactList : [];

@@ -9,7 +9,7 @@ export type RiskAssessmentLevelDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED'
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentLevelDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,
@@ -48,12 +48,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
         this.queryData = {
             usingChildren: false,
             riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
+            riskAssessmentDescription: null
         };
         this.userData = {
             usingChildren: false,
             riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
+            riskAssessmentDescription: null
         };
     }
 
@@ -80,12 +80,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
         this.queryData = {
             usingChildren: false,
             riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
+            riskAssessmentDescription: null
         };
         this.userData = {
             usingChildren: false,
             riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
+            riskAssessmentDescription: null
         };
         this.recordEdited = false;
         this.newRecord = false;

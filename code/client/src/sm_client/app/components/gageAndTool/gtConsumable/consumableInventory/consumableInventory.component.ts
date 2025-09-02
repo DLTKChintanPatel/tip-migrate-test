@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
@@ -77,7 +77,7 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
                 ...this.domain.currentSelectedRecord, 
                 rstatus: "A"
             },
-            businessUnit:        this.userData.businessUnit
+            businessUnit: this.userData.businessUnit
         };
 
         if(!isReactivating) {

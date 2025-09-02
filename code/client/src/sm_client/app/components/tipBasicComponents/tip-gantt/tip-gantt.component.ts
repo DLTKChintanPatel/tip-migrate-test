@@ -49,7 +49,7 @@ export class TipGanttComponent implements OnInit {
   }
 
   static getGanttDefaultConfig(
-    tipGanttComponentGetter: () => TipGanttComponent,
+    tipGanttComponentGetter: () => TipGanttComponent;
     angularDataService: AngularDataService,
     { showProgressLine, currentProgressDate, exportConfig }: TipGanttDefaultConfigOptions = {
       "showProgressLine": false,
@@ -101,13 +101,13 @@ export class TipGanttComponent implements OnInit {
       "editing": {
         "enabled": false
       },
-      "taskTitlePosition": 'none', // 'inside' | 'outside'| 'none'
+      "taskTitlePosition": 'none', // 'inside' | 'outside'| 'none',
       "showRowLines": false,
       "height": 500,
       "toolbar": {
         "items": toolbarItems
       },
-      "columns": [],
+      "columns": []
     };
     if (showProgressLine) {
       ganttDefaultConfig.stripLines = [{
@@ -138,7 +138,7 @@ export class TipGanttComponent implements OnInit {
     };
   }
 
-  static exportGanttToPdf(ganttComponent: TipGanttComponent,
+  static exportGanttToPdf(ganttComponent!: TipGanttComponent;
     exportConfig: TipGanttExportConfig = {
       "headerFields": [],
       "footerFields": [],
@@ -202,29 +202,29 @@ export class TipGanttComponent implements OnInit {
         id,
         parentId,
         title,
-        'start': undefined,
-        'end': undefined,
+        'start'!: undefined;
+        'end'!: undefined;
         progress,
-        'color': undefined,
+        'color'!: undefined;
       };
     } else if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
       return {
         id,
         parentId,
         title,
-        'start': new Date(startTime),
-        'end': endTime ? new Date(endTime) : undefined,
+        'start'!: new Date(startTime);
+        'end'!: endTime ? new Date(endTime) : undefined;
         progress,
-        'color': color,
+        'color'!: color;
       };
     } else if (milestoneTime || (startTime && endTime && moment(startTime).isSame(endTime))) {
       return {
         id,
         parentId,
         title,
-        'start': milestoneTime ? new Date(milestoneTime) : new Date(startTime),
-        'end': milestoneTime ? new Date(milestoneTime) : new Date(endTime),
-        'color': completed ? '#000000' : '#3693F8',
+        'start'!: milestoneTime ? new Date(milestoneTime) : new Date(startTime);
+        'end'!: milestoneTime ? new Date(milestoneTime) : new Date(endTime);
+        'color'!: completed ? '#000000' : '#3693F8';
       };
     }
   }

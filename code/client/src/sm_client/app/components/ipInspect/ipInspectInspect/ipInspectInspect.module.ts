@@ -47,7 +47,7 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
         CritAssetUsageEntryModule,
         IpInspectInspect
     ],
-    providers: [IpInspectInspectService],
+    providers: [IpInspectInspectService]
 })
 class IpInspectInspectModule { }
 

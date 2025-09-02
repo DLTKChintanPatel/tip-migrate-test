@@ -29,7 +29,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 export class CriteriaClassCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GClassCode[]>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: CriteriaClassCodeFindFormType,
     angularDataService: AngularDataService,
     userData: any,
@@ -53,10 +53,10 @@ export class CriteriaClassCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'criteriaClassCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCriteriaClassOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,34 +66,34 @@ export class CriteriaClassCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption":   this.lang.CLASSIFICATION_CODE
+                "caption": this.lang.CLASSIFICATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'classCriticalityCode',
-                "caption":   this.lang.CRITICALITY_CODE
+                "caption": this.lang.CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.REVISED_BY
+                "caption": this.lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang.DATE_REVISED,
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy HH:mm:ss'
+                "caption": this.lang.DATE_REVISED,
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -103,11 +103,11 @@ export class CriteriaClassCodeFindFormComponent implements OnInit {
     findCriteriaClassCodes() {
         this.gridInfo.gridData = [];
         let params = {
-            "classification":       this.findFormData.classification,
-            "description":          this.findFormData.description,
+            "classification": this.findFormData.classification,
+            "description": this.findFormData.description,
             "classCriticalityCode": this.findFormData.classCriticalityCode,
-            "rStatus":              "A",
-            "businessUnit":         this.userData.businessUnit,
+            "rStatus": "A",
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getClassCodeFindFormList(params).subscribe(data =>{
             if (data.message) {

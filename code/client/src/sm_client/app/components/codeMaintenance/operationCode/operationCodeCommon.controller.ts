@@ -17,7 +17,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 
 export class OperationCodeCommonController extends  BaseComponentController  {
     isFromMfgPlan: boolean,
-    mdManufacturingPlanDomain : MdManufacturingPlanDomain,
+    mdManufacturingPlanDomain !: MdManufacturingPlanDomain;
     domain: OperationCodeDomain,
     messageDialogBoxService : MessageDialogBoxService;
     
@@ -44,11 +44,11 @@ export class OperationCodeCommonController extends  BaseComponentController  {
    
     refreshInstructionRecord() {
         let params = {
-            "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
-            "rStatus":                   'A',
-            "businessUnit":              this.userData.businessUnit,
-            "planNumber":                this.domain.currentSelectedOperationRecord.planNumber,
-            "queryLbu":                  this.domain.usingChildren
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "planNumber": this.domain.currentSelectedOperationRecord.planNumber,
+            "queryLbu": this.domain.usingChildren
         };
         this.angularDataService.getOperationCodeQueryResult(params).pipe(map(response => response.body )).subscribe(data =>{
             if (data.message) {

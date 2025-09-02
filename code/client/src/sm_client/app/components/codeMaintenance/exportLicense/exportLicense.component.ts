@@ -75,14 +75,14 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
         let record: AcExportLicense = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.convertDataForServer(record);
         let params: ExportLicenseUpdateRequestDTO = {
-            "exportLicenseRecord":    record,
+            "exportLicenseRecord": record,
             "exportLicenseRelations": this.domain.exportLicenseRelations,
-            "loginId":                this.userData.loginId,
-            "isNew":                  record.acExportLicensePk == 0 ? true : false,
-            "isDeleting":             !isReactivating,
-            "isReactivate":           isReactivating,
-            "isCommentUpdating":      this.domain.memoTextEdited,
-            "commentText":            this.domain.memoText
+            "loginId": this.userData.loginId,
+            "isNew":                  record.acExportLicensePk == 0 ? true !: false;
+            "isDeleting": !isReactivating,
+            "isReactivate": isReactivating,
+            "isCommentUpdating": this.domain.memoTextEdited,
+            "commentText": this.domain.memoText
         };
         this.exportLicenseService.saveUpdateExportLicenseData(params).subscribe(data => {
                 if (data.message) {

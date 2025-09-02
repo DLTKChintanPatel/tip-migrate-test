@@ -26,7 +26,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -85,7 +85,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     createMapSource() {
         let self_ = this;
         this.domain.mapSource = new DataSource( {
-            "store":    self_.ipGlobalParamsHistory.slice(),
+            "store": self_.ipGlobalParamsHistory.slice(),
             "paginate": false
         } );
         if (this.domain.newQueryExecuted) {
@@ -153,7 +153,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         };
         gridConfig.height = 650;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 8
         };
 

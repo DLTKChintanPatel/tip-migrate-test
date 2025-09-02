@@ -157,7 +157,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.inventoryMasterListGridData.slice(),
+            "store": this.inventoryMasterListGridData.slice(),
             "paginate": false
         });
     }

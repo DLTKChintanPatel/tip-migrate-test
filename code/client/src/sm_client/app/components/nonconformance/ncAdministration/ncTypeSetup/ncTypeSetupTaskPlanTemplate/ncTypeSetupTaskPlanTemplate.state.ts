@@ -8,7 +8,7 @@ import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.compo
 
   name: "app.nctypesetup.nctypesetuptaskplantemplate",
   url: "/taskplantemplate",
-  component: NcTypeSetupTaskPlanTemplate,
+  component: NcTypeSetupTaskPlanTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

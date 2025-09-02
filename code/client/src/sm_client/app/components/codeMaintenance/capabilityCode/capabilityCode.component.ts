@@ -80,8 +80,8 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.statusCode,
-            "description":  this.domain.currentSelectedRecord.statusDesc,
+            "code": this.domain.currentSelectedRecord.statusCode,
+            "description": this.domain.currentSelectedRecord.statusDesc,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
@@ -103,9 +103,9 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.statusCode,
-            "description":  this.domain.currentSelectedRecord.statusDesc,
-            "loginId":      this.userData.loginId,
+            "code": this.domain.currentSelectedRecord.statusCode,
+            "description": this.domain.currentSelectedRecord.statusDesc,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };

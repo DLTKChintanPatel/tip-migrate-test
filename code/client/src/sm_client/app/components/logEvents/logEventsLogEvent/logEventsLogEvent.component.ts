@@ -33,8 +33,8 @@ import {Column} from "devextreme/ui/data_grid";
 })
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    logEventsLogEventService : LogEventsLogEventService,
-    domain : LogEventsDomain,
+    logEventsLogEventService !: LogEventsLogEventService;
+    domain !: LogEventsDomain;
     vari: any[],
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
@@ -101,14 +101,14 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     loadLogEvents () : void {
         if (this.domain.currentSelectedRecord) {
             let params : LogEventListRequestDTO = {
-                "partNumber":    this.domain.currentSelectedRecord.partNumber,
-                "serialNumber":  this.domain.currentSelectedRecord.serialNumber,
-                "workOrder":     this.domain.userData.workOrder,
-                "eventType":     this.domain.userData.eventType,
-                "segment":       this.domain.userData.segment,
+                "partNumber": this.domain.currentSelectedRecord.partNumber,
+                "serialNumber": this.domain.currentSelectedRecord.serialNumber,
+                "workOrder": this.domain.userData.workOrder,
+                "eventType": this.domain.userData.eventType,
+                "segment": this.domain.userData.segment,
                 "segmentResult": this.domain.userData.segmentResult,
-                "rStatus":       'A',
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                "rStatus": 'A',
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.logEventsLogEventService.getLogEventList(params).subscribe(data => {
                 if (data.message) {
@@ -136,7 +136,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             if (row1) {
                 row1.customDataSegments.forEach(customDataSegment => {
                     this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(`${customDataSegment.elementId}`)).then(data => {
-                        row[`${customDataSegment.elementId}`] = data,
+                        row[`${customDataSegment.elementId}`] = data
                     });
                 });
             }
@@ -151,21 +151,21 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
     createCustomDataSegmentEntry (customDataSegment, gUiElement) {
         switch (gUiElement.elementType) {
-            case 'date':
-            case 'datetime':
+            case 'date':;
+            case 'datetime':;
             case 'datetimewithtimestamp': {
                 return Promise.resolve(customDataSegment.dateValue);
             }
-            case 'input':
-            case 'dropdown':
-            case 'checkbox':
+            case 'input':;
+            case 'dropdown':;
+            case 'checkbox':;
             case 'radiogroup': {
                 return Promise.resolve(customDataSegment.textValue);
             }
             case 'number': {
                 return Promise.resolve(customDataSegment.numberValue);
             }
-            case 'textarea':
+            case 'textarea':;
             case 'attachmentbarWithTextarea': {
                 return this.getMemoTextByMtsn(customDataSegment.textMtsn).then(data => data.text);
             }
@@ -186,17 +186,17 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 };
                 break;
             }
-            case 'datetime':
+            case 'datetime':;
             case 'datetimewithtimestamp': {
                 field = {
                     "dataType": 'datetime'
                 };
                 break;
             }
-            case 'input':
-            case 'dropdown': // Fix later
-            case 'checkbox': // Fix later
-            case 'radiogroup': { // Fix later
+            case 'input':;
+            case 'dropdown'!: // Fix later;
+            case 'checkbox'!: // Fix later;
+            case 'radiogroup'!: { // Fix later;
                 field = {
                     "dataType": 'string'
                 };
@@ -208,7 +208,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 };
                 break;
             }
-            case 'textarea':
+            case 'textarea':;
             case 'attachmentbarWithTextarea': {
                 field = {
                     "dataType": 'string'
@@ -227,9 +227,9 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     getMemoTextByMtsn( mtsn ) : Promise<any> {
         let params : MemoRequestDTO= {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'SN',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'SN',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.logEventsLogEventService.getMemoText(params)).then(data => {
             if (data) {
@@ -244,13 +244,13 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'row',
+            "mode": 'row',
             "allowUpdating": false,
             "allowDeleting": false,
-            "allowAdding":   false
+            "allowAdding": false
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.height = 500;
@@ -261,10 +261,10 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             if (this.domain.originalLogEventGridData.length > 0) {
                 this.gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridInfo.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();

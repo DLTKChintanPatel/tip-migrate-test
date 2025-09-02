@@ -23,7 +23,7 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
         CommonModule,
         GridComponent,        
         FormsModule
-    ],      
+    ]      
 })
 export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -95,17 +95,17 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowAdding":   false,
+            "mode": 'cell',
+            "allowAdding": false,
             "allowDeleting": false,
             "allowUpdating": false
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.scrolling = {
-            "mode": 'virtual',
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
    
@@ -192,7 +192,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState)) {
@@ -201,8 +201,8 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

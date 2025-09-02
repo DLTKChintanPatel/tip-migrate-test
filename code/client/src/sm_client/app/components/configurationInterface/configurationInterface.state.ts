@@ -14,7 +14,7 @@ import { ConfigurationInterfaceComponent } from "./configurationInterface.compon
     "listData":        null,
     "agentData":       null,
     "currentBuRecord": null
-},
+}
 };*/
 
 // Angular Router equivalent configured in routing modules

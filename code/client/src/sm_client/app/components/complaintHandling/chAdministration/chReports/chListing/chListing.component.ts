@@ -28,7 +28,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 
@@ -63,12 +63,12 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         loginId: boolean,
         partNumber: boolean,
         customer: boolean,
-        department: boolean,
+        department: boolean
     } = {
         loginId: false,
         partNumber: false,
         customer: false,
-        department: false,
+        department: false
     }
 
     @ViewChild(TipDownloadFileComponent) downloadFile: TipDownloadFileComponent;
@@ -129,31 +129,31 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     getStatusList() {
        return [{
-            "id":      "NEW",
+            "id": "NEW",
             "display": "NEW New,Add Detail"
         },
         {
-            "id":      "WE",
+            "id": "WE",
             "display": "WE  Waiting Evaluation"
         },
         {
-            "id":      "WCA",
+            "id": "WCA",
             "display": "WCA Waiting Corrective Acton"
         },
         {
-            "id":      "WA",
+            "id": "WA",
             "display": "WA  Waiting Approval"
         },
         {
-            "id":      "WCL",
+            "id": "WCL",
             "display": "WCL Waiting Close"
         },
         {
-            "id":      "CLS",
+            "id": "CLS",
             "display": "CLS Closed"
         },
         {
-            "id":      "VD",
+            "id": "VD",
             "display": "VD  Void"
         }]
     }
@@ -205,7 +205,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         }
         for (let i = (this.chType.length - 1); i >= 0; i--) {
             let idx = this.chTypes.findIndex( item => {
-                return item.chType == this.chType[i],
+                return item.chType == this.chType[i]
             } );
             if (idx < 0) {
                 this.chType.splice(idx, 1);
@@ -293,11 +293,11 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
             "customer": this.customer,
             "assignedTo": this.assignedTo,
             "department": this.department,
-            "dateFrom":  this.fromDate ? dateToFrmtDate(this.fromDate) : null,
+            "dateFrom": this.fromDate ? dateToFrmtDate(this.fromDate) : null,
             "dateTo": this.toDate ? dateToFrmtDate(this.toDate) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,
-            "showSql": this.showSql,
+            "showSql": this.showSql
 
         };
      

@@ -8,7 +8,7 @@ import { CaClosureComponent } from "../../../../../caClosure/caClosure.component
 
   name: "app.catype.catypeuiconfig.caclosure",
   url: "/caclosure",
-  component: CaClosureComponent,
+  component: CaClosureComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

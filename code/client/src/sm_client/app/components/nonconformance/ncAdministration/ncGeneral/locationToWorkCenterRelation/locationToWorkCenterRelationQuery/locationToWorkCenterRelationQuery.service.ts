@@ -6,7 +6,7 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LocationCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LocationToWorkCenterRelationQueryService {
     

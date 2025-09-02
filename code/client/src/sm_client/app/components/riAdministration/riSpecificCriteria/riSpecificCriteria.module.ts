@@ -48,7 +48,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ManufacturerFindFormModule,
         TipAttributeDirectivesModule,
         RiSpecificCriteria
-    ],
+    ]
 })
 class RiSpecificCriteriaModule { }
 

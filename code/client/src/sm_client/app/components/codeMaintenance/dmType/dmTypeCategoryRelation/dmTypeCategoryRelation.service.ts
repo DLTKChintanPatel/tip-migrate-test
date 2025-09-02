@@ -8,7 +8,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmTypeCategoryRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -32,32 +32,32 @@ export class DmTypeCategoryRelationService implements RelationTabServiceInterfac
     getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":        'center',
-                "dataField":        'dmCategory',
-                "allowEditing":     true,
-                "caption":          lang["DM_CATEGORY_CODE"],
-                "cellTemplate":     "categoryCodeViewTemplate",
+                "alignment": 'center',
+                "dataField": 'dmCategory',
+                "allowEditing": true,
+                "caption": lang["DM_CATEGORY_CODE"],
+                "cellTemplate": "categoryCodeViewTemplate",
                 "editCellTemplate": "categoryCodeEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'categoryDesc',
+                "alignment": 'center',
+                "dataField": 'categoryDesc',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "caption":      lang["DESCRIPTION"]
+                "cssClass": 'readonly',
+                "caption": lang["DESCRIPTION"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
                 "allowEditing": false,
-                "caption":      lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

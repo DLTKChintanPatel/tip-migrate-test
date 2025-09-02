@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
@@ -92,9 +92,9 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     deleteSelectedRecord(override: boolean): void {
         let params: RskTypeDeleteRequestDTO = {
-            "type":         this.domain.currentSelectedRecord.type,
+            "type": this.domain.currentSelectedRecord.type,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "override":     override
+            "override": override
         };
         this.rskTypeService.deleteRskType(params).subscribe(data => {
             if (data.message == 'NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE') {
@@ -145,12 +145,12 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     saveChanges(): void {
         let params: RskTypeSaveOrUpdateRequestDTO = {
-            "rskType":           lodash.cloneDeep(this.domain.currentSelectedRecord),
-            "isNew":             this.domain.newRecord,
-            "useHistory":        this.useHistory,
+            "rskType": lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "isNew": this.domain.newRecord,
+            "useHistory": this.useHistory,
             "isCommentsUpdated": this.domain.isCommentsUpdated,
-            "comments":          this.domain.comments,
-            "businessUnit":      this.userData.businessUnit
+            "comments": this.domain.comments,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (this.validateRskType(params.rskType)) {
@@ -266,7 +266,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         if (!this.domain.showHistory) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params: RskTypeRequestDTO = {
-                    "type":         this.domain.currentSelectedRecord.type,
+                    "type": this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.rskTypeService.getRskTypeHistList(params).subscribe(data => {
@@ -298,7 +298,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             this.domain.currentSelectedRecord = this.domain.rskTypeGridData.find(row => {
                 return row.type == this.domain.savedCurrentSelectedRecord.type && 
                     row.typeRev == this.domain.savedCurrentSelectedRecord.typeRev && 
-                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit,
+                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit
             });
             this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;

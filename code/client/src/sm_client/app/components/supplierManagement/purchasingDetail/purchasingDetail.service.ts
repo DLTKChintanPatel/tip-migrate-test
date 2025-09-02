@@ -31,7 +31,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PurchasingDetailService {
@@ -57,7 +57,7 @@ export class PurchasingDetailService {
     messageDialogBoxService: MessageDialogBoxService;
     // MIGRATION: NavigationService removed, using Angular Router instead
     // navigationService: NavigationService;
-    riSetupData : RiSetup,
+    riSetupData !: RiSetup;
     canEditAndIsActivePO: boolean,
     userCanEdit: boolean,
     shipIndex: number,
@@ -170,7 +170,7 @@ export class PurchasingDetailService {
         let userData = this.angularDataService.getUser().getUserData();
         if (this.objectIsEmpty(this.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      userData.loginId,
+                "loginId": userData.loginId,
                 "businessUnit": userData.businessUnit
             };
             
@@ -521,10 +521,10 @@ export class PurchasingDetailService {
         }
         this.currentlyActive = this.purchaseData.activeStatus;
         let params: any = {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
-            "rStatus":            activeStatus
+            "rStatus": activeStatus
         };
         return params;
     }
@@ -731,37 +731,37 @@ export class PurchasingDetailService {
         let columns: Array<TipGridColumn> = [{
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption": lang.ROUTE_CODE
             },
             {
-				"id":	'purchasingDetailGrid1',
+				"id": 'purchasingDetailGrid1',
                 "alignment": 'center',
                 "dataField": 'planningStatus',
-                "caption":   lang.PLANNING_STATUS
+                "caption": lang.PLANNING_STATUS
             },
             {
-				"id":	'purchasingDetailGrid2',
+				"id": 'purchasingDetailGrid2',
                 "alignment": 'center',
                 "dataField": 'inspRequired',
-                "caption":   lang.INSPECTION_REQUIRED
+                "caption": lang.INSPECTION_REQUIRED
             },
             {
-				"id":	'purchasingDetailGrid3',
+				"id": 'purchasingDetailGrid3',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
-				"id":	'purchasingDetailGrid4',
+				"id": 'purchasingDetailGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-				"id":	'purchasingDetailGrid5',
+				"id": 'purchasingDetailGrid5',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "caption": lang.DATE_REVISED
             }];
         return columns;
     }

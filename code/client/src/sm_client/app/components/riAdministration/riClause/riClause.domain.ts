@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiClauseDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, RiClauseDomainEventTypes> {
     currentRecordIndex: number,
@@ -121,8 +121,8 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit" :    queryData.businessUnit
+            "revisedBy": queryData.loginId,
+            "businessUnit" !: queryData.businessUnit;
         };
     }
 
@@ -161,7 +161,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             clauseCode: "",
             clauseDesc: ""
         };

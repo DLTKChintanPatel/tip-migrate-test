@@ -10,7 +10,7 @@ import { EventAuditAtRevisionResponseDTO } from "src/sm_client/app/common/datase
 import { EventListResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventListResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TcManageIndentureEventHistoryService {
 
@@ -31,14 +31,14 @@ export class TcManageIndentureEventHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'eventType',
-                "dataType":  'string',
-                "caption":   lang['EVENT_TYPE']
+                "dataType": 'string',
+                "caption": lang['EVENT_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "dataType":  'string',
-                "caption":   lang['DESCRIPTION']
+                "dataType": 'string',
+                "caption": lang['DESCRIPTION']
             }];
     }
 }

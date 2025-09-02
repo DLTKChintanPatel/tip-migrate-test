@@ -8,7 +8,7 @@ import { ChPareto } from "./chPareto.component";
 
   name: "app.chreports.chpareto",
   url: "/chpareto",
-  component: ChPareto,
+  component: ChPareto
 };*/
 
 // Angular Router equivalent configured in routing modules

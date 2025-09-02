@@ -8,7 +8,7 @@ import { NcDispositionComponent } from 'src/sm_client/app/components/nonconforma
 
   name: "app.nctypesetup.nctypesetupuiconfig.disposition",
   url: "/disposition",
-  component: NcDispositionComponent,
+  component: NcDispositionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

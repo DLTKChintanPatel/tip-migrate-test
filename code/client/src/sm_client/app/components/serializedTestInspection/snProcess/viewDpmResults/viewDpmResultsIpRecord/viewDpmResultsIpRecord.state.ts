@@ -8,7 +8,7 @@ import { ViewDpmResultsIpRecord } from "./viewDpmResultsIpRecord.component";
 
     name: 'app.viewdpmresults.viewdpmresultsiprecord',
     url: '/viewdpmresultsiprecord',
-    component: ViewDpmResultsIpRecord,
+    component: ViewDpmResultsIpRecord
 }*/
 
 // Angular Router equivalent configured in routing modules

@@ -13,7 +13,7 @@ export interface GtCalCriteriaExtendedType extends GtCalCriteria {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DefaultCalibrationDomain extends EventQueueService<DefaultCalibrationDomainEventTypes, any> implements DomainInterface {
     businessUnit: string,

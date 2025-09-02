@@ -51,9 +51,9 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
 
     queryProgram() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.userData.programCode,
-            "programDesc":  this.domain.userData.programDesc,
-            "businessUnit": this.userData.businessUnit,
+            "programCode": this.domain.userData.programCode,
+            "programDesc": this.domain.userData.programDesc,
+            "businessUnit": this.userData.businessUnit
         };
         this.programToNotificationRelationQueryService.getProgramCodeList(params)
             .subscribe(data => {

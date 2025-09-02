@@ -28,7 +28,7 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
   })
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService,
@@ -119,22 +119,22 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
 
     openZoomMemoPageHeader( ) {
         let pageHeaderElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'reportMemoText',
-            "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'reportMemoText',
+            "ngChangeEvent": this.pageHeaderTextEdit.bind(this)
         };
         this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
     }
 
     openZoomMemoIntroduction( ) {
         let pageIntroElement : ZoomElementDataType = {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'introductionMemoText',
-            "ngChangeEvent": this.introductionMemoTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'introductionMemoText',
+            "ngChangeEvent": this.introductionMemoTextEdit.bind(this)
         };
         this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
     }

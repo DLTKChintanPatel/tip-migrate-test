@@ -8,7 +8,7 @@ import { RskTypeIntegrationComponent } from "./rskTypeIntegration.component";
 
   name: "app.rsktype.rsktypeintegration",
   url: "/rsktypeintegration",
-  component: RskTypeIntegrationComponent,
+  component: RskTypeIntegrationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

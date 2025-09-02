@@ -16,8 +16,8 @@ import { AppDomain } from '../app.domain';
 export class TipSharedService {
   /**
    * 
-   * @param angularDataService deprecated: AngularJS angularDataService will be removed in future
-   * @param rootScope deprecated: AngularJS angularDataService will be removed in future
+   * @param angularDataService deprecated: AngularJS angularDataService will be removed in future,
+   * @param rootScope deprecated: AngularJS angularDataService will be removed in future,
    * @param navigationService Angular Router NavigationService to handle state transition
    * @param angularDataService Angular AngularDataService for communicating with the server
    * @param tipHelpModalService Service to display help modal

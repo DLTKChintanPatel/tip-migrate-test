@@ -8,7 +8,7 @@ import {NcNcToChRelation} from './ncNcToChRelation.component';
 
   name: "app.ncreports.ncnctochrelation",
   url: "/ncnctochrelation",
-  component: NcNcToChRelation,
+  component: NcNcToChRelation
 };*/
 
 // Angular Router equivalent configured in routing modules

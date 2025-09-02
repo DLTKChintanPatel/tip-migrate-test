@@ -142,20 +142,20 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
             let params : SaveOrUpdateDmTaskCodeRequestDTO = {
                 gtaskCode: {
                     ...this.record,
-                    rstatus:                  this.domain.newRecord ? 'A' : this.record.rstatus,
-                    appliesToDM:              this.record.appliesToDM,
-                    appliesToAPQ:             this.record.appliesToAPQ,
-                    appliesToCM:              this.record.appliesToCM,
-                    header:                   this.record.header,
-                    riskAssesmentRequired:    this.record.riskAssesmentRequired,
-                    taskPlanCompletion:       this.record.taskPlanCompletion,
+                    rstatus: this.domain.newRecord ? 'A' : this.record.rstatus,
+                    appliesToDM: this.record.appliesToDM,
+                    appliesToAPQ: this.record.appliesToAPQ,
+                    appliesToCM: this.record.appliesToCM,
+                    header: this.record.header,
+                    riskAssesmentRequired: this.record.riskAssesmentRequired,
+                    taskPlanCompletion: this.record.taskPlanCompletion,
                     alwScheduleStatImpactApq: this.record.alwScheduleStatImpactApq,
-                    taskApprovalRequired:     this.record.taskApprovalRequired,
+                    taskApprovalRequired: this.record.taskApprovalRequired
                 },
-                businessUnit:    this.userData.businessUnit,
-                taskPlanUpdated:  this.prevMemoText == this.memoText ? false : true,
-                taskPlanText:    this.memoText,
-                isNew:           this.domain.newRecord
+                businessUnit: this.userData.businessUnit,
+                taskPlanUpdated:  this.prevMemoText == this.memoText ? false !: true;
+                taskPlanText: this.memoText,
+                isNew: this.domain.newRecord
             };
     
             this.mdTaskCodeFormViewService.updateSaveMdTaskCode(params).subscribe(data => {
@@ -201,9 +201,9 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params : MemoRequestDTO = {
-                rStatus:      "A",
-                mtsn:         this.record.taskPlanMtsn,
-                moduleType:   "G",
+                rStatus: "A",
+                mtsn: this.record.taskPlanMtsn,
+                moduleType: "G",
                 businessUnit: this.record.businessUnit
             };
             this.mdTaskCodeFormViewService.getMemoText(params).subscribe(data => {
@@ -263,14 +263,14 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     getAttachmentSettings() {
         this.tasksAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "G",
+            moduleType: "G",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachGrpTaskPlan', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.setupAttachBars(this.tasksAttachSettings);
     }
@@ -278,7 +278,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -287,8 +287,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class LocationCodeBinLocationService {
@@ -34,37 +34,37 @@ export class LocationCodeBinLocationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'locationCodeBinLocationGrid1',
+				"id": 'locationCodeBinLocationGrid1',
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'binLocationCode',
-                "caption":      lang['BIN_LOCATION'],
+                "alignment": 'center',
+                "dataField": 'binLocationCode',
+                "caption": lang['BIN_LOCATION'],
                 "cellTemplate": "binLocationViewTemplate",
                 "editCellTemplate": "binLocationEditTemplate"
             },
             {
-				"id":	'locationCodeBinLocationGrid2',
+				"id": 'locationCodeBinLocationGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang['DESCRIPTION'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang['DESCRIPTION'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'locationCodeBinLocationGrid3',
+				"id": 'locationCodeBinLocationGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'locationCodeBinLocationGrid4',
+				"id": 'locationCodeBinLocationGrid4',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
+                "cssClass": 'readonly'
             }
         ]
         return columns;

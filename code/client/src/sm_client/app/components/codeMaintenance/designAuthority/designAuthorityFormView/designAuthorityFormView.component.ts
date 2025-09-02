@@ -86,7 +86,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         this.newRecord = {
             designAuthority: null,
             description: null,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {
             this.setRecord(this.newRecord);
@@ -97,9 +97,9 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
     saveData(record) {
         let params = {
-            "isNew":         this.domain.newRecord,
-            "designRecord":  record,
-            "businessUnit":  this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "designRecord": record,
+            "businessUnit": this.userData.businessUnit,
             "isReacivating": false
         };
 
@@ -139,7 +139,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -148,8 +148,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

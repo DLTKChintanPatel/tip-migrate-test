@@ -35,7 +35,7 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         FormsModule,
         TipTwoPaneFormComponent,
         LocationFindFormComponent
-    ],    
+    ]    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {
@@ -420,7 +420,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     isApprovalGridInvalid() {
         let error = false;
         let warningMessage = null;
-        for (let i = 0,i < this.gridData.length;i++) {
+        for (let i = 0; i < this.gridData.length; i++) {
             if (!this.gridData[i].disposition) {
                 warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
                 error = true;

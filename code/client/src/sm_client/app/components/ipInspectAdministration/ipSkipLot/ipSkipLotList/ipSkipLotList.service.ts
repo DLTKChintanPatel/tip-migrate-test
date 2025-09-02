@@ -3,7 +3,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IpSkipLotListService {
@@ -16,106 +16,106 @@ export class IpSkipLotListService {
     getListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ipSkipLotListGrid1',
+				"id": 'ipSkipLotListGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'ipSkipLotListGrid2',
+				"id": 'ipSkipLotListGrid2',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
-				"id":	'ipSkipLotListGrid3',
+				"id": 'ipSkipLotListGrid3',
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang["PART_GROUP"]
+                "caption": lang["PART_GROUP"]
             },
             {
-				"id":	'ipSkipLotListGrid4',
+				"id": 'ipSkipLotListGrid4',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'ipSkipLotListGrid5',
+				"id": 'ipSkipLotListGrid5',
                 "alignment": 'center',
                 "dataField": 'lotsSkipped',
-                "caption":   lang["SKIP_FREQUENCY"]
+                "caption": lang["SKIP_FREQUENCY"]
             },
             {
-				"id":	'ipSkipLotListGrid6',
+				"id": 'ipSkipLotListGrid6',
                 "alignment": 'center',
                 "dataField": 'currentSkipped',
-                "caption":   lang["LOTS_SKIPPED"]
+                "caption": lang["LOTS_SKIPPED"]
             },
             {
-				"id":	'ipSkipLotListGrid7',
+				"id": 'ipSkipLotListGrid7',
                 "alignment": 'center',
-                "dataType":  'date',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "dataType": 'date',
+                "format": 'MM/dd/yyyy HH:mm:ss',
                 "dataField": 'lastSkipDate',
-                "caption":   lang["DATE_LAST_SKIPPED"]
+                "caption": lang["DATE_LAST_SKIPPED"]
             },
             {
-				"id":	'ipSkipLotListGrid8',
+				"id": 'ipSkipLotListGrid8',
                 "alignment": 'center',
                 "dataField": 'lastSkipSn',
-                "caption":   lang["LAST_SN_SKIPPED"]
+                "caption": lang["LAST_SN_SKIPPED"]
             },
             {
-				"id":	'ipSkipLotListGrid9',
+				"id": 'ipSkipLotListGrid9',
                 "alignment": 'center',
-                "dataType":  'date',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "dataType": 'date',
+                "format": 'MM/dd/yyyy HH:mm:ss',
                 "dataField": 'lastInspection',
-                "caption":   lang["DATE_LAST_INSPECTED"]
+                "caption": lang["DATE_LAST_INSPECTED"]
             },
             {
-				"id":	'ipSkipLotListGrid10',
+				"id": 'ipSkipLotListGrid10',
                 "alignment": 'center',
                 "dataField": 'overrideDays',
-                "caption":   lang["OVERRIDE_NUMBER_OF_DAYS"]
+                "caption": lang["OVERRIDE_NUMBER_OF_DAYS"]
             },
             {
-				"id":	'ipSkipLotListGrid11',
+				"id": 'ipSkipLotListGrid11',
                 "alignment": 'center',
                 "dataField": 'qualLotsReq',
-                "caption":   lang["QUALIFYING_LOTS_REQUESTED"]
+                "caption": lang["QUALIFYING_LOTS_REQUESTED"]
             },
             {
-				"id":	'ipSkipLotListGrid12',
+				"id": 'ipSkipLotListGrid12',
                 "alignment": 'center',
                 "dataField": 'qualLotsCompl',
-                "caption":   lang["QUALIFYING_LOTS_COMPLETED"]
+                "caption": lang["QUALIFYING_LOTS_COMPLETED"]
             },
             {
-				"id":	'ipSkipLotListGrid13',
+				"id": 'ipSkipLotListGrid13',
                 "alignment": 'center',
                 "dataField": 'qualDays',
-                "caption":   lang["QUALIFYING_DAYS"]
+                "caption": lang["QUALIFYING_DAYS"]
             },
             {
-				"id":	'ipSkipLotListGrid14',
+				"id": 'ipSkipLotListGrid14',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'ipSkipLotListGrid15',
+				"id": 'ipSkipLotListGrid15',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateModified',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang["DATE_REVISED"]
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang["DATE_REVISED"]
             },
             {
-				"id":	'ipSkipLotListGrid16',
+				"id": 'ipSkipLotListGrid16',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

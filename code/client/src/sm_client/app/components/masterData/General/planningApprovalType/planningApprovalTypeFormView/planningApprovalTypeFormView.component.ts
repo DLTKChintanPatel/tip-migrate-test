@@ -87,7 +87,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"businessUnit": true,
 			"revisedBy": true,
 			"dateRevised": true,
-			"dateModified": true,
+			"dateModified": true
 		};
 
 		//BROWSE MODE
@@ -304,7 +304,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 		//***Editing Start
 		gridConfig['editing'] = {
-			"mode": 'row',
+			"mode": 'row'
 		};
 
 		gridConfig.onRowInserting = (e) => {
@@ -548,7 +548,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		if (this.record) {
 			let params = {
 				"planningApprovalType": this.record.planningApprovalType,
-				"businessUnit": this.userData.businessUnit,
+				"businessUnit": this.userData.businessUnit
 			};
 
 			this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params).subscribe(data => {
@@ -776,7 +776,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	cleanup(eventType, event) {
 		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
-			case "stateChange":
+			case "stateChange":;
 				super.cleanup();
 				if (this.domain.recordEdited) {
 					let warningMessage = this.vari[0].SAVE_DATA_WARNING;

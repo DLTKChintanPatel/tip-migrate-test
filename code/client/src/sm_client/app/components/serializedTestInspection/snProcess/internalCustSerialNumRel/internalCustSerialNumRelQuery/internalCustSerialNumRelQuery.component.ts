@@ -47,7 +47,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     fromModule: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     findFormParams: any = {};
-    customerNumberMRUValues:string[],
+    customerNumberMRUValues: string[],
     workOrderMRUValues: string [],
     partNumberMRUValues: string[];
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -149,25 +149,25 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
          }
         let params: InternalCustSerialNumRelQueryRequestDTO = {
-            "businessUnit":          this.userData.businessUnit,
-            "operator":              this.domain.queryObject.operator,
-            "internalSerialNumber":  this.domain.queryObject.internalSerialNumber,
-            "assignRevision":        this.domain.queryObject.assignRevision,
-            "partNumber":            this.domain.queryObject.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "operator": this.domain.queryObject.operator,
+            "internalSerialNumber": this.domain.queryObject.internalSerialNumber,
+            "assignRevision": this.domain.queryObject.assignRevision,
+            "partNumber": this.domain.queryObject.partNumber,
             "endUsePartModelNumber": this.domain.queryObject.endUsePartModelNumber,
-            "workOrder":             this.domain.queryObject.workOrder,
-            "customerSerialNumber":  this.domain.queryObject.customerSerialNumber,
-            "salesOrderNumber":      this.domain.queryObject.salesOrderNumber,
-            "assetIdentifier":       this.domain.queryObject.assetIdentifier,
-            "assetNumber":           this.domain.queryObject.assetNumber,
-            "project":               this.domain.queryObject.project,
-            "contract":              this.domain.queryObject.contract,
-            "contractLine":          this.domain.queryObject.contractLine,
-            "customer":              this.domain.queryObject.customer,
-            "lastOperation":         this.domain.queryObject.lastOperation,
-            "locationCode":          this.domain.queryObject.locationCode,
-            "dateOfOperationFrom":   this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
-            "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            "workOrder": this.domain.queryObject.workOrder,
+            "customerSerialNumber": this.domain.queryObject.customerSerialNumber,
+            "salesOrderNumber": this.domain.queryObject.salesOrderNumber,
+            "assetIdentifier": this.domain.queryObject.assetIdentifier,
+            "assetNumber": this.domain.queryObject.assetNumber,
+            "project": this.domain.queryObject.project,
+            "contract": this.domain.queryObject.contract,
+            "contractLine": this.domain.queryObject.contractLine,
+            "customer": this.domain.queryObject.customer,
+            "lastOperation": this.domain.queryObject.lastOperation,
+            "locationCode": this.domain.queryObject.locationCode,
+            "dateOfOperationFrom": this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            "dateOfOperationTo": this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo
         };
         this.internalCustSerialNumRelQueryService.getInternalCustSerialNumRelQueryResultList(params).subscribe(data =>{
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {

@@ -41,7 +41,7 @@ import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncW
   }
 ]),
         NcReports
-    ],
+    ]
 })
 class NcReportsModule { }
 

@@ -31,7 +31,7 @@ import {WarehouseFindFormModule} from 'src/sm_client/app/components/common/findF
         WarehouseFindFormModule,
         DxTextBoxModule,
         RiPartGroupToCommonCrit
-    ],
+    ]
 })
 class RiPartGroupToCommonCritModule { }
 

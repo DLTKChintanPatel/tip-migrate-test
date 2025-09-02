@@ -11,7 +11,7 @@ import { ExportTypeListResponseDTO } from "src/sm_client/app/common/dataservice/
 import { VersionInfoResponse } from "src/sm_client/app/common/dataservice/dto/versionInfoResponse.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ImportExportBuSettingsService {

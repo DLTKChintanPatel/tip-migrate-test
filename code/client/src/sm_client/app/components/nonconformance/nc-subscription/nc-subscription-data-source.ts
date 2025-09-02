@@ -51,10 +51,10 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
             let params: NcSubscriptionSaveRequestDTO = {
                 "relation": {
                     "ncSubscriptionRelationPk": 0,
-                    "ncsn":                     record.ncsn,
-                    "loginid":                  record.loginId,
-                    "businessUnit":             record.businessUnit,
-                    "subscriptionIdent":        record.subscriptionIdent
+                    "ncsn": record.ncsn,
+                    "loginid": record.loginId,
+                    "businessUnit": record.businessUnit,
+                    "subscriptionIdent": record.subscriptionIdent
                 },
                 "businessUnit": businessUnit
             };
@@ -63,9 +63,9 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
         } else {
             let params: NcSubscriptionUpdateRequestDTO = {
                 "ncSubscriptionRelationPk": record.ncSubscriptionRelationPk,
-                "loginId":                  record.loginId,
-                "subscriptionIdent":        record.subscriptionIdent,
-                "businessUnit":             businessUnit
+                "loginId": record.loginId,
+                "subscriptionIdent": record.subscriptionIdent,
+                "businessUnit": businessUnit
             };
             const result = await firstValueFrom(this.angularDataService.updateNcSubscriptionRelation(params));
             data = result.body;
@@ -91,8 +91,8 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
 
     async getNcSubscription(ncsn: number, loginId: string, businessUnit: string): Promise<NcSubscriptionInfoDTO> {
         let params: NcSubscriptionListRequestDTO = {
-            "ncsn":         ncsn,
-            "loginId":      loginId,
+            "ncsn": ncsn,
+            "loginId": loginId,
             "businessUnit": businessUnit
         };
         const result = await firstValueFrom(this.angularDataService.getNcSubscriptionList(params));

@@ -93,10 +93,10 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
     saveData(record) {
         let params: ComplaintCodeUpdateRequestDTO = {
-            "isNew":           this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "complaintRecord": record,
-            "businessUnit":    this.userData.businessUnit,
-            "isReactivating":  false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.complaintCodeService.saveUpdateComplaintCode( params ).subscribe( data => {
@@ -127,10 +127,10 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
     deleteSegment() {
         let params: ComplaintCodeUpdateRequestDTO = {
-            "isNew":           false,
+            "isNew": false,
             "complaintRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit,
-            "isReactivating":  false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
         params.complaintRecord.RStatus = "I";
 
@@ -152,10 +152,10 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: ComplaintCodeUpdateRequestDTO = {
-                        "isNew":           false,
+                        "isNew": false,
                         "complaintRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":    this.userData.businessUnit,
-                        "isReactivating":  true
+                        "businessUnit": this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.complaintRecord.RStatus = "A";
 

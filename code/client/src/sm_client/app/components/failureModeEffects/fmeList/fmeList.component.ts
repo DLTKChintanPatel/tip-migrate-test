@@ -73,11 +73,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         this.addCol = {};
         this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
-            "queryType":    'FME',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'FME',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
 
         if (this.passedQuery) {
@@ -86,7 +86,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.fmeListGridData = lodash.cloneDeep(this.domain.originalFmeGridData);
             this.fmeMapSource = new DataSource( {
-                "store":    this.fmeListGridData.slice(),
+                "store": this.fmeListGridData.slice(),
                 "paginate": false,
                 "pageSize": 8
             } );
@@ -266,7 +266,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     this.firstLoad = true;
                     this.domain.originalFmeGridData = this.fmeListGridData;
                     this.fmeMapSource = new DataSource( {
-                        "store":    this.fmeListGridData,
+                        "store": this.fmeListGridData,
                         "paginate": false,
                         "pageSize": 8
                     } );
@@ -346,13 +346,13 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     setBackgroundColorForScheduleStatus(scheduleStatus: string) {
         switch (scheduleStatus) {
-            case 'Green':
+            case 'Green':;
                 return 'tip-green-background fme-schedule-status';
-            case 'Yellow':
+            case 'Yellow':;
                 return 'tip-yellow-background fme-schedule-status';
-            case 'Red':
+            case 'Red':;
                 return 'tip-red-background-dropdown fme-schedule-status';
-            default:
+            default:;
                 return 'fme-schedule-status';
         }
     }

@@ -158,22 +158,22 @@ export class CaIdentificationService {
     getAssociatedPartNumbersColumns(lang: Map<string, string>, self: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'caAssociatedParts.partNumber',
-                "caption":      lang["PART_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'caAssociatedParts.partNumber',
+                "caption": lang["PART_NUMBER"],
                 "cellTemplate": "associatedPartNumberViewTemplate",
                 "editCellTemplate": "associatedPartNumberEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDescription',
-                "caption":      lang["DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'partDescription',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partRevision',
-                "caption":      lang["PART_REVISION"],
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption": lang["PART_REVISION"],
                 "allowEditing": false
             }
         ];
@@ -186,7 +186,7 @@ export class CaIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'modLinkFrom',
-                "caption":   lang["MODULE"],
+                "caption": lang["MODULE"],
                 "allowEditing": true,
                 "lookup": {
                     "dataSource": (options) => {
@@ -195,25 +195,25 @@ export class CaIdentificationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'modLinkFrom',
+                    "valueExpr": 'modLinkFrom',
                     "displayExpr": 'modLinkFrom'
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'modLinkSn',
-                "dataType":  'number',
-                "caption":   lang["DOCUMENT"],
-                "width":     "165px",          
-                "allowEditing": true,   
+                "dataType": 'number',
+                "caption": lang["DOCUMENT"],
+                "width": "165px",
+                "allowEditing": true,
                 "cellTemplate": "linkedDocumentViewTemplate",
-                "editCellTemplate": "linkedDocumentEditTemplate",
+                "editCellTemplate": "linkedDocumentEditTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'ismaster',
-                "dataType":  'boolean',
-                "caption":   lang["IS_MASTER"],
+                "dataType": 'boolean',
+                "caption": lang["IS_MASTER"],
                 "allowEditing": true,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.ismaster == "T" || data.ismaster == true) ? true : false;

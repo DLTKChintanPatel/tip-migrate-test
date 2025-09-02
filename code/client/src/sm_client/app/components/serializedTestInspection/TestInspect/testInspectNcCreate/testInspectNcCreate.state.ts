@@ -11,8 +11,8 @@ import { SfeTestInspectNcCreateComponent } from "../../../shopFloorExecution/sfe
     component: SfeTestInspectNcCreateComponent,
     params: {
       "accessType": null,
-      "data": null,
-    },
+      "data": null
+    }
   };*/
 
 // Angular Router equivalent configured in routing modules

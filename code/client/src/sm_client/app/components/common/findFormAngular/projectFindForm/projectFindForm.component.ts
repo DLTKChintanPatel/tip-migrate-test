@@ -35,7 +35,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    multiSelect: boolean = false,
+    multiSelect: boolean = false;
     findFormData: FindFormDataType,
     angularDataService: AngularDataService,
     userData: any,
@@ -96,37 +96,37 @@ export class ProjectFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   this.lang.PROJECT
+                "caption": this.lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectDesc',
-                "caption":   this.lang.PROJECT_DESCRIPTION
+                "caption": this.lang.PROJECT_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   this.lang.CONTRACT
+                "caption": this.lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractType',
-                "caption":   this.lang.CONTRACT_TYPE
+                "caption": this.lang.CONTRACT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   this.lang.PRIORITY_RATING
+                "caption": this.lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   this.lang.APPLIES_TO_FRACAS
+                "caption": this.lang.APPLIES_TO_FRACAS
             }
     ];
 
@@ -143,15 +143,15 @@ export class ProjectFindFormComponent implements AfterViewInit {
     getFindProjectQueryParams(): FindFormProjectListRequestDTO 
     {
           const params: FindFormProjectListRequestDTO = {
-            "project":             this.findFormData.project,
-            "description":         this.findFormData.description,
-            "businessUnit":        this.userData.businessUnit,
+            "project": this.findFormData.project,
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
             "appliesToFracas":     prepareCheckboxParams(this.findFormData, "fracas"),
-            "contract":            this.findFormData.contract,
-            "priorityRating":      this.findFormData.priorityRating,
-            "contractType":        this.findFormData.contractType,
-            "useProgramToProject": (this.additionalParams?.useProgramToProject == "T") ? "T" : "F",
-            "programCode":         (this.additionalParams?.programCode) ? this.additionalParams.programCode : "",
+            "contract": this.findFormData.contract,
+            "priorityRating": this.findFormData.priorityRating,
+            "contractType": this.findFormData.contractType,
+            "useProgramToProject": (this.additionalParams?.useProgramToProject == "T") ? "T" !: "F";
+            "programCode": (this.additionalParams?.programCode) ? this.additionalParams.programCode : "",
             "exportingData": this.isExporting
           };
 

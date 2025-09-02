@@ -9,7 +9,7 @@ import { TraceableBOMLowerRelComponent } from "./traceableBOMLowerRel.component"
 
   name: "app.traceablebom.traceablebomlowerrel",
   url: "/traceablebomlowerrel",
-  component: TraceableBOMLowerRelComponent,
+  component: TraceableBOMLowerRelComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

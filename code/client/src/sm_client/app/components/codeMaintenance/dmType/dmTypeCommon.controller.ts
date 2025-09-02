@@ -70,7 +70,7 @@ export class DmTypeCommonController extends BaseComponentController {
             return;
         }
         let params = {
-            "moduleType":   'DM',
+            "moduleType": 'DM',
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.dmTypeService.getNotificationTemplates(params)).then(data => {

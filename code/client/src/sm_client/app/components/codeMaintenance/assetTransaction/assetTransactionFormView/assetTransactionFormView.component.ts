@@ -88,7 +88,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
 
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
         }
 
@@ -110,12 +110,12 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
             if (self.record.toolNum && self.record.toolNum != "") {
                 self.updateDateToFrmtDate(self);
                 let params = {
-                    "gtTransRecordDTO":   self.record,
-                    "inCommentsUpdated":  self.inCommentsUpdated,
+                    "gtTransRecordDTO": self.record,
+                    "inCommentsUpdated": self.inCommentsUpdated,
                     "outCommentsUpdated": self.outCommentsUpdated,
-                    "inComments":         self.inComments,
-                    "outComments":        self.outComments,
-                    "businessUnit":       self.userData.businessUnit
+                    "inComments": self.inComments,
+                    "outComments": self.outComments,
+                    "businessUnit": self.userData.businessUnit
                 };
                 self.assetTransactionComponent.saveData(params);
             } else {
@@ -137,7 +137,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             self.record = [];
             self.record = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit": self.userData.businessUnit
             };
             self.clearComments();
         });
@@ -229,9 +229,9 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
 
     getMemoInOutTexts(self, mtsn, isFRomIn) {
         let memoTextDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getMemoText(memoTextDto).pipe(map(response => response.body)).subscribe(data => {

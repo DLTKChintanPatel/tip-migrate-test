@@ -31,7 +31,7 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmTrainingMethodListService: TmTrainingMethodListService, angularDataService: AngularDataService,
-        tmTrainingMethodDomain: TmTrainingMethodDomain, 
+        tmTrainingMethodDomain: TmTrainingMethodDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingMethodList", angularDataService, navigationService, tmTrainingMethodDomain, tipSharedService);
 

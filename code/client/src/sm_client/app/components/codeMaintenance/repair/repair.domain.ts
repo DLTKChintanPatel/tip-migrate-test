@@ -12,7 +12,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RepairDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtRepairCdResponseDTO, RepairDomainEventTypes> {
     currentRecordIndex: number,
@@ -21,7 +21,7 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
     currentSelectedRecord: GtRepairCdResponseDTO,
     originalGridData: (GtRepairCdResponseDTO) [],
     newRecord: boolean,
-    queryData: repairQuery; //Add properties, or create a separate type for queryData
+    queryData: repairQuery; //Add properties, or create a separate type for queryData;
     businessUnit: string,
     dataGrid: GridComponent,
     gridSettings: any,
@@ -162,7 +162,7 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

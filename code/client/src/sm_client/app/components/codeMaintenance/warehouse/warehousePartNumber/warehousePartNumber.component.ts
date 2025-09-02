@@ -100,7 +100,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     loadData() {
         if (!this.domain.currentSelectedRecord) return;
         let params = {
-            "warehouse":    this.domain.currentSelectedRecord.warehouse,
+            "warehouse": this.domain.currentSelectedRecord.warehouse,
             "businessUnit": this.userData.businessUnit
         };
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).subscribe(data => {
@@ -110,7 +110,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             } else {
                 if (data.warehouseItemRelationList) {
                     let modifiedData = data.warehouseItemRelationList.map(row => {
-                        return row,
+                        return row
                     });
                     this.domain.unchangedWarehouseData = lodash.cloneDeep(modifiedData);
                     this.domain.warehousePartNumberData = this.getFilteredData();
@@ -119,7 +119,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                     this.domain.unchangedWarehouseData = [];
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.warehousePartNumberData.slice(),
+                    "store": this.domain.warehousePartNumberData.slice(),
                     "paginate": false
                 });
                 this.warehouseGridConfig = this.getListGridConfig();
@@ -158,7 +158,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         };
         if (!this.readOnly) {
             gridConfig.editing = {
-                "mode":          'row',
+                "mode": 'row',
                 "allowUpdating": true,
                 'texts': {}
             };
@@ -251,7 +251,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         this.domain.partNumberChanged = false;
         this.domain.warehousePartNumberData = this.getFilteredData();
         this.mapSource = new DataSource({
-            "store":    this.domain.warehousePartNumberData.slice(),
+            "store": this.domain.warehousePartNumberData.slice(),
             "paginate": false
         });
         this.dataGrid.getGridInstance().refresh();
@@ -310,10 +310,10 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
 
     initializeMassUpdateData() {
         this.massUpdate = {
-            "itemType":         'E',
-            "traceByDateCode":  false,
+            "itemType": 'E',
+            "traceByDateCode": false,
             "traceByTraceCode": false,
-            "traceByHeatCode":  false,
+            "traceByHeatCode": false
         };
     }
 
@@ -338,13 +338,13 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         let itemType = this.massUpdate.itemType;
         let modifiedData = lodash.cloneDeep(selectedRowsData);
         let params: WarehouseMassUpdateRequestDTO = {
-            "traceByHeatCode":  traceByHeatCode,
+            "traceByHeatCode": traceByHeatCode,
             "traceByTraceCode": traceByTraceCode,
-            "traceByDateCode":  traceByDateCode,
-            "itemType":         itemType,
+            "traceByDateCode": traceByDateCode,
+            "itemType": itemType,
             "partNumber":       modifiedData.map(modifiedData => modifiedData.partNumber),
-            "businessUnit":     this.userData.businessUnit,
-            "warehouse":        this.domain.currentSelectedRecord.warehouse
+            "businessUnit": this.userData.businessUnit,
+            "warehouse": this.domain.currentSelectedRecord.warehouse
         };
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).subscribe(data => {
@@ -370,7 +370,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     }
 
     updateOriginalData(updatedData) {
-        for (let i = 0, i < this.domain.unchangedWarehouseData.length; i++) {
+        for (let i = 0; i < this.domain.unchangedWarehouseData.length; i++) {
             if (this.domain.unchangedWarehouseData[i].partNumber === updatedData.partNumber) {
                 lodash.merge(this.domain.unchangedWarehouseData[i], updatedData);
                 break;

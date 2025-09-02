@@ -47,7 +47,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     approveDeviceHistoryButtonLabel: string,
     useDeviceHistoryRecordsOnly: boolean,
     exceptionResponse: any,
-    ulPartNumber:string,
+    ulPartNumber: string,
     warningMessageYesNo: string,
     deviceApprHistGridConfig: TipGridConfig<any>;
 
@@ -155,23 +155,23 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     onclickExceptions() {
         let param = {
-            "loginId":                     this.userData.loginId,
-            "businessUnit":                this.userData.businessUnit,
-            "masterBusinessUnit":          this.userData.masterBusinessUnit,
-            "orderNum":                    this.selectedUpperLevel.workOrder,
-            "partNumber":                  this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":                this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":                    this.selectedUpperLevel.ulDateCode,
-            "heatCode":                    this.selectedUpperLevel.ulHeatCode,
-            "lotCode":                     this.selectedUpperLevel.ulLotCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum": this.selectedUpperLevel.workOrder,
+            "partNumber": this.selectedUpperLevel.ulPartNumber,
+            "serialNumber": this.selectedUpperLevel.ulSerialNumber,
+            "dateCode": this.selectedUpperLevel.ulDateCode,
+            "heatCode": this.selectedUpperLevel.ulHeatCode,
+            "lotCode": this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode,
-            "traceCode":                   this.selectedUpperLevel.ulTraceCode,
-            "inventoryItemNumber":         this.selectedUpperLevel.inventoryItemNumber,
-            "checkException":              true,
+            "traceCode": this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
+            "checkException": true,
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized
-            "isSerialised":                this.isSerialized,
-            "ulsn":                        this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
+            "isSerialised": this.isSerialized,
+            "ulsn": this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0,
             // isCheckOpenNC: this.isCheckOpenNC,
             // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
         };
@@ -189,20 +189,20 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     onclickApproval() {
         let param = {
-            "loginId":             this.userData.loginId,
-            "businessUnit":        this.userData.businessUnit,
-            "masterBusinessUnit":  this.userData.masterBusinessUnit,
-            "orderNum":            this.selectedUpperLevel.workOrder,
-            "partNumber":          this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":        this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":            this.selectedUpperLevel.ulDateCode,
-            "heatCode":            this.selectedUpperLevel.ulHeatCode,
-            "lotCode":             this.selectedUpperLevel.ulLotCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum": this.selectedUpperLevel.workOrder,
+            "partNumber": this.selectedUpperLevel.ulPartNumber,
+            "serialNumber": this.selectedUpperLevel.ulSerialNumber,
+            "dateCode": this.selectedUpperLevel.ulDateCode,
+            "heatCode": this.selectedUpperLevel.ulHeatCode,
+            "lotCode": this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
-            "traceCode":           this.selectedUpperLevel.ulTraceCode,
+            "traceCode": this.selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
-            "approved":            !this.deviceApproved,
-            "ulsn":                this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
+            "approved": !this.deviceApproved,
+            "ulsn": this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).subscribe(response => {
             this.deviceApproved = !this.deviceApproved,
@@ -340,7 +340,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     removeMessageFromException(message) {
         if (this.exceptionResponse) {
-            for (let i = 0,i < this.exceptionResponse.length; i++) {
+            for (let i = 0; i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i].includes(message)) {
                     this.exceptionResponse[i] = "";
                 }
@@ -350,7 +350,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     checkIfNoExceptionsInTextArea() {
         if (this.exceptionResponse.length > 0) {
-            for (let i = 0,i < this.exceptionResponse.length; i++) {
+            for (let i = 0; i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i] != "" && this.exceptionResponse[i].includes("**** EXCEPTION") ) { //!= "*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***" && this.exceptionResponse[i] != "*** DEVICE HISTORY FOUND ***"
                     return false;
                 }
@@ -386,7 +386,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     openDeviceApprHistoryModal() {
         let params = {
-            "ulsn":         this.selectedUpperLevel.ulsn,
+            "ulsn": this.selectedUpperLevel.ulsn,
             "businessUnit": this.userData.businessUnit
         };
         this.deviceapprovalservice.getSnUpperLevelHistory(params).subscribe(data =>{

@@ -160,8 +160,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -244,13 +244,13 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: DmCatToAprovals = {
-            "dmCategory":        this.record.dmCategory,
-            "businessUnit":      this.userData.businessUnit,
+            "dmCategory": this.record.dmCategory,
+            "businessUnit": this.userData.businessUnit,
             "dmCatToAprovalsPk": 0,
-            "approvalGroup":     null,
-            "asmntOrder":        null,
-            "approvals":         'T',
-            "notification":      'T'
+            "approvalGroup": null,
+            "asmntOrder": null,
+            "approvals": 'T',
+            "notification": 'T'
         };
         this.currentDmCategoryApprovalGridData.push(params);
         this.dmCategoryApprovalGridData.push(params);
@@ -270,7 +270,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     deleteRelation() {
         let params: DmCatToApprovalsRequestDTO = {
-            ...this.selectedRelation,
+            ...this.selectedRelation
         };
         this.dmCategoryFormViewService.deleteDMCatToApprovalRecord(params).subscribe(data => {
             if (data.message && data.messageType != 'INFO') {
@@ -309,7 +309,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     isApprovalGroupAlreadyExists(approvalGroup: string) {
         let exists = false;
-        for (let j = 0, j < this.dmCategoryApprovalGridData.length; j++) {
+        for (let j = 0; j < this.dmCategoryApprovalGridData.length; j++) {
             if (j == this.selectedRelationIndex) {
                 continue;
             }
@@ -324,7 +324,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     prepareSaveRequestParams(recordToSave: DmCatToAprovals) {
         let params: DMCatToApprovalsUpdateRequestDTO = {
             dmCatToAprovals: null,
-            isNew: this.relationNewRecord,
+            isNew: this.relationNewRecord
         }
         let exists = false;
         if (recordToSave.approvalGroup) {
@@ -346,7 +346,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         }
         return {
             exists: exists,
-            params: params,
+            params: params
         }
     }
 
@@ -355,7 +355,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         let params: DMCatToApprovalsUpdateRequestDTO = requestParams.params;
         let exists = requestParams.exists;
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
                 if (data.message) {
@@ -377,8 +377,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             return Promise.resolve(false);
         } else {
             let params: DMCategoryRequestDTO = {
-                "dmCategory":   approvalGroupData.dmCategory,
-                "businessUnit": this.userData.businessUnit,
+                "dmCategory": approvalGroupData.dmCategory,
+                "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params)).then(data => {
                     if (data.message) {
@@ -539,10 +539,10 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     saveData() {
         if (!this.validationCheck()) {
             let params: DMCategoryUpdateRequestDTO = {
-                "dmCategory":       this.record,
-                "rStatus":          this.record.rstatus,
-                "businessUnit":     this.userData.businessUnit,
-                "isNew":            this.domain.newRecord,
+                "dmCategory": this.record,
+                "rStatus": this.record.rstatus,
+                "businessUnit": this.userData.businessUnit,
+                "isNew": this.domain.newRecord
             };
             this.dmCategoryFormViewService.saveDmCategoryData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateDmCategory: ', data);
@@ -566,7 +566,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -575,8 +575,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

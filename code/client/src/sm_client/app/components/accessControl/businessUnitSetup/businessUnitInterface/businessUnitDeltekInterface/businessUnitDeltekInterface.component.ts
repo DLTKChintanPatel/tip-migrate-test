@@ -14,7 +14,7 @@ import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterfac
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

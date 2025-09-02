@@ -9,7 +9,7 @@ import { SnNotificationTemplate } from "./snNotificationTemplate.component";
 
   name: "app.snnotificationtemplate",
   url: "/snnotificationtemplate",
-  component: SnNotificationTemplate,
+  component: SnNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules

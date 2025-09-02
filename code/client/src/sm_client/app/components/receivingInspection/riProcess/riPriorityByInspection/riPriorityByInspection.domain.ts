@@ -13,7 +13,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiPriorityByInspectionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityByInspDTO, RiPriorityByInspectionDomainEventTypes> {
     currentRecordIndex: number,
@@ -22,7 +22,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     currentSelectedRecord: RiPriorityByInspDTO,
     originalGridData: (RiPriorityByInspDTO) [],
     newRecord: boolean,
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
     userData: queryDataType,
     businessUnit: string,
     dataGrid: GridComponent,
@@ -162,11 +162,11 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 }

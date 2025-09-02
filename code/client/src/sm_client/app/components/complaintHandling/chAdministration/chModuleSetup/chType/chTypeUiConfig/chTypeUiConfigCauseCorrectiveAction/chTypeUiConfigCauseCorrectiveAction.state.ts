@@ -8,7 +8,7 @@ import { ChCauseCorrectiveActionComponent } from "src/sm_client/app/components/c
 
   name: "app.chtype.chtypeuiconfig.causecorrectiveaction",
   url: "/causecorrectiveaction",
-  component: ChCauseCorrectiveActionComponent,
+  component: ChCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

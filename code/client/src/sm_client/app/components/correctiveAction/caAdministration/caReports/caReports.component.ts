@@ -20,7 +20,7 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
     caReportsService: CaReportsService,

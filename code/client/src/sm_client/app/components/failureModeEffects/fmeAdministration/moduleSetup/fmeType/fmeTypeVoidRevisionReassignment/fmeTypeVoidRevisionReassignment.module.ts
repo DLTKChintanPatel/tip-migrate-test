@@ -25,7 +25,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         FmeTypeVoidRevisionReassignmentComponent
-    ],
+    ]
 })
 class FmeTypeVoidRevisionReassignmentModule {};
 export { FmeTypeVoidRevisionReassignmentModule };

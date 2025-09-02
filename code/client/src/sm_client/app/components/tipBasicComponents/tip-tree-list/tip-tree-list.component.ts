@@ -48,7 +48,7 @@ export class TipTreeListComponent implements OnInit {
 
     exportTreeList({
       component: this.treeListComponent.instance,
-      worksheet,
+      worksheet
     })
       .then(() => {
         workbook.xlsx
@@ -98,10 +98,10 @@ export class TipTreeListComponent implements OnInit {
       },
       "scrolling": {
         "mode": "virtual",
-        "showScrollbar":   "always",
-        "useNative":       false,
+        "showScrollbar": "always",
+        "useNative": false,
         "scrollByContent": true,
-        "scrollByThumb":   true
+        "scrollByThumb": true
       },
       "height": 500,
       "wordWrapEnabled": true,
@@ -119,10 +119,10 @@ export class TipTreeListComponent implements OnInit {
         columns.sort(function (column1, column2) {
           return column1.visibleIndex - column2.visibleIndex;
         });
-        for (let i = 0, i < columns.length; i++) {
+        for (let i = 0; i < columns.length; i++) {
           (columns[i] as any).index = columns[i].visibleIndex;
         }
-      },
+      }
     };
     return gridDefaultConfig;
   }
