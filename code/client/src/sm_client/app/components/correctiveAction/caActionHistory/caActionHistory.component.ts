@@ -73,7 +73,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]));
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]);
 		}
 
 		if (this.caRecordRec) {

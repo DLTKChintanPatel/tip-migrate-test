@@ -187,6 +187,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     }
 
     navToQueryTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery')]);
     }
 }// Missing CommonModule export

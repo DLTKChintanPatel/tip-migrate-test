@@ -145,7 +145,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.getHistory();
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
 			this.activate();
 		});
 
@@ -159,7 +159,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
 			this.activate();
         });
 
@@ -377,7 +377,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.caApprovalsGridResult = (this.mapSource.store() as any)._[].slice();
+				this.caApprovalsGridResult = (this.mapSource.store() as any)._array.slice();
 				if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
                         // TODO: Fix hlog usage - $log.info('filtered datasource', items);
@@ -574,10 +574,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
-							this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+							this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
 						} else {
 							this.domain.canLoadFollowUpCommentData = true;
-							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]), { queryParams: params });
+							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')], { queryParams: params });
 						}
 					}
 				});
@@ -681,7 +681,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true } });
 				}
 			});
 	}
@@ -878,7 +878,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true } });
 				}
 			});
 	}
