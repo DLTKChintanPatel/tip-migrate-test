@@ -12,7 +12,7 @@ import { UserService } from '../common/user/user.service';
  */
 
 // Module access mapping - can be moved to configuration later
-const, moduleAccessMap: { [key: string]: string[] } = {
+const moduleAccessMap: { [key: string]: string[] } = {
   'nonconformance': ['NC_ACCESS', 'NC_READ'],
   'corrective-action': ['CA_ACCESS', 'CA_READ'],
   'complaint-handling': ['CH_ACCESS', 'CH_READ'],

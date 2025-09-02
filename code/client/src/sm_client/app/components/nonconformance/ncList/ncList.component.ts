@@ -552,7 +552,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				"data":       [],
 				"totalCount": 0
 			});
-		});;
+		});
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
@@ -821,7 +821,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     openMassCommentReass(additionalAction?: string): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
-            let selectRows = this.arrayUnique(allSelectRows);
+            let selectRows = this.[]Unique(allSelectRows);
             if (!listNullOrEmpty(selectRows)) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
@@ -855,7 +855,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }, 0);
     }
 
-    arrayUnique(arr: any[]): any[] {
+    []Unique(arr: any[]): any[] {
         return arr.filter((item, index) => arr.indexOf(item) >= index);
     }
 

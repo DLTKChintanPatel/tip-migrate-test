@@ -125,7 +125,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.originalGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+                this.domain.originalGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

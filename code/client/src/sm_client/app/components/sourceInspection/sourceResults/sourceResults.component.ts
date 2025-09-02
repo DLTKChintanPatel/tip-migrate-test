@@ -1237,8 +1237,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
             this.calculateInspectionPassAndNcrQtysFromCriteria(); //recalculate pass/ncr on save. Serials are sometimes added after measurements.
 
-            //Empty SI criteria array only if is saved successfully in database
-            this.saveInspectionRowRequestDTO.riCrit = []; //DO we need the array?
+            //Empty SI criteria [] only if is saved successfully in database
+            this.saveInspectionRowRequestDTO.riCrit = []; //DO we need the []?
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             return result;
         });

@@ -23,7 +23,7 @@ export class EventsListComponent extends BaseComponentController implements OnIn
     eventsListService: EventsListService;
     domain: EventsDomain;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<SnEvent> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

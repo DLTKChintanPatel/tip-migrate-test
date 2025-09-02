@@ -41,7 +41,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     isFromUIConfig: boolean;
-    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;;
+    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     focusId: string;
     zoomMemoForm: TipZoomMemoFormComponent;
     goingToStateWithoutSaving: string;

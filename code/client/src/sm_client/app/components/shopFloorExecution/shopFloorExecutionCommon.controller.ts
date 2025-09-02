@@ -8415,13 +8415,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     // Serialized completion
-    manageAssignedUnassignedSerials(arrayFrom: string[], arrayTo: string[], selectedOpts: JQuery<HTMLOptionElement>|{ value: string; }[]): void {
+    manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>|{ value: string; }[]): void {
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
+                let elementIndex = []From.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
-                    arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
+                    []To.push([]From[elementIndex]);
+                    []From.splice(elementIndex, 1);
                 }
             }
         }
@@ -8576,12 +8576,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return params;
     }
 
-    manageAssignedUnassignedSerialsInput(arrayFrom: string[], arrayTo: string[], selectedOpts: HTMLOptionElement): void {
+    manageAssignedUnassignedSerialsInput([]From: string[], []To: string[], selectedOpts: HTMLOptionElement): void {
         if (selectedOpts) {
-            let elementIndex: number = arrayFrom.indexOf(selectedOpts.value);
+            let elementIndex: number = []From.indexOf(selectedOpts.value);
             if (elementIndex > -1) {
-                arrayTo.push(arrayFrom[elementIndex]);
-                arrayFrom.splice(elementIndex, 1);
+                []To.push([]From[elementIndex]);
+                []From.splice(elementIndex, 1);
             }
         }
     }

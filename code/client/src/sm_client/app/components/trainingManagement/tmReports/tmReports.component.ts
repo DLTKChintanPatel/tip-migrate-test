@@ -15,7 +15,7 @@ import { RouterOutlet } from '@angular/router';
 	selector: 'tm-reports',
     templateUrl: './tmReports.html',
     standalone: true,
-    imports: [RouterOutlet, RouterModule]
+    imports: [RouterOutlet  RouterModule]
 })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;

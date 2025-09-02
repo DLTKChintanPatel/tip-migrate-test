@@ -101,7 +101,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         sessionStorage.removeItem("overageCountExceededParams");
         const params = JSON.parse(storedParams); 
         let overageCountExceededMessage: String = params && params.overageCountExceeded ? params.overageCountExceeded : "";
-        let, overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
+        let  overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
 
         if(!isNullOrEmpty(overageCountExceededMessage)) {
             this.licenseWarningMessage = overageCountExceededMessage;
@@ -199,7 +199,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (window.localStorage.getItem('moduleName')) {
             // TODO: Fix hlog usage - $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
-                let, params: any = {
+                let  params: any = {
                     "loginid":            localStorage.getItem('loginId'),
                     "samlUser":           localStorage.getItem('ssoapproverlogin'),
                     "businessUnit":       localStorage.getItem('businessUnit'),

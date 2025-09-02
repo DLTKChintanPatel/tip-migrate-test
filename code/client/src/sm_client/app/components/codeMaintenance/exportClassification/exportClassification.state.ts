@@ -13,5 +13,5 @@ export const exportClassificationRoute: Route = {
 UI-Router: name: "app.codemaintenance.exportclassification"
 UI-Router: url: "/exportclassification"
 UI-Router: abstract: true
-Angular Router: path: "exportclassification" with children array
+Angular Router: path: "exportclassification" with children []
 */

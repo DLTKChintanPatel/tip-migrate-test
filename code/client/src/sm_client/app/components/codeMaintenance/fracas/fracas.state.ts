@@ -13,5 +13,5 @@ export const fracasRoute: Route = {
 UI-Router: name: "app.codemaintenance.fracas"
 UI-Router: url: "/fracas"
 UI-Router: abstract: true
-Angular Router: path: "fracas" with children array
+Angular Router: path: "fracas" with children []
 */

@@ -37,14 +37,14 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     eventSegmentRelListGenericName: string;
     segRelationGridHelper: GridHelper;
     eventSegmentRelListGridConfig: TipGridConfig<EventSegmentRelDTO>;
-    eventSegmentRelList: EventSegmentRelDTO[];
+    eventSegmentRelList: EventSegmentRelDTOarray;
     segmentRelationGridSetting: any;
 
     eventSegmentRelPartsListGridContainer: string;
     eventSegmentRelPartsListGenericName: string;
     partRelationGridHelper: GridHelper;
     eventSegmentRelPartsListGridConfig: TipGridConfig<GItemMaster>;
-    eventSegmentRelPartsList: GItemMaster[];
+    eventSegmentRelPartsList: GItemMasterarray;
     partRelationGridSetting: any;
 
     eventRecord: SnEvent;
@@ -70,11 +70,11 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         super.onInit();
         this.eventSegmentRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.eventSegmentRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
-        this.eventSegmentRelList = [];
+        this.eventSegmentRelList = array;
 
         this.eventSegmentRelPartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.eventSegmentRelPartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
-        this.eventSegmentRelPartsList = [];
+        this.eventSegmentRelPartsList = array;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.isDataModified = false;
@@ -128,7 +128,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
+                data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : array;
                 this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
             }
         });
@@ -269,7 +269,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
+                        data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : array;
                         this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
                         this.isDataModified = false;
                         this.domain.recordEdited = false;

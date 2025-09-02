@@ -13,5 +13,5 @@ export const criteriaStatusRoute: Route = {
 UI-Router: name: "app.codemaintenance.criteriastatus"
 UI-Router: url: "/criteriastatus"
 UI-Router: abstract: true
-Angular Router: path: "criteriastatus" with children array
+Angular Router: path: "criteriastatus" with children []
 */

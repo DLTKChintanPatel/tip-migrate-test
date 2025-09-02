@@ -13,5 +13,5 @@ export const detectionControlRoute: Route = {
 UI-Router: name: "app.codemaintenance.detectioncontrol"
 UI-Router: url: "/detectioncontrol"
 UI-Router: abstract: true
-Angular Router: path: "detectioncontrol" with children array
+Angular Router: path: "detectioncontrol" with children []
 */
