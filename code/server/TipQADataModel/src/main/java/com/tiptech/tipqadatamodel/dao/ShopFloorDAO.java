@@ -1979,9 +1979,16 @@ public class ShopFloorDAO extends BaseDAO {
                     
                     // When working with a CTE, we should use the column name without the table prefix
                     String dbColumn = columnInfo.get("columnName1");
+                    String columnExpression = dbColumn;
+                    
+                    // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                    if ("string".equals(columnInfo.get("dataType"))) {
+                        // Handle NULL values properly in case-insensitive sorting
+                        columnExpression = "UPPER(COALESCE(" + dbColumn + ", ''))";
+                    }
                     
                     // Just use the column name directly since we're selecting from FinalResults
-                    sqlBuilder.append(dbColumn).append(" ").append(sortOrder);
+                    sqlBuilder.append(columnExpression).append(" ").append(sortOrder);
                     firstSort = false;
                 }
             }
