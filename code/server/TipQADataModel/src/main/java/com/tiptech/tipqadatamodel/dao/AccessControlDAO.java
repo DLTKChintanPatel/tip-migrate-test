@@ -519,6 +519,10 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
                 String selectoString = columnInfo != null ? 
                     columnInfo.get("dbName") + "." + columnInfo.get("columnName1") :
                     "AC_IDS." + sortSelector.toUpperCase();
+                // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                if (columnInfo != null && "string".equals(columnInfo.get("dataType"))) {
+                    selectoString = "UPPER(COALESCE(" + selectoString + ", ''))";
+                }
                 sql.append(selectoString).append(" ").append(sortOrder);
             }
         } else {
