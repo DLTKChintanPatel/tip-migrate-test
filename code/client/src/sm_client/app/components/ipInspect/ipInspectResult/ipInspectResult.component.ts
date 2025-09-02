@@ -2595,10 +2595,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
                 // P = Prevent validation with OK prompt (existing functionality)
                 else if (warnParam === 'P') {
-                    this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.messageDialogBoxService.show(validationFailures, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            return; // Selecting 'Ok' cancels NC creation
-                        });
+                    const warningMessage = this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED + "\n\n" + validationFailures;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return; // Selecting 'Ok' cancels NC creation
                     });
                 }
             } else {
