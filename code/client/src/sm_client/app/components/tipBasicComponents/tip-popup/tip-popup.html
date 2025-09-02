@@ -8,7 +8,12 @@
             <div id="tipPopupModalBody" class="modal-body">
                 <div *ngFor="let element of currentPopupInfo.elements">
                     <div *ngIf="element.isAboveAuditGrid == null || element.isAboveAuditGrid == false">
-                        <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
+                        <tip-popup-ui-elements [lang]="lang" [element]="element"
+                            (addRecordClicked)="addGridRecord($event)"
+                            (deleteRecordClicked)="deleteGridRecord($event)"
+                            (saveRecordClicked)="saveGridRecord($event)"
+                            (cancelRecordClicked)="cancelGridChanges($event)">
+                        </tip-popup-ui-elements>
                     </div>
                 </div>
             </div>
