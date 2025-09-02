@@ -1,20 +1,58 @@
-# <font color="blue">**Welcome to the TIP Wiki Home Page**</font>
+# TIP Static Analysis Engine
 
-We hope you find this information helpful and welcome any suggestions or requests for improvement. 
+A comprehensive static code analysis engine specifically designed for the TIP (Total Integrated Quality) system. This engine provides deep insights into code quality, architecture compliance, and technical debt across the hybrid Java Spring backend and Angular/AngularJS frontend.
 
-Planned Releases: 
-- 10.1.17 - Released Aug 11, 2023 (Previous June 2023)
-- 10.17.1 - Patch Release Planned for 10/10/23
-- 10.18 - Q1 / March 2024
-- 10.19 - Q3 2024
+## 🚀 Features
 
+### Core Capabilities
+- **AST Parsing**: Complete Abstract Syntax Tree analysis for Java, TypeScript, and JavaScript
+- **Dependency Analysis**: Module relationship mapping and circular dependency detection
+- **Call Graph Generation**: Method/function call relationship analysis
+- **Architecture Compliance**: Validation against architectural patterns and coding standards
+- **Code Quality Assessment**: Comprehensive quality metrics and code smell detection
+- **Cross-Language Analysis**: Integration point analysis between Java and JavaScript layers
+- **Impact Analysis**: Change impact assessment and modification risk evaluation
+- **Documentation Gap Detection**: Identification of missing or inadequate documentation
+- **Complexity Metrics**: Cyclomatic complexity, cognitive complexity, and maintainability indices
 
+### TIP-Specific Analysis
+- **Spring Framework Validation**: Annotation compliance and dependency injection analysis
+- **Angular Component Analysis**: Component structure and lifecycle validation
+- **AngularJS Legacy Support**: Hybrid application analysis and migration assistance
+- **Multi-Database Support**: Analysis of Oracle and SQL Server specific code patterns
+- **DevExtreme Integration**: UI component usage analysis and optimization suggestions
 
-## **Helpful TIP Dashboards**
+## 📦 Installation
 
-|          Dashboard Name        |     Description              |  
-|:------------------------------:|-----------------------------:|  
-| [TIP Schedules](https://app.smartsheet.com/sheets/vgXMvPfRRP75XMp3vH3gqV8JW5chx5h3hFRcR9W1?view=grid)  | Smartsheet for all Project Schedules |    
-| [TIP TFS Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/8716593d-2685-4e39-a3bc-b314a33007ba)  | Dashboard to track work Items as the team migrates to TFS from JIRA | 
-| [TIP 10.17.1 Tracking Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/54fc153a-85bc-4d45-af2e-c8db4cf93890)  | Dashboard to track details for 10.17.1 |  
-| [TIP Business Driver Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/646cbe65-7d1e-4b8f-9e48-08d25315c260)  | Dashboard for Business Driver Tag Metrics |   
+```bash
+npm install
+npm run build
+```
+
+## 🔧 Usage
+
+### Command Line Interface
+
+```bash
+# Analyze entire TIP codebase
+npm run demo
+
+# Basic analysis
+node dist/cli.js analyze --project-path ./code
+
+# Generate JSON report
+node dist/cli.js analyze --format json --output analysis.json
+```
+
+## 📊 Analysis Results
+
+The engine provides comprehensive analysis results including:
+- Architecture compliance scoring and violations
+- Code quality metrics and technical debt assessment
+- Dependency analysis with circular dependency detection
+- Call graph analysis with dead code identification
+- Cross-language integration point analysis
+
+## Built for TIP Quality Management System
+
+This static analysis engine is specifically designed for the TIP (Total Integrated Quality) enterprise quality management system with hybrid Angular/AngularJS frontend and Java Spring backend.
