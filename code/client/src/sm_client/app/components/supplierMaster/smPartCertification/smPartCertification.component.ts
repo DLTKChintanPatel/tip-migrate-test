@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import * as $ from 'jquery';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -254,7 +255,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         });
     }
 
-    getPnCertParams() {
+    getPnCertParams(): void {
         if (!this.suppliermasterSelectedRow) {
             return;
         }
@@ -448,7 +449,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         return gridConfig;
     }
 
-    validateNewRow(e: RowInsertingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>, defer): void {
+    validateNewRow(e: RowInsertingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>, defer: any): void {
         if (!e.data.partNumber) {
             this.warningMessage = this.getVariMessage('PART_CERTIFICATION_BLANK_WARN');
             defer.reject(this.warningMessage);
@@ -671,7 +672,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         }
     }
 
-    initNewRow(rowData: GItemMaster) {
+    initNewRow(rowData: GItemMaster): void {
         let newRow: SupplierPartCertificationDTO = {
             "partNumber":        rowData.partNumber,
             "partDescription":   rowData.partDesc,
@@ -723,7 +724,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         return true;
     }
 
-    openTab(evt, idName) {
+    openTab(evt: any, idName: any): void {
         openTabFunction(evt, idName);
     }
 

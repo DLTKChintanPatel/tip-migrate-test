@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import * as $ from 'jquery';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -375,7 +376,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         return gridConfig;
     }
 
-    validateNewRow(e: RowInsertingEvent<PartStatusResponseDTO, PartStatusResponseDTO>, defer): void {
+    validateNewRow(e: RowInsertingEvent<PartStatusResponseDTO, PartStatusResponseDTO>, defer: any): void {
         if (e.data.partNumber) {
             let params: ValidatePartNumberRequestDTO = {
                 "partNumber":   e.data.partNumber,
@@ -397,14 +398,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         }
     }
 
-    prepareDataThenValidateThenSave() {
+    prepareDataThenValidateThenSave(): void {
         this.prepareDataBeforeSave();
         if(!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
             this.saveData();
         }
     }
 
-    prepareDataBeforeSave() {
+    prepareDataBeforeSave(): void {
         this.smPartStatusGrid.getGridInstance().saveEditData();
         this.massUpdateRecords = [];
         for (let row of this.smPartStatusGridData) {
@@ -496,7 +497,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         let rowKeys: PartStatusResponseDTO[] = this.getSmPartStatusGridSelectedRowKeys();
         if (rowKeys.length > 0) {
             if(!this.isAdditionalPartStatusExist(rowKeys[0])) {
-                this.showDmModalAndDelete(rowKeys)
+                this.showDmModalAndDelete(rowKeys);
             } else {
                 this.showWarningAndDelete(rowKeys);
             }
@@ -664,7 +665,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         }
     }
 
-    saveDataAfterMassUpdate() {
+    saveDataAfterMassUpdate(): void {
         this.saveData();
         this.multipleSelection = false;
         this.toggleSelection();
@@ -711,8 +712,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     } else if(!isNullOrUndefined(data.resultList) && data.resultList.length > 0){
                         this.dmDocumentGridData = data.resultList;
                         resolve();
-                    } 
-                    reject();
+                    } else {
+                        reject();
+                    }
                 });
             } else {
                 reject();
@@ -720,7 +722,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         });
     }
 
-    dmDocumentModalOkClicked() {
+    dmDocumentModalOkClicked(): void {
         let dmDocuments: DmDocumentResultDTO[] = this.isPartStatusDeleting 
             ? this.dmDocumentGridData : this.dmDocumentGrid.getGridInstance().getSelectedRowsData();
         if (dmDocuments.length > 0) {

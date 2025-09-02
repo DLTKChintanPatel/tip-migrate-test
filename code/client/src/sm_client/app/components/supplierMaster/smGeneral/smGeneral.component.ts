@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import lodash, { isNull } from "lodash";
+import * as $ from 'jquery';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -98,6 +99,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
@@ -287,8 +289,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
         /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
-        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView")
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView")
+        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
         this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
         this.sortableOptionsStandardView = this.getSortableOptionsProperties("standardView");
 
@@ -653,10 +655,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             }
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView,
+            [...this.criticalView,
                 ...this.standardView,
-                ...this.quantityView
-    ]
+                ...this.quantityView]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -755,7 +756,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         return this.getNewUILayout(params);
     }
 
-    changeCalibrationSupplier() {
+    changeCalibrationSupplier(): void {
         if (this.smRecord?.calibrationSupplier !== 'T') {
             this.smRecord.suppressEscalationEmail = 'F';
         }
@@ -919,7 +920,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             }
         }
         return response;
-     }
+    }
 
     /**Validate required fields */
     validateRequiredField(): boolean {
@@ -990,7 +991,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
-    populateCheckboxGroupViewArray() {
+    populateCheckboxGroupViewArray(): void {
         this.assetManagementArray = this.getAssetManagementArray();
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             this.assetManagementArray.forEach(element => {
@@ -1131,7 +1132,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
-                this.lookUpUIElementById.delete(element)
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 elmentToMove.isValidationIconDisabled = true;
                 this.criticalView = this.criticalView.filter((el) => {
@@ -1443,7 +1444,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.assignDataTosmRecord(data);
             }
         });
-        }
+    }
 
     assignDataTosmRecord(data: GVendorResultDTO): void {
         // TODO: Fix hlog usage - $log.info("assignDataTosmRecord");
@@ -1514,7 +1515,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.subtierType = 'P';
         this.smRecord.appliesToFracas = 'F';
         this.smRecord.supplierLimitedToToolManufacturing = 'F';
-        this.smRecord.calibrationSupplier = 'F'
+        this.smRecord.calibrationSupplier = 'F';
         this.smRecord.suppressEscalationEmail = 'F';
         this.smRecord.isSmUpdating = 'F';
         this.smRecord.isSmCreating = 'T';
@@ -1569,7 +1570,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
     }
 
-    onNotificationRatingChange(bindValue, id): void {
+    onNotificationRatingChange(bindValue: any, id: any): void {
 
     }
 
