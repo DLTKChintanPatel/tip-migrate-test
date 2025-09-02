@@ -2918,7 +2918,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.opMapSource.filter(filter ? filter : null);
                 this.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.opGridResults = (this.domain.opMapSource.store() as any)._[].slice();
+                this.domain.opGridResults = (this.domain.opMapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.opMapSource.load()
@@ -11777,7 +11777,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 this.actionItemMapSource.filter(filter ? filter : null);
                 this.actionItemMapSource.sort(sortOptions ? sortOptions : null);
-                this.actionItemResultList = (this.actionItemMapSource.store() as any)._[].slice();
+                this.actionItemResultList = (this.actionItemMapSource.store() as any)_array.slice();
                 if (filter || sortOptions) {
                     this.actionItemMapSource.load().then((items) => {
                         this.actionItemResultList = items;
@@ -11821,7 +11821,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "paginate": false
         });
 
-        this.actionItemResultList = (this.actionItemMapSource.store() as any)._[].slice();
+        this.actionItemResultList = (this.actionItemMapSource.store() as any)_array.slice();
     }
 
     toggleShowCurrentOperationActionItems(): void {

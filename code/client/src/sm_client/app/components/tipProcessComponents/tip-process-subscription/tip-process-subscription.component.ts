@@ -130,7 +130,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                     "store":    lodash.cloneDeep(this.processSubscriptionGridData),
                     "paginate": false
                 });
-                this.currentGridResults = this.mapSource.store()._[];
+                this.currentGridResults = this.mapSource.store()_array;
                 if(this.processSubscriptionGrid) {
                     this.processSubscriptionGrid.getGridInstance().refresh();
                 }
@@ -274,7 +274,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         if (this.currentSubscriptionIndex != -1) {
                             lastSelectedRow = this.currentGridResults[this.currentSubscriptionIndex];
                         }
-                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()._[] : [];
+                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()_array : [];
                         if (newFilter || newSortOptions) {
                             this.mapSource.load()
                                 .done( (items) => {

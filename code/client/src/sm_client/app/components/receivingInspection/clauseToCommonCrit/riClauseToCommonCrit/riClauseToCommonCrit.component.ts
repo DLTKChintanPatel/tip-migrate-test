@@ -180,7 +180,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.clauseCritList = (this.mapSource.store() as any)._[].slice();
+            this.domain.clauseCritList = (this.mapSource.store() as any)_array.slice();
             // dataGrid.filter(filter);
             let self_ = this;
             if (filter || sortOptions) {

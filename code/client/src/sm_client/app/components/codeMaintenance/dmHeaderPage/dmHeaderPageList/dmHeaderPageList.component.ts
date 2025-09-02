@@ -146,7 +146,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.dmHeaderPageGridResults = self.domain.mapSource.store()._[];
+                self.domain.dmHeaderPageGridResults = self.domain.mapSource.store()_array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()

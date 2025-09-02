@@ -718,7 +718,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
-                self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._[];
+                self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()_array;
                 if ( filter || sortOptions ) {
                     self.mapSource.load()
                         .done( function ( items ) {

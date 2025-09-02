@@ -120,8 +120,8 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.commodityList = (this.mapSource.store() as any)._[];
-                this.domain.setCommodityListForUI((this.mapSource.store() as any)._[]);
+                this.domain.commodityList = (this.mapSource.store() as any)_array;
+                this.domain.setCommodityListForUI((this.mapSource.store() as any)_array);
                 
                 if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{

@@ -182,7 +182,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTcmWorkOrderGridResults = (this.mapSource.store() as any)._[].slice();
+                this.domain.currentTcmWorkOrderGridResults = (this.mapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

@@ -263,7 +263,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
+                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
