@@ -423,7 +423,7 @@ export class GtProcessToolCriteriaService {
                 "dataField":    'gdtDescription',
                 "caption":      lang["GDT_DESC"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly';
             }
             // {
             //     "alignment":    "center",

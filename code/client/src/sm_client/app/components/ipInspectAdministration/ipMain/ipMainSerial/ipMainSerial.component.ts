@@ -290,7 +290,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});
+                let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});)
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialNum = '';
                 for (let i = 0; i < data.serialNumbers.length; i++) {
@@ -346,7 +346,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});)
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({

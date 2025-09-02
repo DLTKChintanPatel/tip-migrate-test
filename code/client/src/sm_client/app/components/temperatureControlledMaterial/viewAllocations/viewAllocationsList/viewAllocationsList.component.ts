@@ -503,7 +503,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     allowMassUpdate () {
-        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0);
+        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0);)
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }
 

@@ -246,7 +246,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.fmeRecord);
             }
-            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier");
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier");)
                 ? this.lookUpUIElementById.get("fmeSupplier").isReadOnly : false);
             this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();

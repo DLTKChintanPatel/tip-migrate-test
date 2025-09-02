@@ -1078,7 +1078,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	isElementValid(element) {
         // TODO: Fix hlog usage - $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) {
+        if (element.isRequired && (element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {

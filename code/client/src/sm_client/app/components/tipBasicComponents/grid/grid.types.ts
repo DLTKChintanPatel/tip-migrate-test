@@ -194,7 +194,7 @@ export type TipGridConfigPreparationParams = {
 }
 
 export type TipPaginatedGridStateInfo = {
-	"loadOptions"?:  { [key: string]: string };
+	"loadOptions"?:  { [key: string]: string },
 	"currentPageIndex"?: number,
     "pageSize"?: number,
     "pageCount"?: number,

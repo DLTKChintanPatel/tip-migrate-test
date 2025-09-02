@@ -159,7 +159,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

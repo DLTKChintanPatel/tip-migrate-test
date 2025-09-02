@@ -462,10 +462,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     softWarningMessageClickYes(): void {
         switch ( this.warningYesNoMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 // this.saveDataToDb(); //! TODO Migration No function definition Need to test
                 break;
-            case this.vari[0].DELETE_RECORD_CONFIRM:
+            case this.vari[0].DELETE_RECORD_CONFIRM:;
                 // this.deleteDataFromDb(); //! TODO Migration No function definition Need to test
                 break;
             default:
@@ -487,7 +487,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     softWarningMessageClickNo(): void {
         switch ( this.warningMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 break;
             default:
                 this.doFocus('#' + this.domain.focusId);

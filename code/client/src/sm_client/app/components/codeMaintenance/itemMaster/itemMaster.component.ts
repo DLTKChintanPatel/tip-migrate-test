@@ -749,7 +749,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "operationType": operationType
             };
             params.gItemMaster.dateModified = dateToFrmtDate(params.gItemMaster.dateModified);
-            this.tipSharedService.angularDataService.saveOrUpdateItemMasterHold(params).pipe(map(response => response.body);
+            this.tipSharedService.angularDataService.saveOrUpdateItemMasterHold(params).pipe(map(response => response.body);)
             ).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

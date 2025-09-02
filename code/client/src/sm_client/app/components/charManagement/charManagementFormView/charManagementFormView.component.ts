@@ -1743,7 +1743,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (this.charManagementRecord.xAxisSegmentStart && this.charManagementRecord.xAxisSegmentEnd
                 && this.charManagementRecord.yAxisSegmentStart && this.charManagementRecord.yAxisSegmentEnd) {
                 this.xAxisSegCnt = Math.abs(this.charManagementRecord.xAxisSegmentStart - this.charManagementRecord.xAxisSegmentEnd) + 1;
-                this.yAxisSegCnt = Math.abs(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0);
+                this.yAxisSegCnt = Math.abs(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0);)
                                     - this.charManagementRecord.yAxisSegmentEnd.charCodeAt(0)) + 1;
             }
 
@@ -4391,7 +4391,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return list.findIndex(b => b.bubbleNo == id && b.rStatus == 'A');
     }
     checkIfAtleastOnePartNumberIsAssociatedWithBubble() {
-        if (lodash.size(lodash.get(this.currentBubbleRecord, "bubbleAdditionalProperties.deselectedPartNumberPkList", []);
+        if (lodash.size(lodash.get(this.currentBubbleRecord, "bubbleAdditionalProperties.deselectedPartNumberPkList", []);)
         === lodash.size(lodash.get(this.partNumberHeaderInfo, "partNumberList", [])) {
             this.showWarningMessage("DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER");
             return false;

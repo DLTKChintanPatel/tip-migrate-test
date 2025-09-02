@@ -156,8 +156,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (!this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null) != null) ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null);
-                != lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.planNumber', null))
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null);)
+                != lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.planNumber', null));
         ) && this.canEditSpecInst();
     }
 

@@ -1364,7 +1364,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     isCustomElementValid(element: TipQaUiElement): void {
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
         let customElementData = this.customElementDataByLetter.get(key);
-        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {

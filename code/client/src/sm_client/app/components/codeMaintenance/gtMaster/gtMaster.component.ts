@@ -543,7 +543,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             isValid = false;
         }
         if (this.processReport.reportOption == "currentRecord"
-            && (this.objectIsEmpty(this.domain.currentSelectedRecord);
+            && (this.objectIsEmpty(this.domain.currentSelectedRecord);)
                 || !this.domain.currentSelectedRecord.toolNum)) {
             isValid = false;
         }

@@ -20,7 +20,7 @@ export class BidCalculatorService {
     }
 
     getSupplierData(params: BidCalculatorRequestDTO) {
-        return firstValueFrom(this.angularDataService.getSupplierData(params);
+        return firstValueFrom(this.angularDataService.getSupplierData(params);)
             .pipe(map(result => result.body)));
             .then(data => {
                 lodash.forEach(data.siteRating, (value: BidCalculatorRating)=>{

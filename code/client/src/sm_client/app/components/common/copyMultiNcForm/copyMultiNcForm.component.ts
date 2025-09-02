@@ -293,7 +293,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 params.modLinkFrom = "";
                 params.typeSrClass = "";
                 let promise1 =  new Promise<void>(resolve =>{
-                    firstValueFrom(this.angularDataService.getNcTypeList(params);
+                    firstValueFrom(this.angularDataService.getNcTypeList(params);)
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getNcTypeList", data);
                         if (data.message) {
@@ -314,7 +314,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.processCodeList = this.domain.processCodeList;
             if (!this.processCodeList) {
                 let promise2 = new Promise<void>(resolve => {
-                    firstValueFrom(this.angularDataService.getSrProcessCodes();
+                    firstValueFrom(this.angularDataService.getSrProcessCodes();)
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getSrProcessCodes", data);
                         if (data.message) {

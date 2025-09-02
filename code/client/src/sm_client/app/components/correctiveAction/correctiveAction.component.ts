@@ -252,9 +252,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.getCaRecord()?.caStatus != 'CLS' &&  this.domain.getCaRecord()?.caStatus != 'VD' &&
         !this.domain.lockedByOther &&
         this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
-        ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");
-            ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true);
-        && this.domain.relatedCaTypeAllowsEdit;
+        ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");)
+            ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true) && this.domain.relatedCaTypeAllowsEdit;,
     }
 
     //navigation
@@ -513,7 +512,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     canCreateCorrectiveAction () {
-        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' );
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' );)
             && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType != 'N'));
     }
 

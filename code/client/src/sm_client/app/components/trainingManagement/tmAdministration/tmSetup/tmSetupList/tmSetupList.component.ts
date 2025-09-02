@@ -15,7 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
     standalone: true,
-    imports: [
+    imports: [;
         CommonModule,
         GridComponent,        FormsModule
     ],    

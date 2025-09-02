@@ -1061,7 +1061,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     isElementValid(element) {
         // TODO: Fix hlog usage - $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {

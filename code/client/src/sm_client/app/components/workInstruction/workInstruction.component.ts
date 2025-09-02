@@ -914,7 +914,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive
+    handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive;
         if (updatedWorkOrderList) {
             updatedWorkOrderList.forEach(wo => {
                 let woInList = this.domain.workInstructions.workOrderList.find(r => r.workOrder == wo.workOrder);

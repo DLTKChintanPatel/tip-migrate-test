@@ -2416,14 +2416,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.PLANNING_APPROVAL_TYPE,
                                         "url":        "app.planningapprovaltype.planningapprovaltypequery",
                                         "parentName": "app.planningapprovaltype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953');
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmPlanningType953'),
                                         "name":       lang.PLANNING_TYPE,
                                         "url":        "app.masterdata.planningtype.planningtypequery",
                                         "parentName": "app.masterdata.planningtype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953');
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProcess953'),
@@ -5251,20 +5251,20 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmCheckOut'
                             },
                             {
-                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233');
                                     || this.userCanEditPageForGt('GTfrmCheckInEmp233')
                                     || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction.transferinbyemployee",
                                 "parentName": "app.gtcheckintransaction",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" :;
                                     (this.userCanEditPageForGt('GTfrmCheckInCustomer233') ||
                                  this.userCanEditPageForGt('GTfrmCheckInEmp233') ||
                                  this.userCanEditPageForGt('GTfrmCheckInSupplier233') ||
                                  this.userCanEditPageForGt('GTfrmTransferInEmp233')) ? "E" : "N",
                                 "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmCheckIn'
+                                "moduleAccess": 'GTfrmCheckIn';
                             }
                         ]
                     }
@@ -5691,7 +5691,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return megaMenu;
     }
 
-    getAccessControl(lang) {////
+    getAccessControl(lang) {////;
         let megaMenu = {
             "megaMenu": {
                 "heading":  lang.ACCESS_CONTROL,
@@ -6336,7 +6336,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]);
+        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]);)
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 

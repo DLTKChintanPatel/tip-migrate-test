@@ -1109,7 +1109,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent();
+        this.domain.infoDrillDown.loadComponent()
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -1196,7 +1196,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             "businessUnit": self.userData.businessUnit,
             "fmesn":        this.domain.fmeData.fmeRecord.fmesn,
         };
-        this.failureModeEffectsService.getFmeData( params );
+        this.failureModeEffectsService.getFmeData( params )
             .subscribe(data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);

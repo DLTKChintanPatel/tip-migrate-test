@@ -134,7 +134,7 @@ export class EventLocationFormView extends BaseComponentController implements On
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

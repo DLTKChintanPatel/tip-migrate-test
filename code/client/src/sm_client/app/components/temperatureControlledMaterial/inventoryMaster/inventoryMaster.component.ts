@@ -1117,9 +1117,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     updateCopyModalCalculation(previousValue: number, newValue: number) {
-        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);)
             + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
-        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);)
             + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty);
             + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty);
             - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));

@@ -260,7 +260,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.apqRecord);
             }
-            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier");
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier");)
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -650,7 +650,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             }
             supplierList.sort();
-            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r});
+            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r});)
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -675,7 +675,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                     this.apqRecord.siteCode = "";
                 }
-                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
+                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -695,7 +695,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
+                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
                 });
         }
     }

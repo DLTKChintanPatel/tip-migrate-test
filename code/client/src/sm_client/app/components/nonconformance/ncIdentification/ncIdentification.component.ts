@@ -4817,7 +4817,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     prepareBasicDropdownList(propertyList: string[], dropdownListName: string, propertyName: string): void {
-        propertyList?.forEach(x => this.ncRecord[dropdownListName].push({name: x, id: x});
+        propertyList?.forEach(x => this.ncRecord[dropdownListName].push({name: x, id: x});)
         this.ncRecord[dropdownListName].sort((a, b) => (a.name > b.name) ? 1 : -1);
         this.addDeletedItemToListIfSelected(this.ncRecord, dropdownListName, propertyName, ['name', 'id']);
     }

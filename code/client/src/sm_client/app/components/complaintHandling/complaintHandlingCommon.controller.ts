@@ -850,7 +850,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");)
                         , MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);

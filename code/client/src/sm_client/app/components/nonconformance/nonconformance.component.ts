@@ -830,7 +830,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction');
+            !(this.checkCurrentPage('causecorrectiveaction');)
                 || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory');
                 || (this.domain.ncType.moveCcaToCls === 'F' && (this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals'))))) {
             return true;
@@ -918,7 +918,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             allowNcCreation = true;
         }
-        return (this.domain.userHasEditAccess && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord();
+        return (this.domain.userHasEditAccess && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord();)
                     && this.domain.externalCreateFlag && allowNcCreation);
     }
 

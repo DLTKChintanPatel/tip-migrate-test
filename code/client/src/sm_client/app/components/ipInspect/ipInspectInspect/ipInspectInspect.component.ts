@@ -561,7 +561,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let self = this;
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'defectCode' 
-                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0);
+                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0);)
                     || e.row.data.isMeasurementFailed 
                     || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                     e.cancel = true;

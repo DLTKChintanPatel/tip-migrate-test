@@ -516,7 +516,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     private showDmModalAndDelete(rowKeys: PartStatusResponseDTO[]): void {
-        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item});
+        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item});)
         this.isPartStatusDeleting = true;
         this.validateRelationWithDmAndSmUsingPn(partStatusRecords);
             .then(() => {

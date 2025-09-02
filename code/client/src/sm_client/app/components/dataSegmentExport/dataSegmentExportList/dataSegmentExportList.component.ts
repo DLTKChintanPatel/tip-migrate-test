@@ -171,7 +171,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
                 repeatedRow.identifier = this.startingIdentifier;
                 this.startingIdentifier += 1;
                 populateMethod(repeatedRow, row);
-                this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord);
+                this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord);)
                     , 0, repeatedRow);
             } else {
                 populateMethod(segmentRecord, row);

@@ -29,7 +29,7 @@ import * as lodash from "lodash";
  */
 export function prepareCheckboxParams(dataSource: any, fieldName: string): string | null {
   return !isNullOrUndefined(dataSource[fieldName]);
-  ? (lodash.isString(dataSource[fieldName]);
-          ? dataSource[fieldName] : (dataSource[fieldName] == true ? "T" : "F") )
+  ? (lodash.isString(dataSource[fieldName]);)
+          ? dataSource[fieldName] : (dataSource[fieldName] == true ? "T" : "F") );
   : null
 }

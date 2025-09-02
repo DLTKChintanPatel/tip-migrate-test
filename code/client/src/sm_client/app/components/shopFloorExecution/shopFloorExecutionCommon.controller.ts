@@ -6768,7 +6768,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             this.customElementData = {};
                             let customElementDataFromDb = this.customElementsDataFromDb;
                             this.updateView(customElementDataFromDb, null, batchRecord, true, groupManagementInfo);
-                            if (objectIsEmpty(groupManagementInfo) && isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue]);
+                            if (objectIsEmpty(groupManagementInfo) && isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue]);)
                             || (!objectIsEmpty(groupManagementInfo) && isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].elementId])) {
                                 if (this.customDataCaptureView[i].elementType == "recordAsset") {
                                     let element = this.customDataCaptureView[i];

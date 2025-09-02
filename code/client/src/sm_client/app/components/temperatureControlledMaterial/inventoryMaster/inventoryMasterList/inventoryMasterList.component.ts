@@ -582,10 +582,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
                     "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
                     "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes,
-                    "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?
+                    "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?;
                                                      (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
                                                      : this.remainingRoomMinutesUpdate,
-		            "remainingHandlingLifeMinutesUpdate":    this.remainingHandlingLifeMinutesUpdate ?
+		            "remainingHandlingLifeMinutesUpdate":    this.remainingHandlingLifeMinutesUpdate ?;
                         (this.increaseRemHandlingLifeMins ? this.remainingHandlingLifeMinutesUpdate : (-1 * this.remainingHandlingLifeMinutesUpdate))
                         : this.remainingHandlingLifeMinutesUpdate,
                     "massUpdateType":                this.massUpdateType,
@@ -595,11 +595,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "shelfLifeCalcDateType":         this.shelfLifeCalcDateType,
                     "manufactureDate":               dateToFrmtDate(this.dateOfInvManRecShi),
                     "newRemainingContainerQty":      this.newRemainingContainerQty,
-                    "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?
+                    "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?;
                                                      null : (this.increaseRemContainerQty ? 
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
 					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
-					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate)
+					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate);
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {

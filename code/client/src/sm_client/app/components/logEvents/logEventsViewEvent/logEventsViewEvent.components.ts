@@ -521,7 +521,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 return false;
             }
             if (element.isCustomElement) {
-                if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId])) {
+                if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId])) {)
                     this.validCustomaData = false;
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {

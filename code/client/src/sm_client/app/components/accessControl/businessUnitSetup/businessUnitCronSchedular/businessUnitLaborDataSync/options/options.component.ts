@@ -58,7 +58,7 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     }
 
     initLaborData() {
-        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});)
         this.userData = lodash.cloneDeep(this.domain.agentData);
         if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
             this.interfaceAgentOptionsData.autoCleanupThreshold = 24;

@@ -222,7 +222,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);
+        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);)
             .pipe(map(response => response.body )));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);

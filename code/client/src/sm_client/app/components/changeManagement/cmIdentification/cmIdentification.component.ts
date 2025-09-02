@@ -680,7 +680,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                         this.cmRecord.siteCode = "";
                     }
-                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
+                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
                 });
         }
     }

@@ -2378,7 +2378,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     isRiCustomField(fieldId: number): boolean {
-        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2");
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2");)
             || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 

@@ -538,7 +538,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     isScreenReadonly(record: ExtendedAmCommCrit): boolean {
         return this.domain.isNewRecord() ? false 
-                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());)
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
     updateDmWhereUsedList(): void {

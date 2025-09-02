@@ -65,7 +65,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     }
 
     setRecord() {
-        let optionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});
+        let optionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});)
         // if(this.prevValue != optionsData.ReprocessRouteCode) {
         //     this.checkBoxValueChangeAfterNavigation = true;
         //  } else {
@@ -95,7 +95,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});)
                     this.userData = lodash.cloneDeep(this.domain.agentData);
                 }
             });

@@ -1115,7 +1115,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
 	canEditQtyFields(data: any): boolean {
 		return (data.sampleSize >= 0
-			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1);
+			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1);)
 				|| this.isMeasureRequiredForVariableCriteria(data));
 			&& this.countRIResultRows(data.riResultPk) == 1);
 	}

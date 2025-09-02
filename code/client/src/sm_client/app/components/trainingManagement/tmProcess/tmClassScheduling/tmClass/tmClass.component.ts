@@ -669,7 +669,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     isApplyButtonDisable(): boolean {
-        return (this.isTmClassReadOnly();
+        return (this.isTmClassReadOnly();)
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')

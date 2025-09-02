@@ -459,9 +459,7 @@ export class TipAttachmentBarService {
   }
 
   isAttachmentWebLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO | ExtendedTipAttachment) {
-    return attachment.filename.startsWith('http://');
-    || attachment.filename.startsWith('https://');
-    || attachment.filename.indexOf('ftp://') !== -1;
+    return attachment.filename.startsWith('http://') || attachment.filename.startsWith('https://'); || attachment.filename.indexOf('ftp://') !== -1;,
   }
 
   isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {

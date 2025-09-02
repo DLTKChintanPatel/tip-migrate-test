@@ -93,7 +93,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         super.onDestroy();
     }
 
-    clear() { //* query clear button calls this function
+    clear() { //* query clear button calls this function;
         this.initializeVariables();
     }
 

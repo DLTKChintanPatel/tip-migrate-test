@@ -1959,7 +1959,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     clearSearchableInputWithStatusField(event: Event, element: TipQaUiElement): void {
-        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2]);
+        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2]);)
                 && this.isFindFormValidlyOpenedFromInputField()) {
             element.dataSource[element.bindValue] = "";
             element.dataSource[element.bindValue2] = "";

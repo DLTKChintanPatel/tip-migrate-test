@@ -136,7 +136,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.RStatus == 'I' || (!this.domain.isBuIndependent();
+        return this.readOnly || this.domain?.currentSelectedRecord?.RStatus == 'I' || (!this.domain.isBuIndependent();)
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

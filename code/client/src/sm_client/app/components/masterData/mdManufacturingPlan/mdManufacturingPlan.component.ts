@@ -414,7 +414,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     canUpdatePlan() {
-        return (!this.objectIsEmpty(this.domain.sfeSetup);
+        return (!this.objectIsEmpty(this.domain.sfeSetup);)
             && this.domain.sfeSetup.alwEditMfgPlan == 'T'
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord));
             && this.domain.ifMfgPlanLatest()

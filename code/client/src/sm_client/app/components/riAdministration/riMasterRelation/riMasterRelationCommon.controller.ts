@@ -155,7 +155,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.isNewRecord() && transitionInfo.goingToState != this.domain.newRecordNavigationState)
-                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited);
+                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited);)
                         && transitionInfo.goingToState != transitionInfo.leavingState)) {
                     this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

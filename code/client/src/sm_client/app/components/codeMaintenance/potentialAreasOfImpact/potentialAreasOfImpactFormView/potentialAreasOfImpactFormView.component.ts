@@ -124,7 +124,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     isPotImpactFieldDisabled() {
-        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord();
+        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord();)
                     && (this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit ));
     }
 }

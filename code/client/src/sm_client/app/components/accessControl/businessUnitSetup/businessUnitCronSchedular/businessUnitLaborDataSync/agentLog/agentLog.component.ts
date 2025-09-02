@@ -232,12 +232,12 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     }
 
     isScheduleTypePopulated() {
-        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});)
         return !isNullOrEmptyString(laborOptionsData.ScheduleType);
     }
 
     isAPIConnectionFieldsNotPopulated() {
-        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});)
         return isNullOrEmptyString(laborOptionsData.Username) || isNullOrEmptyString(laborOptionsData.Password)
             || isNullOrEmptyString(laborOptionsData.ApiUrl) || isNullOrEmptyString(laborOptionsData.ApiKey);
     }

@@ -39,7 +39,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         let params: GetItemMasterUiConfigRequestDTO = {
             "securityGroup": this.userData.primarySecurityGroup
         };
-        this.uiConfigPromise = firstValueFrom(this.angularDataService.getItemMasterUiConfig(params);
+        this.uiConfigPromise = firstValueFrom(this.angularDataService.getItemMasterUiConfig(params);)
             .pipe(map(response => response.body))).then(data => {
             if (data.itemMasterUiConfig) {
                 this.uiConfig = data.itemMasterUiConfig;

@@ -6777,7 +6777,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord: TcLowerLevel): void {
         let similarRows = this.getSimilarLowerRecords(lowerRecord);
-        let similarBlankLowerRecords = similarRows.filter(x =>  (x.lotCode == null || x.lotCode == '');
+        let similarBlankLowerRecords = similarRows.filter(x =>  (x.lotCode == null || x.lotCode == '');)
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
         let totalIssuedQuantity = this.getTotalIssuedQuantityForLl(lowerRecord);
         let rowRemoved = false;

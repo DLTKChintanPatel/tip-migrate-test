@@ -1034,7 +1034,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (!operationSteps) {
             operationSteps = lodash.get(this.domain, "workInstructions.selectedOperationStep", null);
         }
-        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0);
+        return (this.domain.workInstructions && this.domain.workInstructions.queryType == 'routing') || ((!lodash.get(operationSteps, "gworkOrderOperStepsPk", 0);)
                     || !this.isOperationStepOnHold(operationSteps)));
     }
 

@@ -361,7 +361,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     preventWarningMessageClickOk (): void {
         switch ( this.warningMessage ) {
-            case this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING'):
+            case this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING'):;
                 setTimeout( "$( '#critCode' ).trigger('focus')", 10 );
                 break;
             default:
@@ -371,16 +371,16 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     softWarningMessageClickYes (): void {
         switch ( this.warningYesNoMessage ) {
-            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):
+            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):;
                 this.saveDataToDb();
                 break;
-            case this.getVariMessage('DELETE_RECORD_CONFIRM'):
+            case this.getVariMessage('DELETE_RECORD_CONFIRM'):;
                 this.deleteDataFromDb();
                 break;
-            case this.getVariMessage('USE_COMM_HISTORY'):
+            case this.getVariMessage('USE_COMM_HISTORY'):;
                 this.saveDataToDb("T");
                 break;
-            case this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION")):
+            case this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION")):;
                 this.deleteDataFromDb(true);
                 break;
             default: {
@@ -401,9 +401,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     softWarningMessageClickNo (): void {
         switch ( this.warningYesNoMessage ) {
-            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):
+            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):;
                 break;
-            case this.getVariMessage('USE_COMM_HISTORY'):
+            case this.getVariMessage('USE_COMM_HISTORY'):;
                 this.saveDataToDb("F");
                 break;
             default:

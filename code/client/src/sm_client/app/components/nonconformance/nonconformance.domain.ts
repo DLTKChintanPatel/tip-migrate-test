@@ -138,17 +138,17 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     stepOrderOkClick: Function;
     topicSubscribers: any[] = [];
     displayLabelID: {
-        "supplier":     string;
-        "siteCode":     string;
-        "manufacturer": string;
-        "location":     string;
-        "factoryCode":  string;
-        "programCode":  string;
-        "wdsProject":   string;
-        "contract":     string;
-        "poNumber":     string;
-        "partFamily":   string;
-        "partRevision": string;
+        "supplier":     string,
+        "siteCode":     string,
+        "manufacturer": string,
+        "location":     string,
+        "factoryCode":  string,
+        "programCode":  string,
+        "wdsProject":   string,
+        "contract":     string,
+        "poNumber":     string,
+        "partFamily":   string,
+        "partRevision": string,
         "lotResult":    string 
     };
     headerInfo: {

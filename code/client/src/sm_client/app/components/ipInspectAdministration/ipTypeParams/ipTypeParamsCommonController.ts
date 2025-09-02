@@ -117,7 +117,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
         shouldPreventStateChange = shouldPreventStateChange 
-                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig');
+                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig');)
                     && !goingToState.includes("iptypeparams"));
         return shouldPreventStateChange;
     }

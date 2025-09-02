@@ -1219,9 +1219,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.domain.getCaRecord()?.caStatus != 'CLS' && this.domain.getCaRecord()?.caStatus != 'VD' &&
             !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
-            && ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");
-                ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true);
-            && this.domain.relatedCaTypeAllowsEdit);
+            && ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");)
+                ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true) && this.domain.relatedCaTypeAllowsEdit);,
     }
 
     updateLockStatus(lockSn: number, lockByOther: any) {
@@ -1252,7 +1251,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     isCustomElementValid(element, chLetter): void {
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
         let customElementData = this.customElementDataByLetter[chLetter];
-        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {

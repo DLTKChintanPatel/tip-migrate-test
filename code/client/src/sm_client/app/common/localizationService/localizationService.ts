@@ -86,7 +86,7 @@ export class LocalizationService {
         let langObj = {
             "language": this.selectedLanguage
         };
-        return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);
+        return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);)
             .pipe(map(response => response.body)));
             .then(resultLang => {
             return resultLang[0];
@@ -158,7 +158,7 @@ export class LocalizationService {
             "language": this.selectedLanguage,
             "changes":  changes
         };
-        return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params);
+        return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params);)
             .pipe(map(response => response.body)));
             .then(data => {
                 if (data.message) {

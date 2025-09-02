@@ -146,7 +146,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     }
 
     isFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.status == 'I' || (!this.domain.isBuIndependent();
+        return this.readOnly || this.domain?.currentSelectedRecord?.status == 'I' || (!this.domain.isBuIndependent();)
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

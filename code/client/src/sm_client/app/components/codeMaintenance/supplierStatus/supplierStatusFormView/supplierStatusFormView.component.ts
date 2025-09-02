@@ -200,7 +200,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     }
 
     isFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 
