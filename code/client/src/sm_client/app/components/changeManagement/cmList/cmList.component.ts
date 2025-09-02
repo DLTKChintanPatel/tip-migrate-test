@@ -61,7 +61,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
+                    "label":   'SHOW_TASK_PLANNING_DETAIL',
                     "val":     this.domain.showDetail
                 }
             };

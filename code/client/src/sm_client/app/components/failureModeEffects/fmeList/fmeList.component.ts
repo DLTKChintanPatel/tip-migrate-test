@@ -70,7 +70,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {};
-        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_TASK_PLANNING_DETAIL" };
         this.queryArg = {
             "queryType":    'FME',
             "accessName":   '',

@@ -208,15 +208,23 @@ public class PoLineItemDAO extends BaseDAO{
                 if (columnInfo != null) {
                     // Use the actual DB column name for sorting
                     String columnName = columnInfo.get("columnName1");
-                    sql.append("PR.").append(columnName).append(" ").append(sortOrder);
+                    String columnExpression = "PR." + columnName;
+                    
+                    // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                    if ("string".equals(columnInfo.get("dataType"))) {
+                        // Handle NULL values properly in case-insensitive sorting
+                        columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
+                    }
+                    
+                    sql.append(columnExpression).append(" ").append(sortOrder);
                 } else {
-                    // If no mapping found, fallback to a safe default
-                    sql.append("PR.PO_NUMBER ").append(sortOrder);
+                    // If no mapping found, fallback to a safe default with case-insensitive sorting
+                    sql.append("UPPER(COALESCE(PR.PO_NUMBER, ''))").append(" ").append(sortOrder);
                 }
             }
         } else {
-            // Default sorting
-            sql.append(" ORDER BY PR.PO_NUMBER ASC");
+            // Default sorting with case-insensitive support (Bug 2441819)
+            sql.append(" ORDER BY UPPER(COALESCE(PR.PO_NUMBER, '')) ASC");
         }
         
         // Add pagination at the end of the query (not in the CTE)
