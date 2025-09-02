@@ -5,33 +5,36 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum LoginIdListColumns {
-    loginid(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID")),
-    businessUnit(Map.of("dbName", "AC_IDS_BUM", "columnName1", "BUSINESS_UNIT")),
-    firstname(Map.of("dbName", "AC_IDS", "columnName1", "FIRSTNAME")),
-    lastname(Map.of("dbName", "AC_IDS", "columnName1", "LASTNAME")),
-    dfltBusinessUnit(Map.of("dbName", "AC_IDS", "columnName1", "DFLT_BUSINESS_UNIT")),
-    departmentNum(Map.of("dbName", "AC_IDS_BUM", "columnName1", "DEPT_NUM")),
-    supervisor(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SUPERVISOR")),
-    inspStampId(Map.of("dbName", "AC_IDS", "columnName1", "INSP_STAMP_ID")),
-    restrictAccessToCustomer(Map.of("dbName", "AC_IDS_BUM", "columnName1", "RESTRICT_CUSTOMER")),
-    customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
-    lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE")),
-    failedLogins(Map.of("dbName", "AC_IDS", "columnName1", "FAILED_LOGINS")),
-    forceChangeNextLogin(Map.of("dbName", "AC_IDS", "columnName1", "CHG_PW_NEXT_LOGIN")),
-    partBuyer(Map.of("dbName", "AC_IDS", "columnName1", "PART_BUYER")),
-    partPlanner(Map.of("dbName", "AC_IDS", "columnName1", "PART_PLANNER")),
-    loginidAlias(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID_ALIAS")),
-    personnelId(Map.of("dbName", "AC_IDS", "columnName1", "PERSONNEL_ID")),
-    workShift(Map.of("dbName", "AC_IDS_BUM", "columnName1", "WORK_SHIFT")),
-    showPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SHOW_PART_COST")),
-    printPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "PRINT_PART_COST")),
-    rstatus(Map.of("dbName", "AC_IDS", "columnName1", "R_STATUS")),
-    email(Map.of("dbName", "AC_IDS", "columnName1", "EMAIL")),
-    phone(Map.of("dbName", "AC_IDS", "columnName1", "PHONE")),
-    lastLogon(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGON")),
-    passwordDate(Map.of("dbName", "AC_IDS", "columnName1", "PASSWORD_DATE")),
-    expiryDate(Map.of("dbName", "AC_IDS", "columnName1", "EXPIRY_DATE")),
-    empId(Map.of("dbName", "TM_PERSONNEL", "columnName1", "EMPID"));
+
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Data types verified from AcIds.java, AcIdsBum.java, GCustomer.java, TmPersonnel.java domain entities
+    loginid(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID", "dataType", "string")),
+    businessUnit(Map.of("dbName", "AC_IDS_BUM", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+    firstname(Map.of("dbName", "AC_IDS", "columnName1", "FIRSTNAME", "dataType", "string")),
+    lastname(Map.of("dbName", "AC_IDS", "columnName1", "LASTNAME", "dataType", "string")),
+    dfltBusinessUnit(Map.of("dbName", "AC_IDS", "columnName1", "DFLT_BUSINESS_UNIT", "dataType", "string")),
+    departmentNum(Map.of("dbName", "AC_IDS_BUM", "columnName1", "DEPT_NUM", "dataType", "string")),
+    supervisor(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SUPERVISOR", "dataType", "string")),
+    inspStampId(Map.of("dbName", "AC_IDS", "columnName1", "INSP_STAMP_ID", "dataType", "string")),
+    restrictAccessToCustomer(Map.of("dbName", "AC_IDS_BUM", "columnName1", "RESTRICT_CUSTOMER", "dataType", "string")),
+    customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME", "dataType", "string")),
+    lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE", "dataType", "date", "skipDateConversion", "true")),
+    failedLogins(Map.of("dbName", "AC_IDS", "columnName1", "FAILED_LOGINS", "dataType", "number")),
+    forceChangeNextLogin(Map.of("dbName", "AC_IDS", "columnName1", "CHG_PW_NEXT_LOGIN", "dataType", "string")),
+    partBuyer(Map.of("dbName", "AC_IDS", "columnName1", "PART_BUYER", "dataType", "string")),
+    partPlanner(Map.of("dbName", "AC_IDS", "columnName1", "PART_PLANNER", "dataType", "string")),
+    loginidAlias(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID_ALIAS", "dataType", "string")),
+    personnelId(Map.of("dbName", "AC_IDS", "columnName1", "PERSONNEL_ID", "dataType", "string")),
+    workShift(Map.of("dbName", "AC_IDS_BUM", "columnName1", "WORK_SHIFT", "dataType", "string")),
+    showPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SHOW_PART_COST", "dataType", "string")),
+    printPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "PRINT_PART_COST", "dataType", "string")),
+    rstatus(Map.of("dbName", "AC_IDS", "columnName1", "R_STATUS", "dataType", "string")),
+    email(Map.of("dbName", "AC_IDS", "columnName1", "EMAIL", "dataType", "string")),
+    phone(Map.of("dbName", "AC_IDS", "columnName1", "PHONE", "dataType", "string")),
+    lastLogon(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGON", "dataType", "date")),
+    passwordDate(Map.of("dbName", "AC_IDS", "columnName1", "PASSWORD_DATE", "dataType", "date")),
+    expiryDate(Map.of("dbName", "AC_IDS", "columnName1", "EXPIRY_DATE", "dataType", "date")),
+    empId(Map.of("dbName", "TM_PERSONNEL", "columnName1", "EMPID", "dataType", "string"));
 
     private Map<String, String> loginIdListColumnIndicator;
 

@@ -5,26 +5,27 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public  enum ReceiverNumberFindFromColumns {
-
-    partNumber(Map.of("dbName", "RI_RECORD", "columnName1", "PART_NUMBER")),
-    receiverNum(Map.of("dbName", "RI_RECORD", "columnName1", "RECEIVER_NUM")),
-    lineNumber(Map.of("dbName", "RI_RECORD", "columnName1", "LINE_NUMBER")),
-    poNumber(Map.of("dbName", "RI_RECORD", "columnName1", "PO_NUMBER")),
-    supplier(Map.of("dbName", "RI_RECORD", "columnName1", "SUPPLIER")),
-    siteCode(Map.of("dbName", "RI_RECORD", "columnName1", "SITE_CODE")),
-    dateRec(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_REC")),
-    dateInsp(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_INSP")),
-    inspBy(Map.of("dbName", "RI_RECORD", "columnName1", "INSP_BY")),
-    dueDate(Map.of("dbName", "RI_RECORD", "columnName1", "DUE_DATE")),
-    wdsProject(Map.of("dbName", "RI_RECORD", "columnName1", "WDS_PROJECT")),
-    lotQty(Map.of("dbName", "RI_RECORD", "columnName1", "LOT_QTY")),
-    dateModified(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_MODIFIED")),
-    partGroup(Map.of("dbName", "RI_RECORD", "columnName1", "PART_GROUP")),
-    commRefNum(Map.of("dbName", "RI_RECORD", "columnName1", "COMM_REF_NUM")),
-    programCode(Map.of("dbName", "RI_RECORD", "columnName1", "PROGRAM_CODE")),
-    partCriticalityCode(Map.of("dbName", "RI_RECORD", "columnName1", "PART_CRITICALITY_CODE")),
-    customerNumber(Map.of("dbName", "RI_RECORD", "columnName1", "CUSTOMER_NUMBER")),
-    businessUnit(Map.of("dbName", "RI_RECORD", "columnName1", "BUSINESS_UNIT"));
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Field types verified from RiRecord.java domain entity
+    partNumber(Map.of("dbName", "RI_RECORD", "columnName1", "PART_NUMBER", "dataType", "string")),
+    receiverNum(Map.of("dbName", "RI_RECORD", "columnName1", "RECEIVER_NUM", "dataType", "string")),
+    lineNumber(Map.of("dbName", "RI_RECORD", "columnName1", "LINE_NUMBER", "dataType", "number")),
+    poNumber(Map.of("dbName", "RI_RECORD", "columnName1", "PO_NUMBER", "dataType", "string")),
+    supplier(Map.of("dbName", "RI_RECORD", "columnName1", "SUPPLIER", "dataType", "string")),
+    siteCode(Map.of("dbName", "RI_RECORD", "columnName1", "SITE_CODE", "dataType", "string")),
+    dateRec(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_REC", "dataType", "date")),
+    dateInsp(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_INSP", "dataType", "date")),
+    inspBy(Map.of("dbName", "RI_RECORD", "columnName1", "INSP_BY", "dataType", "string")),
+    dueDate(Map.of("dbName", "RI_RECORD", "columnName1", "DUE_DATE", "dataType", "date")),
+    wdsProject(Map.of("dbName", "RI_RECORD", "columnName1", "WDS_PROJECT", "dataType", "string")),
+    lotQty(Map.of("dbName", "RI_RECORD", "columnName1", "LOT_QTY", "dataType", "number")),
+    dateModified(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+    partGroup(Map.of("dbName", "RI_RECORD", "columnName1", "PART_GROUP", "dataType", "string")),
+    commRefNum(Map.of("dbName", "RI_RECORD", "columnName1", "COMM_REF_NUM", "dataType", "string")),
+    programCode(Map.of("dbName", "RI_RECORD", "columnName1", "PROGRAM_CODE", "dataType", "string")),
+    partCriticalityCode(Map.of("dbName", "RI_RECORD", "columnName1", "PART_CRITICALITY_CODE", "dataType", "string")),
+    customerNumber(Map.of("dbName", "RI_RECORD", "columnName1", "CUSTOMER_NUMBER", "dataType", "string")),
+    businessUnit(Map.of("dbName", "RI_RECORD", "columnName1", "BUSINESS_UNIT", "dataType", "string"));
 
 
     private  Map<String, String> receiverNumberlistColumnIndicator;
