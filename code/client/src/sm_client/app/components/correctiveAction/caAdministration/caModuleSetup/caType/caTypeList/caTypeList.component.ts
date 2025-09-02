@@ -163,7 +163,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.caTypeGridResults = self.domain.mapSource.store()._array;
+                self.domain.caTypeGridResults = self.domain.mapSource.store()_array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
@@ -200,7 +200,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]);
+                    this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

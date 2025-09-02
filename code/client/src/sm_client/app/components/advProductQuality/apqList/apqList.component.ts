@@ -189,7 +189,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     if (this.apqMapSource) {
                         this.apqMapSource.filter(this.filter ? this.filter : null);
                         this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._[].slice() : [];
+                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)_array.slice() : [];
                         if (newFilter || newSortOptions) {
                             this.apqMapSource.load()
                                 .then((items) => {

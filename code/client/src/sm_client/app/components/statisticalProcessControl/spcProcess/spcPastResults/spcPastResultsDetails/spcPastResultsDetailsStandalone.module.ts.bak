@@ -1,0 +1,30 @@
+// // // MIGRATION: UI-Router removed
+
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { SpcPastResultsDetailsStandaloneComponent } from "./spcPastResultsDetailsStandalone.component";
+import { DxChartModule } from "devextreme-angular";
+import { SpcPastResultsDetailsModule } from './spcPastResultsDetails.module';
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxChartModule,
+        SpcPastResultsDetailsModule,
+        SpcPastResultsDetailsStandaloneComponent
+    ],
+    exports: [
+        SpcPastResultsDetailsStandaloneComponent
+    ],
+})
+
+class SpcPastResultsStandaloneModule { }
+
+export { SpcPastResultsStandaloneModule };
+

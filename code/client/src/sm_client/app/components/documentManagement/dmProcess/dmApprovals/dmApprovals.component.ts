@@ -99,7 +99,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, replaceUrl: true }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
         });
 
 		config({
@@ -748,7 +748,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         return doLogout;
     }
 
-    getEditorConfig(): void {
+    getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.onContentReady = (e) => {
             let instance = e.component;

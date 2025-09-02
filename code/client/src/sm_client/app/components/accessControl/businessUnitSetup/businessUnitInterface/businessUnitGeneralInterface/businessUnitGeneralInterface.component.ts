@@ -600,7 +600,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        } });
+        });
     }
 
     exportDclDml() {

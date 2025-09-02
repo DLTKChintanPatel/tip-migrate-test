@@ -172,7 +172,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     if (this.fmeMapSource) {
                         this.fmeMapSource.filter(this.filter ? this.filter : null);
                         this.fmeMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)._[].slice() : [];
+                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)_array.slice() : [];
                         if (newFilter || newSortOptions) {
                             this.fmeMapSource.load()
                                 .then((items) => {

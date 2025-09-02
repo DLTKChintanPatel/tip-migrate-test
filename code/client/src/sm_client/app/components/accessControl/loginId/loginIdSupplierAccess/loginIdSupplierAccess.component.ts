@@ -193,7 +193,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
+                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

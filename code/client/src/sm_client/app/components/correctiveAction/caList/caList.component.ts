@@ -321,7 +321,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 if (self.mapSource) {
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
 
                     let self_ = this;
                     if (self.filter || self.sortOptions) {
@@ -351,7 +351,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         self.mapSource.filter(self.filter ? self.filter : null);
                         self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
                         let self_ = this;
                         if (newFilter || newSortOptions) {
                             self_.mapSource.load()

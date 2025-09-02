@@ -35,10 +35,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        FormsModule
-    ]
-})
+        GridComponent,        FormsModule
+    ],})
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {
 
@@ -109,7 +107,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         super.recordLockCheck();
     }
 
-    ngAfterViewInit(): void {
+    ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
@@ -120,7 +118,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
         this.updateParentDocument();
     }
 
@@ -172,11 +170,11 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     }
                 }
             });
@@ -266,7 +264,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
-    cancelRelationChanges(): void {
+    cancelRelationChanges() {
         if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
             if (this.gridData.length > 0) {
@@ -398,7 +396,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         return true;
     }
 
-    dmNumberUpdated(options: any, event: any): void {
+    dmNumberUpdated(options, event): void {
         options.setValue(event.value);
         this.domain.relationDataEdited = true;
     }
@@ -455,7 +453,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         
     }
 
-    getDmDocument(childDmsn: number): any {
+    getDmDocument(childDmsn: number) {
         let params: DmDocumentRequestDTO = {
             "dmsn":         childDmsn,
             "businessUnit": this.userData.businessUnit

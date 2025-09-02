@@ -39,7 +39,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     queryData: AgentInfoDTO;
     agentGrids: {grid: string}[] = [];
     agentMaintenanceGrid: Map<string,any>;
-    []OfGridColumns: Map<string,any>;
+    mapOfGridColumns: Map<string,any>;
     agentParentGrids: {grid: string}[] = [];
     paginatedGridDataSource: Map<string, CustomStore>;
     editedGridRows: Map<string, number>;
@@ -161,7 +161,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                                         }
                                     }
                                 };
-                                this.[]OfGridColumns[this.agentGrids[i].grid].push(columnJson);
+                                this.mapOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
                         this.getAgentMaintenanceGridConfigs();
@@ -281,7 +281,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.gridAgentMaintenanceContainer = new Map();
         this.gridAgentMaintenanceConfig = new Map();
         this.paginatedGridDataSource = new Map();
-        this.[]OfGridColumns = new Map();
+        this.mapOfGridColumns = new Map();
         this.boundType = this.getBoundType();
         let agent;
         switch (agentType) {
@@ -292,7 +292,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 this.agentGrids.push(agent);
                 this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.[]OfGridColumns[agent.grid] = [];
+                this.mapOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].EXTERNAL_CLOCK_DATA;
                 break;
             default:
@@ -302,7 +302,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getAgentMaintenanceGridConfigs() {
         for (let i = 0; i < this.agentGrids.length; i++) {
-            this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.[]OfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
+            this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.mapOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
     }
 

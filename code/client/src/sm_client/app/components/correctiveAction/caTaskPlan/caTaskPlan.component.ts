@@ -415,7 +415,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
@@ -915,9 +915,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	changeStateOnCloseOrCancel() {
 		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
-			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')], { queryParams: { "caTaskPlanSaved": this.caTaskPlanSaved } });
+			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: { "caTaskPlanSaved": this.caTaskPlanSaved } });
 		} else if (this.fromState == "app.correctiveaction.cafollowup") {
-			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]);
+			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]));
 		}
 	}
 
