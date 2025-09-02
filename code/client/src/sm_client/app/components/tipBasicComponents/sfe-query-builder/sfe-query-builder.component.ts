@@ -183,10 +183,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if ( (qType && this.queryType !== qType) || typeChanged) {
             this.queryType = qType;
             this.setCurrentQuery({});
+            this.haveSupervisedDefault = false;
             if ( qType === "SFE_WO" ) {
                 this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryWO));
+                if (this.defaultQueryWO?.ownerId != this.userData.loginId && this.defaultQueryWO?.supervisedLoginId == "T") {
+                    this.haveSupervisedDefault = true;
+                }
             } else {
                 this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
+                if (this.defaultQueryTI?.ownerId != this.userData.loginId && this.defaultQueryTI?.supervisedLoginId == "T") {
+                    this.haveSupervisedDefault = true;
+                }
             }
             
             this.setValues();
@@ -516,6 +523,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                 this.savedQueriesWO = [];
                 this.savedQueriesTI = [];
+                this.haveSupervisedDefault = false;
 
                 // Work Order
                 let haveDefaultWO: boolean = this.prepareSavedQueryFieldsForWO(data.woList);
@@ -578,6 +586,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                         this.showRouteOperations = null;
                         this.showGroupOp = null;
                     }
+                    if (this.defaultQueryWO?.ownerId != this.userData.loginId && this.defaultQueryWO?.supervisedLoginId == "T") {
+                        this.haveSupervisedDefault = true;
+                    }
                 }
                 haveDefaultWO = true;
             }
@@ -612,6 +623,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 if (this.queryType === "SFE_TI") {
                     this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
                     this.defaultQueryId = this.defaultQueryTIId;
+                    if (this.defaultQueryTI?.ownerId != this.userData.loginId && this.defaultQueryTI?.supervisedLoginId == "T") {
+                        this.haveSupervisedDefault = true;
+                    }
                 }
                 haveDefaultTI = true;
             }
@@ -990,7 +1004,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.currentQuery = currentQuery;
         this.currentQueryId = currentQuery.id;
         this.saveQueryReadOnly = this.isQueryReadonly();
-        this.haveSupervisedDefault = this.currentQuery.supervisedLoginId == "T";
     }
 
     applyQuery(): void {
@@ -1392,6 +1405,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     supervisedLoginIdChanged(): void {
         if (!this.currentQuery) {
             return;
+        }
+        if (this.haveSupervisedDefault) {
+            this.currentQuery.qDefault = "F";
         }
         
         if (this.currentQuery.supervisedLoginId === "T") {
