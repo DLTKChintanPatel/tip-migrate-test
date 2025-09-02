@@ -171,8 +171,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             if (success) {
                 return this.getUserSavedQueries();
             }
-        }).then(() => {
-            this.setLocalType('SFE_WO');
         }).catch((error) => {
             // Set default state to prevent component from being stuck in loading state
             this.setLocalType('SFE_WO');
@@ -518,10 +516,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.savedQueriesTI = [];
 
                 // Work Order
-                let haveDefaultWO: boolean = this.prepareSavedQueryFieldsForWO(data.woList);
+                const haveDefaultWO: boolean = this.prepareSavedQueryFieldsForWO(data.woList);
 
                 // Traceable Items
-                let {haveDefaultTI} = this.prepareSavedQueryFieldsForTI(data.tiList);
+                const haveDefaultTI = this.prepareSavedQueryFieldsForTI(data.tiList);
 
                 this.setLocalType(this.queryType);
 
@@ -535,7 +533,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                 if (this.initialSetup) {
                     this.initialSetup = false;
-                    let status: TipBooleanType[] = [ (haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F'), 'F' ];
+                    let status: TipBooleanType[] = [ (haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F') ];
                     this.queryPopReady.emit(status);
                 }
             }
@@ -585,7 +583,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         return haveDefaultWO;
     }
 
-    prepareSavedQueryFieldsForTI(tiList: QSavedQueryDTO[]): {haveDefaultTI: boolean} {
+    prepareSavedQueryFieldsForTI(tiList: QSavedQueryDTO[]): boolean {
         let haveDefaultTI = false;
         if (tiList && tiList.length > 0) {
             for (let item of tiList) {
@@ -616,7 +614,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 haveDefaultTI = true;
             }
         }
-        return { haveDefaultTI };
+        return haveDefaultTI;
     }
 
     onChangeOfSavedQueryDropdown(): void {
