@@ -654,7 +654,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         }
     }
 
