@@ -79,7 +79,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;
+    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(e: OperationFindFormComponent) {
         this.operationFindFormComponent.componentSetter(e);
     }

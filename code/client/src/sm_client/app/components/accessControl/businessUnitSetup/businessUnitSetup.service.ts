@@ -153,31 +153,31 @@ export class BusinessUnitSetupService {
     getAllBusinessUnitList() {
         return this.angularDataService.getAllBusinessUnitList().pipe(
             map(response => response.body)
-        );;
+        );
     }
 
     getAllTimeZoneList() {
         return this.angularDataService.getAllTimeZoneList().pipe(
             map(response => response.body)
-        );;
+        );
     }
 
     getAgentServers() {
         return this.angularDataService.getAgentServers().pipe(
             map(response => response.body)
-        );;
+        );
     }
 
     saveOrUpdateBusinessUnit(params: SaveOrUpdateBusinessUnitRequestDTO) {
         return this.angularDataService.saveOrUpdateBusinessUnit(params).pipe(
             map(response => response.body)
-        );;
+        );
     }
 
     getToolForBuCreate(params: BaseRequestDTO) {
         return this.angularDataService.getToolForBuCreate(params).pipe(
             map(response => response.body)
-        );;
+        );
     }
 
 }

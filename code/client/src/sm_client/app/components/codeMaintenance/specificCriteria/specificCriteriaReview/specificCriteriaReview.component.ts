@@ -34,7 +34,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     specificCriteriaReviewService: SpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
+    vari: anyarray;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;

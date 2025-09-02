@@ -281,7 +281,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
         this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
-        this.siPartRecord = itemMasterRecord;;
+        this.siPartRecord = itemMasterRecord;
     }
 
     openNcSupplierFindForm() {
@@ -302,8 +302,8 @@ export class SourceCreateComponent extends BaseComponentController implements On
       
     }
 
-    singleValueFromArray(array: ManufacturerFindFormEvent, field: string) {
-        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    singleValueFromArray([]: ManufacturerFindFormEvent, field: string) {
+        return [] && [].length > 0 && [][0][field] != undefined && [][0][field] != null ? [][0][field] : "";
     }
 
     getDefaultContacts() {

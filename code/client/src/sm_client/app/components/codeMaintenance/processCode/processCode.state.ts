@@ -13,5 +13,5 @@ export const processCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.processcode"
 UI-Router: url: "/processcode"
 UI-Router: abstract: true
-Angular Router: path: "processcode" with children array
+Angular Router: path: "processcode" with children []
 */

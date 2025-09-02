@@ -313,7 +313,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
 
     //Find Form Start
     openGridStandardDispositionFindForm(index: number) {
-        let datagrid = this.dataGrid.getGridInstance();;
+        let datagrid = this.dataGrid.getGridInstance();
         this.dispositionGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.factoryToDispositionRelationGridData);
         this.oldRecord = this.dispositionGridkey;

@@ -30,7 +30,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

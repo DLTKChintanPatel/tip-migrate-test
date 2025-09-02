@@ -534,7 +534,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
@@ -543,7 +543,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
@@ -554,7 +554,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         
         this.cleanupAssocWO();
@@ -662,7 +662,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
-                        this.router.navigate([this.navigationService.getRouteForState("app.nonconformance.ncapprovals")]));
+                        this.router.navigate([this.navigationService.getRouteForState("app.nonconformance.ncapprovals")]);
                     } else {
                         this.stepQty = data.stepQty;
                         this.setAccess();
@@ -796,7 +796,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
             this.ncHoldRel.whoModified = "";
             this.ncHoldRel.dateModified = null;
-            this.ncHoldRel.isOnHold == 'F';
+            this.ncHoldRel.isOnHold = 'F';
             this.ncIsOnHold = false;
         } else {
             this.ncIsOnHold = true;
@@ -6464,17 +6464,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    manageAssignedUnassignedSerials(arrayFrom: GSerialAssign[], arrayFromIndexMap: string[], arrayTo: GSerialAssign[], 
-            arrayToIndexMap: string[], selectedOpts: string[]): void {
+    manageAssignedUnassignedSerials([]From: GSerialAssign[], []FromIndexMap: string[], []To: GSerialAssign[], 
+            []ToIndexMap: string[], selectedOpts: string[]): void {
         //var x = "STAHP HERE";
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = arrayFromIndexMap.indexOf(selectedOpts[i]);
+                let elementIndex = []FromIndexMap.indexOf(selectedOpts[i]);
                 if (elementIndex > -1) {
-                    arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
-                    arrayToIndexMap.push(arrayFromIndexMap[elementIndex]);
-                    arrayFromIndexMap.splice(elementIndex, 1);
+                    []To.push([]From[elementIndex]);
+                    []From.splice(elementIndex, 1);
+                    []ToIndexMap.push([]FromIndexMap[elementIndex]);
+                    []FromIndexMap.splice(elementIndex, 1);
                 }
             }
         }
@@ -7717,7 +7717,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     navigateToChildNc(): void {
         if (this.ncRecord.modLinkSn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": this.ncRecord.modLinkSn }) });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": this.ncRecord.modLinkSn } });
         }
     }
 
@@ -8066,9 +8066,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
             if (!this.domain.isShopFloorNc) {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": data.ncsn });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": data.ncsn } });
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: { "ncsn": data.ncsn });
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": data.ncsn } });
             }
        }
 

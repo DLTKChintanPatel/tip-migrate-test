@@ -13,5 +13,5 @@ export const machineCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.machinecode"
 UI-Router: url: "/machinecode"
 UI-Router: abstract: true
-Angular Router: path: "machinecode" with children array
+Angular Router: path: "machinecode" with children []
 */

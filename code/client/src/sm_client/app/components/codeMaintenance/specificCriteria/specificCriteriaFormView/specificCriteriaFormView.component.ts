@@ -78,7 +78,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     domain: SpecificCriteriaDomain;
     navigationService: NavigationService;
-    vari: any[];
+    vari: anyarray;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -111,10 +111,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     visibleAttachmentSettings: TipAttachmentSettings;
     dmTemplateAttachSettings: TipAttachmentSettings;
     auditTextAttachSettings: TipAttachmentSettings;
-    gdtPrimaryList: string[];
-    frequencyTypeList: string[];
-    qtyTypeList: string[];
-    accountabilityValues: { label: string; value: string; }[];
+    gdtPrimaryList: stringarray;
+    frequencyTypeList: stringarray;
+    qtyTypeList: stringarray;
+    accountabilityValues: { label: string; value: string; }array;
     specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -123,20 +123,20 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaHistoryListGridHelper: GridHelper;
     requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>;
-    classCodeList: GClassCode[];
-    skillLevelList: GInspSkillLevel[];
-    defectLocationList: GDefectLocation[];
-    methodList: GSamplePlans[];
-    levelList: GSampleLevels[];
-    aqlArrayList: {aql: number[], order: number}[];
+    classCodeList: GClassCodearray;
+    skillLevelList: GInspSkillLevelarray;
+    defectLocationList: GDefectLocationarray;
+    methodList: GSamplePlansarray;
+    levelList: GSampleLevelsarray;
+    aqlArrayList: {aql: numberarray, order: number}array;
     auditMemoText: string;
-    specificCriteriaHistoryList: IpCriteriaHist[];
+    specificCriteriaHistoryList: IpCriteriaHistarray;
     specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>;
     requiredToolsGridHelper: GridHelper;
     customDataCaptureView: CustomElementDTO;
-    customDataCalcGridData: any[];
-    currentCustomGrid: any[];
-    retrievalMethods: { method: string; }[];
+    customDataCalcGridData: anyarray;
+    currentCustomGrid: anyarray;
+    retrievalMethods: { method: string; }array;
     customDataCalcGridHelper: GridHelper;
     customDataCalcGridConfig: TipGridConfig<any>;
     editCustomDataRow: boolean;
@@ -151,11 +151,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     frequencyTypeDisable: boolean;
     measurementReqDisable: boolean;
     toleranceControlDisable: boolean;
-    classCodeElementArrayList: {value?: string, label?: string}[];
-    skillLevelElementArrayList: { value?: string; label?: string; }[];
-    defectLocationElementArrayList: { value?: string; label?: string; }[];
-    methodElementArrayList: { value?: string; label?: string; }[];
-    levelElementArrayList: { value?: string; label?: string; }[];
+    classCodeElementArrayList: {value?: string, label?: string}array;
+    skillLevelElementArrayList: { value?: string; label?: string; }array;
+    defectLocationElementArrayList: { value?: string; label?: string; }array;
+    methodElementArrayList: { value?: string; label?: string; }array;
+    levelElementArrayList: { value?: string; label?: string; }array;
     aqlDisable: boolean;
    
     percentQtyDisable: boolean;
@@ -200,7 +200,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
         this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER;
         this.customDataCalcGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME;
-        this.specificCriteriaHistoryList = [];
+        this.specificCriteriaHistoryList = array;
         this.retrievalMethods = [
             {
                 method: "Entry"
@@ -220,7 +220,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         ];
         this.searchOnAssetType = "assetNumber";
         this.domain.charDimProperties = {};
-        this.customDataCalcGridData = [];
+        this.customDataCalcGridData = array;
         this.editCustomDataRow = false;
         this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
         this.domain.disableCopyHeader = false;
@@ -553,16 +553,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     loadDescriptionListsData () {
-        this.skillLevelElementArrayList = [];
-        this.skillLevelList = [];
-        this.classCodeElementArrayList = [];
-        this.classCodeList = [];
-        this.defectLocationList = [];
-        this.defectLocationElementArrayList = [];
-        this.methodList = [];
-        this.methodElementArrayList = [];
-        this.levelList = [];
-        this.levelElementArrayList = [];
+        this.skillLevelElementArrayList = array;
+        this.skillLevelList = array;
+        this.classCodeElementArrayList = array;
+        this.classCodeList = array;
+        this.defectLocationList = array;
+        this.defectLocationElementArrayList = array;
+        this.methodList = array;
+        this.methodElementArrayList = array;
+        this.levelList = array;
+        this.levelElementArrayList = array;
         let params: DefaultListsForCriteriaRequestDTO = {
             appliesToModule: "IP"
         };
@@ -776,14 +776,14 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let initAqlArrayList = [];
+                    let initAqlArrayList = array;
                     for (let item of data.aqlSampleList) {
                         if (initAqlArrayList.indexOf(item.aql) == -1) {
                             initAqlArrayList.push(item.aql);
                         }
                     }
                     let index = 0;
-                    this.aqlArrayList = [];
+                    this.aqlArrayList = array;
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
                             aql:   item,
@@ -796,7 +796,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted: GClassCode[], resultElementArrayList: {value?: string, label?: string}[], fieldName: string, fieldDesc: string, includeBlank: boolean = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted: GClassCodearray, resultElementArrayList: {value?: string, label?: string}array, fieldName: string, fieldDesc: string, includeBlank: boolean = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
@@ -823,7 +823,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
+    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCodearray ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( function ( item ) {
@@ -1133,7 +1133,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     showModal('#criteriaAuditTrailModal');
                     this.auditMemoText = "";
                     this.specificCriteriaHistoryListGridConfig = this.getSpecificCriteriaHistoryGridConfig();
-                    this.specificCriteriaHistoryList = [];
+                    this.specificCriteriaHistoryList = array;
                     if (data.ipCriteriaHistList) {
                         this.specificCriteriaHistoryList = data.ipCriteriaHistList;
                     }
@@ -1298,7 +1298,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     return;
                 } 
                 this.domain.segmentRecord = {};
-                this.customDataCalcGridData = [];
+                this.customDataCalcGridData = array;
                 if ((data as any).message) {
                     let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1317,7 +1317,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                             }
                         }
                         if (this.customDataCaptureView.elementType === 'customDataCalculation') {
-                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
+                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : array;
                             this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
                             this.domain.segmentRecord = this.customDataCaptureView;
                         }
@@ -1627,7 +1627,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 "method": "Text"
             }
         ];
-        this.customDataCalcGridData = [];
+        this.customDataCalcGridData = array;
         this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER;
         this.editCustomDataRow = false;
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();

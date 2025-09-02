@@ -13,5 +13,5 @@ export const criteriaClassificationRoute: Route = {
 UI-Router: name: "app.codemaintenance.criteriaclassification"
 UI-Router: url: "/criteriaclassification"
 UI-Router: abstract: true
-Angular Router: path: "criteriaclassification" with children array
+Angular Router: path: "criteriaclassification" with children []
 */

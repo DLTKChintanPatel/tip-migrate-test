@@ -10,7 +10,7 @@ type EventType = "INITIALIZE_RI_ROUTINGS_CRON" | "SAVE_RI_ROUTINGS_CHANGES" | "C
 })
 export class BusinessUnitRiRoutingsDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    recordEdited: boolean;;
+    recordEdited: boolean;
     agentData: AgentInfoDTO;
     
     constructor() {

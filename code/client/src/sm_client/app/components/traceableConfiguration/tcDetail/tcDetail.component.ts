@@ -524,7 +524,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
                if (this.domain.isShopFloorTc) {
-               this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]));
+               this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]);
            }
        });
 
@@ -2221,9 +2221,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     this.domain.manageIndenturedList = data;
                     if ( this.domain.isShopFloorTc ) {
-                        this.router.navigate([this.navigationService.getRouteForState("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig")]));
+                        this.router.navigate([this.navigationService.getRouteForState("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig")]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig")]));
+                        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig")]);
                     }
                 }
             } );
@@ -2560,9 +2560,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 ($(this.forcePasswordModal.nativeElement) as any).modal('show');
             } else {
                 if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]);
                 } else {
-                    this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]);
                 }
             }
         }
@@ -2588,9 +2588,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     ($(this.forcePasswordModal.nativeElement) as any).modal('hide');
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]);
                     }
                 }
             } );
@@ -3398,7 +3398,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     reloadTcDetail() {
-        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")])).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
     }
 
     validateModifyKeyData() {
@@ -3976,7 +3976,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]));
+                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]);
                 } else {
                     if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
                         this.domain.partNumberList = [];
@@ -3995,7 +3995,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                            // "partDesc": data.snUpperLevelList[0].partDescription  //TODO
                         });
                         setTimeout(() => {
-                            this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")])).then(() => window.location.reload());
+                            this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
                         }, 0);
                     }
                     hideModal('#tcCreateModal');
@@ -4315,7 +4315,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
                     this.domain.allSelectedListRows = [];
                 
-                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]));
+                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]);
                 }
             });
         }

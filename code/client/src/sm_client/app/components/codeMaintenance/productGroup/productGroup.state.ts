@@ -13,5 +13,5 @@ export const productGroupRoute: Route = {
 UI-Router: name: "app.codemaintenance.productgroup"
 UI-Router: url: "/productgroup"
 UI-Router: abstract: true
-Angular Router: path: "productgroup" with children array
+Angular Router: path: "productgroup" with children []
 */

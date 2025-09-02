@@ -718,7 +718,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
-                self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._array;
+                self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._[];
                 if ( filter || sortOptions ) {
                     self.mapSource.load()
                         .done( function ( items ) {
@@ -2380,8 +2380,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
         if (duplicateElement) {
             //If the added segment being cleared by backspace instead of clicking the x button at the top
-            //then the segment will be removed from spec inst text but will still be in the data capture array
-            //therefore checking only in the array will not be enough, need to double check in spec inst text also
+            //then the segment will be removed from spec inst text but will still be in the data capture []
+            //therefore checking only in the [] will not be enough, need to double check in spec inst text also
             if (!this.checkForDuplicateCustomElement(duplicateElement.elementId.toString())) {
                 this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
                 duplicateElement = null;

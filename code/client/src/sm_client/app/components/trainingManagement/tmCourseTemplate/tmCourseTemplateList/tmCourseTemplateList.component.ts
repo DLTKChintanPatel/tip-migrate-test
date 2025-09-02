@@ -167,7 +167,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTmCourseTemplateGridResults = (this.mapSource.store() as any)._array.slice();
+                this.domain.currentTmCourseTemplateGridResults = (this.mapSource.store() as any)._[].slice();
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

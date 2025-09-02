@@ -41,8 +41,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     eventPartNumberRelListGenericName: string;
     gridHelper: GridHelper;
     eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>;
-    allEventPartNumberRelList: EventPartNumberRelDTO[];
-    eventPartNumberRelList: EventPartNumberRelDTO[];
+    allEventPartNumberRelList: EventPartNumberRelDTOarray;
+    eventPartNumberRelList: EventPartNumberRelDTOarray;
     eventRecord: SnEvent;
 
     isScreenReadOnly: boolean;
@@ -75,8 +75,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         this.active = true;
         this.deleteReactivateEnabled = false;
         this.domain.recordEdited = false;
-        this.allEventPartNumberRelList = [];
-        this.eventPartNumberRelList = [];
+        this.allEventPartNumberRelList = array;
+        this.eventPartNumberRelList = array;
 
         this.eventPartNumberRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER;
         this.eventPartNumberRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME;
@@ -225,7 +225,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : [];
+                data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : array;
                 this.allEventPartNumberRelList.splice(0, this.allEventPartNumberRelList.length, ...data.eventPartNumberRelList);
                 this.applyRStatusFilter();
             }
@@ -308,7 +308,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : [];
+                        data.eventPartNumberRelList = data.eventPartNumberRelList ? data.eventPartNumberRelList : array;
                         this.allEventPartNumberRelList.splice(0, this.allEventPartNumberRelList.length, ...data.eventPartNumberRelList);
                         this.applyRStatusFilter();
                         this.isDataModified = false;

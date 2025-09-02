@@ -164,7 +164,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             // TODO: Fix hlog usage - $log.info('onContentReady');
-            let, selectedRows: TmSchedulingDTO[] = e.component.getSelectedRowsData();
+            let  selectedRows: TmSchedulingDTO[] = e.component.getSelectedRowsData();
 
             if (selectedRows && selectedRows.length > 0) {
                 e.component.selectRows([selectedRows[0]], false);
@@ -327,7 +327,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         if (this.domain.recordEdited && this.validateData(this.domain.currentSelectedRecord, this.tmClassSchedulingListData)) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let, locList: TmSchedulingDTO[] = [];
+                let  locList: TmSchedulingDTO[] = [];
                 locList.push(keyData);
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
@@ -347,7 +347,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     "isClassUpdated":     false
                 };
                 let repeatCount: number = 0;
-                let, personnelPresentWithReasonForAbsence: boolean = false;
+                let  personnelPresentWithReasonForAbsence: boolean = false;
                 for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
@@ -433,7 +433,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     deleteRelation(record: TmSchedulingDTO): void {
         if (this.domain.recordEdited) {
             this.domain.currentSelectedRecord.tmSchedulingDTO = [ record ];
-            let, params: SaveClassSchedulingRequestDTO = {
+            let  params: SaveClassSchedulingRequestDTO = {
                 "isDeleting":         true,
                 "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
                 "businessUnit":       this.userData.businessUnit,
@@ -489,7 +489,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     openPersonnelIdFindFormModal(rowData: TmSchedulingDTO): void {
         if (this.newRelation &&  !rowData.tmClassSchedulePk) {
-            let, dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
+            let  dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             const data = dataGrid.option('dataSource') as any[];
             const row = data.find(item => item.tmClassSchedulePk === rowData.tmClassSchedulePk);
             this.gridDataKey = dataGrid.keyOf(row); 
@@ -544,7 +544,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     onPersonnelIdChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        let, params: PersonnelIdFindFormRequestDTO = {
+        let  params: PersonnelIdFindFormRequestDTO = {
             "personnelId":  e.value,
             "businessUnit": this.userData.businessUnit,
             "ignoreFld":    ""
@@ -555,7 +555,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             } else {
                 let personnelIdListGridData: PersonnelIdResponseDTO[] = data.personnelIdList ? data.personnelIdList.filter(element => element.personnelId) : [];
                 if (personnelIdListGridData.length > 0) {
-                    let, personnelIdData: PersonnelIdResponseDTO = personnelIdListGridData[0];
+                    let  personnelIdData: PersonnelIdResponseDTO = personnelIdListGridData[0];
                     options.data.personnelId = personnelIdData.personnelId;
                     options.data.firstname = personnelIdData.firstname;
                     options.data.lastname = personnelIdData.lastname;

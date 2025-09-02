@@ -13,5 +13,5 @@ export const projectRoute: Route = {
 UI-Router: name: "app.codemaintenance.project"
 UI-Router: url: "/project"
 UI-Router: abstract: true
-Angular Router: path: "project" with children array
+Angular Router: path: "project" with children []
 */

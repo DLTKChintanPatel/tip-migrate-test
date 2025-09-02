@@ -13,5 +13,5 @@ export const dmEscalationRoute: Route = {
 UI-Router: name: "app.dmescalation"
 UI-Router: url: "/dmescalation"
 UI-Router: abstract: true
-Angular Router: path: "dmescalation" with children array
+Angular Router: path: "dmescalation" with children []
 */

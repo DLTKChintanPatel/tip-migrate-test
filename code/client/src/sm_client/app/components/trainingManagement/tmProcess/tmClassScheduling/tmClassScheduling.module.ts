@@ -31,7 +31,7 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     loadComponent: () => import('./tmClassScheduling.component').then(m => m.TmClassModule)
   }
 ]),
