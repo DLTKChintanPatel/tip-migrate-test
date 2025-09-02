@@ -297,7 +297,7 @@ export function cleanTinyMCEEditor(tinymceEditor: any) {
 
     customElementSpanIds = [1, 2]
 */
-export function divideHtmlStringIntoSegmentsBySpan(html: string): {, instructionStringsPartionedBySpan: string[], customElementSpanIds: number[] } {
+export function divideHtmlStringIntoSegmentsBySpan(html: string): { instructionStringsPartionedBySpan: string[], customElementSpanIds: number[] } {
     let instructionStringsPartionedBySpan = [];
     let customElementSpanIds = [];
     let tempString: string = '';
