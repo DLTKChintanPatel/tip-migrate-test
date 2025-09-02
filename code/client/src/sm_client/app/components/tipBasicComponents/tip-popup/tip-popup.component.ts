@@ -189,7 +189,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let params = lodash.cloneDeep(this.currentPopupData);
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
-        popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
+        if (this.currentPopupInfo.model) {
+            popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
+        }
+        // Add grid data if popup is configured to save grid data on OK
+        if (this.currentPopupInfo.saveGridDataOnOk) {
+            this.addGridDataToParams(popupParams, this.currentPopupInfo.elements);
+        }
         return popupParams;
     }
 
@@ -231,6 +237,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                                 }
                             }
                             this.isDataSaveEnabled = this.canSavePopupData();
+                            // Map grid results after getting the data
+                            let popupElements = this.extractSubElements(this.currentPopupInfo.elements);
+                            this.mapGridResults(popupElements, data);
                         }
                     }
                     resolve('');
@@ -407,6 +416,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let popupElements = this.extractSubElements(elements);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupElements);
         this.updateUiElementDataSource(fromAuditTrail);
+        this.setupGridElements(popupElements);
     }
 
     updateUiElementDataSource(fromAuditTrail: boolean = false): void {
@@ -1020,6 +1030,151 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
         return Promise.resolve(true);
     }
+
+    private addGridDataToParams(params: any, elements: TipQaUiElement[]): void {
+        elements.forEach(element => {
+            if (element.gridPopup?.currentGridData && element.gridPopup?.resultsPropertyName) {
+                params[element.gridPopup.resultsPropertyName] = element.gridPopup.currentGridData;
+            }
+            // Check subelements recursively
+            if (element.subElements?.length > 0) {
+                this.addGridDataToParams(params, element.subElements);
+            }
+        });
+    }
+
+    mapGridResults(popupElements: TipQaUiElement[], responseData: any): void {
+        popupElements.forEach(element => {
+            if (element.elementType === 'grid' && element.gridPopup?.resultsPropertyName) {
+                const gridData = responseData[element.gridPopup.resultsPropertyName] || [];
+                // Always set original data regardless of navigation
+                element.gridPopup.originalGridData = lodash.cloneDeep(gridData);
+                // Current working copy for filtering/sorting
+                element.gridPopup.currentGridData = lodash.cloneDeep(gridData);
+                if (element.gridPopup.enableNavigation) {
+                    element.gridPopup.selectedIndex = gridData.length > 0 ? 0 : -1;
+                }
+            }
+        });
+    }
+
+    setupGridElements(popupElements: TipQaUiElement[]): void {
+        popupElements.forEach(element => {
+            if (element.elementType === 'grid') {
+                if (!element.gridConfig) {
+                    element.gridConfig = this.getGridConfig(element);
+                }
+            }
+        });
+    }
+
+    getGridConfig(element: TipQaUiElement): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig('gridContainer');
+        gridConfig.columns = element.gridPopup?.getGridColumns(this.lang) || [];
+        gridConfig.height = element.gridPopup?.height || 250;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = { mode: 'standard' };
+        // Enable editing for editable grids
+        if (element.gridPopup?.editable) {
+            gridConfig.editing = {
+                mode: 'cell',
+                allowUpdating: true
+            };
+        }
+        // Auto-select first row when grid is ready and handle filtering
+        if (element.gridPopup?.enableNavigation) {
+            const originalOnContentReady = gridConfig.onContentReady;
+            gridConfig.onContentReady = (e) => {
+                // Call original onContentReady if exists
+                if (originalOnContentReady) {
+                    originalOnContentReady(e);
+                }
+                const dataGrid = e.component;
+                const keys = dataGrid.getSelectedRowKeys();
+                // Update currentGridData with filtered/sorted results
+                const dataSource = dataGrid.getDataSource();
+                const filteredData = dataSource ? dataSource.items() : [];
+                element.gridPopup.currentGridData = filteredData;
+                // Reset selectedIndex when data changes (due to filtering/sorting)
+                const hasFilter = dataGrid.getCombinedFilter();
+                const hasSort = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (hasFilter || hasSort) {
+                    // Data is filtered/sorted, reset to first visible record
+                    element.gridPopup.selectedIndex = 0;
+                    if (filteredData.length > 0) {
+                        dataGrid.selectRowsByIndexes([0]);
+                    }
+                } else if (keys.length === 0 && filteredData.length > 0) {
+                    // No filter, just auto-select first row if none selected
+                    dataGrid.selectRowsByIndexes([0]);
+                    element.gridPopup.selectedIndex = 0;
+                }
+                // Always scroll to and select currently selected row
+                if (element.gridPopup.selectedIndex >= 0 && filteredData.length > 0 && filteredData[element.gridPopup.selectedIndex]) {
+                    dataGrid.selectRowsByIndexes([element.gridPopup.selectedIndex]);
+                    dataGrid.navigateToRow(filteredData[element.gridPopup.selectedIndex]);
+                }
+            };
+        }
+        // Add CRUD event handling for editable grids
+        if (element.gridPopup?.editable) {
+            // Handle cell click to create backup and enable editing
+            gridConfig.onCellClick = (e) => {
+                if (e.data && e.rowType === 'data') {
+                    // Create backup copy for cancel operation
+                    element.gridPopup.selectedRecordCopy = lodash.cloneDeep(e.data);
+                    // Update selected record index
+                    const dataSource = e.component.getDataSource();
+                    const currentData = dataSource ? dataSource.items() : element.gridPopup.currentGridData || [];
+                    element.gridPopup.selectedRecordIndex = currentData.indexOf(e.data);
+                    // Select and highlight the clicked row
+                    e.component.selectRows(e.data, false);
+                    e.component.navigateToRow(e.data);
+                }
+            };
+            // Handle editing start to set editing flags
+            gridConfig.onEditorPreparing = (e) => {
+                if (e.parentType === 'dataRow') {
+                    // Only mark popup as modified if this popup saves grid data on OK
+                    if (this.currentPopupInfo.saveGridDataOnOk) {
+                        this.dataModified();
+                    }
+                    // Set editing flags when user starts editing
+                    element.gridPopup.gridDataEdited = true;
+                    element.gridPopup.saveDataDisable = false;
+                }
+            };
+            // Prevent selection change during editing
+            gridConfig.onSelectionChanged = (e) => {
+                if (element.gridPopup?.gridDataEdited && e.selectedRowsData.length > 0) {
+                    // If editing, maintain current selection
+                    const currentIndex = element.gridPopup.selectedRecordIndex;
+                    if (currentIndex >= 0) {
+                        e.component.selectRowsByIndexes([currentIndex]);
+                    }
+                }
+            };
+        }
+        return gridConfig;
+    }
+
+    // Grid CRUD Operations
+    addGridRecord(element: TipQaUiElement): void {
+        // TODO: Will be implemented in next subtask
+    }
+
+    deleteGridRecord(element: TipQaUiElement): void {
+        // TODO: Will be implemented in next subtask
+    }
+
+    saveGridRecord(element: TipQaUiElement): void {
+        // TODO: Will be implemented in next subtask
+    }
+
+    cancelGridChanges(element: TipQaUiElement): void {
+        // TODO: Will be implemented in next subtask
+    }
 }
 
 export type TipPopupUiElement = {
@@ -1034,6 +1189,7 @@ export type TipPopupUiElement = {
     prepareElements?(self: TipPopupComponent, fromAuditTrail?: boolean): void;
     getAuditGridColumns?(lang: Map<string, string>): Array<TipGridColumn>;
     isMultipleTab?: boolean;
+    saveGridDataOnOk?: boolean;
 }
 
 export type popupOkClickType = {

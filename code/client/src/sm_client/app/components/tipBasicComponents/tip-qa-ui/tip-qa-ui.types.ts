@@ -1,5 +1,5 @@
 import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
-import { TipGridConfig } from "../grid/grid.types";
+import { TipGridConfig, TipGridColumn } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
@@ -8,6 +8,29 @@ import { EditorStyle } from "devextreme/ui/html_editor_types";
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
 export type TipQaUiElementId = number | string;
+
+export type TipPopupGrid = {
+    resultsPropertyName: string;
+    getGridColumns: (lang: Map<string, string>) => TipGridColumn[];
+    height?: number;
+    editable?: boolean;
+    showCrudButtons?: boolean;
+    enableNavigation?: boolean;
+    selectedIndex?: number;
+    originalGridData?: any[];
+    currentGridData?: any[];
+    gridDataEdited?: boolean;
+    newGridRecord?: boolean;
+    saveDataDisable?: boolean;
+    selectedRecordCopy?: any;
+    selectedRecordIndex?: number;
+    templates?: { templateName: string; template: string }[];
+    templateNames?: string[];
+    createNewRecord?: (context?: any) => any;
+    selectedRowIndex?: number;
+    selectedFieldName?: string;
+    personnelIdFieldMapping?: { [gridField: string]: string };
+};
 
 export type TipQaUiElement = {
     cssClassParent?: string,
@@ -138,6 +161,7 @@ export type TipQaUiElement = {
     genericName?: string;
     labelOrig?: string;
     gridConfig?: TipGridConfig<any>;
+    gridPopup?: TipPopupGrid;
     spcDataEntryListContainer?: string;
     spcDataEntryGenericName?: string;
     height?: string;
