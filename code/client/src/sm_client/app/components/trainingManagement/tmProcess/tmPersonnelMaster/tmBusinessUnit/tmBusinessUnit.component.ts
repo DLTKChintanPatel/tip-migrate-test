@@ -304,8 +304,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.gridKey = datagrid.getKeyByRowIndex(index);
         if (this.gridKey && !this.gridKey.tmPersonnelBumJobPk) {
             this.jobCodeFindFormComponent
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     element.showFindForm();
             });
         }
@@ -387,8 +386,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     triggerDeleteRelation () {
         this.setSelectedDataIndex(this.selectedRelationKey ? this.selectedRelationKey : null);
         let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (!this.newRelation) {
                         this.deleteRelation(this.selectedRelationKey);
@@ -439,8 +437,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             if (data.message) {
                 let message = this.getVariMessage(data.message);
                 if (data.jobCodeValidationType == "L") {
-                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), MESSAGE_DIALOG_BOX.YESNO);
-                        .then(clickedButton => {
+                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                             if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                                 this.savePersonnelToJobCodeRelation({
                                     ...params,
@@ -453,8 +450,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 } else {
                     if (data.message == 'WARN_INSERT_PERSONNEL_TO_SKILL_RELATION') {
                         let message = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                            .then(clickedButton => {
+                        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                                 if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                                     this.savePersonnelToJobCodeRelation({
                                         ...params,
@@ -536,8 +532,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.tmBusinessUnitService.saveOrUpdatePersonnelJobCode(params).subscribe(data => {
             if (data.message == "WARN_DELETE_JOB_CODE") {
                 let message = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                    .then(clickedButton => {
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                             this.deletePersonnelJobCode({
                                 ...params,
@@ -562,8 +557,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     openLocationCodeFindForm() {
         this.locationFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -575,8 +569,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     openSupplierFindForm() {
         this.supplierFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -600,8 +593,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     personalMasterFindForm() {
         this.personnelIdFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -623,8 +615,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     "drilldownType":   type
                 };
                 this.infoDrillDownComponent
-                    .loadComponent();
-                    .then(element => {
+                    .loadComponent().then(element => {
                         element.showInfoDrilldown(caption, params);
                     });
             }

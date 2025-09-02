@@ -445,8 +445,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
-                this.saveCustomElementsData(this.domain.getFmeRecord());
-                    .then(() => this.initializeFmeProcessingFields());
+                this.saveCustomElementsData(this.domain.getFmeRecord()).then(() => this.initializeFmeProcessingFields());
             }
         });
     }

@@ -214,8 +214,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "AM"
                 };
@@ -384,7 +383,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             let params: AmCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "amsn":         this.domain.amRecord.amsn,
-                "screenName":   this.name,
+                "screenName":   this.name;
                 "businessUnit": this.domain.amRecord.businessUnit
             };
             return this.auditProcessService.getSavedCustomElementDataForAm(params).subscribe(data => {
@@ -658,8 +657,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent();
-            .then(component => {
+        this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -706,7 +704,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId,
+                    popupId: popupId;
                     screenIsViewOnly : isScreenViewOnly,
                     moduleSn : amRecord.amsn,
                     record : amRecord,

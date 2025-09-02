@@ -108,8 +108,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
                 dmTypeList:          this.domain.userData.selectedType ? this.domain.userData.selectedType : [],
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
-            this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params);
-                .subscribe(data => {
+            this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('getDmVoidDocumentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -131,8 +130,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         let request : DmTypeListRequestDTO = {
             businessUnit: this.userData.businessUnit
         };
-        this.dmVoidDocumentQueryService.getDmTypeList(request);
-            .subscribe(data => {
+        this.dmVoidDocumentQueryService.getDmTypeList(request).subscribe(data => {
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

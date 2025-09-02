@@ -93,8 +93,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent]).then(() => {
                 hideModal('#voidCommentModal');
                 this.commentText = undefined;
                 this.doVoid();
@@ -102,8 +101,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent]).then(() => {
                 hideModal('#voidCommentModal');
                 if (this.commentText == "") {
                     this.commentText = undefined;
@@ -146,8 +144,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             commentText:   this.commentText,
             attachmentGrp: this.attachmentGrp
         };
-        this.angularDataService.voidDocument(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.voidDocument(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);

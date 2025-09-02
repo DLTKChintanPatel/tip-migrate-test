@@ -512,8 +512,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.record.commentText = this.snComments;
@@ -539,8 +538,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.record.overrideText = data.text;
                         } else {
@@ -676,8 +674,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snCommentsHist = data.memoHtml;
                         } else {
@@ -1474,7 +1471,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
         || (!this.isFromSfe && this.record.operationStepSn)) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit;
                 "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
@@ -1715,8 +1712,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "isFromSfe":                   this.isFromSfe
         };
         setTimeout(() => {
-            this.linkedNcCreationPrompt.loadComponent();
-                .then(element => element.openLinkedNcCreationPrompt(params));
+            this.linkedNcCreationPrompt.loadComponent().then(element => element.openLinkedNcCreationPrompt(params));
         }, 0);
     }
 
@@ -1744,8 +1740,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "workOrder":     this.record.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params);
-                .subscribe(data => {
+            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

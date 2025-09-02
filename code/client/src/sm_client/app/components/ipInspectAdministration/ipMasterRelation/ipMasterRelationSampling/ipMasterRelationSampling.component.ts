@@ -420,8 +420,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             let fieldName = savedDataWarningMsgs.pop();
             let errorMsg = this.vari[0].YES_NO_VARIABLE;
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     }

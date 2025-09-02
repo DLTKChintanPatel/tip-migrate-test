@@ -109,8 +109,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
             businessUnit:      this.userData.businessUnit,
             queryLbu:          this.domain.userData.usingChildren
         };
-        this.processCodeQueryService.getProcessCodeList(params);
-            .subscribe(data => {
+        this.processCodeQueryService.getProcessCodeList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'getProcessCodeList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

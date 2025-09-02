@@ -99,8 +99,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
             "businessUnit":      this.userData.businessUnit,
         };
         this.angularDataService.listFederalSupplyCode(params);
-            .pipe(map(response => response.body));
-            .subscribe(data => {
+            .pipe(map(response => response.body)).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = data.message;
                     this.findFormComponent.hideFindForm();

@@ -264,7 +264,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         if (warning && warning.includes("STD_TOOL_INVALID_FAILED=")) {
                             warnings.push(this.formatFailedValidation(warning, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
                         } else if (warning && warning.includes("STD_TOOL_DUE_DATE_FAILED=")) {
-                            warnings.push(this.formatFailedValidation(warning, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
+                            warnings.push(this.formatFailedValidation(warning; this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
                         }
                     }
                     this.messageDialogBoxService.show(warnings.join("\n"), MESSAGE_DIALOG_BOX.OK);
@@ -400,8 +400,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "toolNum":      this.domain.gtSelectRow.toolNum,
             "businessUnit": this.domain.gtSelectRow.businessUnit
         };
-        return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params));
-            .then(data=>{
+        return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params)).then(data=>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -781,8 +780,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
                     this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
                     this.ynSelect = "statusSToWWarn";
-                    this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                    this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.clickWarningYes();
                         } else {
@@ -853,8 +851,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "businessUnit": self.userData.businessUnit,
             "gtsn":         this.domain.gtSelectRow.gtsn,
         };
-        this.gtProcessService.getgtProcessData(request);
-            .subscribe(data => {
+        this.gtProcessService.getgtProcessData(request).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -981,8 +978,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "gtsn":         this.domain.gtSelectRow.gtsn,
         };
 
-        this.gtProcessService.getgtProcessData(request);
-        .subscribe(data => {
+        this.gtProcessService.getgtProcessData(request).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);

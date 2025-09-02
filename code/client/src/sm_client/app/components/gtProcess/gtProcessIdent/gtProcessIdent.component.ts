@@ -477,8 +477,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.tipSharedService.angularDataService.getMemo(memoRequestDto);
-                .pipe(map(result => result.body));
-                .subscribe(data => {
+                .pipe(map(result => result.body)).subscribe(data => {
                         this.domain.gtProcessIdent.commentText = data.text;
                         this.domain.gtProcessIdent.gtMasterMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);
                     });

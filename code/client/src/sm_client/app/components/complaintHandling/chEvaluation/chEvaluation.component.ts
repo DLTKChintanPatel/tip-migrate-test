@@ -2343,8 +2343,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     insertCaDocument(casn: number): void {
         let params: CaLinkedDocumentUpdateRequestDTO = this.getCaLinkageDocumentParams(casn);
-        this.chEvaluationService.updateSaveCaLinkedDocument(params);
-            .subscribe(data => {
+        this.chEvaluationService.updateSaveCaLinkedDocument(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2353,8 +2352,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     deleteCaDocument(casn: number): void {
         let params = this.getCaLinkageDocumentParams(casn);
-        this.chEvaluationService.deleteCaLinkedDocument(params.linkedDocument);
-            .subscribe(data => {
+        this.chEvaluationService.deleteCaLinkedDocument(params.linkedDocument).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2384,7 +2382,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString(),
+                        seqSuppNum:    savedLine.chsn?.toString();
                         attachBarName: "Evaluation Comments"
                     });
                 }

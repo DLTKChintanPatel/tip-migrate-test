@@ -175,8 +175,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
             "businessUnit":    this.userData.businessUnit
         };
 
-        this.ipSkipLotService.saveOrUpdateIpSkipLot(params);
-            .subscribe(data => {
+        this.ipSkipLotService.saveOrUpdateIpSkipLot(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
                 if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU' || message == 'DUPLICATE_PART_GROUP') {
@@ -273,8 +272,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     focusInputFieldAfterShowingWarning(message, focusId) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
-            .then(resp => {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK).then(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
             }
@@ -290,8 +288,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params);
-            .subscribe(data => {
+        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -343,8 +340,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   this.record.partNumber.toUpperCase();
             };
-            this.ipSkipLotFormViewService.getItemMaster(params);
-            .subscribe(data => {
+            this.ipSkipLotFormViewService.getItemMaster(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('partValidateAndData: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

@@ -603,8 +603,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.loadComponent();
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -641,15 +640,13 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     openLoginIdFindForm() {
         this.loginField = "reviewedBy";
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
     openLoginIdFindForm2() {
         this.loginField = "completedBy";
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }

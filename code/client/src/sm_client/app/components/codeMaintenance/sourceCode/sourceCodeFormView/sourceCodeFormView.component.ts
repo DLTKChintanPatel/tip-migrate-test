@@ -76,8 +76,7 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
             "isNew":            this.domain.newRecord,
             "businessUnit":     this.userData.businessUnit,
         };
-        this.sourceCodeFormViewService.saveSourceCode(params);
-            .subscribe(data => {
+        this.sourceCodeFormViewService.saveSourceCode(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);

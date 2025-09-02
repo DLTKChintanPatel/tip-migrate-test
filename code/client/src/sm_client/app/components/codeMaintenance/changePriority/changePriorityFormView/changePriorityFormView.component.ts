@@ -71,14 +71,12 @@ export class ChangePriorityFormView extends BaseComponentController implements O
             "businessUnit":         this.userData.businessUnit
         };
 
-        this.changePriorityFormViewService.saveChangePriority( params );
-            .subscribe( data => {
+        this.changePriorityFormViewService.saveChangePriority( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateChangePriority: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus("Change_Priority");
                         });
                 } else if ( data.message ) {

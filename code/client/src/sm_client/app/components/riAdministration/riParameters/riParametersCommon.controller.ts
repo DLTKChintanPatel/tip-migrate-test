@@ -94,8 +94,7 @@ export class RiParametersCommonController extends BaseComponentController {
         let params : BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.riParametersService.getRiSetup(params));
-            .then(data => {
+        return firstValueFrom(this.riParametersService.getRiSetup(params)).then(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);

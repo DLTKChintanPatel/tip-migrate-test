@@ -1924,7 +1924,7 @@ export class TcDetailService {
                     "ulWorkOrder":           item.snUpperLevel.workOrder
                 };
                 for ( let key in snLowerLevel ) {
-                    entry[key] = (key !== "customElementDataMap") ? snLowerLevel[key] : new Map(Object.entries(snLowerLevel[key]).map(([key, value]) => [Number(key), value]));
+                    entry[key] = (key !== "customElementDataMap") ? snLowerLevel[key] : new Map(Object.entries(snLowerLevel[key]).map(([key, value]) => [Number(key); value]));
                 }
                 tcLowerLevelListForResultList.push( entry );
                 if (!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
@@ -2712,7 +2712,7 @@ export class TcDetailService {
             thisScope.warningMessage += '    - ' + item + '\n';
         }
         thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
+            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left; cellToFocus.right);
         });
         return false;
     }
@@ -2862,7 +2862,7 @@ export class TcDetailService {
             "loginId":                this.angularDataService.getUser().getUserData().loginId,
             "businessUnit":           businessUnit,
             "ulsn":                   ulsn,
-            "ulRev":                  ulRev,
+            "ulRev":                  ulRev;
             "lowerConfigurationList": []
         };
         upperLevels.push( upperLevel );

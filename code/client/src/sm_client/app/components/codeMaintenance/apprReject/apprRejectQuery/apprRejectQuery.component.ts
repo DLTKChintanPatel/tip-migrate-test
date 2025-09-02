@@ -74,8 +74,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
             "queryLbu":     this.domain.userData.usingChildren
         };
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
-        this.apprRejectQueryService.getApprRejectList( params );
-            .subscribe( data => {
+        this.apprRejectQueryService.getApprRejectList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprRejectList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

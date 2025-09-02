@@ -283,8 +283,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                         "businessUnit": keyData.businessUnit
                     };
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto);
-                            .subscribe(data => {
+                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto).subscribe(data => {
                                 this.clauseCodeCommentsModel = data.memoHtml;
                             });
                     } else {

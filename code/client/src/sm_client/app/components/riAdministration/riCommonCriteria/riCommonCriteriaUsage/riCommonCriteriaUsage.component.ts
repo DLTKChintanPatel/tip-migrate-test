@@ -109,8 +109,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
                 "businessUnit": this.critRecord.businessUnit,
                 "critCode":     this.critRecord.critCode
             };
-            this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params);
-                .subscribe(data =>{
+            this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params).subscribe(data =>{
                     if (data.message) {
                         this.showOkWarningMessage(data.message);
                     } else {

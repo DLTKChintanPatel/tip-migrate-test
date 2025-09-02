@@ -73,8 +73,7 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
             "businessUnit":    this.userData.businessUnit
         };
 
-        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params );
-            .subscribe( data => {
+        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

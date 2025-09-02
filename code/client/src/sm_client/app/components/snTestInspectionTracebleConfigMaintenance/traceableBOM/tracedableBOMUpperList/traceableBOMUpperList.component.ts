@@ -138,8 +138,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load();
-                        .then(function (items) {
+                    this.domain.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.traceableBOMUpperGridResults = items;
                             this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == this.domain.currentSelectedRecord.snBomUpperPk);

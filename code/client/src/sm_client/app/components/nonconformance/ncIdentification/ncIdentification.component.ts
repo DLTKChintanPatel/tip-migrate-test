@@ -1529,8 +1529,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.isValidRouting().then(validRouting => {
                     if (validRouting == false) {
                         if ('M' == this.ncType.validateRouting) {
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve(true);
                                 } else {
@@ -4890,8 +4889,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                             if (this.ncType.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                    .then(response => {
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
                                         } else {
@@ -7172,8 +7170,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.loadUILayoutIdentification();
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.changeDocumentType(selectedRows, true);
                     } 
@@ -7209,8 +7206,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     showHoldWarning(release: boolean = false): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (release) {
                         this.yesReleaseHoldNc();

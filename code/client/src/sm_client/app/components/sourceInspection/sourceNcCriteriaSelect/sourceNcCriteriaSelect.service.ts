@@ -31,7 +31,7 @@ export class SourceNcCriteriaSelectService {
     getNcTypeList() {
         let userData = this.angularDataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             loginId: userData.loginId, // rjw: required, users may be restricted access to some types
             modLinkFrom: 'RI'
         }

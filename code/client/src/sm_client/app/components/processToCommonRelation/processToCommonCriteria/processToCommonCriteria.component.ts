@@ -177,8 +177,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRow();
                 }

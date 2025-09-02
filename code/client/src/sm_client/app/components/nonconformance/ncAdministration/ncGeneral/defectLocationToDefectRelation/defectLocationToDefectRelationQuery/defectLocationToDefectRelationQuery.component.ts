@@ -68,8 +68,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
             "defectLocDesc":  this.domain.userData.defectLocDesc,
             "queryLbu":       this.domain.userData.usingChildren
         };
-        this.defectLocationToDefectRelationQueryService.getDefectLocationList(params);
-            .subscribe(data => {
+        this.defectLocationToDefectRelationQueryService.getDefectLocationList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('DefectLocationList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

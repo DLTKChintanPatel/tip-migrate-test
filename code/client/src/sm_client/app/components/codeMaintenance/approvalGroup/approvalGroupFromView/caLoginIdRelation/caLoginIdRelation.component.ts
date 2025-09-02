@@ -150,8 +150,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
                 "module":        this.appliesToModule
             };
 
-            this.relationService.getRelationRecordList(params);
-            .subscribe(data => {
+            this.relationService.getRelationRecordList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -178,7 +177,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
 
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel;
             ApprovalGroupDomain, CaLoginIdRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

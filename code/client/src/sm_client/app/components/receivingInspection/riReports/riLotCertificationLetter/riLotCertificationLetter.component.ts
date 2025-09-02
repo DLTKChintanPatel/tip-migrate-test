@@ -78,8 +78,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         }
         if (!isValid) {
             this.messageDialogBoxService
-                .show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(() => this.setFocus('receiverNum'));
+                .show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.setFocus('receiverNum'));
         }
         return isValid;
     }
@@ -124,8 +123,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     }
 
     openReceiverFindForm () {
-        this.receiverFindFormComponent.loadComponent();
-        .then(component => {
+        this.receiverFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

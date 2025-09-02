@@ -119,7 +119,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<AmTypeToPfCodeRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<AmTypeToPfCodeRelDTO;
             AmTypeDomain, PassOrFailCodeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

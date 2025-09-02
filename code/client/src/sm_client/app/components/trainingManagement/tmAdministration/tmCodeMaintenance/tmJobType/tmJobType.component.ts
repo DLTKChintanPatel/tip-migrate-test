@@ -98,8 +98,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
             "reactivating":  isReactivating
         };
         params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
-        this.tmJobTypeService.saveUpdateTmJobCode( params );
-            .subscribe( data => {
+        this.tmJobTypeService.saveUpdateTmJobCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'tmJobCode: ', data );
                 if ( data.message ) {
                     let message = data.message;
@@ -136,8 +135,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].JOB_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment(true);
                 }

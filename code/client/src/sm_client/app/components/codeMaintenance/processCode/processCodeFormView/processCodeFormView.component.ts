@@ -75,8 +75,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
             "isReactivating": false
         };
 
-        this.processCodeFormViewService.saveUpdateProcessCode( params );
-            .subscribe( data => {
+        this.processCodeFormViewService.saveUpdateProcessCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);

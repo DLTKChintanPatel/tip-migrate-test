@@ -108,8 +108,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                 "gCustomerSites": this.selectedAddress
             };
 
-            this.customerMasterAddressService.saveUpdateCustomerAddress(params);
-                .subscribe(data => {
+            this.customerMasterAddressService.saveUpdateCustomerAddress(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {

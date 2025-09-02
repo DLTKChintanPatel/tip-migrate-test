@@ -184,8 +184,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("CM", this.domain.cmData.cmRecord.cmsn, this.domain.cmData.cmRecord.businessUnit);
             })
         
@@ -317,8 +316,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 case "documentManagementChangeRequest":
                     setTimeout(() => {
                         this.dmDocumentFindForm
-                        .loadComponent();
-                        .then(element => {
+                        .loadComponent().then(element => {
                             element.showFindForm({
                                 "useCase": FIND_FORM_USE_CASES.CM_TYPE_SELECT
                             });
@@ -328,8 +326,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 case "manufacturingPlanChangeRequest":
                     setTimeout(() => {
                         this.mfgPlanFindForm
-                        .loadComponent();
-                        .then(element => {
+                        .loadComponent().then(element => {
                             element.showFindForm({
                                 "useCase": FIND_FORM_USE_CASES.CM_TYPE_SELECT
                             });
@@ -453,8 +450,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     drilldownAssignedTo(): void {
-        this.infoDrillDown.loadComponent();
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
@@ -564,8 +560,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         "module": "CM",
                         "appliesToApprovalOnly": true
                     };
-                    self.changeManagementService.checkApprForceLoginId( approvalDataParams );
-                        .subscribe( result => {
+                    self.changeManagementService.checkApprForceLoginId( approvalDataParams ).subscribe( result => {
                             if ( result.message ) {
                                 this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
                             } else {
@@ -669,8 +664,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         supplierRestObj
                     }
                     this.reassignFindForm
-                        .loadComponent();
-                        .then(element => {
+                        .loadComponent().then(element => {
                             this.isCreateApprovalGroup = data.approvalOrLoginIdRequired;
                             element.showPersonApprovalFindForm(false, null, isApproval);
                         })
@@ -880,8 +874,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         showCCLoginFld: true
                     }
 
-                    this.reassignFindForm.loadComponent();
-                        .then(element => {
+                    this.reassignFindForm.loadComponent().then(element => {
                             element.openReassignModal(false, supplierRestObj, isApproval);
                         })
                 }
@@ -1130,8 +1123,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     openSubscriptionPromp() {
-        this.cmSubscriptionComponent.loadComponent();
-            .then(element => {
+        this.cmSubscriptionComponent.loadComponent().then(element => {
                 element.openCmSubscriptionPrompt(
                     this.domain.getCmRecord(),
                     this.domain.cmPwadmin,

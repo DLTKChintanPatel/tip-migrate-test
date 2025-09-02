@@ -76,8 +76,7 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.ipTypeParamsReportSetupService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.ipTypeParamsReportSetupService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this[modelProperty] = data.memoHtml;
                             this.domain.selectedListRow[modelProperty] = this[modelProperty];

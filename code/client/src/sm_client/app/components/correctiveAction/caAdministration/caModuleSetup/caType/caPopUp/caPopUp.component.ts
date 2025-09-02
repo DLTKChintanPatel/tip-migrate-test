@@ -145,7 +145,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             } else  if (typePopup === 82) {
                 this.popup5WhyComponent.loadComponent().then((element) => {
                     let params = {
-                        screenIsViewOnly: true,
+                        screenIsViewOnly: true;
                         isPreview:  true,
                         isRequired: (isRequired === 'T') ? true : false,
                     }

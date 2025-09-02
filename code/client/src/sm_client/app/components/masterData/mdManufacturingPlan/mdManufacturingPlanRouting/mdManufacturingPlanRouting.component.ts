@@ -232,8 +232,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (limitOpMethods) {
             params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : [];
         }
-        return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params));
-            .then(data => {
+        return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -253,8 +252,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataservice.getSFEPwAdmin(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        return this.angularDataservice.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
@@ -353,8 +351,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "mrpRouteRev":       routeData.mrpRouteRev
 
         };
-        this.mdManufacturingPlanRoutingService.getRoutingAuditList(params);
-            .subscribe(data => {
+        this.mdManufacturingPlanRoutingService.getRoutingAuditList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -430,8 +427,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "planRevision":      routeData.planRevision,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
-        this.mdManufacturingPlanRoutingService.getRoutingData(params);
-            .subscribe(data => {
+        this.mdManufacturingPlanRoutingService.getRoutingData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -593,8 +589,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     addToPlan() {
-        this.warnMismatchPlanNumber();
-            .then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL);
+        this.warnMismatchPlanNumber().then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL);
             .then(res => {
                 if (!this.validateOperationStepsList(this.domain.routingData.operationSteps)) {
                     return;
@@ -608,8 +603,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         "businessUnit":           this.userData.businessUnit,
                         "overwritePlanAlternate": res == this.enums.MESSAGE_DIALOG_BOX.YES
                     };
-                    this.mdManufacturingPlanRoutingService.addRouteToPlanForMfg(params);
-                        .subscribe(data => {
+                    this.mdManufacturingPlanRoutingService.addRouteToPlanForMfg(params).subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
                                 if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER") {
@@ -691,8 +685,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        this.mdManufacturingPlanRoutingService.removeRoutingFromPlanForMfg(params);
-            .subscribe(data => {
+        this.mdManufacturingPlanRoutingService.removeRoutingFromPlanForMfg(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);

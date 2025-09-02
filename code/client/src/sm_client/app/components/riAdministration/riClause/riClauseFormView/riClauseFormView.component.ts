@@ -79,8 +79,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             this.saveData();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar]);
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar]).then(() => {
                     this.recordChanged(this.domain.currentSelectedRecord);
                 });
         })
@@ -135,8 +134,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
         };
 
         if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
-            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto );
-                .subscribe(data => {
+            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto ).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), new Enums().MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -196,8 +194,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     saveData() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar]).then(() => {
                 this.saveRecord();
             });
     }
@@ -213,8 +210,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             "memoText":         this.clauseText,
             "businessUnit":     this.userData.businessUnit,
         };
-        this.riClauseFormViewService.saveOrUpdateClauseCode(params);
-            .subscribe(data => {
+        this.riClauseFormViewService.saveOrUpdateClauseCode(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);

@@ -40,8 +40,7 @@ export class BusinessUnitAutoSamplingCommonController extends BaseComponentContr
                 "agentType":    AGENT_TYPE,
             };
     
-            this.businessUnitAutoSamplingService.getAgentDetail(params);
-                .subscribe(data => {
+            this.businessUnitAutoSamplingService.getAgentDetail(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -87,8 +86,7 @@ export class BusinessUnitAutoSamplingCommonController extends BaseComponentContr
                 this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
                 params.status = AGENT_STATUS_OPTIONS.STOPPED;
             }
-            this.businessUnitAutoSamplingService.changeAgentStatus(params);
-                .subscribe(data => {
+            this.businessUnitAutoSamplingService.changeAgentStatus(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {

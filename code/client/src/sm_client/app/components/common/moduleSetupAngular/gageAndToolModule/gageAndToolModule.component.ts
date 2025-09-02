@@ -168,8 +168,7 @@ export class GageAndToolModuleComponent {
             "gtPwadmin": requestgageAndTool,
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
-        this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params);
-            .subscribe(data => {
+        this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params).subscribe(data => {
                 if (data) {
                     hideModal('#gageAndToolModule');
                 }

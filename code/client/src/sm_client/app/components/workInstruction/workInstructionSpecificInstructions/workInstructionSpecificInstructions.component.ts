@@ -203,8 +203,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body));
-                    .subscribe(data => {
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)).subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
@@ -621,8 +620,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             "skipSpecificRouting":  true,
         };
         params.workOrderRecord.workOrderRevision = -1;
-        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -764,8 +762,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         "mtsn":         instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)));
-                        .then(data => {
+                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))).then(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?
                                     data.memoHtml : this.suppressElementIfNeeded(data.memoHtml);

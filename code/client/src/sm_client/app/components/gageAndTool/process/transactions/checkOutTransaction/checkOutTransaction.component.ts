@@ -748,7 +748,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo, messageInfoProp: string): string {
+    generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo; messageInfoProp: string): string {
         let message: string = "\n";
         switch (toolInfoObj[messageInfoProp]) {
             case "TOOL_DOES_NOT_EXIST":

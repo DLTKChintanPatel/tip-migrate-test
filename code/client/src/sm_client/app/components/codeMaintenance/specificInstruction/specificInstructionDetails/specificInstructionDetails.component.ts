@@ -362,8 +362,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSpecificInstruction();
                 }
@@ -1490,8 +1489,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     addDataSegment() {
-        this.dataSegmentFindFormComponent.loadComponent();
-        .then(element => {
+        this.dataSegmentFindFormComponent.loadComponent().then(element => {
             let findFormParams = {
                 "appliesTo": "OPERATION"
             };
@@ -2401,8 +2399,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     deleteElement ( element ) {
-        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {

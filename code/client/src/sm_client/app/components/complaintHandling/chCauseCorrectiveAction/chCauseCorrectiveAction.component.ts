@@ -619,8 +619,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             super.saveAndCleanup( params, cleanup );
             return Promise.resolve();
         } else {
-            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params ));
-                .then( data => {
+            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params )).then( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     let message = data.message;
                     if ( message ) {
@@ -782,8 +781,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( caMemoText != null ) {
                 this.chLineItem.causeDescription = caMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto );
-                    .subscribe( data => {
+                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto ).subscribe( data => {
                         self.chLineItem.causeDescription = data.text;
                         self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
                     } );
@@ -805,8 +803,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.correctiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto );
-                    .subscribe( data => {
+                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto ).subscribe( data => {
                         self.chLineItem.correctiveActionDescription = data.text;
                         self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
                     } );
@@ -828,8 +825,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.preventiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto );
-                    .subscribe( data => {
+                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto ).subscribe( data => {
                         self.chLineItem.preventiveActionDescription = data.text;
                         self.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
                     } );
@@ -1011,8 +1007,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams );
-                            .subscribe( result => {
+                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams ).subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -1064,8 +1059,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "loginId":                    this.userData.loginId,
             "chWhoResp":                  this.chRecord.chWhoResp
         };
-        this.chCauseCorrectiveActionService.processToNextChStatus( params );
-            .subscribe( data => {
+        this.chCauseCorrectiveActionService.processToNextChStatus( params ).subscribe( data => {
                 if ( data.message && data.message == "THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES" ) {
                     this.messageDialogBoxService.show(this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES"), MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -1091,8 +1085,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             "chsn":           data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chCauseCorrectiveActionService.getChRecord( reqParams );
-                            .subscribe( chData => {
+                        self.chCauseCorrectiveActionService.getChRecord( reqParams ).subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -1622,7 +1615,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
                     businessUnit:  causeAttachment.settings.businessUnit,
-                    seqSuppNum:    savedLine.chsn?.toString(),
+                    seqSuppNum:    savedLine.chsn?.toString();
                     attachBarName: "Cause Description"
                 });
             }

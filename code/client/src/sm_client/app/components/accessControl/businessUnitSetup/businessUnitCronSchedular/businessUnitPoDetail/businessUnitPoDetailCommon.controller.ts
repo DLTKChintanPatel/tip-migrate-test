@@ -41,8 +41,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitPoDetailService.getAgentDetail(params);
-            .subscribe(data => {
+        this.businessUnitPoDetailService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -88,8 +87,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitPoDetailService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.businessUnitPoDetailService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

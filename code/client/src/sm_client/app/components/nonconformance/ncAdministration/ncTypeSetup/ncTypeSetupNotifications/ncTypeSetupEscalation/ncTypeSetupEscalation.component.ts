@@ -99,7 +99,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
                         return;
                     }
                 }
-                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'); this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus(dataField);
                 });
             }

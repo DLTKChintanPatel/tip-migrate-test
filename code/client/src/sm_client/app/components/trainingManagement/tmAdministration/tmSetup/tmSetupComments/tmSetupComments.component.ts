@@ -103,8 +103,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
             };
 
             if (this.domain.currentSelectedRecord.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.tmSetupCommentsService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.tmSetupCommentsService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.tmComments = data.memoHtml;
                             this.domain.currentSelectedRecord.commentsText = this.tmComments;

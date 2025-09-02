@@ -158,16 +158,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit);
             })
         
     }
 
     drilldownAssignedTo() {
-        this.infoDrillDown.loadComponent();
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().apqWhoResp,
@@ -180,8 +178,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         if ( this.isFromUIConfig ) {
             return;
         }
-        this.infoDrillDown.loadComponent();
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().whoModified,
@@ -554,8 +551,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.advProductQualityService.getApqAuxiliaryData(params);
-                .subscribe(data => {
+            this.advProductQualityService.getApqAuxiliaryData(params).subscribe(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -578,8 +574,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     openSubscriptionPrompt() {
-        this.apqSubscriptionComponent.loadComponent();
-            .then(element => {
+        this.apqSubscriptionComponent.loadComponent().then(element => {
                 element.openApqSubscriptionPrompt(
                     this.domain.getApqRecord(),
                     this.domain.apqPwadmin,
@@ -629,8 +624,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         supplierRestObj
                     }
                     this.reassignFindForm
-                        .loadComponent();
-                        .then(element => {
+                        .loadComponent().then(element => {
                             element.showPersonApprovalFindForm(false);
                         })
                 } else if (data.message) {
@@ -817,8 +811,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
 
-                    this.reassignFindForm.loadComponent();
-                        .then(element => {
+                    this.reassignFindForm.loadComponent().then(element => {
                             element.openReassignModal(false, supplierRestObj);
                         })
                 }
@@ -893,8 +886,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "businessUnit": this.userData.businessUnit,
             "apqsn": this.domain.headerInfo.apqsn
         };
-        this.advProductQualityService.getApqTaskPlanList(params);
-            .subscribe(data => {
+        this.advProductQualityService.getApqTaskPlanList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -906,8 +898,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openPresentationModal() {
         this.apqStatusPresentationModal
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
             })
     }
@@ -938,8 +929,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.domain.apqData.apqRecord.apqsn
         };
-        this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body ));
-            .subscribe( data => {
+        this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

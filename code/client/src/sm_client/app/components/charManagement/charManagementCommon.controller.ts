@@ -263,14 +263,12 @@ export class CharManagementCommonController extends BaseComponentController {
                 partNumberRelList
             };
 
-            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params));
-                .then(data => {
+            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params)).then(data => {
                     if (data.message && data.message != "PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED") {
                         if (data.message == "DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS" && self.domain.bubbleList
                             && self.domain.bubbleList.length > 0) {
                             let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
-                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL);
-                                .then(response => {
+                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (compareDrawings) {
                                             compareDrawings(data.bubbles, this.domain.formViewScope);
@@ -748,8 +746,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openPartNumberFindForm() {
-        this.domain.partNumberFindForm.loadComponent();
-        .then(component => {
+        this.domain.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -766,8 +763,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openSupplierFindForm() {
-        this.domain.supplierFindForm.loadComponent();
-        .then(component => {
+        this.domain.supplierFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -790,8 +786,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openCustomerFindForm() {
-        this.domain.customerFindForm.loadComponent();
-        .then(component => {
+        this.domain.customerFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -805,8 +800,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openManufacturerFindForm() {
-        this.domain.manufacturerFindForm.loadComponent();
-        .then(component => {
+        this.domain.manufacturerFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -820,8 +814,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     insertPoNumber() {
-        this.domain.poNumberFindForm.loadComponent();
-        .then(component => {
+        this.domain.poNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -835,8 +828,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openOperationFindForm() {
-        this.domain.operationFindForm.loadComponent();
-        .then(component => {
+        this.domain.operationFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -850,8 +842,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openProcessCodeFindForm() {
-        this.domain.processFindForm.loadComponent();
-        .then(component => {
+        this.domain.processFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }

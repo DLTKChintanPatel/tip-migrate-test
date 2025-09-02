@@ -244,8 +244,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.sourceInspectionService.getSIConfig(params);
-            .subscribe(data => {
+        this.sourceInspectionService.getSIConfig(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -263,8 +262,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sourceInspectionService.getSiPwAdmin(params);
-            .subscribe(data => {
+        this.sourceInspectionService.getSiPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -394,8 +392,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": this.poLineReq
         };
-        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData));
-            .then(data => {
+        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData)).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
@@ -572,8 +569,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "releaseNum":   this.releaseNum,
             "overrideWarn": false
         };
-         firstValueFrom(this.sourceInspectionService.setSICreateData(params));
-            .then(data => {
+         firstValueFrom(this.sourceInspectionService.setSICreateData(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let promise;
                 if (data.message) {

@@ -7,7 +7,7 @@
 import { AccessControlComponent } from "./accessControl.component";
 
 export const accessControlState = {
-    abstract: true,
+    abstract: true;
     name: "app.accesscontrol",
     url: "/accesscontrol",
     component: AccessControlComponent

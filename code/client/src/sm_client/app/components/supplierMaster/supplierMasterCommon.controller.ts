@@ -369,7 +369,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             let params: SrCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
                 "vnumber":       isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + (smRecord.siteCode ? smRecord.siteCode : ""),
-                "screenName":    this.name,
+                "screenName":    this.name;
                 "businessUnit":  smRecord.businessUnit
             };
             return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
@@ -548,8 +548,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     /**Called when user click on Add Data segment from Sr Category setup */
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "SR"
                 };
@@ -696,8 +695,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage: string): void {
-        this.showMessageBox(errorMessage, MESSAGE_DIALOG_BOX.OK);
-            .then(() => this.doFocus());
+        this.showMessageBox(errorMessage, MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus());
     }
 
     showMessageBox(message: string, option: string, preserveSpaces?: boolean): Promise<string> {

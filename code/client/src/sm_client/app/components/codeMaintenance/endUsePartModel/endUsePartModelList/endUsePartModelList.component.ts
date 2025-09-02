@@ -140,8 +140,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
 
     openLoginIdFindForm(massUpdateField: string): void {
         this.massUpdateLoginIdFind = massUpdateField;
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }

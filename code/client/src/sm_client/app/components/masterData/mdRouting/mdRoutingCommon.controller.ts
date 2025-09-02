@@ -41,8 +41,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
                 "mrpRouteRev":       routeData.mrpRouteRev,
                 "ignoreRouteRev":    true
             };
-            this.angularDataService.getRoutingData(params).pipe(map(response => response.body ));
-                .subscribe(data => {
+            this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;

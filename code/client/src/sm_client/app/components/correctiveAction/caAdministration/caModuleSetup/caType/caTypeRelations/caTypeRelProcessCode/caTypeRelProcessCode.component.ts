@@ -128,7 +128,7 @@ export class CaTypeRelProcessCode extends CaTypeCommonController implements OnIn
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeProcessCdRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeProcessCdRelDTO;
             CaTypeDomain, CaTypeRelProcessCodeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -277,8 +277,7 @@ export class CaTypeRelProcessCode extends CaTypeCommonController implements OnIn
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

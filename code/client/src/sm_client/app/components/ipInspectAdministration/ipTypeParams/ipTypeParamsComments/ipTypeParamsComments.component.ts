@@ -98,8 +98,7 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.ipTypeParamsCommentsService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.ipTypeParamsCommentsService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.ipTypeComments = data.memoHtml;
                             this.domain.selectedListRow.commentsText = this.ipTypeComments;

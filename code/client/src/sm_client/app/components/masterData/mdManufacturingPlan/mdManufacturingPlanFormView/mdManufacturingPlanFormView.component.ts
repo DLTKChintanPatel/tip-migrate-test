@@ -453,8 +453,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'mfgRouteNumber');
         messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
         if (messageToDiv.has(message)) {
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(() => {
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#' + messageToDiv.get(message)).trigger('focus');
                 });
         } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
@@ -567,8 +566,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -609,12 +607,10 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.mdManufacturingPlanFormViewService.getManufacturingPlanAudits(params);
-            .subscribe(response => {
+        this.mdManufacturingPlanFormViewService.getManufacturingPlanAudits(params).subscribe(response => {
                 if (response.message) {
                     this.warningMessage = response.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(response => {});
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.manufacturingPlanAudits ? response.manufacturingPlanAudits : [];
                     let dataGrid = this.mdManufactruingAuditGrid.getGridInstance();

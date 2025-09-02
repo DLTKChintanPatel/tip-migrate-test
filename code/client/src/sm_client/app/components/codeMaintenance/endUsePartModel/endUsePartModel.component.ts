@@ -126,8 +126,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     }
 
     openDeleteConfirmModal() {
-        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
                 }
@@ -137,8 +136,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].END_USE_PARTMODEL);
-        this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-        .then(response => {
+        this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord(true);
             }

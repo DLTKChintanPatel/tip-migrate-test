@@ -161,8 +161,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
             'dmStatus':     this.domain.dmData.dmRecord.dmStatus
         };
-        this.dmProcessService.documentProcessToNextStatus(params);
-            .subscribe(data => {
+        this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -182,7 +181,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
     getGridConfig(): TipGridConfig<DmChildDocsResponseDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmChildDocsResponseDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmChildDocsResponseDTO;
             DmProcessDomain, DmAssociatedChildDocumentService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -366,8 +365,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
@@ -446,8 +444,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit);
             })
         

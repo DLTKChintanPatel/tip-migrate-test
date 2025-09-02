@@ -113,8 +113,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
             "isNew":                  this.domain.newRecord
         };
 
-        this.apqProcessReportTypeService.updateSaveApqProcessReportRecord( params );
-            .subscribe( data => {
+        this.apqProcessReportTypeService.updateSaveApqProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -150,8 +149,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -164,8 +162,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.apqProcessReportTypeService.deleteApqProcessReportRecord( params );
-            .subscribe( data => {
+        this.apqProcessReportTypeService.deleteApqProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);

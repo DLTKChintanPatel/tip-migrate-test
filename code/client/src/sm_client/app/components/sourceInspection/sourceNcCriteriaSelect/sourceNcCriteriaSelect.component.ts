@@ -325,8 +325,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.sourceNcCriteriaSelectService.getIPInstructionsTextList(insturctionsListRequest).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.clickHideWarning();
                     });
                 } else {
@@ -498,8 +497,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     createNc(): void  {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.sourceNcCriteriaSelectService.getNcTypeList();
-            .subscribe(data => {
+        this.sourceNcCriteriaSelectService.getNcTypeList().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -624,8 +622,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.createNcDefects(i);
         }
       
-        this.sourceNcCriteriaSelectService.createNcFromSi(this.ncRecordParams);
-            .subscribe(data => {
+        this.sourceNcCriteriaSelectService.createNcFromSi(this.ncRecordParams).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
@@ -648,8 +645,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                         "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
-                    this.sourceNcCriteriaSelectService.getNcRecord(reqParams);
-                        .subscribe(ncData => {
+                    this.sourceNcCriteriaSelectService.getNcRecord(reqParams).subscribe(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

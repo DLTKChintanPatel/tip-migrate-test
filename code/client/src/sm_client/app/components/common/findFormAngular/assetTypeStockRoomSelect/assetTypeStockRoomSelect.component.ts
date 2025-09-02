@@ -149,7 +149,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                                 if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
                                     setTimeout(() => {
                                         this.selectedRow = gtStockRoom;
-                                    }, 0);
+                                    }; 0);
                                     break;
                                 }
                             }

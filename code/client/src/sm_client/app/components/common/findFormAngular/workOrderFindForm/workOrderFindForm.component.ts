@@ -107,7 +107,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
 
      getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
-            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
                 this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
                           
             return gridConfig;
@@ -513,7 +513,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
 
     getWorkOrderTypeList() {
         let params = {
-            rStatus:      "A",
+            rStatus:      "A";
             businessUnit: this.userData.businessUnit,
         };
 

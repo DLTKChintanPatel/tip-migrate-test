@@ -1093,8 +1093,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			if (deMemoText != null) {
 				this.caLineItem.descriptionText = deMemoText;
 			} else {
-				this.caDiscrepancyService.getMemoText(descriptionMemoReqDto);
-					.subscribe(data => {
+				this.caDiscrepancyService.getMemoText(descriptionMemoReqDto).subscribe(data => {
 						this.caLineItem.descriptionText = data.text;
 						this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
 					});
@@ -1117,8 +1116,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			if (erMemoText != null) {
 				this.caLineItem.eraText = erMemoText;
 			} else {
-				this.caDiscrepancyService.getMemoText(eraMemoReqDto);
-					.subscribe(data => {
+				this.caDiscrepancyService.getMemoText(eraMemoReqDto).subscribe(data => {
 						this.caLineItem.eraText = data.text;
 						this.domain.setMemoText(eraMemoReqDto.mtsn, data.text);
 					});
@@ -1140,8 +1138,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			if (coMemoText != null) {
 				this.caLineItem.containmentText = coMemoText;
 			} else {
-				this.caDiscrepancyService.getMemoText(containmentMemoReqDto);
-					.subscribe(data => {
+				this.caDiscrepancyService.getMemoText(containmentMemoReqDto).subscribe(data => {
 						this.caLineItem.containmentText = data.text;
 						this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
 					});
@@ -1163,8 +1160,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			if (riMemoText != null) {
 				this.caLineItem.riskAssessmentText = riMemoText;
 			} else {
-				this.caDiscrepancyService.getMemoText(riskAssessmentMemoReqDto);
-					.subscribe(data => {
+				this.caDiscrepancyService.getMemoText(riskAssessmentMemoReqDto).subscribe(data => {
 						this.caLineItem.riskAssessmentText = data.text;
 						this.domain.setMemoText(riskAssessmentMemoReqDto.mtsn, data.text);
 					});
@@ -1462,8 +1458,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					caLineItem.descriptionText = deMemoText;
 					resolve();
 				} else {
-					this.caDiscrepancyService.getMemoText(descriptionMemoReqDto);
-						.subscribe(data => {
+					this.caDiscrepancyService.getMemoText(descriptionMemoReqDto).subscribe(data => {
 							if (data && data.text !== null && data.text !== "") {
 								caLineItem.descriptionText = data.text;
 								this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
@@ -1612,8 +1607,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
         if (this.warningYesNoMessage && this.warningYesNoMessage.length > 0) {
             this.warningYesNoMessage = this.warningYesNoMessage + "";
-			this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-					.then(response => {
+			this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 						if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 							switch (this.warningYesNoMessage) {
 								case this.vari[0].CA_DESC_EMPTY_YES_NO.replace("%1%", this.descValidFailedLetter):
@@ -1783,8 +1777,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						super.saveAndCleanup(params, cleanup);
 						resolve(true);
 					} else {
-						return firstValueFrom(this.caDiscrepancyService.saveCaDiscrepancy(params));
-							.then(data => {
+						return firstValueFrom(this.caDiscrepancyService.saveCaDiscrepancy(params)).then(data => {
 								// TODO: Fix hlog usage - $log.info('Received: ', data);
 								let message = data.message;
 								if (message) {
@@ -1826,8 +1819,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
 										this.domain.firstLetterAdded = false;
 										this.domain.addedNewLine = false;
-										this.openPopup82(false, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-										.then(() => {
+										this.openPopup82(false, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter).then(() => {
 											resolve(true);
 										});
 									} else {
@@ -1850,8 +1842,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return new Promise((resolve, reject) => {
 			if (this.caLineItem.riskInitiated) {
 				let warningMessage = this.vari[0].SELECT_NEW_CA_FROM_RISK;
-				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-					.then(response => {
+				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 						if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 							this.openCaTypeChangeModal();
 							resolve(false);
@@ -1930,8 +1921,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		        }
 		    };
 
-		    this.caDiscrepancyService.getCaTypeCurrentList("T");
-		        .subscribe( data => {
+		    this.caDiscrepancyService.getCaTypeCurrentList("T").subscribe( data => {
 		            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
 		            if ( data.message ) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1942,8 +1932,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		        } );
 		} else {
 		    let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
-		    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-		        .then(response => {
+		    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 		            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 		                this.openCaTypeChangeModal(true);
 		            }
@@ -2156,8 +2145,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         }
 
 		const warningMessage = this.getVariMessage('DELETE_LETTER').replace("%1%", this.currentLetterScope?.letterHighest);
-		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-			.then((result) => {
+		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
 				if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
 					// User clicked Yes, proceed with deletion
 					const index = this.getCALineIndex(this.getHighestCALine().caLetter);
@@ -2226,8 +2214,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					"indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
 					"offset": this.caData.caTypes.defaultContainDays
 				};
-				return firstValueFrom(this.caDiscrepancyService.getNextDateInRange(params));
-					.then(data => {
+				return firstValueFrom(this.caDiscrepancyService.getNextDateInRange(params)).then(data => {
 						this.caLineItem.dateContainmentDue = data.nextDateInRange;
 						this.formatDate();
 						return this.caLineItem.dateContainmentDue;
@@ -2428,8 +2415,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		};
 		let memoTextPromise = Promise.resolve();
 		if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-			memoTextPromise = firstValueFrom(this.caDiscrepancyService.getMemoText(standardTextMemoReqDto));
-			.then(data => {
+			memoTextPromise = firstValueFrom(this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)).then(data => {
 					this.standardTextModalValue = data.text;
 				});
 		} else {
@@ -2529,8 +2515,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
-			responsePromise = firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO));
-				.then(result => {
+			responsePromise = firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
 					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
 					this.caLineItem.isAttachmentRevised = 'T';
 				});
@@ -2572,8 +2557,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"rStatus": 'A'
 		};
 
-		return firstValueFrom(this.caDiscrepancyService.getStandardTextList(params));
-			.then(data => {
+		return firstValueFrom(this.caDiscrepancyService.getStandardTextList(params)).then(data => {
 				if (data.message) {
 					this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return {};
@@ -2644,8 +2628,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             "casn":         this.caLineItem.casn,
             "caLetter":     this.caLineItem.caLetter
         };
-        this.caDiscrepancyService.getCaClsLetter( params );
-            .subscribe( data => {
+        this.caDiscrepancyService.getCaClsLetter( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
 					this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -2813,7 +2796,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
 					attachmentGrp: savedLine.attachmentGrp ?? 0,
 					moduleType:    discrepancyAttachment.settings.moduleType,
-					businessUnit:  discrepancyAttachment.settings.businessUnit,
+					businessUnit:  discrepancyAttachment.settings.businessUnit;
 					...discrepancyAttachment.settings.additionalDmWhereUsedData
                 });
             }
@@ -2858,8 +2841,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-						.then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
 							} 

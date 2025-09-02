@@ -225,8 +225,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         params.containerOpened = this.domain.containerOpened;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        this.inventoryMasterService.getTcmInventoryList(params);
-            .subscribe(data => {
+        this.inventoryMasterService.getTcmInventoryList(params).subscribe(data => {
                 this.domain.isDataLoading = false;
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -329,8 +328,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             this.domain.currentInventoryMasterListGridResults = items;
                             this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(this.domain.currentSelectedIM);
                             if (this.domain.currentIMIndex == -1) {
@@ -759,7 +757,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
                         businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
-                        partAssetNum:  prevRow.partNumber,
+                        partAssetNum:  prevRow.partNumber;
                         attachBarName: "Requal/Mass Update Comments"
                     });
                 }

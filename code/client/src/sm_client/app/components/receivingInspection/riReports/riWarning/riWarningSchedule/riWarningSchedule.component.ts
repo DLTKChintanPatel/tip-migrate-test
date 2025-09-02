@@ -215,8 +215,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "updateOptions":  false,
             "agentServer":    this.userData.agentServer
         };
-        this.riWarningScheduleService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.riWarningScheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -245,8 +244,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
                 "interfaceType": this.userData.interfaceType,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params);
-                .subscribe(data => {
+            this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params).subscribe(data => {
                     if (data.messageType == 'ERROR' && data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.messageType == 'INFO') {
@@ -266,8 +264,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "businessUnit":     this.queryData.businessUnit,
             "mrpType":          this.queryData.mrpType
         };
-        this.riWarningScheduleService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.riWarningScheduleService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

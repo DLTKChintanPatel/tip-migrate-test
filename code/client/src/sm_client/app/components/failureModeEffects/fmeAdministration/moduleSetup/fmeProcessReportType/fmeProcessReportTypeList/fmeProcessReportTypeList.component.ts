@@ -81,8 +81,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.fmeProcessReportTypeListService.getFmeProcessReportList(params);
-                .subscribe(data => {
+            this.fmeProcessReportTypeListService.getFmeProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -58,8 +58,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
             "RStatus":                   this.domain.active == true ? "A" : "I",
             "queryLbu":                  this.domain.userData.usingChildren
         };
-        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params);
-            .subscribe(data =>{
+        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params).subscribe(data =>{
                 // TODO: Fix hlog usage - $log.info("getRiskAssessmentLevelListByQuery: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

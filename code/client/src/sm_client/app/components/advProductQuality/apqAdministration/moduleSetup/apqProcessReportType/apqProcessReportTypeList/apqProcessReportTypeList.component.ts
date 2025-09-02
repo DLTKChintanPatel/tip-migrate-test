@@ -81,8 +81,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.apqProcessReportTypeListService.getApqProcessReportList(params);
-                .subscribe(data => {
+            this.apqProcessReportTypeListService.getApqProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

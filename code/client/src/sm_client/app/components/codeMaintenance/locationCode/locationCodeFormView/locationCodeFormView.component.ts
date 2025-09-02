@@ -86,8 +86,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
                 "isReactivating": false
             };
 
-            this.locationCodeFormViewService.saveUpdateLocationCode( params );
-                .subscribe( data => {
+            this.locationCodeFormViewService.saveUpdateLocationCode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                     if ( data.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU

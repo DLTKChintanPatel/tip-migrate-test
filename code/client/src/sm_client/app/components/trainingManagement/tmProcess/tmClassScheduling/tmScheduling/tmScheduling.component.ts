@@ -364,8 +364,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
 
                     TipAttachmentBarComponent
-                    .saveAttachmentBars([this.tmSchedulingAttachment]);
-                    .then(() => {
+                    .saveAttachmentBars([this.tmSchedulingAttachment]).then(() => {
                         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
                             if (data.message) {
                                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -464,8 +463,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     cancelRelationData(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment]).then(() => {
                 this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingListData);
                 this.domain.recordEdited = false;
                 this.domain.saveDataDisable = true;

@@ -115,8 +115,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
             isReactivating: false
         };
 
-        this.factoryCodeFormViewService.saveUpdateFactoryCode( params );
-            .subscribe( data => {
+        this.factoryCodeFormViewService.saveUpdateFactoryCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

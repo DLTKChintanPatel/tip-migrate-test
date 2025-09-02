@@ -184,8 +184,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
             warningMessage = warningMessage.replace("%1%", missingTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         missingTools.forEach(function(rec) {
                             self.applyToolList.push(rec);
@@ -210,8 +209,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
             warningMessage = warningMessage.replace("%1%", accountedTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         accountedTools.forEach(function(rec) {
                             self.applyToolList.push(rec);
@@ -240,8 +238,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 "businessUnit":  this.userData.businessUnit,
                 "toolOptions":   this.domain.userData.toolOptions,
             };
-            this.assetInventoryListService.saveUpdateAssetinventory( params );
-                .subscribe( data => {
+            this.assetInventoryListService.saveUpdateAssetinventory( params ).subscribe( data => {
                     console.log( 'saveUpdateAssetinventory: ', data );
                     if ( data && data.message ) {
                         let warningMessage = data.message;
@@ -266,8 +263,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     removeCurrentRow() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
                     let params : GtMasterDeleteReactivetDTO = {
@@ -501,8 +497,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     if (this.domain.newRecord) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
                                     this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);

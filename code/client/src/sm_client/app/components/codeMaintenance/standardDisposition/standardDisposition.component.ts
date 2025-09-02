@@ -53,8 +53,7 @@ export class StandardDisposition extends BaseComponentController implements OnIn
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -73,8 +72,7 @@ export class StandardDisposition extends BaseComponentController implements OnIn
             "isReactivating":    isReactivating,
         };
         params.dispositionRecord.RStatus = isReactivating ? "A" : "I";
-        this.standardDispositionService.saveUpdateStandardDisposition(params);
-            .subscribe(data => {
+        this.standardDispositionService.saveUpdateStandardDisposition(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

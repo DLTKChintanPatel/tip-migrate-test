@@ -144,8 +144,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
             "useAsSamp":            this.domain.userData.useAsSamp != undefined ? (this.domain.userData.useAsSamp ? "T" : "F") : null,
             "rStatus":              this.domain.userData.active ? "A" : "I"
         };
-        this.ipMasterRelationQueryService.getIPMasterRelationQueryResult(params);
-            .subscribe(data => {
+        this.ipMasterRelationQueryService.getIPMasterRelationQueryResult(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

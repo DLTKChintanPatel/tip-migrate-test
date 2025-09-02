@@ -86,8 +86,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.causeCodeQueryService.getCauseCodeList( params );
-            .subscribe( data => {
+        this.causeCodeQueryService.getCauseCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -103,7 +102,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
 
     costpointChange(value: string) {
         const allFalsy = [
-            this.domain.userData.costpointDispositionR,
+            this.domain.userData.costpointDispositionR;
             this.domain.userData.costpointDispositionP,
             this.domain.userData.costpointDispositionC
     ].every(value => !value);

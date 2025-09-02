@@ -248,7 +248,7 @@ export class TipAttachmentBarComponent implements OnChanges {
             critTaskSerial:  att.settings.additionalDmWhereUsedData?.critTaskSerial,
             paramTypeCode:   att.settings.additionalDmWhereUsedData?.paramTypeCode,
             attachBarName:   att.settings.additionalDmWhereUsedData?.attachBarName,
-            seqSuppNum:      att.settings.additionalDmWhereUsedData?.seqSuppNum,
+            seqSuppNum:      att.settings.additionalDmWhereUsedData?.seqSuppNum;
           });
         }
       }

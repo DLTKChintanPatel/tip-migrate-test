@@ -77,8 +77,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         let promises = [];
                         let gridComponentList = this.gridComponents.toArray();

@@ -245,8 +245,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     confirmDeleteSupplierRecoveryRecord(): void {
         let warningMessage: string =  this.getVariMessage("DELETE_REC_YES_NO");
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSupplierRecoveryRecord();
                 }
@@ -795,8 +794,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("CA_SUPREC", this.caSupplierRecoveryPopupData.casn, this.caSupplierRecoveryPopupData.businessUnit);
             })
     }

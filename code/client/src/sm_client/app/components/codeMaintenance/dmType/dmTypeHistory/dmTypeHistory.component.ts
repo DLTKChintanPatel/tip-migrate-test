@@ -171,8 +171,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
                 "businessUnit": data.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dmTypeHistoryService.getMemo(memoRequestDto);
-                    .subscribe(data => {
+                this.dmTypeHistoryService.getMemo(memoRequestDto).subscribe(data => {
                         $("#commentsText").html(data.memoHtml);
                         this.commentsForType = data.memoHtml;
                     });

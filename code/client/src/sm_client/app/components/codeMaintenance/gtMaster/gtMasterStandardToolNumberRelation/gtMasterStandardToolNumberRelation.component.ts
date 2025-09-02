@@ -146,8 +146,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             "toolNum":      this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterStandardToolNumberRelationService.getgtMasterStnToolRelation(params);
-            .subscribe(data => {
+        this.gtMasterStandardToolNumberRelationService.getgtMasterStnToolRelation(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

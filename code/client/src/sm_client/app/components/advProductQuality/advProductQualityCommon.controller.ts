@@ -96,8 +96,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             changeSelectedRow(false);
         }
         if (record.apqsn) {
-            return this.getApqData(record);
-                .then(data => {
+            return this.getApqData(record).then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.apqRecord) {
@@ -574,8 +573,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage) {
-        this.showWarningMessage(errorMessage);
-            .then(() => this.doFocus());
+        this.showWarningMessage(errorMessage).then(() => this.doFocus());
     }
 
     getInvalidCustomElements(viewName, invalidCustomElements: TipQaUiElement[]) {
@@ -813,8 +811,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "moduleCode": "APQ",
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params));
-                .then(result => result.body);
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params)).then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -847,8 +844,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     subscribeForRecordLockNotification() {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true);
-                .then(() => {
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true).then(() => {
                     if (this.shouldSubscribeToRecordLockForCurrentRecord()) {
                         this.subscribeApqRecord();
                     }
@@ -881,8 +877,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": "APQ"
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params));
-            .then(result => result.body);
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params)).then(result => result.body);
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
@@ -907,8 +902,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("APQ", lockSn);
                     } else {
@@ -928,8 +922,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": moduleCode
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params));
-            .then(result => result.body);
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params)).then(result => result.body);
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -1135,8 +1128,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     if (this.isFromUIConfig && "apqTypeDomain" in self) {
                         const apqTypeDomain: ApqTypeDomain = self["apqTypeDomain"] as ApqTypeDomain;
                         if (apqTypeDomain.recordEdited) {
-                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            .then(() => {});
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                             return false;
                         }
                     }
@@ -1178,8 +1170,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "apqsn":        this.domain.apqData.apqRecord.apqsn,
             "businessUnit": self.userData.businessUnit,
         };
-        this.advProductQualityService.getApqData(params);
-            .subscribe(data => {
+        this.advProductQualityService.getApqData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

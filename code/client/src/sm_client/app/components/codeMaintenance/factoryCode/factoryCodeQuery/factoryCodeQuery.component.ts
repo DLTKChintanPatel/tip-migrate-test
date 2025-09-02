@@ -89,8 +89,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
             appliesToDm:  this.convertCheckbox(this.domain.userData.appliesToDm),
             queryLbu:     this.domain.userData.usingChildren
         };
-        this.factoryCodeQueryService.listFactoryCodes(params);
-            .subscribe(data => {
+        this.factoryCodeQueryService.listFactoryCodes(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('listFactoryCodes: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

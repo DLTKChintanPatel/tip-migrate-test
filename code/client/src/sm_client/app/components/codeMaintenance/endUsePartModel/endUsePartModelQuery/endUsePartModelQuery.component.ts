@@ -61,8 +61,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.endUsePartModelQueryService.getEndUsePartModelList(params);
-            .subscribe(data => {
+        this.endUsePartModelQueryService.getEndUsePartModelList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('endUsePartModelList: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

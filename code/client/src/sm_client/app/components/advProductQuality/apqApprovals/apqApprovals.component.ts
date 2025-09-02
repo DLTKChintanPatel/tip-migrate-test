@@ -260,16 +260,14 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     addRequirement() {
         this.lockApq(this.apqRecord.apqsn);
-        this.reassignFindForm.loadComponent();
-            .then(element => {
+        this.reassignFindForm.loadComponent().then(element => {
                 this.addApprovalGrp = true;
                 element.showPersonApprovalFindForm(false);
             });
     }
 
     approvalGroupFindFormGridClickCancel() {
-        this.reassignFindForm.loadComponent();
-            .then(element => {
+        this.reassignFindForm.loadComponent().then(element => {
                 element.assigneeModelClickCancel();
             })
         this.unlockApq(this.apqRecord.apqsn);
@@ -617,8 +615,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

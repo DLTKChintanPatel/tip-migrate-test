@@ -136,7 +136,7 @@ export class TipDownloadFileComponent implements OnInit {
         if (part[0] == 'filename') {
           part[1] = decodeURIComponent(part[1]);
           if (part[1]) {
-            return TipDownloadFileComponent.convertFilename(part[1].substring(1, part[1].length - 1));
+            return TipDownloadFileComponent.convertFilename(part[1].substring(1; part[1].length - 1));
           }
         }
       }
@@ -161,8 +161,7 @@ export class TipDownloadFileComponent implements OnInit {
           responseType: "blob",
           observe: "response"
         }
-      ).toPromise();
-        .then(response => response);
+      ).toPromise().then(response => response);
         .finally(() => this.angularDataService.updateResponses(false));
 
       // promise = this.$http({
@@ -211,7 +210,7 @@ export class TipDownloadFileComponent implements OnInit {
       }
 
       const successfullyDownloaded = await this.trySaveFileToDirectory(
-        downloadParams,
+        downloadParams;
         fileInfo ? fileInfo : this.convertToFileData(filename),
         blob,
         preserveOnLogout,
@@ -347,8 +346,7 @@ export class TipDownloadFileComponent implements OnInit {
     fileInfo?: T,
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
-      return this.downloadFileAsLegacy(downloadParams, overrideFilename);
-        .then(successful => {
+      return this.downloadFileAsLegacy(downloadParams, overrideFilename).then(successful => {
           if (successful && afterSavingFileToDirectory) {
             afterSavingFileToDirectory(false);
           }

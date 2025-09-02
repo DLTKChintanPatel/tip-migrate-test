@@ -440,8 +440,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.focusId = key;
             let createWarningMessage = this.getVariMessage(ekey);
             this.warningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(key) );
-            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     let index: number = this.savedDataWarningMsgs.findIndex( element => {
                         return element[0] == this.focusId;
@@ -469,8 +468,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         } else {
             warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
         }
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ) {
                         this.clearReview();
@@ -540,8 +538,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 if (this.domain.currentModified) {
                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO);
-                    .then(res => {
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if(res == MESSAGE_DIALOG_BOX.YES) {
                             this.changeState();
                         }

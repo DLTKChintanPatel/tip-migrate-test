@@ -926,8 +926,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
             };
             params.workOrderRecord.workOrderRevision = -1;
-            this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body));
-                .subscribe(data => {
+            this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1473,8 +1472,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "businessUnit": this.userData.businessUnit
             };
 
-            return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body)));
-                .then(data => {
+            return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body))).then(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1699,8 +1697,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.domain.alwEditRouteInspStepOnly) {
             params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
-        return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body)));
-            .then(data => {
+        return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body))).then(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -2598,7 +2595,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
                     planNumber:    savedOpStep.planNumber?.toString(),
                     planRevision:  savedOpStep.planRevision?.toString(),
-                    operationCode: savedOpStep.operationCode,
+                    operationCode: savedOpStep.operationCode;
                 });
             }
         };

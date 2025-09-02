@@ -158,8 +158,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             "project":      this.domain.currentSelectedRecord.project,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params);
-            .subscribe(data => {
+        this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -194,8 +193,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     deleteLoginIdRelation() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-        .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.modelClickYes();
             }
@@ -369,15 +367,13 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         this.oldRecord = this.LocationGridkey;
 
         this.multiSelectLoginIdFindForm = false;
-        this.loginIdFindFormComponent.loadComponent();
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null,false);
         });
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindFormComponent.loadComponent();
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null,true);
         });
         this.multiSelectLoginIdFindForm = true;
@@ -440,8 +436,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                     params.oldRecordKey = this.oldRecord.ncProLogPk ? this.oldRecord.ncProLogPk : 0;
                 } else {
                     let warningMessage = this.getVariMessage("DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST");
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        .then(() => {
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                         });
                     if (data[i].ncProLogPk != 0) {
@@ -453,8 +448,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                     });
             }
@@ -466,14 +460,12 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
                         let warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                            .then(() => {
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                             });
                     } else {
                         let warningMessage = this.getVariMessage(result.message);
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                            .then(() => {
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.dataGrid.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, "loginid");
                             });
                     }
@@ -507,8 +499,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             "project":      projectData.project,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params);
-            .subscribe(data => {
+        this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

@@ -80,8 +80,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.cmProcessReportTypeListService.getCmProcessReportList(params);
-                .subscribe(data => {
+            this.cmProcessReportTypeListService.getCmProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

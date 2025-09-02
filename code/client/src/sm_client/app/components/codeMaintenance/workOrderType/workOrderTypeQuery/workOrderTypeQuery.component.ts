@@ -79,8 +79,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
             "businessUnit":            this.userData.businessUnit,
             "queryLbu":                this.domain.userData.usingChildren
         };
-        this.workOrderTypeQueryService.getWorkOrderTypeList( params );
-            .subscribe( data => {
+        this.workOrderTypeQueryService.getWorkOrderTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getWorkOrderTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

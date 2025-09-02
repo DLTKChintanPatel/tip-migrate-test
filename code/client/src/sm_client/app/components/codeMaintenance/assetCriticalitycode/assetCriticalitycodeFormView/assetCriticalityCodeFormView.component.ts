@@ -75,8 +75,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             "isDefault":           this.record.isDefault 
         };
 
-        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params);
-            .subscribe(data => {
+        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCriticalityCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -98,8 +97,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             "status":       "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.assetCriticalityCodeFormViewService.listAssetCriticality(params);
-            .subscribe(data => {
+        this.assetCriticalityCodeFormViewService.listAssetCriticality(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

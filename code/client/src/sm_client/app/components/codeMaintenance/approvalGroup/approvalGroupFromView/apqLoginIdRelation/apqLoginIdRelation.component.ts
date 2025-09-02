@@ -143,8 +143,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                 "queryLbu":      this.domain.usingChildren
             };
 
-            this.relationService.getRelationRecordList(params);
-            .subscribe(data => {
+            this.relationService.getRelationRecordList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -170,7 +169,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
 
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel;
             ApprovalGroupDomain, ApqLoginIdRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

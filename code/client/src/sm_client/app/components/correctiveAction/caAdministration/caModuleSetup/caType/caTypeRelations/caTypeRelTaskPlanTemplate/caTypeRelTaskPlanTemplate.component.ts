@@ -133,7 +133,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeTaskPlanTempRelDTO;
             CaTypeDomain, CaTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -242,8 +242,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

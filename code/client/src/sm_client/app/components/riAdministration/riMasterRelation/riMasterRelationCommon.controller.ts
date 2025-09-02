@@ -94,8 +94,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
         if (params.isCreating && !this.validateData()) {
             return;
         }
-        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params);
-            .subscribe(data => {
+        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateRiMasterRelation: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -607,7 +607,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     attachmentGrp: savedRow.attachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    ...additionalDmWhereUsedData;
                 });
             }
         }

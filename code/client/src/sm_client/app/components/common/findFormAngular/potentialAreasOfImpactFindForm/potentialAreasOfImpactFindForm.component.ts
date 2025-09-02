@@ -86,8 +86,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
             "rStatus":             'A',
             "businessUnit":        this.userData.businessUnit
         };
-        this.angularDataService.getPotentialAreasOfImpactList(params);
-            .subscribe(data =>{
+        this.angularDataService.getPotentialAreasOfImpactList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

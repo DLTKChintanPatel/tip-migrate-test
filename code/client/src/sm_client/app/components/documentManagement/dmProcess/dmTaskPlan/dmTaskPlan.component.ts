@@ -444,8 +444,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "sn":                 this.domain.dmData.dmRecord.dmsn,
             "moduleType":         'DM'
         };
-        this.dmTaskPlanService.getGTaskPlanGridData(params);
-            .subscribe(data => {
+        this.dmTaskPlanService.getGTaskPlanGridData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message && data.messageType === 'ERROR') {
@@ -488,8 +487,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                         "rowBu":        this.dmData.dmRecord.businessUnit,
                         "businessUnit": this.userData.businessUnit,
                     };
-                    this.dmProcessService.getDmRecord(request);
-                        .subscribe(data => {
+                    this.dmProcessService.getDmRecord(request).subscribe(data => {
                             if (!data.message || data.messageType === 'INFO') {
                                 this.domain.setDmData(data);
 				            }
@@ -575,8 +573,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "businessUnit": this.userData.businessUnit
         };
         if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-            this.dmTaskPlanService.getMemoText(taskPlanTextReqDto);
-                .subscribe(data => {
+            this.dmTaskPlanService.getMemoText(taskPlanTextReqDto).subscribe(data => {
                     this.taskPlanText = data.text;
                 });
         } else {
@@ -590,8 +587,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "businessUnit": this.userData.businessUnit
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-            this.dmTaskPlanService.getMemoText(resultTextReqDto);
-                .subscribe(data => {
+            this.dmTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
                     this.resultsText = data.text;
                 });
         } else {
@@ -620,8 +616,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "loginId": this.userData.loginId,
                     "gTaskPlans": this.dmTaskPlanGridData,
                 };
-                firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel));
-                    .then(data => {
+                firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel)).then(data => {
                         // TODO: Fix hlog usage - $log.info('Received saveDmTaskPlans: ', data);
                         let message = data.message;
                         if (message) {
@@ -830,8 +825,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "gTaskPlans":   selectedRowsCopy
                 };
 
-                this.dmTaskPlanService.completeOrReopenTasks(request);
-                    .subscribe(data => {
+                this.dmTaskPlanService.completeOrReopenTasks(request).subscribe(data => {
                         let message = data.message;
                         if (message) {
 							this.showWarningMessage(message);
@@ -938,8 +932,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.dmTaskPlanService.copyAttachments(copyAttachmentsDTO));
-                    .then(result => {
+                let promise = firstValueFrom(this.dmTaskPlanService.copyAttachments(copyAttachmentsDTO)).then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
                 promiseList.push(promise);
@@ -954,8 +947,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "businessUnit": rowData.businessUnit
                 };
                 if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = firstValueFrom(this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto));
-                        .then(data => {
+                    let promise = firstValueFrom(this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto)).then(data => {
                             rowData.dmTaskCodeText = data.text;
                         });
                     promiseList.push(promise);
@@ -1021,8 +1013,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "businessUnit": rowData.businessUnit
             };
             if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
-                this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto);
-                    .subscribe(data => {
+                this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto).subscribe(data => {
                         this.dmTaskCodeText = data.text;
                     });
             } else {
@@ -1054,8 +1045,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "appliesToDM":  "T",
             "businessUnit": this.userData.businessUnit
         };
-        this.dmTaskPlanService.getTaskPlanTemplate(request);
-            .subscribe(data => {
+        this.dmTaskPlanService.getTaskPlanTemplate(request).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: taskPlanTemplates', data);
                 if (data.message) {
 					this.showWarningMessage(data.message);
@@ -1118,8 +1108,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "businessUnit": this.userData.businessUnit
             };
             if (dmTaskTemplateCodeTextReqDto.mtsn != null && dmTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.dmTaskPlanService.getMemoText(dmTaskTemplateCodeTextReqDto);
-                    .subscribe(data => {
+                this.dmTaskPlanService.getMemoText(dmTaskTemplateCodeTextReqDto).subscribe(data => {
                         rowData.dmTaskCodeText = data.text;
                         this.dmTaskTemplateCodeText = data.text;
                     });
@@ -1140,8 +1129,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
@@ -1202,8 +1190,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             context: this,
             approvalOnly: false
         }
-        this.domain.reassignFindForm.loadComponent();
-            .then(element => {
+        this.domain.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })
     }
@@ -1295,7 +1282,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     whereUsedModule: MODULE_NAME.DM,
                     businessUnit:    this.resultsAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
-                    attachBarName:   "Disposition Task Instructions",
+                    attachBarName:   "Disposition Task Instructions";
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }

@@ -420,13 +420,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             
             // Call the existing reverseRiRecord API
             let params = {
-                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn;
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
 
-            this.receivingInspectionService.riReverseRiRecord(params);
-                .subscribe(data => {
+            this.receivingInspectionService.riReverseRiRecord(params).subscribe(data => {
                     // Update client-side status directly in both places to ensure consistency
                     if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                         this.domain.modifiedRiIdentRec.riRecord.inspStatus = "W";
@@ -611,8 +610,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
             //     angular.element('#riinvalidinventories').modal('show');
             } else if (lessInventoryWarning) {
-                self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve(groupedInventories);
                         }
@@ -632,8 +630,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
              self.hideRiInventoryMasterModal();
              return self.resolveInventoryPromise();
          }
-        self.validateAndGroupInventories(selectedRows);
-            .then((groupedInventories:RiTransactWithInventoriesDTO[])  => {
+        self.validateAndGroupInventories(selectedRows).then((groupedInventories:RiTransactWithInventoriesDTO[])  => {
                 if(!groupedInventories){
                     self.hideRiInventoryMasterModal();
                     this.resolveInventoryPromise = false;
@@ -1823,8 +1820,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
             if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.documentReversalCommentsContainer.instance.focus();
                     });
                 return;

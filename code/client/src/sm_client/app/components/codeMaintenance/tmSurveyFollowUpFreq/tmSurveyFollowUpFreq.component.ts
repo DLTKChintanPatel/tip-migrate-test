@@ -65,8 +65,7 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_FOLLOW_UP_FREQUENCY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -86,8 +85,7 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
         };
         params.surveyFollowUpRecord.RStatus = isReactivating == true ? "A" : "I";
 
-        this.tmSurveyFollowUpFreqService.deleteOrReactivateTmSurveyFollowUpFreq( params );
-            .subscribe( data => {
+        this.tmSurveyFollowUpFreqService.deleteOrReactivateTmSurveyFollowUpFreq( params ).subscribe( data => {
                 if ( data.message ) {
                    this.messageDialogBoxService.show(data.message,  MESSAGE_DIALOG_BOX.OK);
                 } else {

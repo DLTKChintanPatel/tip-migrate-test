@@ -191,8 +191,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                         this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
                         this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : [];
                         if (newFilter || newSortOptions) {
-                            this.apqMapSource.load();
-                                .then((items) => {
+                            this.apqMapSource.load().then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedApqListRow) {
@@ -278,8 +277,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
         this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.tipSharedService.angularDataService.queryApqList( params );
-            .subscribe( data => {
+        this.tipSharedService.angularDataService.queryApqList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadApqList Received: ', data );
                 if ( data.body.message && !this.isMessageTypeInfo(data.body.message, data.body.messageType)) {
                     this.showWarningMessage(data.body.message);

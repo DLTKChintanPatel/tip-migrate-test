@@ -256,8 +256,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deletePO();
                 }
@@ -296,8 +295,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PURCHASING_DETAIL);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivatePO();
                 }
@@ -543,8 +541,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 "loginId":                 this.userData.loginId,
             };
             this.purchasingDetailService
-                .reprocessPoLineItemRecords(params);
-                .subscribe(data => {
+                .reprocessPoLineItemRecords(params).subscribe(data => {
                     if (data.message) {
                         this.purchasingDetailService.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

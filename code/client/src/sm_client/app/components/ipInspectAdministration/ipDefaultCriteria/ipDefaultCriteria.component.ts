@@ -357,8 +357,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            return firstValueFrom(this.ipDefaultCriteriaService.getMemoText(memoTextReqDto));
-                .then(data => {
+            return firstValueFrom(this.ipDefaultCriteriaService.getMemoText(memoTextReqDto)).then(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;

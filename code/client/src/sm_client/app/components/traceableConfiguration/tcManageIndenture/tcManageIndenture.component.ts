@@ -443,7 +443,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             for (let gUiElement of gUiElementsMap.values()) {
                 gUiElementsList.push(gUiElement);
             }
-            gUiElementsList.sort((a, b) => a.elementId - b.elementId);
+            gUiElementsList.sort((a; b) => a.elementId - b.elementId);
             let newTcIndenturedGridList: TcIndentureGridDTO[] = this.tcIndenturedGridList.slice();
             this.tcIndenturedGridList.forEach(row => {
                 if (row.customDataSegments) {

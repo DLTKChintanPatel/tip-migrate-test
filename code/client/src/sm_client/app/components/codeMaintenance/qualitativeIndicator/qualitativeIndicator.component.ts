@@ -59,8 +59,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].QUALITATIVE_INDICATOR);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -87,8 +86,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.qualitativeIndicatorService.reactivateQICCode( params );
-            .subscribe( data => {
+        this.qualitativeIndicatorService.reactivateQICCode( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
@@ -108,8 +106,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
             "loginId":      this.userData.loginId,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.qualitativeIndicatorService.deleteQICCodes( params );
-            .subscribe( data => {
+        this.qualitativeIndicatorService.deleteQICCodes( params ).subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

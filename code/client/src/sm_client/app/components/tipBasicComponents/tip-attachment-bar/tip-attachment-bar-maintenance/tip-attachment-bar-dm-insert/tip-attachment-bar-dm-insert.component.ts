@@ -51,8 +51,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
-        this.dmDocumentFindForm.loadComponent();
-            .then(element => {
+        this.dmDocumentFindForm.loadComponent().then(element => {
                 this.pageNumber = 1;
                 this.currentSelectedDm = null;
                 element.showFindForm(this.linkingDmTemplate, false, this.linkingDmTemplate);
@@ -73,8 +72,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             "page": this.pageNumber,
             "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
         };
-        this.attachmentService.doProprietaryCheck(this.settings, this.vari);
-            .then(proprietary => {
+        this.attachmentService.doProprietaryCheck(this.settings, this.vari).then(proprietary => {
                 params.proprietary = proprietary;
                 this.applyDm(params);
             })
@@ -111,8 +109,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             animated: false
         });
         this.modalRef.onHidden
-            .pipe(first());
-            .subscribe(() => {
+            .pipe(first()).subscribe(() => {
                 if (this.restoreTabIndex) {
                     this.restoreTabIndex();
                 }

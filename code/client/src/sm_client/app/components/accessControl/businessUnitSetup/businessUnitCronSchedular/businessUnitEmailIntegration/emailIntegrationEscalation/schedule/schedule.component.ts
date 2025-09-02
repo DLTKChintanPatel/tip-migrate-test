@@ -84,8 +84,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
             "updateOptions":  false,
             "agentServer":    this.agentInfoListEscalation.agentServer
         };
-        this.scheduleService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.scheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

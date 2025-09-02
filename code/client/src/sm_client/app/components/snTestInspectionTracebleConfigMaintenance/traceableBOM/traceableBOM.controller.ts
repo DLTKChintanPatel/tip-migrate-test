@@ -180,8 +180,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ));
-                .then( data => {
+            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto )).then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.domain.memoText = data.memoHtml;
                     } else {

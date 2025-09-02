@@ -111,7 +111,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.setEditorConfigForDesc();
         this.setEditorConfigForHist();
         let ids = [
-            this.massReassCommModal.nativeElement,
+            this.massReassCommModal.nativeElement;
             this.approvalLoginIds.nativeElement,
             this.validationReport.nativeElement
         ]
@@ -293,8 +293,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         };
 
         this.angularDataService.perfromNcMassReassCommUpdate(params);
-            .pipe(map(response => response.body));
-            .subscribe(data =>{
+            .pipe(map(response => response.body)).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -113,8 +113,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
             "isNew":                  this.domain.newRecord
         };
 
-        this.caProcessReportTypeService.updateSaveCaProcessReportRecord( params );
-            .subscribe( data => {
+        this.caProcessReportTypeService.updateSaveCaProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -150,8 +149,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -164,8 +162,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.caProcessReportTypeService.deleteCaProcessReportRecord( params );
-            .subscribe( data => {
+        this.caProcessReportTypeService.deleteCaProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

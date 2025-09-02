@@ -79,8 +79,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
             businessUnit: this.userData.businessUnit,
             queryLbu:     this.domain.userData.allowQueryLbu
         };
-        this.machineCodeQueryService.listSpcMachines( params );
-            .subscribe( data => {
+        this.machineCodeQueryService.listSpcMachines( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'machineCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

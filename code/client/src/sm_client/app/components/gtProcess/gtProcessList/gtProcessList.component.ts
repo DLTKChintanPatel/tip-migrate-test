@@ -483,8 +483,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 "businessUnit": this.userData.businessUnit,
                 "gtsn":         rowData.gtsn,
             };
-            this.gtProcessListService.getgtProcessData(request);
-                .subscribe(data => {
+            this.gtProcessListService.getgtProcessData(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getgtProcessData: ", data);
                     if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);

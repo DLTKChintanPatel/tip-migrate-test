@@ -295,8 +295,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.selectedRelationIndex = index;
         this.multiSelectLoginIdFindForm = false;
         this.loginIdFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm(null, this.multiSelectLoginIdFindForm);
             });
     }

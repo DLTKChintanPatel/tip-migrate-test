@@ -63,8 +63,7 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].LOCATION_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -84,8 +83,7 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
         };
         params.locCode.RStatus = isReactivating == true ? "A" : "I";
 
-        this.locationCodeService.saveUpdateLocationCode( params );
-            .subscribe( data => {
+        this.locationCodeService.saveUpdateLocationCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

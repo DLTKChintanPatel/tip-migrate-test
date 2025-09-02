@@ -142,7 +142,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 				gridColumns.splice(locationCodeColumnIndex, 1);
 			}
 		}
-		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeApprGroupRelDTO,
+		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeApprGroupRelDTO;
 			CaTypeDomain, CaTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
 		gridConfig.onCellClick = (e) => {

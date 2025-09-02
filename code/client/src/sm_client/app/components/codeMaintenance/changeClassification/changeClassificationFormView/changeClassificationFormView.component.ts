@@ -79,8 +79,7 @@ export class ChangeClassificationFormView extends BaseComponentController implem
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                        .then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus("Change_Classification");
                         });
                 } else if ( data.message ) {

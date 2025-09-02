@@ -184,7 +184,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         if (typePopup === 84) {
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly: true,
+                    screenIsViewOnly: true;
                     isPreview:  true,
                     isRequired: (isRequired === 'T') ? true : false,
                 }

@@ -64,8 +64,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
                 "RStatus":        this.domain.currentSelectedRecord.RStatus,
                 "businessUnit":   this.userData.businessUnit
             };
-            this.tipSharedService.angularDataService.getCustomerSites(params).pipe( map(response => response.body));
-                .subscribe(data => {
+            this.tipSharedService.angularDataService.getCustomerSites(params).pipe( map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {

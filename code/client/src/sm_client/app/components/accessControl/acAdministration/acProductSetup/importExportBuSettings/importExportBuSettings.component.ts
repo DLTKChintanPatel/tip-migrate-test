@@ -588,8 +588,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             });
         });
 
-        this.messageDialogBoxService.show(this.getVariMessage("IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT"), MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage("IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 // hitting escape will cancel
                 if (res == MESSAGE_DIALOG_BOX.YES || res == MESSAGE_DIALOG_BOX.NO) {
                     this.importExportBuSettingsService.importBuSettings(this.attachedDocuments[0].file,

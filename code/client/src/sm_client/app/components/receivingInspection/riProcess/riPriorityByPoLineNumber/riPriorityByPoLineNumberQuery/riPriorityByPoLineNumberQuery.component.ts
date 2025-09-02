@@ -86,8 +86,7 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
             businessUnit:         this.userData.businessUnit,
             onlyWithPoLineNumber: true
         };
-        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params );
-            .subscribe( data => {
+        this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params ).subscribe( data => {
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

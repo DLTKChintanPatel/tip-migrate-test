@@ -177,8 +177,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "active": true,
                 "businessUnit": this.userData.businessUnit
             };
-            this.itemMasterService.getPlanningApprovalTypes(params);
-                .subscribe(data => {
+            this.itemMasterService.getPlanningApprovalTypes(params).subscribe(data => {
                     if (data.message === null) {
                         if (data.approvalList.length > 0) {
                             let approvalTypes: string[] = data.approvalList.map(obj => obj.planningApprovalType);
@@ -192,8 +191,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     reactivateSelectedRecord(): void {
         let warningMessage: string = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -202,8 +200,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     deleteSelectedRecord(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(false);
                 }
@@ -787,8 +784,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "businessUnit": cuurentRecord.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterService.getMemoText(memoRequestDto);
-                    .subscribe(data => {
+                this.itemMasterService.getMemoText(memoRequestDto).subscribe(data => {
                         this.reasonForHoldCurrentRecord = data.memoHtml;
                     });
             } else {

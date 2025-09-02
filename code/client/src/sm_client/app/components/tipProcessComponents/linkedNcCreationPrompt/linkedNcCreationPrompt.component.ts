@@ -530,8 +530,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ));
-                .then( result => {
+            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO )).then( result => {
                     this.attachmentGrp = result;
                 } );
         }
@@ -755,8 +754,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body));
-                .subscribe(data1 => {
+            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body)).subscribe(data1 => {
                     let message = data1.message;
                     if (message) {
                         if (message.indexOf("exception") >= 0) {

@@ -41,7 +41,7 @@ export class LocalizationService {
         for (let key in this.modifications) {
             let label = lodash.trim(this.modifiedLang[key]);
             if (label && label != lodash.trim(this.lang[key])) {
-                changes.push({ key, label });
+                changes.push({ key; label });
             }
         }
         return changes;
@@ -65,8 +65,7 @@ export class LocalizationService {
             this.setLang(this.angularDataService.returnLanguage()[0]);
             let loginIdObj = { "loginId": this.userData.loginId, "authenticated": !!this.angularDataService.getUser() };
             return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
-            .pipe(map(response => response.body));
-            .subscribe(result => {
+            .pipe(map(response => response.body)).subscribe(result => {
                 this.languageList = result.langList;
                 this.languageList.forEach(language => {
                     if (language.isEnabled == true) {
@@ -87,8 +86,7 @@ export class LocalizationService {
             "language": this.selectedLanguage
         };
         return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);)
-            .pipe(map(response => response.body)));
-            .then(resultLang => {
+            .pipe(map(response => response.body))).then(resultLang => {
             return resultLang[0];
         });
     }
@@ -118,8 +116,7 @@ export class LocalizationService {
 
     languageSelected() {
         this.lastSelectedLanguage = this.selectedLanguage;
-        this.getLanguageProperties();
-            .then(lang => this.setLang(lang));
+        this.getLanguageProperties().then(lang => this.setLang(lang));
     }
 
     newLangSelected() {
@@ -159,8 +156,7 @@ export class LocalizationService {
             "changes":  changes
         };
         return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params);)
-            .pipe(map(response => response.body)));
-            .then(data => {
+            .pipe(map(response => response.body))).then(data => {
                 if (data.message) {
                     this.exceptionOccurred(data.message);
                     return false;

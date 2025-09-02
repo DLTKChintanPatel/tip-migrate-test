@@ -604,8 +604,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.viewAllocationsListService.getMemo(params);
-                .subscribe(data => {
+            this.viewAllocationsListService.getMemo(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -632,7 +631,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                         moduleType:    this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
                         businessUnit:  this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
-                        partAssetNum:  prevRow.partNumber,
+                        partAssetNum:  prevRow.partNumber;
                         attachBarName: "Change Comments"
                     });
                 }

@@ -298,8 +298,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     confirmCancelChanges() {
         let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
-        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.cancelAccessTypeChanges();
                 }
@@ -399,7 +398,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             const params = {
                 "businessUnit":       this.userData.businessUnit,
                 "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-                "moduleType":         this.domain.currentSelectedModule,
+                "moduleType":         this.domain.currentSelectedModule;
                 "acModuleAccessList": this.generateAcModuleAccessListForSave();
             };
             this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
@@ -658,7 +657,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         for (let menuId of topoSortList) {
             let menuItem = menuItemByMenuId[menuId];
             if (menuItem.level === 0) {
-                this.traversingTree(menuItem, childList, hierarchyList, menuItemByMenuId, traversed);
+                this.traversingTree(menuItem, childList, hierarchyList, menuItemByMenuId; traversed);
             }
         }
 

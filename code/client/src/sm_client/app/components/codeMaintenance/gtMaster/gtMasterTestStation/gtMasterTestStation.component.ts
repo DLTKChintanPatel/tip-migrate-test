@@ -170,8 +170,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 "toolNum":      this.domain.currentSelectedRecord.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
-            this.gtMasterTestStationService.getgtMasterTestStation(params);
-                .subscribe(data=>{
+            this.gtMasterTestStationService.getgtMasterTestStation(params).subscribe(data=>{
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

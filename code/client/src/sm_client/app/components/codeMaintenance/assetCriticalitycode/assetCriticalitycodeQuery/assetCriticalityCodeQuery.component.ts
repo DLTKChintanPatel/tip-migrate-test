@@ -57,8 +57,7 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
             "priority":            this.domain.userData.priority,
             "queryLbu":            this.domain.userData.usingChildren
         };
-        this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params);
-            .subscribe( data => {
+        this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCriticalityCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

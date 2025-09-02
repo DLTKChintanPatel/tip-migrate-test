@@ -80,8 +80,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
             "businessUnit":         this.userData.businessUnit
         };
 
-        this.qualitativeIndicatorFormViewService.createQICCode( params );
-            .subscribe( data => {
+        this.qualitativeIndicatorFormViewService.createQICCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -105,8 +104,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
             "businessUnit":         this.record.businessUnit
         };
 
-        this.qualitativeIndicatorFormViewService.updateQICCode( params );
-            .subscribe( data => {
+        this.qualitativeIndicatorFormViewService.updateQICCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

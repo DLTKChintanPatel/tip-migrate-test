@@ -110,8 +110,7 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
                     };
-                    return firstValueFrom(this.agentLogService.getAgentLog(params));
-                        .then((data) => {
+                    return firstValueFrom(this.agentLogService.getAgentLog(params)).then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                                 return Promise.resolve({
@@ -180,8 +179,7 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
 
-    this.agentLogService.changeAgentStatus(params);
-            .subscribe(data => {
+    this.agentLogService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -198,8 +196,7 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
                 "businessUnit":  this.domain.agentData.businessUnit,
                 "interfaceType": this.domain.agentData.interfaceType,
             };
-            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params);
-                .subscribe(data => {
+            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params).subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
                         this.domain.agentData.agentStatus = 'RunOnce';
@@ -220,8 +217,7 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
             "agentStatusPk": this.domain.agentData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.agentLogService.getAgentInfo(params);
-            .subscribe(data => {
+        this.agentLogService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {

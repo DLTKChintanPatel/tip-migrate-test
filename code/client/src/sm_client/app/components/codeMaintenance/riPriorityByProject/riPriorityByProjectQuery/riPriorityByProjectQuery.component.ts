@@ -83,8 +83,7 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
             "onlyWithProject": true
         };
         this.updateMRUs();
-        this.riPriorityByProjectQueryService.getRiPriorityList( params );
-            .subscribe( data => {
+        this.riPriorityByProjectQueryService.getRiPriorityList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -181,8 +181,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent();
-        .then( component => {
+        this.locationFindFormComponent.loadComponent().then( component => {
             component.showFindForm(findFormParams);
         })
     }
@@ -192,8 +191,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.loadComponent();
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -205,8 +203,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.loadComponent();
-        .then(component => {
+        this.programFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -216,8 +213,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openFactoryFindForm () {
-        this.factoryFindFormComponent.loadComponent();
-        .then(component => {
+        this.factoryFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -227,8 +223,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openProjectFindForm () {
-        this.projectFindFormComponent.loadComponent();
-        .then(component => {
+        this.projectFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -240,8 +235,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openContractFindForm () {
-        this.contractFindFormComponent.loadComponent();
-        .then(component => {
+        this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -251,8 +245,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     openLoginIdForm() {
-        this.loginIdFindFormComponent.loadComponent();
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

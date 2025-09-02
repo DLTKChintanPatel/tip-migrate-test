@@ -147,8 +147,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
 
     showClockWarningMessage(): void {
         if (this.domain.currentBuRecord.allowClockMultipleOp == 'T') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.domain.currentBuRecord.allowClockMultipleOp = 'F';
                     } else if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

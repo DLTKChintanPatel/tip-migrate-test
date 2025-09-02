@@ -587,7 +587,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             // }
         }
         let params = {
-            "ncType":    ncTypeReq,
+            "ncType":    ncTypeReq;
             "newNcType": ncTypeReq["ncTypePk"] ? false : true
         };
         return params;

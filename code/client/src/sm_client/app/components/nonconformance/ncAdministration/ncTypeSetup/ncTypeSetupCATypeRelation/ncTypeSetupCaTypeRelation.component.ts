@@ -119,7 +119,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaRelationDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaRelationDTO;
             NcTypeSetupDomain, NcTypeSetupCaTypeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;

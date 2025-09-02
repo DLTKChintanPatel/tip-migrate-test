@@ -123,8 +123,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.amTypeCommentsService.getMemoText(memoTextReqDto);
-                .subscribe( data => {
+            return this.amTypeCommentsService.getMemoText(memoTextReqDto).subscribe( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.domain.memoText = data.memoHtml;
                     } else {

@@ -97,8 +97,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-           TipAttachmentBarComponent.cancelAttachmentBars([this.taskAttachmentsComponent]);
-            .then(() => {
+           TipAttachmentBarComponent.cancelAttachmentBars([this.taskAttachmentsComponent]).then(() => {
                 this.setMemoAndAttachment();
             }) 
         });
@@ -207,8 +206,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                 moduleType:   "G",
                 businessUnit: this.record.businessUnit
             };
-            this.mdTaskCodeFormViewService.getMemoText(params);
-                .subscribe(data => {
+            this.mdTaskCodeFormViewService.getMemoText(params).subscribe(data => {
                     if (data?.message) {
                         let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

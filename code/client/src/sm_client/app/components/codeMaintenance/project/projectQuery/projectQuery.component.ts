@@ -74,8 +74,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
             "loginId":         this.userData.loginId,
             "queryLbu":        this.domain.userData.usingChildren
         };
-        this.projectQueryService.getProjectList(params);
-            .subscribe(data => {
+        this.projectQueryService.getProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('projectList: ', data);
                 if (data.message && data.messageType != "INFO") {
                     let message = data.message;

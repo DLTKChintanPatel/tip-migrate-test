@@ -72,8 +72,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
             "rStatus":      this.domain.active == true ? "A" : "I",
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.workCenterQueryService.findWorkCenterList( params ).toPromise();
-            .then( data => {
+        this.workCenterQueryService.findWorkCenterList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getWorkCenterList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

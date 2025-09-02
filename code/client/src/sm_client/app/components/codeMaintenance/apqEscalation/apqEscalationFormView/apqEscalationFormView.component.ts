@@ -79,8 +79,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                 "businessUnit":   this.userData.businessUnit,
                 "selectedStatus": this.domain.queriedData.selectedStatus,
             };
-            this.apqEscalationFormViewService.saveApqEscalationData(params);
-                .subscribe(data => {
+            this.apqEscalationFormViewService.saveApqEscalationData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveApqEscalationData: ', data);
                     if (data.message) {
                         let warningMessage = data.message;

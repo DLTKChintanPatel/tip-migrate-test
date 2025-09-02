@@ -193,7 +193,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             if (group.acIdSecgrpRelPk && ((group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)
                                           || (group.primarySecGroup != unchangedSecGroupById[group.acIdSecgrpRelPk].primarySecGroup))) {
                 group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
-                group.dateModified = frmtDateDetailedToDate(group.dateModified, true);
+                group.dateModified = frmtDateDetailedToDate(group.dateModified; true);
                 params.updatedSecurityGroups.push(group);
             } else if (!group.acIdSecgrpRelPk) {
                 group.loginid = this.domain.currentSelectedLoginIdRecord.loginid;
@@ -266,8 +266,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentSecurityGroupListResults = items;
                             if (!this.firstLoad) {

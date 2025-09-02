@@ -116,8 +116,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToNcTypeRelList(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToNcTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToNcTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -159,8 +158,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }

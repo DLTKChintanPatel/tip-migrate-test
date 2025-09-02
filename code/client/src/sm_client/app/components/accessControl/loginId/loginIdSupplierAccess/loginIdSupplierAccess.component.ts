@@ -196,8 +196,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
@@ -267,8 +266,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-          return  firstValueFrom(this.loginIdSupplierAccessService.getLoginIdSupplierAccess(params));
-                .then(data => {
+          return  firstValueFrom(this.loginIdSupplierAccessService.getLoginIdSupplierAccess(params)).then(data => {
                     if (data.message) {
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -489,8 +487,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             if (this.domain.newSupplierAccessList.length && areAllNewItems) {
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
-                    .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid);
-                    .then(() => this.loginIdSupplierAccessService
+                    .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid).then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
                             return item.isDefault !== 'T';
                         }), this.domain.currentSelectedLoginIdDetail.loginid))
@@ -510,8 +507,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         }
 
         return Promise
-            .all(supplierAccessPromises);
-            .then(() => {
+            .all(supplierAccessPromises).then(() => {
                 const needUpdateDefault = this.domain.defaultSupplier.original &&
                     this.domain.defaultSupplier.current &&
                     this.domain.defaultSupplier.original.acIdSupplierRelPk !== this.domain.defaultSupplier.current.acIdSupplierRelPk &&

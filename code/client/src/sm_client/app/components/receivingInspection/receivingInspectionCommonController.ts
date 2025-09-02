@@ -683,7 +683,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     //             "moduleName":        "RI",
     //             "loginId":           this.userData.loginId,
     //             "elementIds":        elementIds,
-    //             "screenName":        this.name,
+    //             "screenName":        this.name;
     //             "businessUnit":      this.userData.businessUnit
     //         };
     //         this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
@@ -738,8 +738,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.receivingInspectionService.getSIConfig(params);
-            .subscribe(result => {
+        this.receivingInspectionService.getSIConfig(params).subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
                         "data": result.message
@@ -757,8 +756,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params));
-            .then(data => {
+        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -1338,8 +1336,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode,
         };
-        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO));
-            .then(data => {
+        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO)).then(data => {
                 if (data.message) {
                     let msg = data.message;
                     this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1570,8 +1567,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     takeConfirmationToOpenTraceableElementSelectModal() {
         return this.tipSharedService.messageDialogBoxService
-            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
     updateRiRecordLocally(transactList, hasSerial) {

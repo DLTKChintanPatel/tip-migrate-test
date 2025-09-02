@@ -47,8 +47,7 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -65,8 +64,7 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
             "categoryDesc": this.domain.getCurrentSelectedRecord().categoryDesc,
             "status":       isReactivating ? "A" : "I",
         };
-        this.assetCategoryService.deleteAssetCategory(params);
-            .subscribe(data => {
+        this.assetCategoryService.deleteAssetCategory(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

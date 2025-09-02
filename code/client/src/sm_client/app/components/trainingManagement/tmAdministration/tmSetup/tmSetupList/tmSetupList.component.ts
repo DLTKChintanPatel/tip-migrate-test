@@ -101,8 +101,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             "businessUnit": this.userData.businessUnit
         };
 
-        this.tmSetupListService.getTmParametersList( params );
-            .subscribe( data => {
+        this.tmSetupListService.getTmParametersList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

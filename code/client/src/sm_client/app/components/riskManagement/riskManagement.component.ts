@@ -146,8 +146,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     showRskAuditTrails(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit);
             })
     }
@@ -525,8 +524,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     openSubscriptionPromp() {
-        this.rskSubscriptionComponent.loadComponent();
-            .then(element => {
+        this.rskSubscriptionComponent.loadComponent().then(element => {
                 element.openRskSubscriptionPrompt(
                     this.domain.getRskRecord(),
                     this.domain.rskPwadmin,

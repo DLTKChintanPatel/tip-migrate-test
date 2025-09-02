@@ -124,8 +124,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.confirmDelete = this.deleteSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
                 }
@@ -136,8 +135,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         message = message.replace("%1%", this.vari[0].MANUFACTURER);
         this.warningMessage = message;
         this.confirmDelete = this.reactivateSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSelectedRecord();
                 }
@@ -150,7 +148,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     deleteSelectedRecord(reactivate) {
         let params = {
             manufacturer: {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.currentSelectedRecord;
                 RStatus: reactivate ? 'A' : 'I'
             },
             businessUnit: this.userData.businessUnit,

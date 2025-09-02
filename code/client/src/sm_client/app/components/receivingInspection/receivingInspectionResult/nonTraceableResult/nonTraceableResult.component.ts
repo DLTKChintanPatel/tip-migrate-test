@@ -979,8 +979,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -49,8 +49,7 @@ export class CostWorkTypeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.costWorkTypeQueryService.getCostWorkTypeList(params);
-            .subscribe(data => {
+        this.costWorkTypeQueryService.getCostWorkTypeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

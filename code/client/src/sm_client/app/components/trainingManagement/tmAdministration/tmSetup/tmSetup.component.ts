@@ -158,8 +158,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -204,8 +203,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -249,8 +247,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -293,8 +290,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -340,8 +336,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.tmSetupService.getTmParametersList( params );
-                .subscribe( data => {
+            this.tmSetupService.getTmParametersList( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -938,8 +938,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         } else {
             if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
                 let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.taskPlanEnable = false;
                             this.ncLineItem.deleteTaskPlans = true;
@@ -2045,8 +2044,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             promise1 = new Promise<void>((resolve, reject) => {
                 if (this.showOverWriteTaskPlan) {
                     let warningMessage = this.vari[0].NC_DISP_TASK_PLAN_OVERWRITE;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 overWriteTaskPlan = true;
                                 resolve();
@@ -2088,8 +2086,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         "loginId":           this.userData.loginId,
                         "overWriteTaskPlan": overWriteTaskPlan
                     };
-                    return firstValueFrom(this.ncDispositionService.getConfirmationChildNcSaving(paramsForChildNc));
-                        .then(data => {
+                    return firstValueFrom(this.ncDispositionService.getConfirmationChildNcSaving(paramsForChildNc)).then(data => {
                             
                             if (data.message == "FORCE_TO_CREATE_CHILD_NC") {
                                     this.forceNavigate = true;
@@ -2123,8 +2120,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let oldDispTaskPlansPromise = this.getTaskPlanTemplates(this.ncLineItemOrig.disposition);
             let currDispTaskPlansPromise = this.getTaskPlanTemplates(this.ncLineItem.disposition);
 
-            sameDispositionCodeTaskPlanTemplatePromise = Promise.all([ oldDispTaskPlansPromise, currDispTaskPlansPromise ]);
-                .then(([ oldDispTaskPlans, currDispTaskPlans ]) => {
+            sameDispositionCodeTaskPlanTemplatePromise = Promise.all([ oldDispTaskPlansPromise, currDispTaskPlansPromise ]).then(([ oldDispTaskPlans, currDispTaskPlans ]) => {
                     if (this.shouldCompareTaskPlanTemplates(oldDispTaskPlans, currDispTaskPlans)) {
                         let taskPlanMatchFound = true;
                         oldDispTaskPlans.forEach(oldtaskPlanTemplates => {
@@ -2164,8 +2160,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "disposition":  this.ncLineItem.disposition,
             "businessUnit": this.userData.businessUnit
         };
-        this.ncDispositionService.getTaskPlanTemplate(request);
-            .subscribe(data => {
+        this.ncDispositionService.getTaskPlanTemplate(request).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2242,8 +2237,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "businessUnit": this.userData.businessUnit
             };
             if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.ncDispositionService.getMemoText(ncTaskTemplateCodeTextReqDto);
-                    .subscribe(data => {
+                this.ncDispositionService.getMemoText(ncTaskTemplateCodeTextReqDto).subscribe(data => {
                         rowData.ncTaskCodeText = data.text;
                         this.ncTaskTemplateCodeText = data.text;
                     });
@@ -2279,8 +2273,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
-                    .then(result => {
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
                 promiseList.push(promise);
@@ -2295,8 +2288,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     "businessUnit": rowData.businessUnit
                 };
                 if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = firstValueFrom(this.ncDispositionService.getMemoText(ncTaskCodeTextReqDto));
-                        .then(data => {
+                    let promise = firstValueFrom(this.ncDispositionService.getMemoText(ncTaskCodeTextReqDto)).then(data => {
                             rowData.ncTaskCodeText = data.text;
                         });
                     promiseList.push(promise);
@@ -2379,8 +2371,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "lineNumbers":  lineNumbers
         };
 
-        return firstValueFrom(this.ncDispositionService.saveNcTaskPlans(request));
-            .then(data => {
+        return firstValueFrom(this.ncDispositionService.saveNcTaskPlans(request)).then(data => {
                 let message = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
@@ -2629,8 +2620,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             "businessUnit":  this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
-                        this.ncDispositionService.getApprovalData(params);
-                            .subscribe(appData =>  {
+                        this.ncDispositionService.getApprovalData(params).subscribe(appData =>  {
                                 if (appData.message) {
                                     this.warningMessage = this.getVariMessage(appData.message);
                                     this.displayErrorMessage(this.warningMessage);
@@ -2664,8 +2654,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
-            this.ncDispositionService.getApprovalData(params);
-                .subscribe(appData => {
+            this.ncDispositionService.getApprovalData(params).subscribe(appData => {
                     if (appData.message) {
                         this.warningMessage = this.getVariMessage(appData.message);
                         this.displayErrorMessage(this.warningMessage);
@@ -2709,13 +2698,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "loginId":      this.userData.loginId,
             "ncnumber":     this.ncRecord.ncnumber,
         };
-        this.ncDispositionService.getNcValidateDispositionCodes(params);
-            .subscribe(data =>  {
+        this.ncDispositionService.getNcValidateDispositionCodes(params).subscribe(data =>  {
                 if (data.message) {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WD") {
                         let warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WD;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.acceptedWarning = true;
                                     this.processToNextStatus();
@@ -2750,8 +2737,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "userAcceptedAllWarnings":    this.acceptedWarning,
             "alreadyCheckedPopupData":    this.ncType.typeDisPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
-        this.ncDispositionService.processToNextNcStatus(params);
-            .subscribe(data => {
+        this.ncDispositionService.processToNextNcStatus(params).subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.warningMessage = this.getVariMessage(data.message);
                     if (!this.warningMessage) {
@@ -3434,8 +3420,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.ncData.nclinesD[lineIndex].dispDescription = memoText;
                     return Promise.resolve();
                 } else {
-                    return firstValueFrom(this.ncDispositionService.getMemoText(memoTextReqDto));
-                        .then(data => {
+                    return firstValueFrom(this.ncDispositionService.getMemoText(memoTextReqDto)).then(data => {
                             if (data && data.text !== null && data.text !== "") {
                                 this.ncData.nclinesD[lineIndex].dispDescription = data.text;
                                 this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
@@ -3471,8 +3456,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                     return Promise.resolve();
                 } else {
-                    return firstValueFrom(this.ncDispositionService.getMemoText(memoTextReqDto));
-                        .then(data => {
+                    return firstValueFrom(this.ncDispositionService.getMemoText(memoTextReqDto)).then(data => {
                             if (data && data.text !== null && data.text !== "") {
                                 this.ncData.nclinesD[lineIndex].ncInvestigation = data.text;
                                 this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
@@ -3685,8 +3669,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
                 "partNumber":         this.ncLineItem.dispPn
             };
-            this.ncDispositionService.validatePartNum(params);
-                .subscribe(data =>{
+            this.ncDispositionService.validatePartNum(params).subscribe(data =>{
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message];
                         this.lookUpUIElementById.get("dispPn").drawRedBorder = true;
@@ -4081,8 +4064,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionNeededMemoRequest.moduleType = 'NC';
         actionNeededMemoRequest.businessUnit = this.userData.businessUnit;
 
-        this.ncDispositionService.getMemoAudit(actionNeededMemoRequest);
-            .subscribe(result => {
+        this.ncDispositionService.getMemoAudit(actionNeededMemoRequest).subscribe(result => {
                 this.actionNeededMemoTextAudit = result.text;
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
@@ -4093,8 +4075,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionTakenMemoRequest.moduleType = 'NC';
         actionTakenMemoRequest.businessUnit = this.userData.businessUnit;
 
-        this.ncDispositionService.getMemoAudit(actionTakenMemoRequest);
-            .subscribe(result => {
+        this.ncDispositionService.getMemoAudit(actionTakenMemoRequest).subscribe(result => {
                 this.actionTakenMemoTextAudit = result.text;
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
@@ -4371,8 +4352,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     insertDispositionManagerData(dto: NcDispositionManagerSaveRequestDto): Promise<void> {
-        return firstValueFrom(this.ncDispositionService.insertDispositionManagerData(dto));
-            .then(result => {
+        return firstValueFrom(this.ncDispositionService.insertDispositionManagerData(dto)).then(result => {
                 for (let i = 0; i < result.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
@@ -4391,8 +4371,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateDispositionLine(dto: NcDispositionManagerSaveRequestDto): Promise<void> {
-        return firstValueFrom(this.ncDispositionService.updateDispositionLine(dto));
-            .then(result => {
+        return firstValueFrom(this.ncDispositionService.updateDispositionLine(dto)).then(result => {
                 for (let i = 0; i < result.length; i++) {
                     const dispositionManager: ExtendedNcDispositionManager = result[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
@@ -4444,8 +4423,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionNeededMemoRequest.moduleType = 'NC';
         actionNeededMemoRequest.businessUnit = this.userData.businessUnit;
 
-        this.ncDispositionService.getMemoText(actionNeededMemoRequest);
-            .subscribe(result => {
+        this.ncDispositionService.getMemoText(actionNeededMemoRequest).subscribe(result => {
                 this.actionNeededMemo = this.originalActionNeededMemo = result.text;
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
@@ -4457,8 +4435,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionTakenMemoRequest.moduleType = 'NC';
         actionTakenMemoRequest.businessUnit = this.userData.businessUnit;
 
-        this.ncDispositionService.getMemoText(actionTakenMemoRequest);
-            .subscribe(result => {
+        this.ncDispositionService.getMemoText(actionTakenMemoRequest).subscribe(result => {
                 this.actionTakenMemo = this.originalActionTakenMemo = result.text;
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
@@ -4471,8 +4448,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         ncDescriptionMemoRequest.moduleType = 'NC';
         ncDescriptionMemoRequest.businessUnit = this.userData.businessUnit;
 
-        this.ncDispositionService.getMemoText(ncDescriptionMemoRequest);
-            .subscribe(result => {
+        this.ncDispositionService.getMemoText(ncDescriptionMemoRequest).subscribe(result => {
                 this.ncDescription = this.originalNcDescriptionMemo = result.text;
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
@@ -4708,8 +4684,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncLetter":     this.ncLineItem.ncLetter,
                 "lineNumber":   this.ncLineItem.lineNumber
             };
-            return firstValueFrom(this.ncDispositionService.getAllocatedBasedOnLetter(params));
-                .then(data => {
+            return firstValueFrom(this.ncDispositionService.getAllocatedBasedOnLetter(params)).then(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.displayErrorMessage(this.warningMessage);
@@ -4767,8 +4742,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let params: NcSerialDispListDTO = {
                 "ncSerialDispList": ncSerailDispList
             };
-            this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility(params);
-                .subscribe(data => {
+            this.ncDispositionService.saveNcSerialDispPerLetterPerTracebility(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.displayErrorMessage(this.warningMessage);
@@ -4797,8 +4771,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let params: NcSerialDispListDTO = {
                 "ncSerialDispList": ncSerailDispList
             };
-            this.ncDispositionService.deleteNcSerialDisp(params);
-                .subscribe(data => {
+            this.ncDispositionService.deleteNcSerialDisp(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.displayErrorMessage(this.warningMessage);
@@ -4834,8 +4807,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // this.tipSharedService.angularDataService.getStandardDispData(false,'')
         let useFactory = (this.ncType.useFctryStdDsp && this.ncType.useFctryStdDsp == 'T') ? true : false;
         
-        this.ncDispositionService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '');
-            .subscribe(data => {
+        this.ncDispositionService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '').subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 } else {
@@ -4883,8 +4855,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         let memoTextPromise: Promise<void> = Promise.resolve();
         if (standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0) {
-            memoTextPromise = firstValueFrom(this.ncDispositionService.getMemoText(standardDispoMemoReqDto));
-                .then(data => {
+            memoTextPromise = firstValueFrom(this.ncDispositionService.getMemoText(standardDispoMemoReqDto)).then(data => {
                     this.standardDispoModalValue = data.text;
                 });
         } else {
@@ -4928,8 +4899,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
-                .then(result => {
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
                     this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result;
                     this.ncLineItem.isAttachmentRevised = 'T';
                 });
@@ -5031,8 +5001,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
                                     } 
@@ -5106,8 +5075,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     displayErrorMessage(message?: string): void {
-        this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.warningClickOk();
                 } 
@@ -5314,8 +5282,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "ncLetter":     this.ncLineItem.ncLetter,
             "lineNumber":   this.ncLineItem.lineNumber
         };
-        this.ncDispositionService.getNcClsLetter(params);
-            .subscribe(data => {
+        this.ncDispositionService.getNcClsLetter(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -5384,8 +5351,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "ncLetter":     this.ncLineItem.ncLetter,
             "lineNumber":   this.ncLineItem.lineNumber
         };
-        this.ncDispositionService.getAllocatedBasedOnLetter(params);
-            .subscribe(data => {
+        this.ncDispositionService.getAllocatedBasedOnLetter(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.displayErrorMessage(this.warningMessage);
@@ -6144,8 +6110,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     showWarningMessageYesNo(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -6155,8 +6120,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     showDeleteWarningMessageYesNo(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_LETTER_DELETE_WARN"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_LETTER_DELETE_WARN"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYesDelete();
                 } 
@@ -6195,8 +6159,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     openPopup(popupVal: number): void {
         if(this.ncType.typeDisPopup && this.ncType.typePurchPopup && this.ncType.purchPopupScreen !== 'C'){
             let confirmMessage = this.vari[0].SHOW_PURCHASING_POP_UP_INSTEAD_OF_DISPOSITION_POP_UP;
-            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL);
-            .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.openPopupView(this.ncType.typePurchPopup);
                 }else if(response == this.enums.MESSAGE_DIALOG_BOX.NO){
@@ -6350,7 +6313,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
             if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     dispositionAttachment.settings.moduleType,
+                    moduleType:     dispositionAttachment.settings.moduleType;
                     businessUnit:   dispositionAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
@@ -6365,7 +6328,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType,
+                    moduleType:     investigationAttachment.settings.moduleType;
                     businessUnit:   investigationAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,

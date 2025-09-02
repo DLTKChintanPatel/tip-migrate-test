@@ -140,8 +140,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "rStatus":           this.domain.active ? "A" : "I",
                 "mrpRouteRev":       routeData.mrpRouteRev
             };
-            this.angularDataService.getRoutingData(params).pipe(map(response => response.body ));
-                .subscribe(data => {
+            this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -169,8 +168,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
                 if (isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
@@ -346,8 +344,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeCode":      this.copyRoute,
             "operationSteps": copyOperationSteps
         };
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ));
-            .subscribe( data => {
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -447,8 +444,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "planRevision":      this.domain.selectedRouting.planRevision,
             "mrpRouteRev":       this.domain.selectedRouting.mrpRouteRev
         };
-        this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -478,8 +474,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeCode":    this.domain.selectedRouting,
         };
         //marker
-        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ));
-            .subscribe( data => {
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -554,8 +549,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "planRevision":      routeData.planRevision,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
-        this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -641,8 +635,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "mrpRouteRev":       routeData.mrpRouteRev
         };
         //marker 612
-        this.angularDataService.getRoutingData(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

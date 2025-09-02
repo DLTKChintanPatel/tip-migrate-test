@@ -170,8 +170,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             "casn":         this.record.casn,
             "letter":       null //Don't send anything if tasks are consolidated into one letter
         };
-        this.caEscalationFormViewService.getCaTaskPlans( params );
-            .subscribe( data => {
+        this.caEscalationFormViewService.getCaTaskPlans( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message && data.messageType === 'ERROR' ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -194,8 +193,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.caEscalationFormViewService.validateAssignToData( params );
-                    .subscribe( data =>{
+                this.caEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -216,8 +214,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     }
 
     saveData() {
-        this.validateEscalationId(this.record.lastEscLoginid);
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.record.lastEscLoginid).then((isResolved: boolean) => {
                 if (isResolved) {
                     let recordServ = lodash.cloneDeep(this.record);
                     this.prepareDateFieldsForServer(recordServ);
@@ -230,8 +227,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                         "selectedNcStatus": this.domain.userData.selectedStatus,
                         "caTaskPlans":      this.caTaskPlanGridData
                     };
-                    this.caEscalationFormViewService.saveCaEscalationData(params);
-                        .subscribe(data => {
+                    this.caEscalationFormViewService.saveCaEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCaEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -318,8 +314,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.lastEscLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true);
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true).then((isResolved: boolean) => {
                 this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord], false );
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();

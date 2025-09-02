@@ -96,7 +96,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
                         return;
                     }
                 }
-                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'); this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("notificationTemplate");
                 });
             }

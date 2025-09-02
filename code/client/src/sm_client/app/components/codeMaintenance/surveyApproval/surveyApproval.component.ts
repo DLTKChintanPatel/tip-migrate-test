@@ -61,8 +61,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -88,8 +87,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.surveyApprovalService.deleteSurveyApprovalClass( params );
-            .subscribe( data => {
+        this.surveyApprovalService.deleteSurveyApprovalClass( params ).subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -108,8 +106,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.surveyApprovalService.reactivateSurveyApprovalClass( params );
-            .subscribe( data => {
+        this.surveyApprovalService.reactivateSurveyApprovalClass( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);

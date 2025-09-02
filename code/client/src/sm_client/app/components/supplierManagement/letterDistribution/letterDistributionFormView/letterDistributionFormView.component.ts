@@ -148,8 +148,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     send() {
         if (this.validateRequestData()) {
             let params: SupplierLetterDistributionRequestDTO = this.prepParamsForReport();
-            this.letterDistributionFormViewService.sendReport(params);
-                .subscribe(data => {
+            this.letterDistributionFormViewService.sendReport(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

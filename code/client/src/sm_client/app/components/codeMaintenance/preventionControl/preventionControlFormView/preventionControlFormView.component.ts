@@ -85,8 +85,7 @@ export class PreventionControlFormView extends BaseComponentController implement
                 this.angularDataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
             }
 
-            this.preventionControlFormViewService.saveUpdatePreventionControl(params);
-                .subscribe(data => {
+            this.preventionControlFormViewService.saveUpdatePreventionControl(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('preventionControl: ', data);
                     if (data?.message) {
                         if (data.message.includes("DUPLICATE")) {

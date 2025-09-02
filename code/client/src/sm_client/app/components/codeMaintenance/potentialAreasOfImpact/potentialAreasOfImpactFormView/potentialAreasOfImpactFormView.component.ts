@@ -71,8 +71,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             "reactivate":           false,
             "businessUnit":         this.userData.businessUnit,
         };
-        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params);
-            .subscribe(data => {
+        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);

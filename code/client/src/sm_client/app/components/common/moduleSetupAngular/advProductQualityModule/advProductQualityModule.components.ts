@@ -123,8 +123,7 @@ export class AdvProductQualityModuleComponent {
         let params = {
             "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality));
         };
-        this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params);
-            .subscribe(data => {
+        this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#advProductQualityModule");
                 }

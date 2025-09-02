@@ -46,8 +46,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
 
     openLoginIdForm(whereFrm) : void  {
         this.loginIdFindFormCalledFrm = whereFrm;
-        this.loginIdFindForm.loadComponent();
-            .then( component => {
+        this.loginIdFindForm.loadComponent().then( component => {
                 component.showFindForm();
             })
     }

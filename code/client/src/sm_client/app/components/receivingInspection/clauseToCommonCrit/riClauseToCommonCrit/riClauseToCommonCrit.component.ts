@@ -184,8 +184,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             // dataGrid.filter(filter);
             let self_ = this;
             if (filter || sortOptions) {
-                this.mapSource.load();
-                    .then(function (items) {
+                this.mapSource.load().then(function (items) {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         self_.domain.clauseCritList = items;
@@ -288,8 +287,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.oldRecord = this.locationGridKey;
 
         this.multiSelectCommonCritFindForm = false;
-        this.commonCriteriaFindFormComponent.loadComponent();
-        .then(component => {
+        this.commonCriteriaFindFormComponent.loadComponent().then(component => {
             component.showFindForm('RI',false);
         });
     }
@@ -332,8 +330,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.riClauseToCommonCritListGridData);
 
         this.multiSelectCommonCritFindForm = true;
-        this.commonCriteriaFindFormComponent.loadComponent();
-        .then(component => {
+        this.commonCriteriaFindFormComponent.loadComponent().then(component => {
             component.showFindForm('RI',true);
         });
     }
@@ -372,8 +369,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateClauseToCommonCritData();
                 }
@@ -448,8 +444,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
             return;
         }
-        this.warehouseFindFormComponent.loadComponent();
-        .then(component => {
+        this.warehouseFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

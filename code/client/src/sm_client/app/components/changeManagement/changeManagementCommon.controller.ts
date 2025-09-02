@@ -217,8 +217,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.changeManagementService.getCmAuxiliaryData(params);
-                .subscribe(data => {
+            this.changeManagementService.getCmAuxiliaryData(params).subscribe(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -480,7 +479,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "elementIdList": elementIdList,
                 "moduleName":    "CM",
                 "moduleSn":      cmRecord.cmsn,
-                "screenName":    this.name,
+                "screenName":    this.name;
                 "businessUnit":  cmRecord.businessUnit
             };
             return firstValueFrom(this.changeManagementService.getSavedCustomElementData( params )).then( data => {
@@ -778,8 +777,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true);
-                .then( () => {
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true).then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
                         this.subscribeCmRecord();
                     }
@@ -829,8 +827,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("CM", lockSn);
                     } else {
@@ -866,8 +863,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params));
-            .then(data => {
+        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params)).then(data => {
                 if (data) {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -905,8 +901,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "moduleCode":   "CM",
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params));
-                .then(result => result.body);
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params)).then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -1163,8 +1158,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage): void {
-        this.showWarningMessage(errorMessage);
-            .then(() => this.doFocus());
+        this.showWarningMessage(errorMessage).then(() => this.doFocus());
     }
 
     handleValidationErrors(message: string, ignoreUiElements?) {
@@ -1359,8 +1353,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if ( this.isFromUIConfig ) {
             return;
         }
-        this.infoDrillDown.loadComponent();
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().whoModified,
@@ -1380,8 +1373,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "cmsn":         this.domain.cmData.cmRecord.cmsn,
         };
               
-        this.changeManagementService.getCmData(params);
-            .subscribe(data => {
+        this.changeManagementService.getCmData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.cmRecord) {

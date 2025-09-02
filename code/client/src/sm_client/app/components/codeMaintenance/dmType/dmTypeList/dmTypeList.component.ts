@@ -80,8 +80,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
-			this.dmTypeListService.getDMTypeList(params);
-                .subscribe( data => {
+			this.dmTypeListService.getDMTypeList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });

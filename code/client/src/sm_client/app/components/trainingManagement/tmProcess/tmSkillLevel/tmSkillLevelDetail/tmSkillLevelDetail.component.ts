@@ -121,8 +121,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
                         "businessUnit": this.domain.currentSelectedRecord.businessUnit
                     };
                     if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                        this.tmSkillLevelService.getMemo( memoRequestDto );
-                            .subscribe( data => {
+                        this.tmSkillLevelService.getMemo( memoRequestDto ).subscribe( data => {
                                 let response: MemoResponseDTO = data;
                                 this.commentsText = response.memoHtml;
                             } );

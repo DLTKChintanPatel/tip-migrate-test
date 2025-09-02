@@ -125,8 +125,7 @@ export class SfeTestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
-        this.angularDataService.copyAttachments(copyAttachmentsDTO);
-            .subscribe(result => {
+        this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
                 resultAttachSettings.attachmentGrp = result;
             });
     }

@@ -96,8 +96,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                         "processType":  this.userData.interfaceType,
                         "agentType":    this.userData.agentType
                     };
-                    return firstValueFrom(this.agentLogService.getAgentLog(params));
-                        .then( (data) => {
+                    return firstValueFrom(this.agentLogService.getAgentLog(params)).then( (data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                                 return Promise.resolve({
@@ -141,8 +140,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
             "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
-        this.agentLogService.getAgentInfo(params);
-            .subscribe(data => {
+        this.agentLogService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -196,8 +194,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 "interfaceType": this.userData.interfaceType,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params);
-                .subscribe(data => {
+            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params).subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
                         this.queryData.agentStatus = 'RunOnce';

@@ -208,8 +208,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request));
-            .then(data => {
+        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request)).then(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {

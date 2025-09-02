@@ -172,8 +172,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             "toolNum":      this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params );
-            .subscribe( data => {
+        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -192,8 +191,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gtEscalationFormViewService.validateAssignToData( params );
-                    .subscribe( data =>{
+                this.gtEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -227,8 +225,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             "gtPreventMaintenances": this.gtPreventiveMaintenanceGridData,
             "escalationModified":    this.domain.isRecordEdited(),
         };
-        this.gtEscalationFormViewService.saveGtEscalationData(params);
-            .subscribe(data => {
+        this.gtEscalationFormViewService.saveGtEscalationData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -308,8 +305,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.escPmLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true);
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true).then((isResolved: boolean) => {
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();
                 } else {

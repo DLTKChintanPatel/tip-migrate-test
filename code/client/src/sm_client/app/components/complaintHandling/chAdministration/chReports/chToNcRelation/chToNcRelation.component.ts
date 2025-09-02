@@ -70,8 +70,7 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     }
 
     triggerReport() {
-        this.validateChNumber();
-            .then(pass => {
+        this.validateChNumber().then(pass => {
                 if (pass) {
                     this.updateMRUs();
                     this.doReportDownload();

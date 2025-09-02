@@ -544,7 +544,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             upperLevelTcRequestDtoList.push(temp);
         }
         let params = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit":       this.userData.businessUnit;
             "upperLevelTcRequestDtoList": upperLevelTcRequestDtoList
         };
 

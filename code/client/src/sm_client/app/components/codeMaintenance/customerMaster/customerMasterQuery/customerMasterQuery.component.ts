@@ -69,8 +69,7 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
             "queryLbu":             this.domain.userData.usingChildren
         };
 
-        this.customerMasterQueryService.getCustomerMasterQueryResult( params );
-            .subscribe( data => {
+        this.customerMasterQueryService.getCustomerMasterQueryResult( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {

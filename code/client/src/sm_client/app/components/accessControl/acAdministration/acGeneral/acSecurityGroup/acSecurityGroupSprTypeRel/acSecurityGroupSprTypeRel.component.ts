@@ -115,8 +115,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToSprTypeRelList(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToSprTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToSprTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -157,8 +156,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -466,8 +464,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
             "typeIdentifier": "SprType",   //Must be same as class name in java domain
             "businessUnit":   this.userData.businessUnit
         };
-        this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ));
-        .subscribe(result => {
+        this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )).subscribe(result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;

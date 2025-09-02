@@ -66,8 +66,7 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.usingChildren
         };
-        this.tmJobTypeQueryService.getTmJobTypeList( params );
-            .subscribe( data => {
+        this.tmJobTypeQueryService.getTmJobTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmJobTypeList: ', data );
                 if ( data.message ) {
                     let message = data.message;

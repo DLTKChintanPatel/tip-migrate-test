@@ -87,8 +87,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
             "personnelType":     this.findFormData.personnelType,
             "personnelTypeDesc": this.findFormData.personnelTypeDesc
         };
-        this.angularDataService.getTmPersonnelTypeList(params);
-            .subscribe(data =>{
+        this.angularDataService.getTmPersonnelTypeList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

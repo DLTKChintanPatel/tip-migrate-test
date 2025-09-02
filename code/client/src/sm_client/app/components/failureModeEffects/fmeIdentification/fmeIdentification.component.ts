@@ -514,8 +514,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     setDefaultValues() {
         if (this.domain.isFmeCreating) {
             this.tipSharedService.angularDataService
-                .getCurrentDBTime();
-                .subscribe(data => {
+                .getCurrentDBTime().subscribe(data => {
                     if (data.currentDate) {
                         this.fmeRecord.fmeDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -563,8 +562,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
                 }
-                this.saveCustomElementsData(this.domain.getFmeRecord());
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getFmeRecord()).then(() => {
                         if (fmeRecordParams.isCreating) {
                             this.domain.editAfterNavigation = true;
                             this.navigateToProcessing();
@@ -1832,8 +1830,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                             let warningMessage = "";
                             if (this.domain.getFmeType()?.poNumberValidate === 'L') {
                                 warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                    .then(response => {
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
                                         } else {

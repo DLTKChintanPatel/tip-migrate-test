@@ -86,8 +86,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
             "preventCalib":           this.record.preventCalib
         };
 
-        this.assetStatusFormViewService.saveUpdateAssetStatus( params );
-            .subscribe( data => {
+        this.assetStatusFormViewService.saveUpdateAssetStatus( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

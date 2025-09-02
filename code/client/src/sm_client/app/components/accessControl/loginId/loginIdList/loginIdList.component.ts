@@ -253,7 +253,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
       // Store current state
       const state = {
-          pageIndex: dataSource.pageIndex(),
+          pageIndex: dataSource.pageIndex();
           pageSize: dataSource.pageSize(),
           selectedRowKeys: grid.getSelectedRowKeys(),
           filterValue: grid.option('filterValue'),

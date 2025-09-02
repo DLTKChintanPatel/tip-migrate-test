@@ -249,8 +249,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
             let this_ = this;
             if (filter || sortOptions) {
-                this_.mapSource.load();
-                    .then((items) => {
+                this_.mapSource.load().then((items) => {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this_.domain.setCurrentGridResults(items);
                         if (this.samePage) {
@@ -341,8 +340,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
 
-        this.sourceListService.querySIList(params);
-            .subscribe(data => {
+        this.sourceListService.querySIList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

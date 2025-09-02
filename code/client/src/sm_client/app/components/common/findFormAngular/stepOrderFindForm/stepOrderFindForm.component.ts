@@ -142,7 +142,7 @@ export class StepOrderFindFormComponent implements OnInit {
 
     showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean, fromWorkOrderHoldStep?: boolean) {
         let additionalParams = {
-            multipleSelection: multiSelect ? multiSelect : false,
+            multipleSelection: multiSelect ? multiSelect : false;
             fromWorkorderHoldStep: fromWorkOrderHoldStep ? fromWorkOrderHoldStep : false
         }
         this.clearFields();

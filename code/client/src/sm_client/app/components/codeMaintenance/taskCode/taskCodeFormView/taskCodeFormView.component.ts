@@ -88,8 +88,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             if (this.record.taskCode && this.record.taskCode != "") {
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-                .then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                     this.saveData(this.record, this.commentsText, this.commentEdited);
                 })
             } else {
@@ -100,8 +99,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 this.recordChange();
                 this.setMemoAndAttachment();
             })
@@ -152,8 +150,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                 "moduleType":   "NC",
                 "businessUnit": this.record.businessUnit
             };
-            this.taskCodeFormViewService.getMemo( params );
-                .subscribe( data => {
+            this.taskCodeFormViewService.getMemo( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getMemoText: ', data );
                     if ( data.message ) {
 						this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
@@ -269,8 +266,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             "businessUnit": this.userData.businessUnit
         };
 
-            this.taskCodeFormViewService.saveUpdateTaskCode( params );
-                .subscribe( data => {
+            this.taskCodeFormViewService.saveUpdateTaskCode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.message ) {
                         if ( data.message.includes('DUPLICATE') ) {

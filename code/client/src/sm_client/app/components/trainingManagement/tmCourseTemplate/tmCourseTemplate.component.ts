@@ -172,13 +172,11 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         let message = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage(label));
         this.tipSharedService
-            .messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            .then(() => $("#" + field).trigger('focus'));
+            .messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $("#" + field).trigger('focus'));
     }
     
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params: TmCourseTemplateSaveUpdateRequestDTO = {
                         "tmCourseTemplate": { ...this.domain.originalRecord, "RStatus": "I" },

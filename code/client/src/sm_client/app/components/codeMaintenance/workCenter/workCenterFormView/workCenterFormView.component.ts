@@ -108,8 +108,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
             this.angularDataService.addMRUEntry('workCenterMRU', record.workCenter);
         }
 
-        this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise();
-            .then( data => {
+        this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

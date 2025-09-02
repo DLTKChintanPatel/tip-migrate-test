@@ -387,8 +387,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.instructionMemoText = data.memoHtml;
                             this.dataLoading = true;
@@ -589,7 +588,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                                 "order": index++
                             });
                         }
-                        lodash.sortBy(this.aqlArrayList,(obj)=>{
+                        lodash.sortBy(this.aqlArrayList;(obj)=>{
                             return obj.order;
                         });
                         resolve('');

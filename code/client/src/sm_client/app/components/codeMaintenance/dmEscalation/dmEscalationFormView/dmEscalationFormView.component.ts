@@ -145,8 +145,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dmEscalationFormViewService.validateAssignToData( params );
-                    .subscribe( data =>{
+                this.dmEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;

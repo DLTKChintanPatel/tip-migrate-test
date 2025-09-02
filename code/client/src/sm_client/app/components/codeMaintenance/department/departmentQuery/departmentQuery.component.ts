@@ -72,8 +72,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.includeChild
         };
-        this.departmentQueryService.getDepartmentList( params );
-            .subscribe( data => {
+        this.departmentQueryService.getDepartmentList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'departmentList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -753,8 +753,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -763,8 +762,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent();
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
     }
@@ -1118,7 +1116,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "ncsn":         this.ncRecord.ncsn,
                 "screenName":   this.name,
                 "ncLetter":     ncLetter,
-                "ncLine":       ncLine,
+                "ncLine":       ncLine;
                 "businessUnit": this.ncRecord.businessUnit
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
@@ -1491,8 +1489,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "NC"
                 };
@@ -1774,13 +1771,11 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (isNullOrEmptyString(this.domain.updateTcModalRecord.replaceSerialNumber) && this.isReplaceSerialNumEnabled()) {
             isPopulated = false;
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(() => $('#replaceSerialId').trigger('focus'));
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $('#replaceSerialId').trigger('focus'));
         } else if (isNullOrEmptyString(this.domain.updateTcModalRecord.replacePartNumber) && this.isReplacePartNumEnabled()) {
             isPopulated = false;
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(() => $('#replacePartId').trigger('focus'));
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $('#replacePartId').trigger('focus'));
         }
         return isPopulated;
     }
@@ -2017,7 +2012,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly : isScreenViewOnly,
+                    screenIsViewOnly : isScreenViewOnly;
                     moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
@@ -2033,7 +2028,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId,
+                    popupId: popupId;
                     screenIsViewOnly : isScreenViewOnly,
                     moduleSn : ncRecord.ncsn,
                     letter : letter,

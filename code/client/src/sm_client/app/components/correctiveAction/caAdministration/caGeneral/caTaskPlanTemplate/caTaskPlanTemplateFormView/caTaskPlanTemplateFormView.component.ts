@@ -123,8 +123,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.getCurrentSelectedRecord());
-            this.fetchCaTaskPlanTemplateLowerDataFromDb();
-                .then(() => {
+            this.fetchCaTaskPlanTemplateLowerDataFromDb().then(() => {
                     this.setGridDataSource();
                     this.refreshCaTaskPlanTemplateGrid();
                     this.setMemoAndAttachment();
@@ -372,8 +371,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -488,8 +486,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         let invalid = requestParams.invalid;
         if (!invalid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment]);
-                .then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment]).then(() => {
                     this.caTaskPlanTemplateFormViewService.saveCaTaskPlanCaCodeTemplate(params).subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -523,8 +520,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
             };
-            return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params));
-                .then(data => {
+            return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
@@ -551,8 +547,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.caCodeAttachment]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.caCodeAttachment]).then(() => {
                 this.selectedRelationIndex = this.caTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
                 if (this.relationNewRecord) {
                     this.currentCaTaskPlanTemplateRelationGridData.splice(this.currentCaTaskPlanTemplateRelationGridData.length-1, 1);
@@ -651,8 +646,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.caCodeFindForm.loadComponent();
-                .then( component => {
+            this.caCodeFindForm.loadComponent().then( component => {
                     component.showFindForm(this.multiSelectFormViewFindForm, "CA");
                 });
         }
@@ -685,8 +679,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             if (!this.relationDataEdited) {
                 this.setRelationRecord(formViewGridkey);
             }
-            this.reassigneeFindForm.loadComponent();
-                .then( component => {
+            this.reassigneeFindForm.loadComponent().then( component => {
                     component.openReassignModal(false);
                 });
         }
@@ -725,8 +718,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "LastQueriedTemplateName": this.domain.userData.templateName,
                 "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
             };
-            this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params);
-                .subscribe(data => {
+            this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateCaTaskPlanTemplate: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -795,7 +787,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     partAssetNum: null,
                     critTaskSerial: savedRow.correctCode,
                     attachBarName: "Corrective Action/Preventive Action",
-                    seqSuppNum: null,
+                    seqSuppNum: null;
                     whereUsedModule: "CA"
                 });
             } else if(prevRow && prevRow.attachGrpTaskPlan > 0 && prevRow.attachGrpTaskPlan == savedRow.attachGrpTaskPlan

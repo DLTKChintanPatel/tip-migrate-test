@@ -45,8 +45,7 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
                 "contract":     contractData.contract,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params));
-                .then(data => {
+            return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

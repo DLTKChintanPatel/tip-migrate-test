@@ -64,8 +64,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
             "queryLbu":     this.domain.userData.usingChildren
         };
 		this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
-        this.mdCategoryCodeQueryService.getGCategoryList(params);
-            .subscribe(data => {
+        this.mdCategoryCodeQueryService.getGCategoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

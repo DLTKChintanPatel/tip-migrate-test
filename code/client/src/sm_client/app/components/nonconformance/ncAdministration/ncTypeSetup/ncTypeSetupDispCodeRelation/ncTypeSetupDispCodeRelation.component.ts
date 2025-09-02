@@ -149,7 +149,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypDisCdRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypDisCdRel;
             NcTypeSetupDomain, NcTypeSetupDispCodeRelationService>(this, gridColumns, this.domain);
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
         

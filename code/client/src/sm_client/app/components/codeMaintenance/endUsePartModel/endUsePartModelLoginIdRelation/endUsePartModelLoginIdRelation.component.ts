@@ -322,8 +322,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     triggerDelete() {
-        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.triggerDeleteRelation();
                 }

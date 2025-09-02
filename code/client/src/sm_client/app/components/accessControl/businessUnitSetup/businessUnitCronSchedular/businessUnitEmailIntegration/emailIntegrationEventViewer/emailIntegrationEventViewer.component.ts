@@ -119,8 +119,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.emailIntegrationEventViewerService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.emailIntegrationEventViewerService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -223,8 +222,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "businessUnit": this.userData ? this.userData.businessUnit : this.userData.businessUnit,
             "msgId":        this.currentSelectedMsg.msgId
         };
-        this.emailIntegrationEventViewerService.resendErroredEmail(params);
-            .subscribe(data => {
+        this.emailIntegrationEventViewerService.resendErroredEmail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.gEmailMsg && data.gEmailMsg[0]) {

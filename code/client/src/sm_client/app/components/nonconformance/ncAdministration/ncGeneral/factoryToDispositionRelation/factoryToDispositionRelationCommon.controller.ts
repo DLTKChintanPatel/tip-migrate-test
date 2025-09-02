@@ -38,8 +38,7 @@ export class FactoryToDispositionRelationCommonController extends BaseComponentC
                 "factoryCode":  factoryData.factoryCode,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.factoryToDispositionRelationService.getFactoryDispCommentsData(params));
-                .then(data => {
+            return firstValueFrom(this.factoryToDispositionRelationService.getFactoryDispCommentsData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

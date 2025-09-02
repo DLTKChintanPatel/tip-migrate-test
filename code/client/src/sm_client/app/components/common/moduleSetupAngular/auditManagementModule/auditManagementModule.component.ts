@@ -146,8 +146,7 @@ export class AuditManagementModuleComponent {
         let params = {
             "amPwadmin": requestauditManagement
         };
-        this.auditManagementModuleService.saveOrUpdateAuditManagementModule(params);
-            .subscribe(data => {
+        this.auditManagementModuleService.saveOrUpdateAuditManagementModule(params).subscribe(data => {
                 if (data) {
                     hideModal('#auditManagementModule');
                 }

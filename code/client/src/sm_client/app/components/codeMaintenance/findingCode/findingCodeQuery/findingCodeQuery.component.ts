@@ -67,8 +67,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
             "businessUnit":             this.userData.businessUnit,
             "queryLbu":                 this.domain.userData.includeChild
         };
-        this.findingCodeQueryService.getFindingCodeList( params );
-            .subscribe( data => {
+        this.findingCodeQueryService.getFindingCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'findingCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = data.message;

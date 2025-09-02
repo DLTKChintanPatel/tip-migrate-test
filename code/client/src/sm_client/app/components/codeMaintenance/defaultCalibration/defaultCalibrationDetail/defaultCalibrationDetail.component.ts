@@ -542,7 +542,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         //* Number(null) = Number("") = 0
         //* Empty field should not be replaced with 0.
         const processedValues = {
-            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target),
+            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target);
             bilateralTolerance  : isNullOrEmptyString(this.critRecord.bilateralTolerance) ? NaN : Number(this.critRecord.bilateralTolerance),
             negativeTolerance   : isNullOrEmptyString(this.critRecord.negativeTolerance) ? NaN : Number(this.critRecord.negativeTolerance),
             positiveTolerance   : isNullOrEmptyString(this.critRecord.positiveTolerance) ? NaN : Number(this.critRecord.positiveTolerance)

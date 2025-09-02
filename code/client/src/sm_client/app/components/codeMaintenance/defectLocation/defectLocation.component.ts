@@ -77,8 +77,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
             "isReactivating": false
         };
 
-        this.defectLocationService.saveUpdateDefectLocation( params );
-            .subscribe( data => {
+        this.defectLocationService.saveUpdateDefectLocation( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -127,8 +126,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     triggerDelete() {
         let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
                 });
     }
@@ -142,8 +140,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         };
         params.defectRecord.RStatus = "I";
 
-        this.defectLocationService.saveUpdateDefectLocation( params );
-            .subscribe( data => {
+        this.defectLocationService.saveUpdateDefectLocation( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -158,8 +155,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
     reactivateSegment() {
         let warningMessage = this.getVariMessage(this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE);
         warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DefectLocationUpdateRequestDTO = {
                         "isNew":          false,
@@ -169,8 +165,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
                     };
                     params.defectRecord.RStatus = "A";
 
-                    this.defectLocationService.saveUpdateDefectLocation( params );
-                        .subscribe(data => {
+                    this.defectLocationService.saveUpdateDefectLocation( params ).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";

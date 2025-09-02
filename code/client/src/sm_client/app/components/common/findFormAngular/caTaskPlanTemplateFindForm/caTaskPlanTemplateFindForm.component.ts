@@ -160,8 +160,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             "RStatus":      'A'
         };
 
-        this.angularDataService.getCaTaskPlanTemplateList(params);
-            .subscribe(data => {
+        this.angularDataService.getCaTaskPlanTemplateList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

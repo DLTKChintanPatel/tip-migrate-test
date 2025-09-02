@@ -373,8 +373,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
-                this.saveCustomElementsData(this.domain.getFmeRecord());
-                    .then( () => this.initializeFmeClosureFields() );
+                this.saveCustomElementsData(this.domain.getFmeRecord()).then( () => this.initializeFmeClosureFields() );
             }
         });
     }
@@ -427,8 +426,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,

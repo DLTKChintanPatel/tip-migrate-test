@@ -142,8 +142,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                 "businessUnit": this.domain.currentBuRecord.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.businessUnitSetupDetailsService.getMemo( memoRequestDto );
-                    .subscribe( data => {
+                this.businessUnitSetupDetailsService.getMemo( memoRequestDto ).subscribe( data => {
                         this.commentsText = data.memoHtml;
                     } );
             } else {

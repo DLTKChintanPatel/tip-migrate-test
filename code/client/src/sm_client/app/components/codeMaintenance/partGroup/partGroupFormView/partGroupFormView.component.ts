@@ -138,8 +138,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
             "reactivating":    false
         };
 
-        this.partGroupFormViewService.saveUpdatePartGroup( params );
-            .subscribe( data => {
+        this.partGroupFormViewService.saveUpdatePartGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

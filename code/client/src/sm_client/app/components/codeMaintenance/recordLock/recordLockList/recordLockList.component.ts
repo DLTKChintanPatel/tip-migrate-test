@@ -156,8 +156,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
 
     openUnlockAllWarningModal() {
         let warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.unlockAll();
                 }

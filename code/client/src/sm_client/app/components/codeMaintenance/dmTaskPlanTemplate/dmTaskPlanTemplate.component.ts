@@ -55,8 +55,7 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DM_TASK_PLAN_TEMPLATE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -79,8 +78,7 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
             "isNew":        false,
             "businessUnit": this.userData.businessUnit,
         };
-        this.dmTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(params);
-            .subscribe(data => {
+        this.dmTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

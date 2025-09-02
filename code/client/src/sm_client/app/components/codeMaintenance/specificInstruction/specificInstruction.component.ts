@@ -223,8 +223,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             "businessUnit": this.userData.businessUnit,
         };
         return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);)
-            .pipe(map(response => response.body )));
-            .then(data => {
+            .pipe(map(response => response.body ))).then(data => {
                 // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

@@ -189,8 +189,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
             if (params) {
                 this.domain.query = lodash.cloneDeep(params);
             }
-        return firstValueFrom(this.woQueryService.getWOQueryResultWithPagination(params));
-          .then((data) => {
+        return firstValueFrom(this.woQueryService.getWOQueryResultWithPagination(params)).then((data) => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
               let warningMessage = this.getVariMessage(data.message);
               this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

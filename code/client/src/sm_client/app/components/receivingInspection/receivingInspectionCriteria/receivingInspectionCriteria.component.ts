@@ -332,8 +332,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (rows.length > 0) {
                             } else {
                             }
-            this.saveMultiRow( rows, true);
-            .then(() => {
+            this.saveMultiRow( rows, true).then(() => {
                 this.loadInspectionData();
             }, reason => {
                 // TODO: Fix hlog usage - $log.info("reason: ", reason);
@@ -983,7 +982,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             }
 
                             if (e.dataField == "faiComplete") {
-                                // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                                // TODO: Fix hlog usage - $log.info('onValueChanged'; args);
                                 e.row.data.faiComplete = args.value ? 'T' : 'F';
                                 this.dataModified();
                                 this.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
@@ -2272,8 +2271,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                             return Promise.resolve(false);
                         })
                 }
@@ -2737,7 +2735,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (element) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, element));
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks; element));
             }
             // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
@@ -3284,7 +3282,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     partAssetNum:   this.domain.currentSelectedRI.partNumber,
                     critTaskSerial: savedRow.critCode,
                     seqSuppNum:     this.domain.currentSelectedRI.risn?.toString(),
-                    attachBarName:  "Result",
+                    attachBarName:  "Result";
                 });
             }
             // Add dto for Skill Override attchments

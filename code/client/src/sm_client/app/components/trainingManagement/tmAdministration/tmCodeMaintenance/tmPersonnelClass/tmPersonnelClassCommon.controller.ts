@@ -60,8 +60,7 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
             "businessUnit":         this.userData.businessUnit
         };
 
-        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params );
-            .subscribe( data => {
+        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

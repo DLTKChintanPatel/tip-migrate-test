@@ -160,8 +160,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             'goperationHistPk': selectedOpStep.goperationHistPk
 
         };
-        this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body));
-            .subscribe( data => {
+        this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data?.message ) {
                     this.warningMessage = data.message;
@@ -173,8 +172,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                         if (this.domain.workInstructions.queryType == 'routing') {
                             params.routeCode = null;
                             params.routeNumber = null;
-                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body));
-                                .subscribe(data2 => {
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.proceedToNavigation();
                                 });
@@ -182,8 +180,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body));
-                                .subscribe(data2 => {
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.proceedToNavigation();
                                 });
@@ -273,8 +270,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 "businessUnit": this.userData.businessUnit
             };
     
-            this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body));
-                .subscribe( data => {
+            this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'operationList: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -297,8 +293,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             "planRevision": selectedRecord ? selectedRecord.planRevision : null,
             "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
         };
-        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body));
-            .subscribe( data => {
+        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -321,8 +316,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 "planRevision":      req.planRevision,
                 "mrpRouteRev":       req.mrpRouteRev
             };
-            this.angularDataService.getRoutingStepRelation(params);
-                .subscribe( data => {
+            this.angularDataService.getRoutingStepRelation(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'routingStep: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -350,8 +344,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body)).subscribe(data => {
                 if(data.text) {
                     this.domain.workInstructions.header.changeCommentsText = lodash.cloneDeep(data.text);
                     this.domain.workInstructions.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);

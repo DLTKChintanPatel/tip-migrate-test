@@ -239,8 +239,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.currentSpecificInstructionGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
                 let self_ = this;
                 if (filter || sortOptions) {
-                    self_.mapSource.load();
-                        .then(function (items) {
+                    self_.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self_.domain.currentSpecificInstructionGridResults = items;
                             if (!self_.domain.firstLoad && !self_.isAllInstructionMismatchedWithOperationStep) {

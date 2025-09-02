@@ -153,8 +153,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
                 "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
-            return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms));
-                .then(data => {
+            return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms)).then(data => {
                     this.results = data;
                     this.sfeTestInspectionGridData = data.testInspectList;
                     this.selectedPartNumber = data.partNumber;

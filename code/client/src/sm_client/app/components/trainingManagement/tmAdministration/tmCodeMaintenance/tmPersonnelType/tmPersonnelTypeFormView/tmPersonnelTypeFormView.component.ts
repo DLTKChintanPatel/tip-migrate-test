@@ -117,8 +117,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
             "businessUnit":  this.userData.businessUnit
         };
 
-        this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params );
-            .subscribe( data => {
+        this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

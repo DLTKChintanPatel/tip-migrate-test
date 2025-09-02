@@ -106,8 +106,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 "updateOptions":  false,
                 "agentServer":    this.agentInfoListEmail.agentServer
             };
-            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params);
-                .subscribe(data => {
+            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -205,8 +204,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
             "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
         };
-        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params);
-            .subscribe(data => {
+        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params).subscribe(data => {
                 this.showWarningMessage(data.message);
             });
     }

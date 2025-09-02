@@ -144,8 +144,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.domain.approvalGroupSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.approvalGroupSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
@@ -180,8 +179,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 "businessUnit":  this.userData.businessUnit
             };
 
-            return firstValueFrom(this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params));
-                .then(data => {
+            return firstValueFrom(this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params)).then(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

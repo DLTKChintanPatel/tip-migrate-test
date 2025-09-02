@@ -195,8 +195,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
 
     saveEditTemplate() {
         if (this.validateAllFields()) {
-            this.saveTemplateInDb(this.currentSelectedTemplate);
-                .then((updatedTemplate: any) => {
+            this.saveTemplateInDb(this.currentSelectedTemplate).then((updatedTemplate: any) => {
                     if (this.newRecord) {
                         setTimeout(() => {
                             this.templateList.push(updatedTemplate);

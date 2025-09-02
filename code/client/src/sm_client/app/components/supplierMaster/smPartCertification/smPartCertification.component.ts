@@ -746,7 +746,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     attachmentGrp: savedRow.pnCertAttachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    ...additionalDmWhereUsedData;
                 });
             }
         }

@@ -207,8 +207,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             let fieldName: string = savedDataWarningMsgs.pop();
             let  errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     }

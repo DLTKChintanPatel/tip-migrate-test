@@ -106,8 +106,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
             "businessUnit":   this.userData.businessUnit,
             "queryLbu":       this.domain.userData.usingChildren
         };
-        this.projectToPlanApprovalRelationQueryService.getContractProjectList(params);
-            .subscribe(data => {
+        this.projectToPlanApprovalRelationQueryService.getContractProjectList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

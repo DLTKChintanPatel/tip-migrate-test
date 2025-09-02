@@ -131,8 +131,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToApprRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -168,8 +167,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }

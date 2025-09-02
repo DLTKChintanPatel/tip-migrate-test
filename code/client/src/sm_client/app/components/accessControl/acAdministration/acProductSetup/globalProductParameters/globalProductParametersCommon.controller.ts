@@ -45,8 +45,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     getGSetup() : void {
         let params = {
         };
-        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body));
-            .subscribe(result => {
+        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body)).subscribe(result => {
                 if (result.message) {
                     this.showWarningMessage(result.message);
                 } else {

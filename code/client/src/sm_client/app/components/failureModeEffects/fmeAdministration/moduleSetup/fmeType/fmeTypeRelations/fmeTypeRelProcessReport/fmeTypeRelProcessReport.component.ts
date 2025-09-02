@@ -135,7 +135,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeRptTypeRel;
             FmeTypeDomain, FmeTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

@@ -498,8 +498,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else {
             this.chTypeListGridConfig = this.getChTypeListGridConfigs();
 
-            this.complainthandlingservice.getChTypeList();
-                .subscribe(data => {
+            this.complainthandlingservice.getChTypeList().subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -781,8 +780,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let typeSrClass = this.domain.isShopFloorCh ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating CH.
         let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating CH from RI should assign RI, CH from IP = IP, etc. Only use CH when we're doing a failchaing (creating child CH from existing CH)
 
-        this.complainthandlingservice.getChTypeList();
-            .subscribe(data => {
+        this.complainthandlingservice.getChTypeList().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -1629,8 +1627,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             "businessUnit":       this.userData.businessUnit,
             "loginId":            this.userData.loginId
         };
-        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C));
-            .then(data2 => {
+        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)).then(data2 => {
                 if (data2.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1802,8 +1799,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit);
             })
         

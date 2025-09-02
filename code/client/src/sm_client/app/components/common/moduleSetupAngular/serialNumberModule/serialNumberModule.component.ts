@@ -141,8 +141,7 @@ export class SerialNumberModuleComponent {
             params.snPwadmin.securityGroup = params.securityGroup;
         }
 
-        this.serialNumberModuleService.saveOrUpdateSerialNumberModule(params);
-        .subscribe(data => {
+        this.serialNumberModuleService.saveOrUpdateSerialNumberModule(params).subscribe(data => {
             if (data['message']) {
                 this.showWarningMessage(data['message']);
             } else {

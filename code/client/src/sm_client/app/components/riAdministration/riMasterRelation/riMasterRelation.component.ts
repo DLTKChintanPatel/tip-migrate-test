@@ -152,8 +152,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -179,8 +178,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
             "partNumberDisabled":       this.domain.partNumberDisabled
         };
-        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params);
-            .subscribe(data => {
+        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);

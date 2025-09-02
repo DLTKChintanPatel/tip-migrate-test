@@ -100,8 +100,7 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
             "queryLbu":                 this.domain.userData.usingChildren
         };
 
-        this.locationCodeQueryService.listLocationCodes(params);
-            .subscribe( data => {
+        this.locationCodeQueryService.listLocationCodes(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

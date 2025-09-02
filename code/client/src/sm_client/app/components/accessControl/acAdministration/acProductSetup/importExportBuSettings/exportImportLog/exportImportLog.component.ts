@@ -84,8 +84,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
                         ...params,
                         "businessUnit": this.userData.businessUnit,
                     };
-                    return firstValueFrom(this.exportImportLogService.getExportImportLogs(params));
-                        .then( (data) => {
+                    return firstValueFrom(this.exportImportLogService.getExportImportLogs(params)).then( (data) => {
                             if (data.message) {
                                 this.messageDialogBoxService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
                                 return Promise.resolve({

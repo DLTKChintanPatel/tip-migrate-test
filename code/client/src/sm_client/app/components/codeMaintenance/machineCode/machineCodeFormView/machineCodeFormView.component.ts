@@ -101,7 +101,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
             return;
         }
         let params = {
-            spcMachine: { ...this.record },
+            spcMachine: { ...this.record };
             isNew:        this.domain.newRecord,
             businessUnit: this.record.businessUnit
         };

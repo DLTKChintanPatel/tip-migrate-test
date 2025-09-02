@@ -113,8 +113,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     //Find Form Start
 
     openWorkOrderFindForm () {
-        this.workOrderFindForm.loadComponent();
-        .then(component => {
+        this.workOrderFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }

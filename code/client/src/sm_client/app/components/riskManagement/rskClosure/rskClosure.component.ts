@@ -377,8 +377,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                this.saveCustomElementsData(this.domain.getRskRecord());
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getRskRecord()).then(() => {
                         this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                         this.initializeRskClosureFields();
                     });
@@ -519,8 +518,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => super.addDataSegment(element));
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     updateDmWhereUsedList(): void {

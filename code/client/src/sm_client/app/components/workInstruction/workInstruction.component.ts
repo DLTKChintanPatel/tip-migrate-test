@@ -166,8 +166,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        this.workInstructionService.getSFEPwAdmin(params);
-            .subscribe(data => {
+        this.workInstructionService.getSFEPwAdmin(params).subscribe(data => {
                 if (this.isNullOrEmpty(data.message)) {
                     this.domain.moduleSetupCanEdit = data.sfePwAdmin.alwEditWorkOrder === 'T' ? true : false;
                 }
@@ -188,8 +187,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.getPlanningApprovalTypeList({
             "businessUnit": this.userData.businessUnit,
             "active":       true
-        }).pipe(map(res => res.body));
-            .subscribe(data => {
+        }).pipe(map(res => res.body)).subscribe(data => {
                 this.planApprovalTypes = [''].concat(data.approvalList.map(approval => approval.planningApprovalType).sort());
             });
     }
@@ -199,8 +197,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.workInstructionService.getSFEPwAdmin(params);
-            .subscribe(data => {
+        return this.workInstructionService.getSFEPwAdmin(params).subscribe(data => {
                 if (this.isNullOrEmpty(data.message)) {
                     this.domain.sfeSetup.sfePwAdmin = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
@@ -440,8 +437,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeEvent() {
         let warningMessage = this.vari[0].DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
                         this.domain.planningApprovalTypeForChangeEvent = null;
@@ -541,8 +537,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit,
             "qryResult":    this.domain.workInstructions.selectedWo
         };
-        this.angularDataService.workInstChangeEvent( params ).pipe(map(res => res.body));
-            .subscribe( data => {
+        this.angularDataService.workInstChangeEvent( params ).pipe(map(res => res.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -574,8 +569,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelEvent() {
         let warningMessage = this.vari[0].DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.initCancelEvent();
                 }
@@ -587,8 +581,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit,
             "qryResult":    this.domain.workInstructions.selectedWo
         };
-        this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body));
-            .subscribe( data => {
+        this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body)).subscribe( data => {
                 data = data.data;
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
@@ -827,8 +820,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "businessUnit": this.userData.businessUnit,
                 "qryResult":    this.domain.workInstructions.selectedWo
             };
-            this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body));
-                .subscribe( data => {
+            this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body)).subscribe( data => {
                     data = data.data;
                     // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                     if ( data && data.message ) {
@@ -847,8 +839,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.getIpSetup().pipe(map(res => res.body));
-            .subscribe( data => {
+        this.angularDataService.getIpSetup().pipe(map(res => res.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Get Ip, Setup: ', data );
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -893,8 +884,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
 
         this.angularDataService.updateWorkOrderHoldStep(params);
-            .pipe(map(res => res.body));
-            .subscribe(data => {
+            .pipe(map(res => res.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1054,8 +1044,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "businessUnit": this.userData.businessUnit,
                 "qryResult":    this.domain.workInstructions.selectedWo
             };
-            this.angularDataService.workOrderChangeCommentsSaveOrUpdate( params ).pipe(map(res => res.body));
-                .subscribe( data => {
+            this.angularDataService.workOrderChangeCommentsSaveOrUpdate( params ).pipe(map(res => res.body)).subscribe( data => {
                     if ( data && data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );

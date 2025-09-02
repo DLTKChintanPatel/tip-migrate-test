@@ -84,8 +84,7 @@ export class DmTypeFindFormComponent implements OnInit {
             "typeDesc":     this.findFormData.typeDesc ? this.findFormData.typeDesc : null
         };
 
-        this.angularDataService.findDmTypeList(params);
-            .subscribe(data => {
+        this.angularDataService.findDmTypeList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

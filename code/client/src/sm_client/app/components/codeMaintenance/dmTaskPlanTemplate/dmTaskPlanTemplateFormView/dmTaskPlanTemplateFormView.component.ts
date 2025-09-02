@@ -123,8 +123,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.getCurrentSelectedRecord());
-            this.fetchDmTaskPlanTemplateLowerDataFromDb();
-                .then(() => {
+            this.fetchDmTaskPlanTemplateLowerDataFromDb().then(() => {
                     this.setGridDataSource();
                     this.refreshDmTaskPlanTemplateGrid();
                     this.setMemoAndAttachment();
@@ -219,8 +218,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 "mtsn":         this.selectedRelation.taskPlanMtsn,
                 "businessUnit": this.selectedRelation.businessUnit,
             };
-            this.dmTaskPlanTemplateFormViewService.getMemo( params );
-                .subscribe( data => {
+            this.dmTaskPlanTemplateFormViewService.getMemo( params ).subscribe( data => {
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -396,8 +394,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -493,8 +490,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         let valid = requestParams.valid;
         if (valid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachment]);
-                .then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachment]).then(() => {
                     this.dmTaskPlanTemplateFormViewService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(params).subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -526,8 +522,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 "businessUnit": this.record.businessUnit,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.dmTaskPlanTemplateFormViewService.getGTaskPlanTemplateLowerList(params));
-                .then(data => {
+            return firstValueFrom(this.dmTaskPlanTemplateFormViewService.getGTaskPlanTemplateLowerList(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
@@ -552,8 +547,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachment]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachment]).then(() => {
                 this.selectedRelationIndex = this.dmTaskPlanTemplateRelationGridData.findIndex(item => item.templateLLSN == this.selectedRelation.templateLLSN);
                 if (this.relationNewRecord) {
                     this.currentDmTaskPlanTemplateRelationGridData.splice(this.currentDmTaskPlanTemplateRelationGridData.length-1, 1);
@@ -722,8 +716,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.dmTaskCodeFindForm.loadComponent();
-                .then( component => {
+            this.dmTaskCodeFindForm.loadComponent().then( component => {
                     component.showFindForm(this.domain.fromModule, this.multiSelectFormViewFindForm);
                 });
         }
@@ -779,8 +772,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             } else if (!lodash.isEqual(formViewGridkey, this.selectedRelation)) {
                 return;
             }
-            this.reassigneeFindForm.loadComponent();
-                .then( component => {
+            this.reassigneeFindForm.loadComponent().then( component => {
                     component.openReassignModal(false);
                 });
         }
@@ -837,8 +829,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 return;
             }
             
-            this.dmTaskPlanTemplateFormViewService.saveOrUpdateGTaskPlanTemplateUpper(params);
-                .subscribe(data => {
+            this.dmTaskPlanTemplateFormViewService.saveOrUpdateGTaskPlanTemplateUpper(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateDmTaskPlanTemplate: ', data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -927,7 +918,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     whereUsedModule: whereUsedModule,
                     businessUnit:    this.instructionAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
-                    attachBarName:   "Task Instructions",
+                    attachBarName:   "Task Instructions";
                 });
             }
         };

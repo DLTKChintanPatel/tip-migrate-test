@@ -92,7 +92,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<RiRecord> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
 
 		return gridConfig;
@@ -244,7 +244,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         }
 
         let params = {
-            receiverNumber:      this.findFormData.receiverNumber,
+            receiverNumber:      this.findFormData.receiverNumber;
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,
             poLineNumber:        this.findFormData.poLineNumber,

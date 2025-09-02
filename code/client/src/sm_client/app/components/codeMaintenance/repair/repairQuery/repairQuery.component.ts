@@ -49,8 +49,7 @@ export class RepairQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.repairQueryService.listRepair(params);
-            .subscribe(data => {
+        this.repairQueryService.listRepair(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

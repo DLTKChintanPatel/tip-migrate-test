@@ -80,8 +80,7 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                 rstatus:         "A",
                 empNumScanOnly: "F"
             };
-            this.stockroomFormViewService.saveUpdateStockRoom( params );
-                .subscribe( data => {
+            this.stockroomFormViewService.saveUpdateStockRoom( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoom: ', data );
                     if ( data?.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU

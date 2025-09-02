@@ -110,8 +110,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit,
             "skillLevel":   this.findFormData.skillLevel
         };
-        this.angularDataService.findTaskCodeList(params);
-            .subscribe(data =>{
+        this.angularDataService.findTaskCodeList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

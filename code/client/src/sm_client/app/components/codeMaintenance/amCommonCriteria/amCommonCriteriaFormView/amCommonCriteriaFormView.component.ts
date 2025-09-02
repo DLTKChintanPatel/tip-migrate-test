@@ -93,8 +93,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachment);
-             .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachment).then(() => {
                 this.setMemoAndAttachment();
              });
         });
@@ -373,8 +372,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "businessUnit": this.record.businessUnit
         };
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto );
-               .subscribe( data => {
+            this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto ).subscribe( data => {
                    // TODO: Fix hlog usage - $log.info("getMemoText results: ", data);
                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                        this.setCommentsElement(data.memoHtml);
@@ -396,8 +394,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto );
-                .subscribe( data => {
+            return this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto ).subscribe( data => {
                     this.setAuditCommentsElement(data.memoHtml);
                 } );
         } else {

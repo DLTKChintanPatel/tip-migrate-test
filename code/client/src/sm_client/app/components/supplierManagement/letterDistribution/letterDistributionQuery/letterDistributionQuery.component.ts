@@ -70,8 +70,7 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
             "allowMaxRecordsLimit": true,
             "queryLbu":             this.domain.userData.usingChildren,
         };
-        this.letterDistributionQueryService.getLetterDistributionList(params);
-            .subscribe(data => {
+        this.letterDistributionQueryService.getLetterDistributionList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('letterDistributionList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     let warningMessage = data.message;

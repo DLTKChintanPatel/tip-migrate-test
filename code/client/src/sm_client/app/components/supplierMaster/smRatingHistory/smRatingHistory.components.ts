@@ -222,8 +222,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         };
         // TODO this is not the _correct_ value for manageSupplierBySiteCode, it needs to be for the supplierBusinessUnit,
         //    not the user business unit
-        this.smRatingHistoryService.getSMRatingHistoryData(params);
-            .subscribe(data => {
+        this.smRatingHistoryService.getSMRatingHistoryData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {

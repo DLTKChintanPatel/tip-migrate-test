@@ -279,8 +279,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     confirmVoid() {
         let warningMessage = this.vari[0].APQ_VOID_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
                     showModal('#voidCommentModal');
@@ -308,16 +307,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.query.voidComment = "";
             })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
             });

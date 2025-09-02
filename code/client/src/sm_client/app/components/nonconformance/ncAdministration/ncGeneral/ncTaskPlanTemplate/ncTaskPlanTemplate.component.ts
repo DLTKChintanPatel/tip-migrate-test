@@ -52,8 +52,7 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
             "ncTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.ncTaskPlanTemplateUppPk,
             "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
         };
-        this.ncTaskPlanTemplateService.deleteTaskPlanUpperData(params);
-            .subscribe(() => {
+        this.ncTaskPlanTemplateService.deleteTaskPlanUpperData(params).subscribe(() => {
                 this.headerButtonRowComponent.removeFromGrid();
             });
     }

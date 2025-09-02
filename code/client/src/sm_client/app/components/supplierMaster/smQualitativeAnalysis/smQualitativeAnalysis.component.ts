@@ -493,7 +493,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     attachmentGrp: savedRow.attachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    ...additionalDmWhereUsedData;
                 });
             }
         }

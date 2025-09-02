@@ -156,7 +156,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
 
     getGridConfig(): TipGridConfig<DmTypeToCategoryRelRequestDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToCategoryRelRequestDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToCategoryRelRequestDTO;
             DmTypeDomain, DmTypeCategoryRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -333,8 +333,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.tipSharedService.angularDataService.getDmCategoryList(params);
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.getDmCategoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

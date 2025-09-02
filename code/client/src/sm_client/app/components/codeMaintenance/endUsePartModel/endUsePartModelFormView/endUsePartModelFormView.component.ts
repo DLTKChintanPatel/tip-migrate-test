@@ -88,8 +88,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_END_USE_PART_MODEL_CHANGES", () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                     this.changeRecordTo(this.domain.currentSelectedRecord);
                     this.setMemoAndAttachment();
                 })
@@ -106,8 +105,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_END_USE_PART_MODEL_CHANGES", () => {
-            TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-                .then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                     this.saveData();
                 });
         });

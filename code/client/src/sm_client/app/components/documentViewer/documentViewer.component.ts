@@ -72,8 +72,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
                 "forDmViewerQuery": true,
             };
 
-            this.documentViewerService.getDmPwAdmin(params);
-                .subscribe(data => {
+            this.documentViewerService.getDmPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

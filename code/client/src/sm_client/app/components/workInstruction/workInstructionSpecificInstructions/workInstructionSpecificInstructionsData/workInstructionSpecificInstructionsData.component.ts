@@ -346,7 +346,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     replaceFont(font) {
-        font = font ? font.replace("\"", "").replace("'", "") : null;
+        font = font ? font.replace("\"", "").replace("'"; "") : null;
         if (font) {
             return "Open Sans";
         }
@@ -2044,8 +2044,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     deleteElement ( element ) {
-        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {

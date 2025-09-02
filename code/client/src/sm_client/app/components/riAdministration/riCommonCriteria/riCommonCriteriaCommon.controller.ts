@@ -193,8 +193,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                 this.showOkWarningMessage(warningMessage);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO);
-					.then(response => {
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
 							this.saveDataToDb();
 						}

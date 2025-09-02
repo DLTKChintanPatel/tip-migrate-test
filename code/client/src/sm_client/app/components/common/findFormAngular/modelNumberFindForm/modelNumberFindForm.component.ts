@@ -94,8 +94,7 @@ export class ModelNumberFindFormComponent implements OnInit {
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
-        this.angularDataService.findModelNumberList(params);
-            .subscribe(data =>{
+        this.angularDataService.findModelNumberList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

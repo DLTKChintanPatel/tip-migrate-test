@@ -128,8 +128,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openLoginIdFindFormModal() {
         this.loginIdFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -141,8 +140,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openWorkCenterFindFormModal() {
         this.workCenterFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -156,8 +154,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelTypeFindFormModal() {
         this.personnelTypeFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -171,8 +168,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelClassFindFormModal() {
         this.personnelClassFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -208,8 +204,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                 "drilldownType":  type
             };
             this.infoDrillDownComponent
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     element.showInfoDrilldown(caption, params);
                 });
         }

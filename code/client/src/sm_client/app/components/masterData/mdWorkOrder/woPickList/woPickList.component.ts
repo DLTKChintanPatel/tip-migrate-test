@@ -91,8 +91,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
                 "businessUnit": this.userData.businessUnit
             }
 
-            this.woPickListService.getWoPickList(request);
-                .subscribe(data => {
+            this.woPickListService.getWoPickList(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { data: data.message } });

@@ -3010,7 +3010,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             let params: CustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
                 "moduleSn": this.itemMasterRecord.gitemMasterPk,
-                "screenName": this.name,
+                "screenName": this.name;
                 "businessUnit": this.itemMasterRecord.businessUnit
             };
             return firstValueFrom(this.itemMasterPartNumberService.getSavedCustomElementDataForIm(params)).then(data => {

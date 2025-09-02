@@ -197,8 +197,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     createNc(): void {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.sfeTestInspectNcCreateService.getNcTypeList();
-            .subscribe(data => {
+        this.sfeTestInspectNcCreateService.getNcTypeList().subscribe(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
@@ -350,8 +349,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             }, 0);
             return;
         }
-        this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams);
-            .subscribe(data => {
+        this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams).subscribe(data => {
                 if (data.message) {
                     this.handleValidationErrors(data.message);
                 } else {
@@ -374,8 +372,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-        return firstValueFrom(this.sfeTestInspectNcCreateService.getNcRecord(reqParams));
-            .then(ncData => {
+        return firstValueFrom(this.sfeTestInspectNcCreateService.getNcRecord(reqParams)).then(ncData => {
                 if (ncData.message) {
                     this.showWarningMessageOk(ncData.message);
                     return Promise.reject();

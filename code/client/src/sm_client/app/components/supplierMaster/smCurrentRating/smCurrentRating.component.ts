@@ -717,8 +717,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         };
         // TODO this is not the correct manageSupplierBySiteCode. Should come from supplierBusinessUnit, not user
         this.currentRating = {};
-        this.smCurrentRatingService.getCurrentRating(params);
-            .subscribe(data => {
+        this.smCurrentRatingService.getCurrentRating(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
@@ -765,8 +764,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             "vnumber":      this.domain.currentSupplierNumber,
             "businessUnit": this.domain.supplierBusinessUnit
         };
-        this.smCurrentRatingService.getGVendor(gVendorRequestDto);
-            .subscribe(data => {
+        this.smCurrentRatingService.getGVendor(gVendorRequestDto).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#warningMess');
@@ -818,8 +816,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "suppressEscalationEmail":  this.orignalSmRecord.suppressEscalationEmail
             };
 
-            this.smCurrentRatingService.saveSmGeneral(smRecordParms);
-                .subscribe(data => {
+            this.smCurrentRatingService.saveSmGeneral(smRecordParms).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     let message = data.message;
                     if (message) {
@@ -895,8 +892,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {

@@ -76,8 +76,7 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
             "location":     this.record.location,
             "warehouse":    this.record.warehouse
         };
-        this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params );
-            .subscribe( data => {
+        this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params ).subscribe( data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

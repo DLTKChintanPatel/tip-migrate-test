@@ -78,8 +78,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.createCapability( params );
-            .subscribe( data => {
+        this.capabilityCodeFormViewService.createCapability( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -102,8 +101,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.updateCapability( params );
-            .subscribe( data => {
+        this.capabilityCodeFormViewService.updateCapability( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

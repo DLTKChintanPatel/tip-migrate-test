@@ -103,8 +103,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
                 "selectedAPQStatus":   this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.apqEscalationQueryService.getApqListForEscApq(params);
-                .subscribe(data => {
+            this.apqEscalationQueryService.getApqListForEscApq(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);

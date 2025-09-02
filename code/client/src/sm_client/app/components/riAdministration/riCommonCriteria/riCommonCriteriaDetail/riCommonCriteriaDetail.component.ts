@@ -663,8 +663,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			};
 	
 			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto);
-					.subscribe(data => {
+				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto).subscribe(data => {
 						if (data && data.memoHtml !== null && data.memoHtml !== "") {
 							this.instructionMemoText = data.memoHtml;
 							this.dataLoading = true;
@@ -1096,8 +1095,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto );
-                .subscribe( data => {
+            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto ).subscribe( data => {
                     this.auditMemoText = data.text;
                 } );
         } else {
@@ -1344,8 +1342,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         if (rowKeys.length > 0) {
             let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach( (row) => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);

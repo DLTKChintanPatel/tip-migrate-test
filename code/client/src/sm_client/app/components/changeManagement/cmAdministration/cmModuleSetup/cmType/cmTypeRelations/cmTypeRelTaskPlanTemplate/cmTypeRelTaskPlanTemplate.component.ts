@@ -124,7 +124,7 @@ export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController i
 
     getGridConfig(): TipGridConfig<CmTypeTaskPlanTempRelDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeTaskPlanTempRelDTO;
             CmTypeDomain, CmTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

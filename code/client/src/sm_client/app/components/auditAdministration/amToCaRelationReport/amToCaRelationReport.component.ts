@@ -110,8 +110,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         let params : AmTypeToCommCritAuditListRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.amToCaRelationReportService.AmTypeToCommCritAuditList( params );
-            .subscribe( data => {
+        this.amToCaRelationReportService.AmTypeToCommCritAuditList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;

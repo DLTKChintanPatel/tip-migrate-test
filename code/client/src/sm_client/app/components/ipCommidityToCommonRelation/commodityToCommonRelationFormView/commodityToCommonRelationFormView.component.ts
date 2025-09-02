@@ -282,8 +282,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     openDeleteConfirmationModal() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                   this.deleteRelation(this.selectedRelation);
                 } else {

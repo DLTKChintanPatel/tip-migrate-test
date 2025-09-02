@@ -157,8 +157,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.complainthandlingservice.getChPwAdmin(params);
-                .subscribe(data => {
+            this.complainthandlingservice.getChPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -192,8 +191,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            this.complainthandlingservice.getNcPwAdmin(params);
-                .subscribe(data => {
+            this.complainthandlingservice.getNcPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -505,8 +503,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
                     if ( result && result && result.lockStatus && result.lockStatus.lockedBy == self.userData.loginId) {
                         if (result.lockStatus.lockedInOtherSession === 'T') {
-                            return self.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                            return self.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == MESSAGE_DIALOG_BOX.YES) {
                                     return self.updateRecordLockWithNewSession("CH", chsn).then(() => {
                                         self.setReassignButton();
@@ -580,8 +577,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
                     if (result.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                        return this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("CH", chsn).then(() => {
                                     return result;
@@ -709,8 +705,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDownComponent.loadComponent();
-            .then(element => {
+        this.domain.infoDrillDownComponent.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
     }
@@ -834,8 +829,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     //  /**Called when user click on Add Data segment from CH Type setup */
     addDataSegment(): void {
-        this.dataSegmentFindFormComponent.loadComponent();
-            .then(element => {
+        this.dataSegmentFindFormComponent.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "CH"
                 };
@@ -966,8 +960,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return firstValueFrom(this.complainthandlingservice.getAllCustomElements(params));
-                .then(data => {
+            return firstValueFrom(this.complainthandlingservice.getAllCustomElements(params)).then(data => {
                     let message: string = data.message;
                     if (message) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -1004,11 +997,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "elementId":    elementIdList,
                 "chsn":         this.chRecord.chsn,
                 "screenName":   this.name,
-                "chLetter":     chLetter,
+                "chLetter":     chLetter;
                 "businessUnit": this.chRecord.businessUnit
             };
-            return firstValueFrom(this.complainthandlingservice.getSavedCustomElementDataForCh(params));
-                .then(data => {
+            return firstValueFrom(this.complainthandlingservice.getSavedCustomElementDataForCh(params)).then(data => {
                     let message = data.message;
                     if (message) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -1357,8 +1349,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "chLetter":     chLetter
         };
-        return firstValueFrom(this.complainthandlingservice.getAllocatedBasedOnLetterForEvaluation(params));
-            .then(data => {
+        return firstValueFrom(this.complainthandlingservice.getAllocatedBasedOnLetterForEvaluation(params)).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1412,7 +1403,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     openPopup83(isScreenViewOnly: boolean, chRecord, isRequired, letter) {
         this.domain.popup5WhyComponent.loadComponent().then((element) => {
             let params = {
-                screenIsViewOnly : isScreenViewOnly,
+                screenIsViewOnly : isScreenViewOnly;
                 moduleSn : chRecord.chsn,
                 letter : letter,
                 record : chRecord,
@@ -1437,8 +1428,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "securityGroups": self.userData.securityGroups,
             "isChViewOnly":   this.domain.chData.chRecord.isChViewOnly
         };
-        this.complainthandlingservice.getChRecord(request);
-            .subscribe(data => {
+        this.complainthandlingservice.getChRecord(request).subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setChData(data);
                     this.setHeaderInfo(data.chRecord);

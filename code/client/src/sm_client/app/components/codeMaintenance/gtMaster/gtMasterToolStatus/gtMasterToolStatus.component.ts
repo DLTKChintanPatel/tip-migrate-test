@@ -500,8 +500,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtMasterToolStatusService.getMemo(memoRequestDto);
-                    .subscribe(data => {
+                this.gtMasterToolStatusService.getMemo(memoRequestDto).subscribe(data => {
                         this.domain.gtMaster.toolLimitationComments = data.text;
                         this.domain.gtMaster.toolLimitationMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);
                     });

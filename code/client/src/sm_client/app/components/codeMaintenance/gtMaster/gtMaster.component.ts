@@ -188,8 +188,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             let message = this.getVariMessage(messageKey);
             message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
             this.messageDialogBoxService
-                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(res => {
+                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.deleteSegment();
                     }
@@ -217,8 +216,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             "isDeleting":   true
         };
 
-        this.deleteReactiveGtMaster(params);
-            .then(data => {
+        this.deleteReactiveGtMaster(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -265,8 +263,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             "toolNums":       toolNums,
             "isReactivating": true,
         };
-        this.deleteReactiveGtMaster(params);
-            .then(data => {
+        this.deleteReactiveGtMaster(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -462,8 +459,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     discardAllCopy() {
         let warningMessage = this.vari[0].CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clearAllCopy();
                     hideModal('#copyWizardFormView');
@@ -531,8 +527,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit);
             })
     }

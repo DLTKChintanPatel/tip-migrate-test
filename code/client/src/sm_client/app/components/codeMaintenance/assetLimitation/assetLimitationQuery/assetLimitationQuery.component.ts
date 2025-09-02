@@ -61,8 +61,7 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
             "queryLbu":           this.domain.userData.usingChildren
 
         };
-        this.assetLimitationQueryService.getAssetLimitationList(params);
-            .subscribe( data => {
+        this.assetLimitationQueryService.getAssetLimitationList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

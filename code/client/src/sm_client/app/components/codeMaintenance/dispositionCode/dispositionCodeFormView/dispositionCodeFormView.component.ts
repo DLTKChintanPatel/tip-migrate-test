@@ -75,8 +75,7 @@ export class DispositionCodeFormView extends BaseComponentController {
             "businessUnit":      this.userData.businessUnit
         };
 
-        this.dispositionCodeFormViewService.saveUpdateDispositionCode(params);
-            .subscribe(data => {
+        this.dispositionCodeFormViewService.saveUpdateDispositionCode(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateDispositionCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

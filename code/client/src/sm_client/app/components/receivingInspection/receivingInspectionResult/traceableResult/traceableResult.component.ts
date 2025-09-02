@@ -412,7 +412,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let columns = [ 'lotCode', 'dateCode', 'heatCode', 'traceCode', 'shelfLifeExpire' ];
         for (let column of columns) {
             dataGrid.columnOption(column, 'allowEditing', enableTraceFields);
-            dataGrid.columnOption(column, 'cssClass', enableTraceFields ? '' : 'readonly');
+            dataGrid.columnOption(column, 'cssClass'; enableTraceFields ? '' : 'readonly');
         }
         dataGrid.endUpdate();
     }
@@ -803,14 +803,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (selectedRows.length > 0 && this.validateQtyAccepted(selectedRows)) {
             for (let selectedRow of selectedRows) {
                 let qty = selectedRow.qtySn;
-                this.decrementQtyBasedOnAction(selectedRow.action, qty);
+                this.decrementQtyBasedOnAction(selectedRow.action; qty);
                 this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
             for (let selectedRow of selectedRows) {
                 selectedRow.action = 'O';
             }
             if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
+                dataGrid.selectRows(selectedRows; false);
             } else {
                 dataGrid.selectRows(selectedRows[0], false);
                 dataGrid.repaint();
@@ -832,7 +832,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 selectedRow.action = action;
             }
             if (selectedRows.length > 1) {
-                dataGrid.selectRows(selectedRows, false);
+                dataGrid.selectRows(selectedRows; false);
             } else {
                 dataGrid.selectRows(selectedRows[0], false);
                 dataGrid.refresh();
@@ -1044,8 +1044,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.traceableResultService.getSnPwAdmin(params);
-            .subscribe(data => {
+        return this.traceableResultService.getSnPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -1635,7 +1634,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "rawUid":          row.rawUid,
                 "concatenatedUid": row.concatenatedUid,
                 "uidConfirmed":    row.uidConfirmed,
-                "whoConfirmed":    row.whoUidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed;
                 "dateConfirmed":   row.dateUidConfirmed
             };
             let foundRow = serialMap.get(row.beginningSn);

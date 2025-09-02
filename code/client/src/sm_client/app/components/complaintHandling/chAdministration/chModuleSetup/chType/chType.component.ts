@@ -128,8 +128,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     }
 
     openDeleteConfirmModal(): void {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -534,8 +533,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         // TODO: -> raihan : discussion with mahbub vai
                         if (!this.domain.saveDataWarningModalActive) {
                             this.domain.saveDataWarningModalActive = true;
-                            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
-                                .then(() => this.domain.saveDataWarningModalActive = false);
+                            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                         }
                         doLogout = false;
                     } else {

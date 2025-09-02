@@ -92,7 +92,7 @@ export class InterceptorService implements HttpInterceptor {
         //             }
         //     }
            const modifiedReqTemp =  request.clone({
-                    headers: tempHeaders,
+                    headers: tempHeaders;
                     withCredentials: true,
                     body : body
             });

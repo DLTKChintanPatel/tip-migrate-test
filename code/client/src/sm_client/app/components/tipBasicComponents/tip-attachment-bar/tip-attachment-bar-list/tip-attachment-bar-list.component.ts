@@ -92,8 +92,7 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
       animated: false
     });
     this.modalRef.onHidden
-      .pipe(first());
-      .subscribe(() => {
+      .pipe(first()).subscribe(() => {
         if (this.restoreTabIndex) {
           this.restoreTabIndex();
         }

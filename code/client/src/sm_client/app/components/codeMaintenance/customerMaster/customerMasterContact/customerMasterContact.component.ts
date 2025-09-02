@@ -214,8 +214,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                 let params : CustomerMasterSaveContactRequestDTO = {
                     "gCustomerSiteContacts": this.selectedContact
                 };
-                this.customerMasterContactService.saveUpdateCustomerContact(params);
-                    .subscribe(data => {
+                this.customerMasterContactService.saveUpdateCustomerContact(params).subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -246,8 +245,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                 "RStatus":        "A",
                 "businessUnit":   this.userData.businessUnit
             };
-            this.customerMasterContactService.getCustomerSiteContactData(params);
-                .subscribe(data => {
+            this.customerMasterContactService.getCustomerSiteContactData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {

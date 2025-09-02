@@ -51,8 +51,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
 
     openPersonnelIdFindFormModal() {
         this.personnelIdFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }

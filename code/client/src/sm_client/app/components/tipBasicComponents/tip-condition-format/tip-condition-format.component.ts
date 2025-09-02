@@ -537,7 +537,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string)  {
         let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
         let styleApplied = {
-          background: "",
+          background: "";
           textColor: ""
         };
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);

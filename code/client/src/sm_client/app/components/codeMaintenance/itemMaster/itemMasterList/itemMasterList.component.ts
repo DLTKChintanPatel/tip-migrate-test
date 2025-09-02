@@ -338,8 +338,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 	}
 
 	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery: boolean = false) {
-		return firstValueFrom(this.itemMasterListService.getItemMasterList(params));
-				.then((data) => {
+		return firstValueFrom(this.itemMasterListService.getItemMasterList(params)).then((data) => {
 					if (data.message && data.messageType != "INFO") {
 						this.warningMessage = this.getVariMessage(data.message);
 						this.showWarningMessage(this.warningMessage).then(() =>
@@ -543,7 +542,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         
         // Store current state
         const state = {
-            pageIndex: dataSource.pageIndex(),
+            pageIndex: dataSource.pageIndex();
             pageSize: dataSource.pageSize(),
             selectedRowKeys: grid.getSelectedRowKeys(),
             filterValue: grid.option('filterValue'),

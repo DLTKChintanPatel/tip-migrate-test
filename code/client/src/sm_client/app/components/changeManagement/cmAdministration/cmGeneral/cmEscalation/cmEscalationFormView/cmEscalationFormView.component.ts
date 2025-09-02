@@ -70,8 +70,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.cmEscalationFormViewService.validateAssignToData( params );
-                    .subscribe( data =>{
+                this.cmEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -89,8 +88,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId();
-            .then((isResolved: boolean) => {
+        this.validateEscalationId().then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
                     let params = {
@@ -102,8 +100,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                         "selectedStatus": this.domain.userData.selectedStatus,
                     };
 
-                    this.cmEscalationFormViewService.saveCmEscalationData(params);
-                        .subscribe(data => {
+                    this.cmEscalationFormViewService.saveCmEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCmEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

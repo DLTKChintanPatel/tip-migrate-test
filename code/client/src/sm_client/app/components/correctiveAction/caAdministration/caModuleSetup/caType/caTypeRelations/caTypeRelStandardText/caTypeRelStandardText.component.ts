@@ -130,7 +130,7 @@ export class CaTypeRelStandardText extends CaTypeCommonController implements OnI
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeStdLnRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeStdLnRelDTO;
             CaTypeDomain, CaTypeRelStandardTextService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -277,8 +277,7 @@ export class CaTypeRelStandardText extends CaTypeCommonController implements OnI
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

@@ -121,8 +121,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                 "businessUnit": ncType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.ncTypeSetupCommentsService.getMemo( memoRequestDto );
-                    .subscribe( data => {
+                this.ncTypeSetupCommentsService.getMemo( memoRequestDto ).subscribe( data => {
                         this.commentsForType = data.memoHtml;
                         setTimeout(() => {
                         }, 300);

@@ -288,7 +288,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 for (let row of this.smCommodityGridData) {
                     if (row.commRefNum == e.newData.commRefNum) {
                         e.component.cancelEditData();
-                        this.showMessageBox('COMMODITY_CODE_ALREADY_EXIST', MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox('COMMODITY_CODE_ALREADY_EXIST'; MESSAGE_DIALOG_BOX.OK);
                         isPartNumExist = true;
                         break;
                     }

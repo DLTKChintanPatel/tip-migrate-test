@@ -117,8 +117,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             "businessUnit": this.userData.businessUnit
         };
 
-        this.supplierMasterService.getDmPwAdmin( params );
-            .subscribe( data => {
+        this.supplierMasterService.getDmPwAdmin( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -286,7 +285,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
             const smDetailList = lodash.uniqBy(
                 this.smListForReport.map(s => ({
-                    supplier:       s.supplier,
+                    supplier:       s.supplier;
                     supplierName:   s.supplierName,
                     supplierStatus: s.supplierStatus,
                     siteCode:       s.siteCode,

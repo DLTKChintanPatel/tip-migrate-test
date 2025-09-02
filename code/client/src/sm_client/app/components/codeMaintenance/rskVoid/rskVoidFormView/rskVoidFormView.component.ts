@@ -263,8 +263,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     }
 
     confirmVoid() {
-        this.messageDialogBoxService.show(this.getVariMessage('RSK_VOID_WARNING'), new Enums().MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage('RSK_VOID_WARNING'), new Enums().MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
                     showModal('#voidCommentModal');
@@ -292,16 +291,14 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
-        .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
             hideModal('#voidCommentModal');
             this.query.voidComment = "";
         })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
             });

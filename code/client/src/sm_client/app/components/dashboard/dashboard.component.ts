@@ -371,7 +371,7 @@ export class DashboardComponent
         );
         this.getMdSetup();
         let params = {
-            loginid: this.userData.loginId,
+            loginid: this.userData.loginId;
             businessUnit: this.userData.businessUnit,
         };
         this.loadActionCountAndApprovalGroupGridData(params);
@@ -491,12 +491,11 @@ export class DashboardComponent
     }
     getMdSetup() {
         let params = {
-            moduleType: "MD",
+            moduleType: "MD";
             businessUnit: this.userData.businessUnit,
         };
         return this.dashboardService
-            .getDashboardModuleSetupData(params);
-            .subscribe((data: MdPwadminResponseDTO) => {
+            .getDashboardModuleSetupData(params).subscribe((data: MdPwadminResponseDTO) => {
                 this.mdSetup = data.mdPwadmin;
             });
     }
@@ -645,7 +644,7 @@ export class DashboardComponent
 
     loadSupplierPerformanceDashboard() {
         let params = {
-            loginId: this.userData.loginId,
+            loginId: this.userData.loginId;
             businessUnit: this.userData.businessUnit,
             activateSupplierBySiteCode:
                 this.userData.businessUnitObj.activateSupplierBySiteCode == "T"
@@ -661,7 +660,7 @@ export class DashboardComponent
             this.showDeliveryChart =
                 data.showDeliveryChart == "T" ? true : false;
             let months = {
-                Jan: 1,
+                Jan: 1;
                 Feb: 2,
                 Mar: 3,
                 Apr: 4,
@@ -754,7 +753,7 @@ export class DashboardComponent
         let fieldName =
             typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
-            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
+            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]);
             bindingOptions: {
                 dataSource:
                     typeOfChart == "quality"
@@ -799,7 +798,7 @@ export class DashboardComponent
     testNC() {
         let ncsn = 10;
         let params = {
-            ncsn: ncsn,
+            ncsn: ncsn;
             ncType: null,
         };
         this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params
@@ -867,7 +866,7 @@ export class DashboardComponent
             return;
         }
         let chartDetails = {
-            chartId: selectedChart["chartId"],
+            chartId: selectedChart["chartId"];
             chartName: selectedChart["chartName"],
             chartType: selectedChart["chartType"],
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
@@ -904,20 +903,19 @@ export class DashboardComponent
         }
         let dashboardLayout = this.dashboardLayout.map(item => {
             return {
-                chartId: item.chartType,
+                chartId: item.chartType;
                 queryId: item.queryId,
                 title: item.title
             };
         });
         let params = {
-            userType: this.getCurrentView(),
+            userType: this.getCurrentView();
             prefDetails: JSON.stringify(dashboardLayout)
         };
         // TODO: save dashboard pref
         this
             .dashboardService
-            .updateDashboardPrefs(params);
-            .then(data => {
+            .updateDashboardPrefs(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('Dashboard pref saved successfully');
             });
     }
@@ -1028,8 +1026,7 @@ export class DashboardComponent
         // But for the demo during the conference, we are going to work with hard coded data.
         // return;
         this.dashboardService
-            .getDataForDashboardChart(params, hideLoadPanel);
-            .subscribe((data) => {
+            .getDataForDashboardChart(params, hideLoadPanel).subscribe((data) => {
                 this.refreshChart(chartDetails, data);
             });
     }
@@ -1136,7 +1133,7 @@ export class DashboardComponent
             return;
         }
         let chartDataList = this.allChartsData["chart" + chartDetails.chartId];
-        let indicatorValue = 0,
+        let indicatorValue = 0;
             startValue = 0,
             endValue = 100;
         if (chartDataList && chartDataList.length > 0) {
@@ -1154,7 +1151,7 @@ export class DashboardComponent
         }
         let gaugeOptions = {
             scale: {
-                startValue: startValue,
+                startValue: startValue;
                 endValue: endValue,
                 tickInterval: 10,
                 label: {
@@ -1416,7 +1413,7 @@ export class DashboardComponent
         };
 
         let zoomChartOptions = {
-            title: chartDetails.title || "RI QUALITY",
+            title: chartDetails.title || "RI QUALITY";
             dataSource: zoomDataSource,
             commonSeriesSettings: {
                 type: "candleStick"
@@ -1456,7 +1453,7 @@ export class DashboardComponent
     /* getBubbleChartOptions(chartDetails) {
         let bubbleDataSource = [
             {
-                total1: 9.5,
+                total1: 9.5;
                 total2: 168.8,
                 total3: 127.2,
                 older1: 2.4,
@@ -1546,7 +1543,7 @@ export class DashboardComponent
         ];
 
         let bubbleChartOptions = {
-            dataSource: bubbleDataSource,
+            dataSource: bubbleDataSource;
             commonSeriesSettings: {
                 type: 'bubble'
             },
@@ -1630,7 +1627,7 @@ export class DashboardComponent
     /* getPieChartOptions(chartDetails) {
         let chartDataSource = [
             {
-                country: "BROKEN",
+                country: "BROKEN";
                 medals: 110
             }, {
                 country: "MISSING",
@@ -1672,7 +1669,7 @@ export class DashboardComponent
         ];
 
         let chartOptions = {
-            palette: "bright",
+            palette: "bright";
             dataSource: chartDataSource,
             title: chartDetails.title || "NON-CONFORMANCE BY DEFECT",
             margin: {
@@ -1748,7 +1745,7 @@ export class DashboardComponent
 
     refreshGridsForUser() {
         let actionCountGridParams = {
-            loginid: this.reqLoginId,
+            loginid: this.reqLoginId;
             viewSupervised: this.viewSupervised,
             businessUnit: this.userData.businessUnit,
         };
@@ -2035,7 +2032,7 @@ export class DashboardComponent
             dataGrid.selectRows([findRow], false);
         } else {
             let params = {
-                loginid: this.reqLoginId,
+                loginid: this.reqLoginId;
                 businessUnit: this.userData.businessUnit,
                 displayOrder: this.trendGridData.length + 1,
                 itemId: selectedRow.itemId,
@@ -2045,8 +2042,7 @@ export class DashboardComponent
             };
 
             this.dashboardService
-                .insertDashboardTrendRow(params);
-                .subscribe((data) => {
+                .insertDashboardTrendRow(params).subscribe((data) => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal(this.warningMess.nativeElement);
@@ -2159,13 +2155,12 @@ export class DashboardComponent
         }
         refreshedList.forEach((itemId) => {
             let params = {
-                loginid: this.userData.loginId,
+                loginid: this.userData.loginId;
                 itemId: itemId,
             };
             let self = this;
             this.dashboardService
-                .refreshParticularTrendData(params);
-                .subscribe((result) => {
+                .refreshParticularTrendData(params).subscribe((result) => {
                     if (result.message) {
                         let warningMessage = self.getVariMessage(
                             result.message
@@ -2207,7 +2202,7 @@ export class DashboardComponent
                         queryType: uniqueColumnNavigateInfo.queryType,
                     };
                     let cond = {
-                        relation: "AND",
+                        relation: "AND";
                         conditions: [
                             {
                                 columnValue: uniqueColumnNavigateInfo.id,
@@ -2284,8 +2279,7 @@ export class DashboardComponent
                 };
 
                 this.dashboardService
-                    .saveChartOrdersForDashboard(params);
-                    .subscribe((data) => {
+                    .saveChartOrdersForDashboard(params).subscribe((data) => {
                         if (data.message) {
                             this.messageDialogBoxService.show(
                                 this.getVariMessage(data.message),

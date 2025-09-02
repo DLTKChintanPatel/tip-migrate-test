@@ -377,8 +377,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             params.docTypeList = [ this.docTypes ];
         }
 
-        this.supplierRecoveryService.getSQMData(params);
-            .subscribe(data => {
+        this.supplierRecoveryService.getSQMData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.router.navigate(['/error'], { queryParams: { "data": data.message } });
@@ -426,8 +425,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 
     loadData(params) {
-        this.supplierRecoveryService.getSQMData(params);
-            .subscribe(data => {
+        this.supplierRecoveryService.getSQMData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
                     this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
@@ -525,8 +523,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

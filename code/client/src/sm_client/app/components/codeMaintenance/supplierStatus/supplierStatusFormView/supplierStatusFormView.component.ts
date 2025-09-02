@@ -115,8 +115,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.supplierStatusFormViewService.createSupplierStatus( params );
-            .subscribe( data => {
+        this.supplierStatusFormViewService.createSupplierStatus( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -144,8 +143,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.supplierStatusFormViewService.updateSupplierStatus( params );
-            .subscribe( data => {
+        this.supplierStatusFormViewService.updateSupplierStatus( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

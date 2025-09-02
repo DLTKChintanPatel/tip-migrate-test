@@ -137,7 +137,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             }
         }
         
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeApprGroupRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<FmeTypeApprGroupRelDTO;
             FmeTypeDomain, FmeTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

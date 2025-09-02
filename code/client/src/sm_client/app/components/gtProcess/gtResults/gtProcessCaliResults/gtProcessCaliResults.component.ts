@@ -809,8 +809,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             } else if (this.domain.gtType.toolNumbersEntered == 'M') {
                 let warningMessage: string = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
                 warningMessage = warningMessage.replace("%1%", criteriaCodes);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.validateBeforeCompletion(true);
                         }
@@ -1444,8 +1443,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 "gtsn":         this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
             };
-            this.gtProcessCaliResultsService.getCalRecord(params);
-                .subscribe(data => {
+            this.gtProcessCaliResultsService.getCalRecord(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#gtCalibResultsWarningModal');

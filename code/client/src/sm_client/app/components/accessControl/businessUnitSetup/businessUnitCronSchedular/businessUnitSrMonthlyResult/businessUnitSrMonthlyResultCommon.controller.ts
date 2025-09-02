@@ -41,8 +41,7 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitSrMonthlyResultService.getAgentDetail(params);
-            .subscribe(data => {
+        this.businessUnitSrMonthlyResultService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -88,8 +87,7 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitSrMonthlyResultService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.businessUnitSrMonthlyResultService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

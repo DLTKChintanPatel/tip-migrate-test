@@ -241,8 +241,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.validateChNumber();
-                .then(pass => {
+            this.validateChNumber().then(pass => {
                     if (pass) {
                         this.showChNumberRead = false;
                         this.updateMRUs();
@@ -257,7 +256,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     validate() {
         let result = {
-            success: true,
+            success: true;
             messages: []
         };
         if (!this.chType || this.chType.length < 1) {

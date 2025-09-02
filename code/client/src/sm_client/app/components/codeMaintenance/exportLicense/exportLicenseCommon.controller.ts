@@ -73,11 +73,10 @@ export class ExportLicenseCommonController extends BaseComponentController {
     async loadExportLicenseData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.elsn > 0) {
             let params = {
-                "elsn":         this.domain.currentSelectedRecord.elsn,
+                "elsn":         this.domain.currentSelectedRecord.elsn;
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params));
-                    .then(resp => {
+            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params)).then(resp => {
                         let data = resp as ExportLicenseGetResponseDTO;
                         // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
@@ -106,8 +105,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "isCommentUpdating":      this.domain.memoTextEdited,
                 "commentText":            this.domain.memoText,
             };
-            this.exportLicenseService.saveUpdateExportLicenseData(params);
-                .subscribe(data => {
+            this.exportLicenseService.saveUpdateExportLicenseData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                     let messages = ['RECORD_NOT_FOUND', 'EL_LOGIN_IDS_IS_INVALID', 'EL_PART_NUMBERS_IS_INVALID', 'EL_COUNTRY_CODES_IS_INVALID', 
                                     'INVALID_EXPORT_CLASSIFICATION_US', 'INVALID_EXPORT_CLASSIFICATION_UK'];

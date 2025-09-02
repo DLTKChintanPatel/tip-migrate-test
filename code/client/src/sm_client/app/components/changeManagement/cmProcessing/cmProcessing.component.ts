@@ -659,8 +659,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                this.saveCustomElementsData(this.domain.getCmRecord());
-                    .then(() => this.initializeCmProcessingFields());
+                this.saveCustomElementsData(this.domain.getCmRecord()).then(() => this.initializeCmProcessingFields());
             }
         });
     }

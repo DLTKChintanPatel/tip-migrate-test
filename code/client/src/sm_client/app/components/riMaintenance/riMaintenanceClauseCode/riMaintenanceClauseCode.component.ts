@@ -252,8 +252,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             "businessUnit": keyData.origBusinessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto);
-                .subscribe(data => {
+            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto).subscribe(data => {
                     this.clauseCodeCommentsModel = data.memoHtml;
                 });
         } else {

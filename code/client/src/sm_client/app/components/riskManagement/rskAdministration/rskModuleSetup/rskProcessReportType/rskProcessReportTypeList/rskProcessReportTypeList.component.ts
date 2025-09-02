@@ -81,8 +81,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.rskProcessReportTypeListService.getRskProcessReportList(params);
-                .subscribe(data => {
+            this.rskProcessReportTypeListService.getRskProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

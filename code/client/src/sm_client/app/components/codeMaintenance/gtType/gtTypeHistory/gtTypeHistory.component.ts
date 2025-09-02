@@ -164,8 +164,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
                 "businessUnit": gridData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtTypeHistoryService.getMemo(memoRequestDto);
-                    .subscribe(data => {
+                this.gtTypeHistoryService.getMemo(memoRequestDto).subscribe(data => {
                         $("#commentsText").html(data.memoHtml);
                         this.commentsForType = data.memoHtml;
                     });
@@ -186,8 +185,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
                 "businessUnit": gridData.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeHistoryService.getMemo( memoRequestDto );
-                    .subscribe( data => {
+                this.gtTypeHistoryService.getMemo( memoRequestDto ).subscribe( data => {
                         this.certificationReportForType = data.memoHtml;
                     } );
             } else {

@@ -634,8 +634,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "businessUnit": this.selectedSkillRowData.businessUnit
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.tmSkillRelationListService.getMemo( memoRequestDto );
-                        .subscribe( data => {
+                    this.tmSkillRelationListService.getMemo( memoRequestDto ).subscribe( data => {
                             this.commentsText = data.memoHtml;
                         } );
                 } else {
@@ -938,8 +937,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "businessUnit": selectedRows[0].businessUnit
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.tmSkillRelationListService.getMemo( memoRequestDto );
-                        .subscribe( data => {
+                    this.tmSkillRelationListService.getMemo( memoRequestDto ).subscribe( data => {
                             this.commentsTextAudit = data.memoHtml;
                         } );
                 } else {

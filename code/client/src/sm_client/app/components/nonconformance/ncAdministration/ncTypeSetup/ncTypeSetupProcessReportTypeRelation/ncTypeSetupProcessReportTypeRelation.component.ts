@@ -119,7 +119,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GetNcTypeToNcProcessReportTypeDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GetNcTypeToNcProcessReportTypeDTO;
             NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;

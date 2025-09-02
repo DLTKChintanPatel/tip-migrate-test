@@ -63,8 +63,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -81,8 +80,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
             "businessUnit":         this.domain.currentSelectedRecord.businessUnit,
             "reactivate":           isReactivating
         };
-        this.riClauseService.deleteOrReactivateClauseCode( params );
-            .subscribe( data => {
+        this.riClauseService.deleteOrReactivateClauseCode( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);

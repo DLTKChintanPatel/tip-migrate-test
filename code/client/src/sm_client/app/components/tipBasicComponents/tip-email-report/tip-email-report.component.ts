@@ -67,8 +67,7 @@ export class TipEmailReportComponent implements OnInit {
   emailReportSendFunction() {
     if (this.validateInfo()) {
       let params = this.prepParamsForReport();
-      this.angularDataService.emailReport(params);
-        .subscribe(data => {
+      this.angularDataService.emailReport(params).subscribe(data => {
           if (data.body.message) {
             this.messageDialogBoxService.show(data.body.message, this.enums.MESSAGE_DIALOG_BOX.OK);
           }

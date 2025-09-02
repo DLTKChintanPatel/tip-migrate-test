@@ -789,8 +789,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			if (closeMemoText != null) {
 				this.caLineItem.closureComment = closeMemoText;
 			} else {
-				this.caClosureService.getMemoText(closureMemoReqDto);
-					.subscribe(data => {
+				this.caClosureService.getMemoText(closureMemoReqDto).subscribe(data => {
 						this.caLineItem.closureComment = data?.text;
 						// this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
 					});
@@ -812,8 +811,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			if (effectMemoText != null) {
 				this.caRecord.effectivenessText = effectMemoText;
 			} else {
-				this.caClosureService.getMemoText(effectivenessMemoReqDto);
-					.subscribe(data => {
+				this.caClosureService.getMemoText(effectivenessMemoReqDto).subscribe(data => {
 						this.caRecord.effectivenessText = data?.text;
 						this.domain.setMemoText(effectivenessMemoReqDto.mtsn, data?.text);
 					});
@@ -982,8 +980,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				super.saveAndCleanup(params, cleanup);
 				return Promise.resolve();
 			} else {
-				return firstValueFrom(this.caClosureService.saveCaClosure(params));
-					.then(async data => {
+				return firstValueFrom(this.caClosureService.saveCaClosure(params)).then(async data => {
 						// TODO: Fix hlog usage - $log.info('Received: ', data);
 						let message = data?.message;
 						if (message) {
@@ -1029,8 +1026,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		coRecordParams.businessUnit = this.userData.businessUnit;
 		coRecordParams.followupText = this.caRecord.followupText;
 		coRecordParams.effectivenessText = this.caRecord.effectivenessText;
-		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ));
-			.then( data => {
+		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams )).then( data => {
 				let message = data?.message;
 				if ( message ) {
 					if (this.vari[0][message]) {
@@ -1459,7 +1455,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType:     clsAttachment.settings.moduleType,
+						moduleType:     clsAttachment.settings.moduleType;
 						businessUnit:   clsAttachment.settings.businessUnit,
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
@@ -1502,8 +1498,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                         this.goingToStateWithoutSaving = event.goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
 						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                .then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
                                     } 

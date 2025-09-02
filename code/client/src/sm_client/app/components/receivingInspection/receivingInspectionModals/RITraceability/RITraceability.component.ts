@@ -110,7 +110,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": hostOrderNumber,
+                        "hostOrderNumber": hostOrderNumber;
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
                     this.riTraceGridData.push(newTrace);

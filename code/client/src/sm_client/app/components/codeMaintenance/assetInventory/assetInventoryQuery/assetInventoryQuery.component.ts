@@ -117,8 +117,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             "stockRoom":         this.userData.gtData.stockRoom,
             "gtype":             this.userData.gtData.gtype,
         };
-        this.assetinventoryQueryService.getAssetInventoryList( params );
-            .subscribe( data => {
+        this.assetinventoryQueryService.getAssetInventoryList( params ).subscribe( data => {
                 console.log( 'getAssetInventoryList: ', data );
                 let message = data.message;
                 if (message && data.messageType != "INFO") {

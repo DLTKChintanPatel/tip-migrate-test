@@ -90,8 +90,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             "isReactivating": false
         };
 
-        this.commodityCodeFormViewService.saveUpdateCommodityCode( params );
-            .subscribe( data => {
+        this.commodityCodeFormViewService.saveUpdateCommodityCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

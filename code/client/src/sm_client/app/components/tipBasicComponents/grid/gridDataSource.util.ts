@@ -104,8 +104,7 @@ export class TipGridDataSource<T> {
                 this.setResultantList(this.getStoredArrayInMapSource());
 
                 if (this.filters || this.sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             this.setResultantList(items);
                             this.setRecordAfterSortOrFilterChanged(items, dataGrid, options);
                         });

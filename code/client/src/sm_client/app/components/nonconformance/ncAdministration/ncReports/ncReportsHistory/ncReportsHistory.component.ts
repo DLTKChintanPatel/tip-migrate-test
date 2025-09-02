@@ -363,8 +363,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent();
-        .then( component => {
+        this.locationFindFormComponent.loadComponent().then( component => {
             component.showFindForm(findFormParams);
         })
     }
@@ -374,8 +373,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.loadComponent();
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -387,8 +385,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.loadComponent();
-        .then(component => {
+        this.programFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -398,8 +395,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openFactoryFindForm () {
-        this.factoryFindFormComponent.loadComponent();
-        .then(component => {
+        this.factoryFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -409,8 +405,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openProjectFindForm () {
-        this.projectFindFormComponent.loadComponent();
-        .then(component => {
+        this.projectFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -422,8 +417,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openContractFindForm () {
-        this.contractFindFormComponent.loadComponent();
-        .then(component => {
+        this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -433,8 +427,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent();
-        .then(component => {
+        this.commodityFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -444,8 +437,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openReceiverFindForm () {
-        this.receiverFindFormComponent.loadComponent();
-        .then(component => {
+        this.receiverFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -455,8 +447,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openDepartmentFindForm () {
-        this.departmentFindFormComponent.loadComponent();
-        .then(component => {
+        this.departmentFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -466,8 +457,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openPoNumberFindForm () {
-        this.poNumberFindFormComponent.loadComponent();
-        .then(component => {
+        this.poNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -477,8 +467,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openSupplierFindForm () {
-        this.supplierFindFormComponent.loadComponent();
-        .then(component => {
+        this.supplierFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -488,8 +477,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openCustomerFindForm () {
-        this.customerFindFormComponent.loadComponent();
-        .then(component => {
+        this.customerFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -499,8 +487,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openWorkOrderFindForm () {
-        this.workOrderFindForm.loadComponent();
-        .then(component => {
+        this.workOrderFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -510,8 +497,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openWorkCenterFindForm () {
-        this.workCenterFindFormComponent.loadComponent();
-        .then(component => {
+        this.workCenterFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -521,8 +507,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     openDefectLocationFindForm () {
-        this.defectLocationFindFormComponent.loadComponent();
-        .then(component => {
+        this.defectLocationFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -536,8 +521,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 	}
 
     openLoginIdForm() {
-        this.loginIdFindFormComponent.loadComponent();
-        .then(component => {
+        this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

@@ -1562,8 +1562,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "workOrder":     this.dataObject.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.testInspectCreateService.getShopRecordToolsData(params);
-                .subscribe(data => {
+            this.testInspectCreateService.getShopRecordToolsData(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#warningMess");
@@ -2199,8 +2198,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        this.testInspectCreateService.getStandardRemarkMemo(selectedRowData);
-            .subscribe(data => {
+        this.testInspectCreateService.getStandardRemarkMemo(selectedRowData).subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
@@ -2562,8 +2560,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 'partNumber':   this.dataObject.partNumber,
                 'businessUnit': this.userData.businessUnit
             };
-            this.testInspectCreateService.getTestInspectSerialAssign(params);
-                .subscribe(results => {
+            this.testInspectCreateService.getTestInspectSerialAssign(params).subscribe(results => {
                     let data = results;
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2743,8 +2740,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "isTypeAhead":  false,
                 "partNumber":   this.dataObject.partNumber
             };
-            this.testInspectCreateService.getPartNumberList(params);
-                .subscribe(data => {
+            this.testInspectCreateService.getPartNumberList(params).subscribe(data => {
                     if (data.message) {
                         this.validationWarningMessage = data.message;
                         this.dataObject.partNumber = null;
@@ -2763,8 +2759,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "businessUnit": this.userData.businessUnit,
                 "workOrder":    this.dataObject.workOrder
             };
-            this.testInspectCreateService.findWorkOrderList(params);
-                .subscribe(data => {
+            this.testInspectCreateService.findWorkOrderList(params).subscribe(data => {
                     if (data.message) {
                         this.validationWarningMessage =  this.getVariMessage(data.message);
                         this.dataObject.workOrder = null;
@@ -2889,7 +2884,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     //             "rawUid":          row.rawUid,
     //             "concatenatedUid": row.concatenatedUid,
     //             "uidConfirmed":    row.uidConfirmed,
-    //             "whoConfirmed":    row.whoUidConfirmed,
+    //             "whoConfirmed":    row.whoUidConfirmed;
     //             "dateConfirmed":   row.dateUidConfirmed
     //         };
     //         let foundRow = serialMap.get(row.serialNumber);
@@ -2924,8 +2919,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     viewInfoDrilldown(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent();
-                .then(element => {
+            this.infoDrillDownComponent.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,
@@ -3023,7 +3017,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (defect.defectCode === defectCode) {
                 if (this.gridRef) {             //gridRef is the reference for the editorPreparing event that will be used when the defect code dropdown value changes.
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "failChainRequired", defect.forceFailChain === "T");
-                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired", defect.forceNcCreation === "T");
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired"; defect.forceNcCreation === "T");
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "defectCode", defectCode);
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "isNcRequired", defect.forceNcCreation === "T");
                     this.gridRef.component.saveEditData();

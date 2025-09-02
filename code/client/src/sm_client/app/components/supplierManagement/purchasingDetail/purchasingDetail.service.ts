@@ -174,8 +174,7 @@ export class PurchasingDetailService {
                 "businessUnit": userData.businessUnit
             };
             
-            this.getSiPwAdmin(params);
-                .subscribe(data => {
+            this.getSiPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         
@@ -195,8 +194,7 @@ export class PurchasingDetailService {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": userData.businessUnit
         };
-        this.getSIConfig(params);
-            .subscribe(result => {
+        this.getSIConfig(params).subscribe(result => {
                 // TODO: Fix hlog usage - $log.info('Received: ', result);
                 if (result.message) {
                     // MIGRATION: UI-Router stateService replaced with Angular Router

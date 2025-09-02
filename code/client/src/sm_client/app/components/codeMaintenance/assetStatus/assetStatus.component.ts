@@ -57,8 +57,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_STATUS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -91,8 +90,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
             "preventCalib":           this.domain.currentSelectedRecord.preventCalib
         };
 
-        this.assetStatusService.deleteOrReactivateAssetStatus( params );
-            .subscribe( data => {
+        this.assetStatusService.deleteOrReactivateAssetStatus( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);

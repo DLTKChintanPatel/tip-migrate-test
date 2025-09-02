@@ -88,8 +88,7 @@ export class DetectionControlFindFormComponent implements OnInit {
             "businessUnit":     this.userData.businessUnit
         };
 
-        this.angularDataService.getDetectionControlList(params);
-            .subscribe(data =>{
+        this.angularDataService.getDetectionControlList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

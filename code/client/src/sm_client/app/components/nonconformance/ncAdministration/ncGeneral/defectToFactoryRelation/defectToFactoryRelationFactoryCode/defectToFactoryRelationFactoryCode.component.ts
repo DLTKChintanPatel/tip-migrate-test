@@ -146,8 +146,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             "defectCode":   this.domain.currentSelectedRecord.defectCode,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params);
-            .subscribe(data => {
+        this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('defectFactoryData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -181,8 +180,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     }
 
     deleteFactoryCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-        .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

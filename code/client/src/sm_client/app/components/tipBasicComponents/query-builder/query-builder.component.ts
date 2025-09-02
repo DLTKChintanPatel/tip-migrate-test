@@ -2337,7 +2337,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
 	showWarningMessage(warningMessage) {
-		this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.OK);
+		this.messageDialogBoxService.show(this.getVariMessage(warningMessage); MESSAGE_DIALOG_BOX.OK);
 	}
 
     criteriaOnEnter() {

@@ -120,7 +120,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeTaskPlanTempRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeTaskPlanTempRelDTO;
             ApqTypeDomain, ApqTypeRelTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

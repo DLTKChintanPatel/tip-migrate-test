@@ -784,8 +784,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.goingToStateWithoutSaving = goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;      
                         
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then((response: string) => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.changeState();
                                 }
@@ -1210,8 +1209,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         }
     }
     openPartFind () {
-        this.partNumberFindForm.loadComponent();
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -1250,8 +1248,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openFactoryFind () {
-        this.factoryFindForm.loadComponent();
-            .then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -1263,8 +1260,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openLoginFind () {
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }

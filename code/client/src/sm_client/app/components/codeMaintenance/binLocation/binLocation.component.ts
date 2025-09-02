@@ -109,8 +109,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
         };
         params.binRecord.RStatus = "I";
 
-        this.binLocationService.deleteOrReactivateBinLocation( params );
-            .subscribe( data => {
+        this.binLocationService.deleteOrReactivateBinLocation( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -140,8 +139,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "isNew":          false,
@@ -151,8 +149,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                     };
                     params.binRecord.RStatus = "A";
 
-                    this.binLocationService.deleteOrReactivateBinLocation( params );
-                        .subscribe( data => {
+                    this.binLocationService.deleteOrReactivateBinLocation( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                             if ( data.message ) {
                                 params.binRecord.RStatus = "I";

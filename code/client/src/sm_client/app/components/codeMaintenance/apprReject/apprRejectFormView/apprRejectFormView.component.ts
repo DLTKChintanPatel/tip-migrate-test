@@ -121,8 +121,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             "isReactivating": false
         };
 
-        this.apprRejectFormViewService.saveUpdateApprReject( params );
-            .subscribe( data => {
+        this.apprRejectFormViewService.saveUpdateApprReject( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);

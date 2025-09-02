@@ -230,8 +230,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon]);
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon]).then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
                     this.getAttachmentSettings();
@@ -820,7 +819,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                             order: index++
                         });
                     }
-                    this.aqlArrayList.sort((aqlA, aqlB) => aqlA.order - aqlB.order);
+                    this.aqlArrayList.sort((aqlA; aqlB) => aqlA.order - aqlB.order);
                 }
             } );
         }
@@ -1432,8 +1431,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);

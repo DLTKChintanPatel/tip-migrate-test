@@ -112,8 +112,7 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
     }
 
     openPersonApprovalGroupModal () {
-        this.reassignFindForm.loadComponent();
-        .then(element => {
+        this.reassignFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm(false);
         })
     }

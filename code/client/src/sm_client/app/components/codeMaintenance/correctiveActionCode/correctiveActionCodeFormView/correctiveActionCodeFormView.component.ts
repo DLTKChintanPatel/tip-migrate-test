@@ -109,8 +109,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
             "isReactivating":   false
         };
 
-        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise();
-            .then( data => {
+        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];

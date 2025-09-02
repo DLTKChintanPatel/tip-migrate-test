@@ -73,8 +73,7 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
             "businessUnit":         this.userData.businessUnit
         };
 
-        this.tmTrainingMethodFormViewService.saveUpdateTmTrainingMethod( params );
-            .subscribe( data => {
+        this.tmTrainingMethodFormViewService.saveUpdateTmTrainingMethod( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingMethod: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

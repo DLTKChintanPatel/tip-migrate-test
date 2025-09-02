@@ -42,8 +42,7 @@ export class ValidateNumber{
     }
     if (!valid) {
       let warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
-      this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-        .then(() => {
+      this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
           this.element.nativeElement.focus();
         });
     }
@@ -73,8 +72,7 @@ export class ValidateNumber{
         } else {
           warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
         }
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-          .then(() => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
             this.element.nativeElement.focus();
           });
       }

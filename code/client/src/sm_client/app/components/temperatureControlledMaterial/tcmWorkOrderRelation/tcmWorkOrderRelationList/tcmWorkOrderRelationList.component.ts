@@ -92,8 +92,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
             "businessUnit":     this.userData.businessUnit,
             "parentIdentifier": this.domain.currentInputField.parentWorkOrder
         };
-        this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params);
-            .subscribe(data => {
+        this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params).subscribe(data => {
                 if (data.message === null) {
                     if (data.tcmWoRelationList != null) {
                         for (let tcmWoRelation of data.tcmWoRelationList) {
@@ -185,8 +184,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                 this.domain.currentTcmWorkOrderGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             this.domain.currentTcmWorkOrderGridResults = items;
                         });
                 }

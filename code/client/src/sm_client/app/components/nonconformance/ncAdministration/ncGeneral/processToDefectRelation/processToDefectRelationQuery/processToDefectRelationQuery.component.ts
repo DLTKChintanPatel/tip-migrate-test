@@ -68,8 +68,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
             "processDesc":  this.domain.userData.processDesc,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.processToDefectRelationQueryService.getProcessList(params);
-            .subscribe(data => {
+        this.processToDefectRelationQueryService.getProcessList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProcessList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

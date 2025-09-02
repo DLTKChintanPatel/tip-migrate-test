@@ -61,8 +61,7 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.userData.usingChildren
         };
-        this.amAuditTypeQueryService.getAuditTypeViewList(params);
-            .subscribe(data => {
+        this.amAuditTypeQueryService.getAuditTypeViewList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

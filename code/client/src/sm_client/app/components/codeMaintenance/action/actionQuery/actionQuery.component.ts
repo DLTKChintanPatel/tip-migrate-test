@@ -62,8 +62,7 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.userData.usingChildren
         };
-        this.actionQueryService.listActionCodes(params);
-            .subscribe( data => {
+        this.actionQueryService.listActionCodes(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -409,8 +409,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 "forceCloneOperationList": lodash.get(this, "opStepListGridData", []).filter(r => r.commonOperation == false).map(r => r.operationCode)
             };
             this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
-            this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params);
-                .subscribe(data => {
+            this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;

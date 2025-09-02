@@ -375,8 +375,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
 
                 if (filter || sortOptions) {
-                    this.domain.current.mapSource.load();
-                        .then((items) => {
+                    this.domain.current.mapSource.load().then((items) => {
                             this.domain.setCurrentGridResults(items);
                             if (this.domain.showGroupOperationList) {
                                 this.deselectFilteredOutRows();
@@ -1227,7 +1226,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     };
                     //Add derived column
                     if (key == 'remainingTime') {
-                        newColumn.cellTemplate = function (container, options) {
+                        newColumn.cellTemplate = function (container; options) {
                             if ((options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue) && (options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) && (options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null)) {
                                 let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
                                 options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;

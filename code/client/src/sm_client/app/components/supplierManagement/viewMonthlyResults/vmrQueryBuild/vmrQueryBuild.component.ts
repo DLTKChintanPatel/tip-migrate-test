@@ -88,8 +88,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
 
     getSetupData() {
         let params1: SrCategoryListRequestDTO = this.getParamBase();
-        this.vmrQueryBuildService.getSupplierList(params1);
-            .subscribe(data => {
+        this.vmrQueryBuildService.getSupplierList(params1).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -100,8 +99,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
             });
         
         let params2: CodeRequestDTO = this.getParamBase();
-        this.vmrQueryBuildService.getSupplierTypeList(params2);
-            .subscribe(data => {
+        this.vmrQueryBuildService.getSupplierTypeList(params2).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });

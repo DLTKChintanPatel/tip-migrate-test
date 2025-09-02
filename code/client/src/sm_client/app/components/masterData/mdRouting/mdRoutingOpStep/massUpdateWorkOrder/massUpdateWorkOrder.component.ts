@@ -122,8 +122,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
@@ -231,8 +230,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
-        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList && data.workOrderList.length) {
@@ -329,8 +327,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                     "businessUnit": businessUnit
                 };
                 //marker3
-                this.angularDataService.getMemo(params).pipe(map(response => response.body));
-                    .subscribe(data => {
+                this.angularDataService.getMemo(params).pipe(map(response => response.body)).subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -605,8 +602,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "newRouteCodeRev": this.newRouteCodeRev
         };
         //marker3
-        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -128,8 +128,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.domain.originalGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.originalGridData = items;
                             if (!this.domain.firstLoad) {

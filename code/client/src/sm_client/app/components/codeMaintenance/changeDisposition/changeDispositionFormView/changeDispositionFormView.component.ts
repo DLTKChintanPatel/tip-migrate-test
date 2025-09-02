@@ -70,15 +70,13 @@ export class ChangeDispositionFormView extends BaseComponentController implement
             "businessUnit":            this.userData.businessUnit
         };
 
-        this.changeDispositionFormViewService.saveUpdateChangeDisposition(params);
-            .subscribe(data => {
+        this.changeDispositionFormViewService.saveUpdateChangeDisposition(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateChangeDisposition: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(() => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus("Change_Disposition");
                         });
                 } else if ( data.message ) {

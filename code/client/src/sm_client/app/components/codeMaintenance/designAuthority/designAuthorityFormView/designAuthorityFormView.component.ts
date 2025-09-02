@@ -103,8 +103,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
             "isReacivating": false
         };
 
-        this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise();
-            .then( data => {
+        this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

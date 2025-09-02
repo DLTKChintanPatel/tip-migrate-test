@@ -1198,8 +1198,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                             super.saveAndCleanup( coRecordParams, cleanup );
                             return Promise.resolve();
                         } else {
-                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ));
-                                .then(data => {
+                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams )).then(data => {
                                     let message = data.message;
                                     if ( message ) {
                                         if (this.vari[0][message]) {
@@ -1340,8 +1339,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             if ( followMemoText != null ) {
                 this.caRecord.followupText = followMemoText;
             } else {
-                this.caFollowUpService.getMemoText( followupMemoReqDto );
-                    .subscribe( data => {
+                this.caFollowUpService.getMemoText( followupMemoReqDto ).subscribe( data => {
                         this.caRecord.followupText = data.text;
                         this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
                     } );
@@ -1362,8 +1360,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
         let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto ));
-                .then( data => {
+            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto )).then( data => {
                     this.standardTextModalValue = data.text;
                 } );
         } else {
@@ -1406,8 +1403,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
-                .then( result => {
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then( result => {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result;
                     this.caRecord.isFollowupAttachmentRevised = 'T';
                 } );
@@ -1624,8 +1620,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent();
-            .then(component => {
+        this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -1750,8 +1745,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-						.then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
 							} 

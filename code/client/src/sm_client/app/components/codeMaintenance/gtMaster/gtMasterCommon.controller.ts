@@ -86,8 +86,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             "gtType":       this.userData.gtData.gtype,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.gtMasterService.getGtType(params));
-            .then(data => {
+        return firstValueFrom(this.gtMasterService.getGtType(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info("getGtType result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -170,8 +169,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
             if (!cleanup || !gtMasterParams.isNew) {
-                this.gtMasterService.saveUpdateGTMaster(gtMasterParams);
-                    .subscribe(data => {
+                this.gtMasterService.saveUpdateGTMaster(gtMasterParams).subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
@@ -446,8 +444,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     /**Called when user click on Add Data segment from GT Type setup */
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "GT"
                 };
@@ -872,8 +869,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent();
-            .then(component => {
+        this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -897,8 +893,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (result.length > 0 && (result[0].recalcCalDueChkOutEmp === "T" || result[0].recalcCalDueChkOutSup === "T" || result[0].recalcCalDueTransOut === "T")) {
             this.domain.gtMaster.recalcCalDue = "T";
             if (gtPwadmin && gtPwadmin.allowEditRecalcDueDate == 'F') {
-                this.tipSharedService.angularDataService.getCurrentDBTime();
-                    .subscribe(data => {
+                this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
@@ -1031,8 +1026,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 "stockRoom":    this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.gtMasterService.getAssetToStockRoomLocationRelList(params);
-                .subscribe(data => {
+            this.gtMasterService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal( '#warningMessGTMasterIdentification' );
@@ -1078,8 +1072,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 "rStatus":       "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.gtMasterService.getAssetStatusList( params );
-                .subscribe( data => {
+            this.gtMasterService.getAssetStatusList( params ).subscribe( data => {
                     if ( data.message ) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
@@ -1108,8 +1101,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.gtMasterService.listFederalSupplyCode( params );
-                .subscribe( data => {
+            this.gtMasterService.listFederalSupplyCode( params ).subscribe( data => {
                     if ( data.message ) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
@@ -1200,8 +1192,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.fetchRecordLockStatusWithValue(data.lockValue, "GT");
-                .then(data => {
+            this.fetchRecordLockStatusWithValue(data.lockValue, "GT").then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -1311,8 +1302,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.gtMasterService.getGTMasterRecord(request);
-            .subscribe(data => {
+        this.gtMasterService.getGTMasterRecord(request).subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.gtMaster = data;
                     this.domain.currentSelectedRecord = data;

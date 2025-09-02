@@ -184,8 +184,7 @@ export class CorrectiveActionModuleComponent {
         let params = {
             "caPwadmin": requestcorrectiveAction
         };
-        this.correctiveActionModuleService.saveOrUpdateCorrectiveActionModule(params);
-            .subscribe(data => {
+        this.correctiveActionModuleService.saveOrUpdateCorrectiveActionModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#correctiveActionModule");
                 }

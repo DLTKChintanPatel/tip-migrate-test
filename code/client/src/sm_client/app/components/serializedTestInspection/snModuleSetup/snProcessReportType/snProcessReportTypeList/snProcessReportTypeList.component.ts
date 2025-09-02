@@ -77,8 +77,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     getSnProcessReportTypeList() {
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
-            this.snProcessReportTypeListService.getSnProcReportTypeList();
-                .subscribe(data => {
+            this.snProcessReportTypeListService.getSnProcReportTypeList().subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -72,7 +72,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
     getGridConfig(gridContainer: string): TipGridConfig<GProject> {
           const gridConfig = new FindFormGridUtils()
               .getDefaultGridConfigWithPagination(
-                    this.findFormGridComponent.dataGrid,
+                    this.findFormGridComponent.dataGrid;
                     this.prepareGetGridConfigParams(gridContainer),
                     this.getGridColumns(),
                     this.multiSelect,
@@ -160,7 +160,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
 
       getCustomStoreForProjectQuery(params: FindFormProjectListRequestDTO): CustomStore {
           const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(
-              this.FIND_FORM_GRID_ROW_KEY,
+              this.FIND_FORM_GRID_ROW_KEY;
               params,
               (params) => this.performProjectQuery(params)
           );

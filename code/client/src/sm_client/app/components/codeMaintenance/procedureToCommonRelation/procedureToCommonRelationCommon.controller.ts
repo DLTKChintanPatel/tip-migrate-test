@@ -43,8 +43,7 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
                 "commRefNum":   commonCode.commRefNum,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.procedureToCommonRelationService.getCommToCritData(params));
-                .then(data => {
+            return firstValueFrom(this.procedureToCommonRelationService.getCommToCritData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

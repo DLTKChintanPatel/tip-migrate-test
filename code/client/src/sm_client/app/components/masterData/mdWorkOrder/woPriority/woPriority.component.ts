@@ -93,8 +93,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.woPriorityService.getSfePriority(params);
-            .subscribe(data=> {
+        this.woPriorityService.getSfePriority(params).subscribe(data=> {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -156,8 +155,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "businessUnit": this.userData.businessUnit,
             "priority":     this.sfePriority.priority
         };
-        this.woPriorityService.updateSaveSfePriority(params);
-            .subscribe(data => {
+        this.woPriorityService.updateSaveSfePriority(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -173,8 +171,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     openDeleteConfirmModal(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSfePriority();
                 }
@@ -186,8 +183,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.woPriorityService.deleteSfePriority(params);
-            .subscribe(data => {
+        this.woPriorityService.deleteSfePriority(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

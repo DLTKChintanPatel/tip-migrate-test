@@ -191,8 +191,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         };
         this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode); // for mass update
         let routingPrevSn = this.routeCode.grouteCodePk;
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ));
-            .subscribe( data => {
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -236,8 +235,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             "businessUnit": this.userData.businessUnit,
             "routeCode":    this.historyRecord,
         };
-        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ));
-            .subscribe( data => {
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

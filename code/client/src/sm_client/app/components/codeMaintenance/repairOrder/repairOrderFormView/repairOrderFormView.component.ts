@@ -83,8 +83,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             "repairNumber": this.record.repairNumber,
             "businessUnit": this.record.businessUnit
         };
-        this.repairOrderFormViewService.checkRepairOrderClose( params );
-            .subscribe( data => {
+        this.repairOrderFormViewService.checkRepairOrderClose( params ).subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -169,8 +168,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             "businessUnit":      this.userData.businessUnit
         };
 
-        this.repairOrderFormViewService.saveUpdateRepairOrder(params);
-            .subscribe(data => {
+        this.repairOrderFormViewService.saveUpdateRepairOrder(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {

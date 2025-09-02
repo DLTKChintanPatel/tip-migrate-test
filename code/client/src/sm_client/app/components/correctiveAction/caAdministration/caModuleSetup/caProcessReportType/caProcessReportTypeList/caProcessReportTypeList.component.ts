@@ -81,8 +81,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
                 "businessUnit": this.userData.businessUnit,
                 "queryLbu":     this.showChildBUCheckBox(),
             };
-            this.caProcessReportTypeListService.getCaProcessReportList(params);
-                .subscribe(data => {
+            this.caProcessReportTypeListService.getCaProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

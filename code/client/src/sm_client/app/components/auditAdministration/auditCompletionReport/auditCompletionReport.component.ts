@@ -108,8 +108,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.auditCompletionReportService.AmTypeToCommCritAuditList( params );
-            .subscribe( data => {
+        this.auditCompletionReportService.AmTypeToCommCritAuditList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;

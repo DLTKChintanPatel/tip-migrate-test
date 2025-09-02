@@ -425,8 +425,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.normalizeQueryConditionsData();
        
         this
-            .fetchFieldsForQueryType(this.addDataSet.dataSource);
-            .then(res => {
+            .fetchFieldsForQueryType(this.addDataSet.dataSource).then(res => {
                 this.fieldsForQueryType = data;
                 // this.addDataSet.remainingColumns = this.filterRemainingColumns(res); // to do
                 this.addDataSet.selectedColumns = [];
@@ -440,8 +439,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     loadDataSources(): void {
         this
             .dataManagerService
-            .getDataManagerDataSources();
-            .subscribe(data => {
+            .getDataManagerDataSources().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataSources Received: ', data);
                 if (data && data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -607,8 +605,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     loadDataManagerGrid() {
-          this.dataManagerService.getQueries();
-            .subscribe(data => {
+          this.dataManagerService.getQueries().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataManagerGrid Received: ', data);
                 if (data && data[0].message) { // to do
                     this.router.navigate(['error'], { queryParams: { "data": data[0].message } });
@@ -1348,8 +1345,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     addFreeformQuery() {
         let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.isDrillDown = "T";
                     this.addDataSet.selectClause = "count(*)";

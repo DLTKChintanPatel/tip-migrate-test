@@ -217,8 +217,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent();
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
     }
@@ -249,8 +248,7 @@ export class DmProcessCommonController extends BaseComponentController {
 
      /**Called when user click on Add Data segment from AM Type setup */
      addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "DM"
                 };
@@ -443,7 +441,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "elementId":    elementIdList,
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit,
-                "screenName":   this.name,
+                "screenName":   this.name;
             };
             return firstValueFrom(this.dmProcessService.getSavedCustomElementDataForDM(params)).then(data => {
                 let message = data.message;
@@ -659,8 +657,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
             this.domain.isFetchingDmRecord = true;
-            this.dmProcessService.getDmRecord(request);
-                .subscribe(data => {
+            this.dmProcessService.getDmRecord(request).subscribe(data => {
                     this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
@@ -705,8 +702,7 @@ export class DmProcessCommonController extends BaseComponentController {
             "loginId":      self.userData.loginId,
             "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
         };
-        this.dmProcessService.getDmRecord(request);
-            .subscribe(data => {
+        this.dmProcessService.getDmRecord(request).subscribe(data => {
                 self.domain.clearDmData();
                 if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                     if (data.messageType === 'INFO') {
@@ -734,8 +730,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "dmsn":         this.domain.copyDmData.dmRecord.dmsn
             };
-            this.dmProcessService.unlockDocument(request);
-                .subscribe(data => {
+            this.dmProcessService.unlockDocument(request).subscribe(data => {
                     if (data.message && data.message != 'Lock has been removed') {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -921,8 +916,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 notFoundFieldLabels.push(this.vari[0][label]);
             });
             let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.vari);
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true);
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         savedDataWarningMsgs = [];
                         this.showNextWarningMessageForLookUp(savedDataWarningMsgs);
@@ -950,8 +944,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 label = this.getDisplayLabel(fieldName);
             }
             errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     } else {

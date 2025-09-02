@@ -118,7 +118,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRelationDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRelationDTO;
             AmTypeDomain, AmTypeCATypeRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

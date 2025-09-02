@@ -123,8 +123,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             };
 
             return this.amTypeService
-                .updateSaveAmTypeRecord(params);
-                .subscribe(data => {
+                .updateSaveAmTypeRecord(params).subscribe(data => {
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
                             this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
@@ -207,8 +206,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         };
 
         return this.amTypeService
-            .updateSaveAmTypeRecord(params);
-            .subscribe(data => {
+            .updateSaveAmTypeRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -227,8 +225,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents);
-        .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = lodash.cloneDeep(this.domain.amTypeGridOriginalData);
@@ -341,8 +338,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 if ( shouldPreventStateChange ) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false;
                 }

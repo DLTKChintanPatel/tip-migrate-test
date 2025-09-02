@@ -237,8 +237,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
-        this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO);
-            .subscribe(data => {
+        this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("loadSurveyResults: " + data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
@@ -619,8 +618,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.defaultBusinessUnitSiteCode = this.userData.businessUnitObj.defaultSiteCode;
             smRecordParams.srCategory = this.domain.srSetup.srCategory;
             smRecordParams.acceptWarning = acceptWarning;
-            this.smSurveyResultsService.saveSurveyRecord(smRecordParams);
-                .subscribe(data => {
+            this.smSurveyResultsService.saveSurveyRecord(smRecordParams).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('survey Received: ', data);
                     let message = data.message;
                     if (message) {
@@ -849,8 +847,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "businessUnit": this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.supplierMasterService.getMemo(memoRequestDto);
-                .subscribe(data => {
+            this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
                     this.smRecord.comments = data.text;
                     // TODO: Fix hlog usage - $log.info("memo:" + data.text);
                 });
@@ -1055,8 +1052,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {

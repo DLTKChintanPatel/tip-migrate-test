@@ -70,8 +70,7 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
             "appliesToIp":  this.domain.query.appliesToIp,
             "businessUnit": this.userData.businessUnit
         };
-        this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params);
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeQueryService.getFullSampleMethodListForCodeMaintenance(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

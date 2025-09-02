@@ -2387,7 +2387,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             }
         } else if (this.previewElement.radioGroupOptions && typeof this.previewElement.radioGroupOptions == "string") {
             //* while creating or updating
-            this.previewElement.radioGroupOptions = this.previewElement.radioGroupOptions.split(",");
+            this.previewElement.radioGroupOptions = this.previewElement.radioGroupOptions.split(";");
         }
         //* checked default radio option
         if (this.previewElement.defaultSelectedOption) {

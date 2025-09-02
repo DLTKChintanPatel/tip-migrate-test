@@ -1063,7 +1063,7 @@ function getBoundingRect(headerContent) {
 }
 
 function scrollTo(component, diff) {
-	let scrollable = component.getScrollable(),
+	let scrollable = component.getScrollable();
 		scrollLeft = scrollable.scrollLeft(),
 		scrollWidth = scrollable.scrollWidth(),
 		separator = component

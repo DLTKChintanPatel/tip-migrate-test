@@ -135,7 +135,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
 
     getGridConfig(): TipGridConfig<CmTypeCaTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.caTypeLookUpData);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeCaTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeCaTypeRel;
             CmTypeDomain, CmTypeRelCaTypeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

@@ -158,8 +158,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
@@ -197,8 +196,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-            return firstValueFrom(this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params));
-                .then(data => {
+            return firstValueFrom(this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params)).then(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -271,8 +269,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     deleteProgramCodeAccess() {
         let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let deletedProgramCodeAccess = {
                         "programCode":       this.domain.currentSelectedProgramCodeAccessRecord.programCode,
@@ -359,8 +356,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
             };
             this.domain.addOrDeleteProgramCodeAccessList = [];
             this.loginIdProgramCodeAccessService
-                .saveOrUpdateLoginIdProgramCodeAccess(params);
-                .subscribe(data => {
+                .saveOrUpdateLoginIdProgramCodeAccess(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);

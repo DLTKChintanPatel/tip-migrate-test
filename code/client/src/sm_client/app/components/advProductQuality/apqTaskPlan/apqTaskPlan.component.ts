@@ -449,8 +449,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
                 && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
                 e.component.cancelEditData();
-                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then((res) => {
+                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK).then((res) => {
                         this.focusOnACell("completedBy");
                     });
                 this.isTaskPlanGridCellUpdating = false;
@@ -1245,8 +1244,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ));
-                    .then( result => {
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )).then( result => {
                         rowData.attachGrpTaskPlan = result;
                     } );
                 promiseList.push(promise);
@@ -1269,8 +1267,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.apqRecord.apqsn
         };
-        this.apqTaskPlanService.getApqTaskPlanList( params );
-            .subscribe( data => {
+        this.apqTaskPlanService.getApqTaskPlanList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1285,8 +1282,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, true, true, true);
-        this.reassignFindForm.loadComponent();
-            .then(element => {
+        this.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
             });
     }
@@ -1381,8 +1377,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
-                this.apqTaskPlanService.getMemoText(taskDescReqDto);
-                    .subscribe(data => {
+                this.apqTaskPlanService.getMemoText(taskDescReqDto).subscribe(data => {
                         this.zoomDataSource.taskDescText = data.text;
                     });
             }
@@ -1394,8 +1389,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                this.apqTaskPlanService.getMemoText(resultTextReqDto);
-                    .subscribe(data => {
+                this.apqTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
                         this.zoomResultDataSource.taskResultsText = data.text;
 
                     });
@@ -1613,8 +1607,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent();
-                .then(element => {
+            this.infoDrillDownComponent.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,
@@ -1641,7 +1634,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
                     partAssetNum:   this.apqRecord.apqPn,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Task Description",
+                    attachBarName:  "Task Description";
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }

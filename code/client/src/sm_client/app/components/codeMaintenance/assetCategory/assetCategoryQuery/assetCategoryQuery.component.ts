@@ -53,8 +53,7 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren,
         };
-        this.assetCategoryQueryService.listAssetCategory(params);
-            .subscribe( data => {
+        this.assetCategoryQueryService.listAssetCategory(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCategoryList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

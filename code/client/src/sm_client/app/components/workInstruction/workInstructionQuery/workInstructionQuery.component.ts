@@ -315,8 +315,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "rStatus":              "A",
             "allowMaxRecordsLimit": true
         };
-        this.angularDataService.getRoutingList(params).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.angularDataService.getRoutingList(params).pipe(map(response => response.body)).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;

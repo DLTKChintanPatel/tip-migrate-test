@@ -59,8 +59,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -80,8 +79,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
             "businessUnit":         this.userData.businessUnit,
             "reactivate":           isReactivating
         };
-        this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord( params );
-            .subscribe( data => {
+        this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage("POTENTIAL_AREAS_OF_IMPACT"));

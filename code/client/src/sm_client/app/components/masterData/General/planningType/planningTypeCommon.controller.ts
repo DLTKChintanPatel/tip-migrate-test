@@ -51,8 +51,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
             "queryLbu":     this.domain.query.usingChildren
         };
         // TODO: Fix hlog usage - $log.info('PARAMS = ', params);
-        this.planningTypeService.listPlanningTypes( params );
-            .subscribe( data => {
+        this.planningTypeService.listPlanningTypes( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'planningTypeList: ', data );
                 if ( data.message ) {
                     console.log('THIS IS HERE');

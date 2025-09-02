@@ -89,7 +89,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     }
     
     getGridConfig(gridContainer: string): TipGridConfig<RiPoLineItemDTO> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
      
         return gridConfig;

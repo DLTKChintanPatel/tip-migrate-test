@@ -134,8 +134,7 @@ export class SessionVariables extends DocumentManagementController implements On
 
     openDmTypeFindForm() {
 
-        this.dmTypeFindForm.loadComponent();
-                .then( component => {
+        this.dmTypeFindForm.loadComponent().then( component => {
                     component.showFindForm();
                 })
     }

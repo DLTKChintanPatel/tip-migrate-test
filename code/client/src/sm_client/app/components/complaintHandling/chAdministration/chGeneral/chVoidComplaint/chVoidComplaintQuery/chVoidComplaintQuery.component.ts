@@ -134,8 +134,7 @@ export class ChVoidComplaintQuery extends BaseComponentController {
             selectedStatus:     this.domain.userData.selectedStatus,
             businessUnit:       this.userData.businessUnit,
         };
-        this.chVoidComplaintQueryService.chGetVoidComplaintList(params);
-            .subscribe(data => {
+        this.chVoidComplaintQueryService.chGetVoidComplaintList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('chVoidComplaintList: ', data);
                 if (data?.message) {
                     this.warningMessage = this.getVariMessage(data.message);

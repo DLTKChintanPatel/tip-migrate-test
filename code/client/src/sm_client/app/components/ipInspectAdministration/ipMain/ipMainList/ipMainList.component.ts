@@ -172,8 +172,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
                 this.domain.currentIpGridResults = (this.domain.ipMapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.ipMapSource.load();
-                        .then((items) => {
+                    this.domain.ipMapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentIpGridResults = items;
                             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex(x => x.ipsn == this.domain.ipSelectRow.ipsn && x.businessUnit == this.domain.ipSelectRow.businessUnit);

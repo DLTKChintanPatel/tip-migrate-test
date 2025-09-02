@@ -699,7 +699,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         };
 
         let additionalProperties = {
-            showRouteOperations: this.showRouteOperations,
+            showRouteOperations: this.showRouteOperations;
             showGroupOp: this.showGroupOp
         };
 
@@ -1026,7 +1026,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 conditions: crit
             };
             let params = {
-                queryType:      this.queryType,
+                queryType:      this.queryType;
                 showGroupOp:    this.showGroupOp,
                 rStatus:        this.isStatusActive,
                 conditions:     JSON.stringify(q),
@@ -1043,7 +1043,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             conditions: query.conditions
         };
         let params = {
-            queryType:  this.queryType,
+            queryType:  this.queryType;
             conditions: JSON.stringify(q),
         };
 
@@ -1366,8 +1366,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     removeLoginIds() {
         let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then((response: string) => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.loginIdOptions = this.loginIdOptions.filter(option =>
                         !this.selectedLoginIds.includes(option.loginid));

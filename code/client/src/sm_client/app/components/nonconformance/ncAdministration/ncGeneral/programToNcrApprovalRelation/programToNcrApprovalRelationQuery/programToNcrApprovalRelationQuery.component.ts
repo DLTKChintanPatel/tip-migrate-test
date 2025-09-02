@@ -75,8 +75,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
             "useProgramMrbAppr": this.domain.userData.useProgramMrbAppr == true ? 'T' : (this.domain.userData.useProgramMrbAppr == false ? 'F' : this.domain.userData.useProgramMrbAppr),
             "queryLbu":          this.domain.userData.usingChildren
         };
-        this.programToNcrApprovalRelationQueryService.getNCProgramList(params);
-            .subscribe( data => {
+        this.programToNcrApprovalRelationQueryService.getNCProgramList(params).subscribe( data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

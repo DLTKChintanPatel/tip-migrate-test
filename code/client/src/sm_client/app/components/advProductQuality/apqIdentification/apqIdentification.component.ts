@@ -519,8 +519,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "apqsn":        this.apqsn,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.advProductQualityService.getApqData(params);
-                .subscribe(data => {
+            this.advProductQualityService.getApqData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -549,8 +548,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     setDefaultValues() {
         if (this.domain.isApqCreating) {
-            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime());
-                .then(data => {
+            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime()).then(data => {
                     if (data.currentDate) {
                         this.apqRecord.apqDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -600,8 +598,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-                this.saveCustomElementsData(apqRecord);
-                	.then(() => {
+                this.saveCustomElementsData(apqRecord).then(() => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                         if (apqRecordParams.isCreating) {
@@ -688,8 +685,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.apqRecord.apqSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params));
-                .then(result => result.body);
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
                     const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
@@ -701,8 +697,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPoNumberFindForm() {
-        this.poNumberFindForm.loadComponent();
-            .then(element => {
+        this.poNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(this, false);
             })
     }
@@ -722,16 +717,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     openSupPartFindForm() {
         this.focusId = 'apqSupPn';
-        this.alternateFindForm.loadComponent();
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
     }
 
     openMfgPartFindForm() {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent();
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
     }
@@ -754,8 +747,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.loadComponent();
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -787,8 +779,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductGroupFindForm() {
-        this.productGroupFindForm.loadComponent();
-            .then(element => {
+        this.productGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -803,8 +794,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductSubGroupFindForm() {
-        this.productSubGroupFindForm.loadComponent();
-            .then(element => {
+        this.productSubGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -818,8 +808,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
     openContractFindForm() {
-        this.contractFindForm.loadComponent();
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -837,8 +826,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     projectFindForm() {
-        this.projectFindFormComponent.loadComponent();
-            .then(element => {
+        this.projectFindFormComponent.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -889,8 +877,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
-        this.programFindForm.loadComponent();
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm(findFormParams, false);
             })
     }
@@ -906,8 +893,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     openCustomerFindForm(findFormFieldId: string) {
         this.focusId = findFormFieldId;
-        this.customerFindForm.loadComponent();
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -922,8 +908,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -956,8 +941,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openSupplierFindForm() {
-        this.supplierFindForm.loadComponent();
-            .then(element => {
+        this.supplierFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -979,14 +963,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => super.addDataSegment(element));
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn);
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
         }
@@ -1022,8 +1004,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent();
-                .then(element => {
+            this.infoDrillDownComponent.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,

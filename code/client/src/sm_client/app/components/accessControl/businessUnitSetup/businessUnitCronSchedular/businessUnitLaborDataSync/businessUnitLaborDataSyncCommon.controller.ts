@@ -41,8 +41,7 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitLaborDataSyncService.getAgentDetail(params);
-            .subscribe(data => {
+        this.businessUnitLaborDataSyncService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -88,8 +87,7 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitLaborDataSyncService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.businessUnitLaborDataSyncService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

@@ -200,8 +200,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             // dataGrid.filter(filter);
             let this_ = this;
             if (filter || sortOptions) {
-                this.mapSource.load();
-                    .then(function (items) {
+                this.mapSource.load().then(function (items) {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         this_.domain.partGroupCritList = items;
@@ -431,8 +430,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivatePartGroupToCommonCritData();
                 }

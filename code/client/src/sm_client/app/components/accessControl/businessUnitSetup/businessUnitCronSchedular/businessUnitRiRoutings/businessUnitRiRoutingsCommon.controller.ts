@@ -41,8 +41,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitRiRoutingsService.getAgentDetail(params);
-            .subscribe(data => {
+        this.businessUnitRiRoutingsService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -88,8 +87,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitRiRoutingsService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.businessUnitRiRoutingsService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

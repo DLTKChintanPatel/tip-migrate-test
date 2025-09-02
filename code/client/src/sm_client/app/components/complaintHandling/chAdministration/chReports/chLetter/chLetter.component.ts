@@ -108,8 +108,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.validateChNumber();
-                .then(pass => {
+            this.validateChNumber().then(pass => {
                     if (pass) {
                         this.showChNumberRead = false;
                         this.updateMRUs();
@@ -124,7 +123,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
     validate() {
         let result = {
-            success: true,
+            success: true;
             messages: []
         }
         if (!this.domain.chNumber) {

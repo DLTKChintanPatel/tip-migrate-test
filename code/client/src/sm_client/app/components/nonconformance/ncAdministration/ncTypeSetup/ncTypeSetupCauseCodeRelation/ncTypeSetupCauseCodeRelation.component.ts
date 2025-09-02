@@ -144,7 +144,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypeCcCdRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypeCcCdRel;
             NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService>(this, gridColumns, this.domain);
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
 

@@ -241,8 +241,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     openLocationFindFormModal() {
-        this.locationFindForm.loadComponent();
-        .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
             element.showFindForm({ "moduleType": "SN" },false);
         });
     }

@@ -52,8 +52,7 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
             "factoryDesc":  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.factoryToDispositionRelationQueryService.getNcFactoryList(params);
-            .subscribe(data => {
+        this.factoryToDispositionRelationQueryService.getNcFactoryList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

@@ -226,8 +226,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params);
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -255,8 +254,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.inventoryMasterService.getTcmImSetup(params);
-            .subscribe(data => {
+        this.inventoryMasterService.getTcmImSetup(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -272,8 +270,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM'
             };
 
-            this.inventoryMasterService.getModuleSetupData(params);
-                .subscribe(data => {
+            this.inventoryMasterService.getModuleSetupData(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -372,8 +369,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
             this.formateBeforeSaving(params);
 
-            this.inventoryMasterService.saveOrUpdateInventory(params);
-                .subscribe((data) => {
+            this.inventoryMasterService.saveOrUpdateInventory(params).subscribe((data) => {
                     this.updateDmWhereUsedList(false);
                     Object.assign(this.domain.currentSelectedIM, data.inventory);
                     let index = this.domain.inventoryMasterListGridData.indexOf(this.domain.inventoryMasterListGridData[this.domain.currentIMIndex]);
@@ -399,8 +395,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryMasterService.getMemo(params);
-                .subscribe(data => {
+            this.inventoryMasterService.getMemo(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -529,8 +524,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryMasterService.getMemo(params);
-                .subscribe(data => {
+            this.inventoryMasterService.getMemo(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -766,8 +760,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     deleteWarning() {
         let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord();
                 }
@@ -877,8 +870,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             }
         } else if (this.domain.currentSelectedIM.workOrder) {
             let params = this.getWorkOrderBasedInventoryRecordListQueryParams();
-            return firstValueFrom(this.inventoryMasterService.getTcmInventoryList(params));
-                .then(data => {
+            return firstValueFrom(this.inventoryMasterService.getTcmInventoryList(params)).then(data => {
                     if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                         this.warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -923,7 +915,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     prepareConditionForQueryBuilderParams(columnVal: string, operationVal: string, criteriaVal: string) {
         let tempCondition = {
-            columnValue: columnVal,
+            columnValue: columnVal;
             operationValue: operationVal,
             criteriaValue: [ criteriaVal ]
         };

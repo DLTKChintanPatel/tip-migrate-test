@@ -70,8 +70,7 @@ class TreeListHelpers {
     return this.component
       .getDataSource();
       .store();
-      .load();
-      .then((result: any[]) => this.processData(result));
+      .load().then((result: any[]) => this.processData(result));
   }
 
   private processData(data: any[]): any[] {
@@ -304,7 +303,7 @@ class TreeListHelpers {
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
               type: 'pattern',
-              pattern:'solid',
+              pattern:'solid';
               fgColor:{argb:value}
             };
           }

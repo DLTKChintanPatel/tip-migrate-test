@@ -261,8 +261,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     triggerReasonCodeDeletion() {
         this.setSelectedDataIndex(this.selectedReasonCodeRecord ? this.selectedReasonCodeRecord : null);
         let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteReasonCode(this.selectedReasonCodeRecord);
                 }

@@ -362,8 +362,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => super.addDataSegment(element));
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     drilldownRevisedBy() {
@@ -373,8 +372,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,
@@ -428,8 +426,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             } else {
                 this.updateDmWhereUsedList();
 				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-				this.saveCustomElementsData(apqData);
-                    .then( () => {
+				this.saveCustomElementsData(apqData).then( () => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                         this.initializeApqClosureFields();

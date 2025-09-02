@@ -441,8 +441,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     deleteRecord() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.lowerAttachmentBarComponents).then(() => {
                         this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.findIndex(data => data.snBomLowerPk === this.domain.currentSelectedLowerRecord.snBomLowerPk),
@@ -582,8 +581,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableBOMService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                return this.traceableBOMService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
                         } else {

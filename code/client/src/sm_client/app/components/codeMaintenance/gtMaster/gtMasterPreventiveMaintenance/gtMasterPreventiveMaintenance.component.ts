@@ -142,8 +142,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             "businessUnit": this.userData.businessUnit
         };
         let tempCurrentRecordIndex = this.currentRecordIndex ? this.currentRecordIndex : 0;
-        this.getgtMasterPreventiveMaintenance(params);
-            .then(data=>{
+        this.getgtMasterPreventiveMaintenance(params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -427,8 +426,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             "rstatus":       "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterPreventiveMaintenanceService.listIntervalType( params );
-            .subscribe( data => {
+        this.gtMasterPreventiveMaintenanceService.listIntervalType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

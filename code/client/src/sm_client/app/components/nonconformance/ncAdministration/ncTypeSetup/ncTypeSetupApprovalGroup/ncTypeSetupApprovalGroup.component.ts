@@ -166,7 +166,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.domain);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals;
             NcTypeSetupDomain, NcTypeSetupApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.scrolling = {
@@ -191,8 +191,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             if (filter || sortOptions) {
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.mapSource.load();
-                    .then((items) => {
+                this.mapSource.load().then((items) => {
                         this.gridData = items;
                         this.selectedRelationIndex = this.gridData.indexOf(this.selectedRelation);
                         if (this.selectedRelationIndex == -1) {

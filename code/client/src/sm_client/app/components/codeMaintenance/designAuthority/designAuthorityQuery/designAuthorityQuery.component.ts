@@ -70,8 +70,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
             "businessUnit":    this.userData.businessUnit,
             "queryLbu":        this.domain.userData.usingChildren
         };
-        this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise();
-            .then( data => {
+        this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -55,8 +55,7 @@ export class CaTaskPlanTemplate extends BaseComponentController {
             "businessUnit":            this.userData.businessUnit,
             "queryLbu":                this.domain.userData.usingChildren,
         };
-        this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params);
-            .subscribe(() => {
+        this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params).subscribe(() => {
                 this.headerButtonRowComponent.removeFromGrid();
             });
     }

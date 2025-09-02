@@ -80,8 +80,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
                 "businessUnit": this.userData.businessUnit,
                 "queryLbu":     this.showChildBUCheckBox();
             };
-            this.ncProcessReportTypeListService.getNcProcessReportList(params);
-                .subscribe(data => {
+            this.ncProcessReportTypeListService.getNcProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

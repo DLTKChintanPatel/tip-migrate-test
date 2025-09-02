@@ -173,7 +173,7 @@ export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConf
     //         // }
     //     }
     //     let params = {
-    //         "uiConfig":    uiConfigReq,
+    //         "uiConfig":    uiConfigReq;
     //         "newUiConfig": uiConfigReq.acItemMasterUiConfigPk ? false : true
     //     };
     //     return params;

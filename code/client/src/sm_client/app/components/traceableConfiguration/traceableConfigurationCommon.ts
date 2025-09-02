@@ -252,7 +252,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         }
 
                         if ( this.domain.snSetup.invokeTraceControl == "M" ) {
-                            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            this.showMessageBox(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve(true);
                                 } else {
@@ -290,7 +290,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             if ( element.qaConfirmed == "F" ) {
                 if (!failSilent) {
                     this.showMessageBox("QA_NOT_CONFIRMED", this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-                        this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([element.id], false);
+                        this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([element.id]; false);
                     });
                 }
                 return Promise.resolve(false);
@@ -478,8 +478,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             "businessUnit": this.userData.businessUnit
         };
         if (isNullOrUndefined(this.imSetup)) {
-            this.traceableConfigurationService.getTcmImSetup(params);
-                .subscribe(data => {
+            this.traceableConfigurationService.getTcmImSetup(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -526,8 +525,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
             };
-            this.traceableConfigurationService.getAssetToStockRoomLocationRelList(params);
-                .subscribe(data => {
+            this.traceableConfigurationService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     data = data;
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -591,8 +589,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     shelfLifeUpdateModalClickOk() {
-        this.validateInventoryUpdate();
-            .then(() => this.getTcmInventoryPks());
+        this.validateInventoryUpdate().then(() => this.getTcmInventoryPks());
             .then((inventoryPkList) => {
                 let params = {
                     "businessUnit":            this.userData.businessUnit,
@@ -639,8 +636,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         deferred.resolve();
                     } else {
                         let warningMessage = self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION");
-                        return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     deferred.resolve();
                                 } else {
@@ -649,8 +645,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             });
                     }
                 } else {
-                    return self.validateStockRoomLocation();
-                        .then(response => {
+                    return self.validateStockRoomLocation().then(response => {
                             if (response) {
                                 deferred.resolve();
                             } else {
@@ -700,8 +695,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             "businessUnit":      this.userData.businessUnit,
             'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
         };
-        return firstValueFrom(this.traceableConfigurationService.validateStockRoomLocation(params));
-            .then(data => {
+        return firstValueFrom(this.traceableConfigurationService.validateStockRoomLocation(params)).then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
@@ -812,8 +806,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": this.userData.businessUnit,
                 "status":       "A",
             };
-            this.traceableConfigurationService.listStockRoomLocation(params);
-                .subscribe(data => {
+            this.traceableConfigurationService.listStockRoomLocation(params).subscribe(data => {
                     data = data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);

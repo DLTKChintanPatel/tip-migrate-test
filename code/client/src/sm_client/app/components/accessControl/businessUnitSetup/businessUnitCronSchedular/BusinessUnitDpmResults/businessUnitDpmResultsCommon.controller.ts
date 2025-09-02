@@ -39,8 +39,7 @@ export class BusinessUnitDpmResultsCommonController extends BaseComponentControl
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitDpmResultsService.getAgentDetail(params);
-            .subscribe(data => {
+        this.businessUnitDpmResultsService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -86,8 +85,7 @@ export class BusinessUnitDpmResultsCommonController extends BaseComponentControl
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitDpmResultsService.changeAgentStatus(params);
-            .subscribe(data => {
+        this.businessUnitDpmResultsService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

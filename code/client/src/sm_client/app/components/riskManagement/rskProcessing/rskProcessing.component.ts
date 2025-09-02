@@ -436,8 +436,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                this.saveCustomElementsData(this.domain.getRskRecord());
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getRskRecord()).then(() => {
                         this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
                         this.initializeRskProcessingFields();
                      });
@@ -696,8 +695,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => super.addDataSegment(element));
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     updateDmWhereUsedList(): void {

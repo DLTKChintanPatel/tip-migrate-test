@@ -1269,7 +1269,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     getFavoriteTreeView(selectedModule?: string): void {
-        console.log("selectedModule", selectedModule);
+        console.log("selectedModule"; selectedModule);
         switch (selectedModule) {
             case 'AC':
                 this.dmTreeGridList = this.favorite.acMenu;
@@ -6463,8 +6463,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
         };
-        return this.angularDataService.getGtMenuItemAccess(request);
-            .subscribe(data => {
+        return this.angularDataService.getGtMenuItemAccess(request).subscribe(data => {
                 if (data?.message) {
                     this.router.navigate([this.navigationService.getRouteForState(error)], { queryParams: { "data": data?.message } });
                 } else {
@@ -6675,8 +6674,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (modList.length > 0) {
             this.motdPopUpLoaded = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.motdPopUpComponent.loadComponent();
-                    .then(component => {
+                this.motdPopUpComponent.loadComponent().then(component => {
                         component.popMotdPopUp(modList);
                     });
             }, 0);

@@ -341,8 +341,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             "continueWithoutValidation": contDespiteFails,
         };
 
-        this.assetRepairFormViewService.saveUpdateAssetRepair(params);
-            .subscribe(data => {
+        this.assetRepairFormViewService.saveUpdateAssetRepair(params).subscribe(data => {
                 console.log('saveUpdateAssetRepair: ', data);
                 this.allowNavigationOnSaveButtonEnabled = false;
                 if (data.message) {
@@ -376,8 +375,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.assetRepairFormViewService.getRepairCodeList( params );
-                .subscribe( data => {
+            this.assetRepairFormViewService.getRepairCodeList( params ).subscribe( data => {
                     console.log( 'getRepairCodeList: ', data );
                     if ( !data.message ) {
                         this.domain.repairCodeList = data.gtRepairCdList;
@@ -403,8 +401,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.assetRepairFormViewService.getMemoText(memoTextReqDto);
-                .subscribe(data => {
+            this.assetRepairFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                     if (data?.memoHtml !== null && data?.memoHtml !== "") {
                         this.record.commentText = data.memoHtml;
                     }

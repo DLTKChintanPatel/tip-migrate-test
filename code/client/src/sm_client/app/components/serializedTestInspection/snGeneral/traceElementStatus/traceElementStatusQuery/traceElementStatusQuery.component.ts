@@ -297,8 +297,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     }
  
     openLocationFindFormModal() {
-        this.locationFindForm.loadComponent();
-        .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
             element.showFindForm({ "moduleType": "SN" },false);
         });
     }
@@ -311,8 +310,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
  
     openWorkCenterFindFormModal() {
         this.workCenterFindFormComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }

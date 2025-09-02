@@ -89,8 +89,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
             TipAttachmentBarComponent.saveAttachmentBars([this.consumableAttachmentsComponent]);
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent]);
-             .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent]).then(() => {
                 this.setMemoAndAttachment();
              });
         })

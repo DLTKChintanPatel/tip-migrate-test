@@ -205,8 +205,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
                 this.apqTypeService.saveOrUpdateApqType(params).subscribe(data => {
                     if (data.message == "DUPLICATE_APQ_TYPE_USE_HISTORY") {
                         let warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.useHistory = true;
                                 } else {

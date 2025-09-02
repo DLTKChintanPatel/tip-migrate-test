@@ -260,8 +260,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
 
-            this.sfeInstructionsService.getSFEInstructionData( request );
-                .subscribe( data => {
+            this.sfeInstructionsService.getSFEInstructionData( request ).subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     }

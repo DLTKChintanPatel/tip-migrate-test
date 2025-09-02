@@ -45,8 +45,7 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
             businessUnit: this.userData.businessUnit
         };
 
-        this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params);
-            .subscribe(data => {
+        this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

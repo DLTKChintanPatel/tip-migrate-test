@@ -201,8 +201,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
             "updateOptions":  false,
             "agentServer":    this.userData.agentServer
         };
-        this.scheduleService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.scheduleService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -265,8 +264,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
             "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.scheduleService.getAgentInfo(params);
-            .subscribe(data => {
+        this.scheduleService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

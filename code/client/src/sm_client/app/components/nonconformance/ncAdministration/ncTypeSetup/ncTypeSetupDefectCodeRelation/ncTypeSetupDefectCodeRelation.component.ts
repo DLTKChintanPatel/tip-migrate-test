@@ -146,7 +146,7 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypDefCdRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcTypDefCdRel;
             NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService>(this, gridColumns, this.domain);
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
 

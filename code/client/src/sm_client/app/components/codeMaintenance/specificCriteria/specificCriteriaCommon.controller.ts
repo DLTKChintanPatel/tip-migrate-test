@@ -61,7 +61,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             let params: IpCriteriaReqToolListRequestDTO = {
                 "critSn":       record.critSn,
                 "critCode":     record.critCode,
-                "critRev":      record.critRev,
+                "critRev":      record.critRev;
                 "businessUnit": record.businessUnit
             };
             this.specificCriteriaService.getIpCriteriaReqToolList(params).subscribe(data => {
@@ -245,8 +245,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveDataToDb();
                         }
@@ -256,8 +255,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     saveAttachmentAndDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar]).then(() => {
                 this.saveDataToDb();
             });
     }
@@ -406,8 +404,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.focusId = key;
             let warningMessage = this.vari[0][ekey];
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.handleFocus(warningMessage);
                     } else {

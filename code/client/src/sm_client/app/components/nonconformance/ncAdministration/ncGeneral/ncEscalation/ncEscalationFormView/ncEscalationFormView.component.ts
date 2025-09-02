@@ -68,8 +68,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.ncEscalationFormViewService.validateAssignToData( params );
-                    .subscribe( data =>{
+                this.ncEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -87,8 +86,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId();
-            .then((isResolved: boolean) => {
+        this.validateEscalationId().then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.whoModified = this.userData.loginId;
                     this.record.dateModified = dateToFrmtDateDetailed(this.getCurrentDate());
@@ -99,8 +97,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                         "selectedNcStatus": this.domain.userData.selectedStatus,
                     };
 
-                    this.ncEscalationFormViewService.saveEscalationData(params);
-                        .subscribe(data => {
+                    this.ncEscalationFormViewService.saveEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateNcEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

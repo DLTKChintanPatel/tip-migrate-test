@@ -173,8 +173,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         "resultAttachmentGrp": getCriteria.result.criteriaDetailsResponseListDTO[i].attachmentGrp,
                         "businessUnit":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
                     };
-                    _this.offlineAuditService.saveCriteriaRow(params);
-                        .subscribe(data => {
+                    _this.offlineAuditService.saveCriteriaRow(params).subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
                                 showModal('#warningMess');
@@ -258,8 +257,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         "businessUnit": getCriteria.result.auditRecord.businessUnit
                     };
                     if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-                        _this.offlineAuditService.getMemoText(resultMemoReqDto);
-                            .subscribe(data => {
+                        _this.offlineAuditService.getMemoText(resultMemoReqDto).subscribe(data => {
                                 let appendedMemo = data.text;
                                 let timestamp = "<" + _this.userData.loginId + "> on " + Date();
                                 appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;

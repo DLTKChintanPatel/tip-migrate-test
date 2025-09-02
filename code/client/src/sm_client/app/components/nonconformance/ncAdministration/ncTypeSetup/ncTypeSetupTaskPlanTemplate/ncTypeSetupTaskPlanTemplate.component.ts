@@ -159,7 +159,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.domain);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<TaskPlanTemplateForNcTypeDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<TaskPlanTemplateForNcTypeDTO;
             NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService>(this, gridColumns, this.domain);
 
         gridConfig.editing.allowUpdating = !this.relationIsScreenReadOnly;
@@ -421,8 +421,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             "ncType":       this.domain.ncType.typeCode,
             "businessUnit": this.userData.businessUnit
         };
-        this.relationService.getTaskPlanTemplate( request );
-            .subscribe( data => {
+        this.relationService.getTaskPlanTemplate( request ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -491,8 +490,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             if ( ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0 ) {
-                this.relationService.getMemoText( ncTaskTemplateCodeTextReqDto );
-                    .subscribe( data => {
+                this.relationService.getMemoText( ncTaskTemplateCodeTextReqDto ).subscribe( data => {
                         rowData.ncTaskCodeText = data.text;
                         this.ncTaskTemplateCodeText = data.text;
                     } );

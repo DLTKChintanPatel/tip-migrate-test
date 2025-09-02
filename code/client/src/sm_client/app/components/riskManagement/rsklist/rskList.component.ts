@@ -192,8 +192,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                             this.rskMapSource.sort(this.sortOptions ? this.sortOptions : null);
                             this.domain.currentGridResults = this.rskMapSource.store() ? (this.rskMapSource.store() as any)._array.slice() : [];
                             if (newFilter || newSortOptions) {
-                                this.rskMapSource.load();
-                                    .then((items) => {
+                                this.rskMapSource.load().then((items) => {
                                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedRskListRow) {
@@ -297,8 +296,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.rskListService.queryRskList( params );
-            .subscribe( data => {
+        this.rskListService.queryRskList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadRskList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.showWarningMessage(data.message);

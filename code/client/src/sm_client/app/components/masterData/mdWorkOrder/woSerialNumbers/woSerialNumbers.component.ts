@@ -127,8 +127,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woSerialNumbersService.getWoSerialNumbers(request);
-                .subscribe(data => {
+            this.woSerialNumbersService.getWoSerialNumbers(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

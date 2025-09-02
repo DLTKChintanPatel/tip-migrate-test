@@ -2236,8 +2236,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "chsn":         this.chRecord.chsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.chProductComplaintService.validateSerialAllotment( params );
-                    .subscribe( data =>{
+                this.chProductComplaintService.validateSerialAllotment( params ).subscribe( data =>{
                         if ( data.message ) {
                             this.warningMessage = data.avaliableSerialNums + " " + this.getVariMessage("UNASSIGNED_SERIAL_NUMS") + " " + data.unassignedSerialNums + " " + this.getVariMessage("NOT_ALLOCATED");
                             showModal("#warningMessChDiscrep");
@@ -2277,8 +2276,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 return Promise.resolve([]);
             } else {
                 this.updateMemosTextForLetter();
-                return firstValueFrom(this.chProductComplaintService.saveChProductComplaint( params ));
-                    .then( data => {
+                return firstValueFrom(this.chProductComplaintService.saveChProductComplaint( params )).then( data => {
                         // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
@@ -2352,8 +2350,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chProductComplaintService.getApprovalData( params2 );
-                            .subscribe( result => {
+                        self.chProductComplaintService.getApprovalData( params2 ).subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -2396,8 +2393,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "chWhoResp":                  this.chRecord.chWhoResp,
             "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
         };
-        this.chProductComplaintService.processToNextChStatus( params );
-            .subscribe( data =>{
+        this.chProductComplaintService.processToNextChStatus( params ).subscribe( data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.handleValidationErrors(data.message);
                 } else {
@@ -2421,8 +2417,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             "chsn":           data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chProductComplaintService.getChRecord( reqParams );
-                            .subscribe( chData => {
+                        self.chProductComplaintService.getChRecord( reqParams ).subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -2917,8 +2912,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     this.chData.chProductComplaint[lineIndex].product.commentsText = memoText;
                     return Promise.resolve([]);
                 } else {
-                    return firstValueFrom(this.chProductComplaintService.getMemoText( memoTextReqDto ));
-                        .then( data => {
+                    return firstValueFrom(this.chProductComplaintService.getMemoText( memoTextReqDto )).then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
                                 this.chData.chProductComplaint[lineIndex].product.commentsText = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
@@ -2969,8 +2963,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     }
                     return Promise.resolve([]);
                 } else {
-                    return firstValueFrom(this.chProductComplaintService.getMemoText( memoTextReqDto ));
-                        .then( data => {
+                    return firstValueFrom(this.chProductComplaintService.getMemoText( memoTextReqDto )).then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
                                 this.chData.chProductComplaint[lineIndex].complaint.eventProblemDescription = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
@@ -3174,8 +3167,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
                 "partNumber":         this.chProductComplaint.product.partNumber
             };
-            this.chProductComplaintService.validatePartNum( params );
-                .subscribe( data =>{
+            this.chProductComplaintService.validatePartNum( params ).subscribe( data =>{
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                         this.lookUpUIElementById.get("dispPn").drawRedBorder = true;
@@ -3395,8 +3387,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "businessUnit": this.userData.businessUnit,
                 "chLetter":     this.chProductComplaint.product.chLetter
             };
-            this.chProductComplaintService.getAllocatedBasedOnLetterForProduct( params );
-                .subscribe( data => {
+            this.chProductComplaintService.getAllocatedBasedOnLetterForProduct( params ).subscribe( data => {
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -3467,8 +3458,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let params: ChSerialProductListDTO = {
                 "chSerialProductList": chSerialProductList
             };
-            this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params );
-                .subscribe( data => {
+            this.chProductComplaintService.saveChSerialProductPerLetterPerTracebility( params ).subscribe( data => {
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -3498,8 +3488,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let params: ChSerialProductListDTO = {
                 "chSerialProductList": chSerialProductList
             };
-            this.chProductComplaintService.deleteChSerialProduct( params );
-                .subscribe( data => {
+            this.chProductComplaintService.deleteChSerialProduct( params ).subscribe( data => {
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -4096,7 +4085,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     attachmentGrp: savedLine.product.attachmentGrp ?? 0,
                     moduleType:    commentAttachment.settings.moduleType,
                     businessUnit:  commentAttachment.settings.businessUnit,
-                    seqSuppNum:    this.chRecord.chsn?.toString(),
+                    seqSuppNum:    this.chRecord.chsn?.toString();
                     attachBarName: "Product/Complaint Comments"
                 });
             }
@@ -4205,8 +4194,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         let params: ChClosureListDTO = this.prepareClosureSaveParams();
 
-        this.angularDataService.saveChClosure(params).pipe(map(result => result.body));
-            .subscribe(data => {
+        this.angularDataService.saveChClosure(params).pipe(map(result => result.body)).subscribe(data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

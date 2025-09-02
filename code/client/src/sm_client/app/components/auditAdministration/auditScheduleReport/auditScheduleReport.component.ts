@@ -116,8 +116,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
         let params : AmTypeToCommCritAuditListRequestDTO = {
             businessUnit: this.userData.businessUnit
         };
-        this.auditScheduleReportService.AmTypeToCommCritAuditList( params );
-            .subscribe( data => {
+        this.auditScheduleReportService.AmTypeToCommCritAuditList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;

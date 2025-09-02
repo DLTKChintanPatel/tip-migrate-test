@@ -472,15 +472,13 @@ export class LoginIdCommonController extends BaseComponentController {
                     let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     if (message === "LOGIN_ID_REACTIVATE_CONFIRM") {
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.activateDuplicateLoginIdRecord.call(this);
                                 }
                             });
                     } else if (message === "A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID") {
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                            .then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.activatePersonnelIdModified.call(this);
                                 }
@@ -577,8 +575,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
                 }
@@ -586,8 +583,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     reactivateLoginId() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
                 }
@@ -724,8 +720,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": "???"
             };
 
-            this.loginIdService.getMemoText( loginIdCommentTextParams );
-                .subscribe( data => {
+            this.loginIdService.getMemoText( loginIdCommentTextParams ).subscribe( data => {
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
                     this.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
@@ -742,8 +737,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
             };
 
-            this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams);
-                .subscribe( data => {
+            this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams).subscribe( data => {
                     this.domain.currentBusinessUnitDetail.commentTextUpdated = false;
                     this.domain.currentBusinessUnitDetail.commentText = data.text;
                     this.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
@@ -944,8 +938,7 @@ export class LoginIdCommonController extends BaseComponentController {
     if (params) {
           this.domain.savedQuery = lodash.cloneDeep(params);
       }
-      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params));
-          .then((data) => {
+      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params)).then((data) => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
               let warningMessage = this.getVariMessage(data.message);
               this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

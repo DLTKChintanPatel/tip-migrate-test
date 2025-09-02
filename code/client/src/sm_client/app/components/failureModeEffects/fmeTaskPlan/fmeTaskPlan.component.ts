@@ -180,7 +180,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.selectedFmeTaskPlanRowIndex = -1;
 
         let promises = [
-            this.getDetectionControlList(),
+            this.getDetectionControlList();
             this.getPreventionControlList(),
             this.getFailureModeList(),
             this.loadFmeTaskPlanGrid();
@@ -331,8 +331,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     "loginId": e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
                 };
-                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params));
-                    .then(data => {
+                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params)).then(data => {
                         if (data.message) {
                             if (data.message.includes("INVALID")) {
                                 e.component.cancelEditData();
@@ -516,7 +515,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     convertRowIntoLetter(row: FmeTaskPlanDTO) {
         let lines = [
-            `<b>${this.getVariMessage('ITEM')}</b>`,
+            `<b>${this.getVariMessage('ITEM')}</b>`;
             row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
             row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),

@@ -396,8 +396,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dmParentDocumentService.getNcPwAdmin(params);
-            .subscribe(data => {
+        this.dmParentDocumentService.getNcPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -429,8 +428,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
             'dmStatus':     this.domain.dmData.dmRecord.dmStatus
         };
-        this.dmProcessService.documentProcessToNextStatus(params);
-            .subscribe(data => {
+        this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -587,8 +585,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             supplierRestObj: supplierRestObj,
             context: this
         }
-        this.domain.reassignFindForm.loadComponent();
-            .then(element => {
+        this.domain.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })
     }
@@ -694,8 +691,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.recordEdited();
         } else {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.deleteKeywordRelation(true);
                     }
@@ -916,8 +912,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "businessUnit": dmType.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dmParentDocumentService.getMemo(memoRequestDto);
-                    .subscribe(data => {
+                this.dmParentDocumentService.getMemo(memoRequestDto).subscribe(data => {
                         //$("#commentsText").html(data.data.memoHtml);
                         this.commentsForType = lodash.cloneDeep(data.text);
                         this.domain.dmData.dmRecord.evalStringMtsn = lodash.cloneDeep(data.text);
@@ -1516,8 +1511,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if (!this.agingCommentModel) {
             hideModal("#agingMess");
             let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.OK) {
                         showModal("#agingMess");
                     }
@@ -1600,8 +1594,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "showAll":      true
         };
 
-        this.dmParentDocumentService.getDMFamilyViewerList(params);
-            .subscribe(data => {
+        this.dmParentDocumentService.getDMFamilyViewerList(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -1693,8 +1686,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         // TODO: Migration after linked NC Creation
         //this.domain.findFormLoaded.tiplinkednccreationprompt = true;
         setTimeout(() => {
-            this.linkedNcCreationPrompt.loadComponent();
-                .then(element => element.openLinkedNcCreationPrompt(params));
+            this.linkedNcCreationPrompt.loadComponent().then(element => element.openLinkedNcCreationPrompt(params));
         }, 0);
     }
 
@@ -3183,8 +3175,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     relinkClick(): void {
         let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES || response == MESSAGE_DIALOG_BOX.NO) {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.dropAutoLink = true;
@@ -3254,8 +3245,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         //added because state reload is used on cancel changes
                         if (this.stateName != this.goingToStateWithoutSaving) {
                             let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                                .then(response => {
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == MESSAGE_DIALOG_BOX.YES) {
                                         if (this.goingToStateWithoutSaving) {
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {

@@ -304,8 +304,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         resolve(false);
                     });
             } else {

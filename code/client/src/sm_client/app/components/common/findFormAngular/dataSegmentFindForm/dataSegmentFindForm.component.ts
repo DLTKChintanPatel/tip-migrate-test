@@ -282,8 +282,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             "machineCapable":           null,
             "RStatus":                  'A'
         };
-        this.angularDataService.findCustomElement(params);
-            .subscribe(data =>{
+        this.angularDataService.findCustomElement(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

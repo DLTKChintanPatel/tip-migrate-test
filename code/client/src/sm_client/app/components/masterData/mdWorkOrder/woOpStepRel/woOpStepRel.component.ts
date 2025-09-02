@@ -208,7 +208,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 datagrid.beginUpdate();
                 for (let column of columns) {
                     datagrid.columnOption(column, 'allowEditing', this.domain.selectedListRow.planNumber == 0);
-                    datagrid.columnOption(column, 'cssClass', this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
+                    datagrid.columnOption(column, 'cssClass'; this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
                 }
                 datagrid.endUpdate();
             }
@@ -472,8 +472,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 //skip adding a template
                 "skipSpecificRouting":  true,
             };
-            this.woOpStepRelService.saveOrUpdateWorkOrderData(params);
-                .subscribe(data => {
+            this.woOpStepRelService.saveOrUpdateWorkOrderData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -876,8 +875,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woOpStepRelService.getWoOpStepRel(params);
-                .subscribe(data => {
+            this.woOpStepRelService.getWoOpStepRel(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -1061,7 +1059,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
                     moduleType:    this.stepOrderAttachComponent.settings.moduleType,
                     businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
-                    operationCode: savedOpStep.operationCode,
+                    operationCode: savedOpStep.operationCode;
                 });
             }
         };

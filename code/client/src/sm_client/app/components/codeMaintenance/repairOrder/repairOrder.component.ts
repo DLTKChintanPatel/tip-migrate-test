@@ -57,8 +57,7 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].REPAIR_ORDER);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -78,8 +77,7 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
             "businessUnit":      this.userData.businessUnit
         };
         params.repairOrderRecord.RStatus = isReactivating ? "A" : "I";
-        this.repairOrderService.saveUpdateRepairOrder(params);
-            .subscribe(data => {
+        this.repairOrderService.saveUpdateRepairOrder(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

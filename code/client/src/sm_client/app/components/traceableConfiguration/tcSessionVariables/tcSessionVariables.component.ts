@@ -96,8 +96,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
     }
 
     openOperationFindFormModal() {
-        this.operationFindForm.loadComponent();
-        .then( component => {
+        this.operationFindForm.loadComponent().then( component => {
             component.showFindForm();
         })
     }

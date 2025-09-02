@@ -150,8 +150,7 @@ export class GenericHistory implements AfterViewInit {
                 "businessUnit": histReocrd.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.genericHistoryService.getMemo( memoRequestDto );
-                    .subscribe( data => {
+                this.genericHistoryService.getMemo( memoRequestDto ).subscribe( data => {
                         this.commentString = data.memoHtml;
                     } );
             } else {
@@ -182,8 +181,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent();
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.actionBy,
@@ -199,8 +197,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent();
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.afterResp,
@@ -216,8 +213,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent();
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
                             drilldownValue: data.afterDept,

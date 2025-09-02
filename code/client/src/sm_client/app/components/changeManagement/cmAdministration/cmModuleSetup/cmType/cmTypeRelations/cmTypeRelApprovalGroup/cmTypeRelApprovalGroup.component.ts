@@ -131,7 +131,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
 
     getGridConfig(): TipGridConfig<CmTypeApprGroupRelDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeApprGroupRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeApprGroupRelDTO;
             CmTypeDomain, CmTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

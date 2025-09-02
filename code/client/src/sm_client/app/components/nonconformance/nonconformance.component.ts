@@ -1324,8 +1324,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             supplierRestObj
                         }
     
-                        this.reassignFindForm.loadComponent();
-                            .then(element => {
+                        this.reassignFindForm.loadComponent().then(element => {
                                 element.openReassignModal(false, supplierRestObj);
                             })
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -3175,8 +3174,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcSubscription() {
-        this.ncSubscriptionComponent.loadComponent();
-            .then(element => {
+        this.ncSubscriptionComponent.loadComponent().then(element => {
                 element.openNcSubscriptionPrompt(
                     this.domain.getNcData().ncRecord,
                     this.domain.getPwAdmin(),
@@ -3351,8 +3349,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let params = {
             "businessUnit":     this.userData.businessUnit
         };
-        this.angularDataService.findManufacturerList(params);
-            .subscribe(data =>{
+        this.angularDataService.findManufacturerList(params).subscribe(data =>{
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

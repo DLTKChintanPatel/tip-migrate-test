@@ -57,8 +57,7 @@ export class TmJobTypeCommonController extends BaseComponentController {
             "businessUnit":  this.userData.businessUnit
         };
 
-        this.tmJobTypeService.saveUpdateTmJobCode( params );
-            .subscribe( data => {
+        this.tmJobTypeService.saveUpdateTmJobCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'tmjobCode: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

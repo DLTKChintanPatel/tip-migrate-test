@@ -171,8 +171,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });
     }
@@ -316,8 +315,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                     this.messageDialogBoxService.show(data.message);
                 } else if (data.isValid === true) {
                     let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 self.deleteOrReactivateManufacturingPlanButtonClicked('I');
                             }
@@ -334,8 +332,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
 
     deleteOrReactivateManufacturingPlanButtonClicked(rStatus) {
         if (rStatus === 'A') {
-            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => { 
+            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateManufacturingPlan(rStatus);
                 }
@@ -427,7 +424,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         const result = await this.messageDialogBoxService.show(
             this.getVariMessage(
               "YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"
-            ),
+            );
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         );
         
@@ -449,8 +446,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params);
-            .subscribe(data => {
+        return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params).subscribe(data => {
                 this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -806,8 +802,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "mrpRouteRev":       routeData.mrpRouteRev,
             "rStatus":           "A"
         };
-        return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params);
-            .subscribe(data => {
+        return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params).subscribe(data => {
                 if (data.message) {
                     resolve(false);
                     this.warningMessage = data.message;

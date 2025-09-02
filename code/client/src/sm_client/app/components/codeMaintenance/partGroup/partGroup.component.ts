@@ -118,8 +118,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -139,8 +138,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
         };
         params.partGroupRecord.RStatus = isReactivating ? "A" : "I";
 
-        this.partGroupService.saveUpdatePartGroup( params );
-            .subscribe( data => {
+        this.partGroupService.saveUpdatePartGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     if(isReactivating) {

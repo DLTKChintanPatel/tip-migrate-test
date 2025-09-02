@@ -1492,8 +1492,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             if ( causeMemoText != null ) {
                 this.caLineItem.causeDescription = causeMemoText;
             } else {
-                this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto );
-                    .subscribe( data => {
+                this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto ).subscribe( data => {
                         if (causeMemoReqDto.mtsn == this.caLineItem.causeMtsn) { //Update only if that was last requested
                             this.caLineItem.causeDescription = data.text;
                             this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
@@ -1516,8 +1515,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             if ( correctMemoText != null ) {
                 this.caLineItem.correctiveActionDescription = correctMemoText;
             } else {
-                this.caCauseCorrectiveActionService.getMemoText( correctMemoReqDto );
-                    .subscribe( data => {
+                this.caCauseCorrectiveActionService.getMemoText( correctMemoReqDto ).subscribe( data => {
                         if (correctMemoReqDto.mtsn == this.caLineItem.correctMtsn) { //Update only if that was last requested
                             this.caLineItem.correctiveActionDescription = data.text;
                             this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
@@ -1546,8 +1544,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             if ( preventMemoText != null ) {
                 this.caLineItem.preventiveActionDescription = preventMemoText;
             } else {
-                this.caCauseCorrectiveActionService.getMemoText( preventMemoReqDto );
-                    .subscribe( data => {
+                this.caCauseCorrectiveActionService.getMemoText( preventMemoReqDto ).subscribe( data => {
                         if (preventMemoReqDto.mtsn == this.caLineItem.preventMtsn) { //Update only if that was last requested
                             this.caLineItem.preventiveActionDescription = data.text;
                             this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
@@ -1576,8 +1573,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			if (coMemoText != null) {
 				this.caLineItem.containmentText = coMemoText;
 			} else {
-				this.caCauseCorrectiveActionService.getMemoText(containmentMemoReqDto);
-					.subscribe(data => {
+				this.caCauseCorrectiveActionService.getMemoText(containmentMemoReqDto).subscribe(data => {
 						this.caLineItem.containmentText = data.text;
 						this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
 					});
@@ -2014,8 +2010,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				super.saveAndCleanup(params, cleanup);
 				return Promise.resolve();
 			} else {
-				return firstValueFrom(this.caCauseCorrectiveActionService.saveCauseCorrectiveAction(params));
-					.then(data => {
+				return firstValueFrom(this.caCauseCorrectiveActionService.saveCauseCorrectiveAction(params)).then(data => {
 						// TODO: Fix hlog usage - $log.info('Received: ', data);
 						let message = data.message;
 						if (message) {
@@ -2129,8 +2124,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.caLineItem.caLetter ? [ this.caLineItem.caLetter ] : null )
         };
 
-        return this.caCauseCorrectiveActionService.saveTaskPlans(request);
-            .subscribe(data => {
+        return this.caCauseCorrectiveActionService.saveTaskPlans(request).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
@@ -2147,8 +2141,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.activateTaskPlanning(true);
             } else {
                 let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
-				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-				.then(response => {
+				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.activateTaskPlanningWarning(true);
                         } else {
@@ -2159,8 +2152,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         } else {
             if (this.caLineItem.detailTaskPlanReq == 'F') {
                 let warningMessage = this.vari[0].CA_DETAIL_TASK_PLAN_REQUIRED_WARNING;
-				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-				.then(response => {
+				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.dataModified();
                             this.enableDisableFields();
@@ -2455,8 +2447,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             "businessUnit": selectedRowData.businessUnit
         };
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            this.caCauseCorrectiveActionService.getMemoText( standardTextMemoReqDto );
-                .subscribe( data => {
+            this.caCauseCorrectiveActionService.getMemoText( standardTextMemoReqDto ).subscribe( data => {
                     this.standardTextModalValue = data.text;
                 } );
         } else {
@@ -2497,8 +2488,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.causeAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
-            this.angularDataService.copyAttachments( copyAttachmentsDTO );
-                .subscribe( result => {
+            this.angularDataService.copyAttachments( copyAttachmentsDTO ).subscribe( result => {
                     this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result;
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
@@ -2640,8 +2630,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                .then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
                                     } 
@@ -2796,7 +2785,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
-                    businessUnit:  causeAttachment.settings.businessUnit,
+                    businessUnit:  causeAttachment.settings.businessUnit;
                     ...causeAttachment.settings.additionalDmWhereUsedData
                 });
             }

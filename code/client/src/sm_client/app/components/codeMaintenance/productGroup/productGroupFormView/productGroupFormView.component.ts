@@ -111,8 +111,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             "isReactivating":     false
         };
 
-        this.productGroupFormViewService.saveUpdateProductGroup( params );
-            .subscribe( data => {
+        this.productGroupFormViewService.saveUpdateProductGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

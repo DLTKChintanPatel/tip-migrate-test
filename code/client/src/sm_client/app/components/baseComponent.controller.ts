@@ -662,7 +662,7 @@ class BaseComponentController {
     //             }
     //             if (!found) {
     //                 self.gridConfigList[gridContainer].push({
-    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk;
     //                     "text":  self.selectedGridLayoutConfig[gridContainer].configName
     //                 });
     //                 //Update the selectbox datasource
@@ -2096,8 +2096,7 @@ class BaseComponentController {
                         "lockedInOtherSession": data.lockedInOtherSession
                     })) {
                         if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
-                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
+                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => onClickOkInPrompt && onClickOkInPrompt());
                         }
                         if (handleLockInOtherSession) {
                             handleLockInOtherSession();

@@ -151,8 +151,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             "operationSteps": this.domain.routingData.operationSteps,
         };
         this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
-        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params );
-            .subscribe( data => {
+        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -198,8 +197,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             "overwritePlanAlternate": false,
             "useHistory":             true
         };
-        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params );
-            .subscribe( data => {
+        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

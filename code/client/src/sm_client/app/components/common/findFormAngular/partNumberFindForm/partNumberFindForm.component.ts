@@ -85,7 +85,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
 
 		return gridConfig;

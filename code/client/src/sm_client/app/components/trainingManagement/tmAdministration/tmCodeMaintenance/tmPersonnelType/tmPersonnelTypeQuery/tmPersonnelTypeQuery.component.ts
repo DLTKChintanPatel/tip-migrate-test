@@ -63,8 +63,7 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
             "businessUnit":      this.userData.businessUnit,
             "queryLbu":          this.domain.userData.usingChildren
         };
-        this.tmPersonnelTypeQueryService.getPersonnelTypeList( params );
-            .subscribe( data => {
+        this.tmPersonnelTypeQueryService.getPersonnelTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmPersonnelTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

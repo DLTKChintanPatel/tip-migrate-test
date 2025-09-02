@@ -124,8 +124,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             "securityGroup":     this.domain.currentSelectedRecord.securityGroup,
             "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
-        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body ));
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToGtTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -161,8 +160,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -437,8 +435,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
         }
         if (!exists) {
-            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body ));
-            .subscribe(result => {
+            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body )).subscribe(result => {
                 if (result.message) {
                     if (result.message == "WARN_ENTER_VALID_GT_TYPE" || result.message == "WARN_ENTER_VALID_STOCK_ROOM") {
                         let warningMessage = this.vari[0][result.message];
@@ -469,8 +466,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params: GtTypeRequestDTO= {
             "businessUnit": this.userData.businessUnit
         };
-         return firstValueFrom(this.angularDataService.getGTTypeList(params));
-        .then( result => {
+         return firstValueFrom(this.angularDataService.getGTTypeList(params)).then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
@@ -485,8 +481,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params:GtStockRoomRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.listStockRoom(params));
-        .then( result => {
+        return firstValueFrom(this.angularDataService.listStockRoom(params)).then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;

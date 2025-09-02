@@ -85,8 +85,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
                 "businessUnit": this.userData.businessUnit
             };
     
-            this.failureModeFormViewService.saveUpdateFailureMode( params );
-                .subscribe( data => {
+            this.failureModeFormViewService.saveUpdateFailureMode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'failureMode: ', data );
                     if ( data?.message ) {
                         if ( data.message.includes("DUPLICATE") ) {

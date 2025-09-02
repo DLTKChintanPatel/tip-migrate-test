@@ -241,8 +241,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       animated: false,
     });
     this.modalRef.onHidden
-      .pipe(first());
-      .subscribe(() => {
+      .pipe(first()).subscribe(() => {
         this.cleanup();
         if (this.restoreTabIndex) {
           this.restoreTabIndex();

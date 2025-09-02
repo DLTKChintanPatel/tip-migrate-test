@@ -334,7 +334,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						let descriptionMemoReqDto = {
 							"moduleType": "CA",
 							"rStatus": "A",
-							"mtsn": item.approvalMtsn ? item.approvalMtsn : 0,
+							"mtsn": item.approvalMtsn ? item.approvalMtsn : 0;
 							"businessUnit": item.businessUnit
 						};
 						this.caApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
@@ -417,8 +417,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"mtsn": this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
 			"businessUnit": this.userData.businessUnit
 		};
-		this.caApprovalsService.getMemoText(descriptionMemoReqDto);
-			.subscribe(data => {
+		this.caApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
 				this.caData.descriptionText = data.text;
 			});
 	}
@@ -428,8 +427,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"casn": this.caData.caResults.casn,
 			"businessUnit": this.userData.businessUnit,
 		};
-		this.caApprovalsService.getCAApprovalsData(param);
-			.subscribe(data => {
+		this.caApprovalsService.getCAApprovalsData(param).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -512,8 +510,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"rStatus": "A",
 			"businessUnit": this.userData.businessUnit
 		};
-		this.caApprovalsService.getApprRejectList(params);
-			.subscribe(data => {
+		this.caApprovalsService.getApprRejectList(params).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('apprRejectList: ', data);
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -592,8 +589,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	showMarkAsApprovedMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-			.then(response => {
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.yesMarkAsApproved();
 				} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -603,8 +599,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	showMarkAsRejectMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-			.then(response => {
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.requestApprReject();
 				} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -619,8 +614,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	addRequirement(): void {
 		this.lockCaRecord(this.caRecord.casn);
-		this.reassignFindForm.loadComponent();
-			.then(element => {
+		this.reassignFindForm.loadComponent().then(element => {
 				this.addApprovalGrp = true;
 				element.showPersonApprovalFindForm(false);
 			});
@@ -633,8 +627,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			this.showCaApprovalsWarning(this.warningMessage);
 		} else {
 			let infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
-			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-				.then(response => {
+			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.yesMarkNotAppli();
 					} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -658,8 +651,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"isInsert": false,
 			"reassignTo": reassignTo,
 		};
-		this.caApprovalsService.markNotApplicable(params);
-			.subscribe(data => {
+		this.caApprovalsService.markNotApplicable(params).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
 					if (data.message === "ASSIGN_LOGIN") {
@@ -698,8 +690,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				"responsibleForAppr": this.selectedRowData.presp,
 				"moduleName": "CA"
 			};
-			this.caApprovalsService.validateApprovedGrp(params);
-				.subscribe(data => {
+			this.caApprovalsService.validateApprovedGrp(params).subscribe(data => {
 					// TODO: Fix hlog usage - $log.info('Received: ', data);
 					if (data.message) {
 						this.warningMessage = data.message;
@@ -747,8 +738,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				"responsibleForAppr": this.selectedRowData.presp,
 				"moduleName": "CA"
 			};
-			this.caApprovalsService.validateApprovedGrp(params);
-				.subscribe(data => {
+			this.caApprovalsService.validateApprovedGrp(params).subscribe(data => {
 					// TODO: Fix hlog usage - $log.info('Received: ', data);
 					if (data.message) {
 						this.warningMessage = data.message;
@@ -797,8 +787,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 "userChanged":        true,
                 "moduleName":         "CA"
             };
-            this.caApprovalsService.validateApprovedGrp( params );
-                .subscribe( data => {
+            this.caApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
                         hideModal('#changeApprovalModel');
@@ -854,8 +843,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"isInsert": false,
 			"reassignTo": reassignTo,
 		};
-		this.caApprovalsService.markNotApplicable(params);
-			.subscribe(data => {
+		this.caApprovalsService.markNotApplicable(params).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
 					if (data.message === "ASSIGN_LOGIN") {
@@ -904,8 +892,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"apprRejectReason": this.apprRejectReason,
 			"apprRejectComment": this.apprRejectComment
 		};
-		this.caApprovalsService.markNotApplicable(params);
-			.subscribe(data => {
+		this.caApprovalsService.markNotApplicable(params).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
 					//should never go into this logic based on badri but im keeping it here incase we want to add it back in
@@ -1003,8 +990,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             "businessUnit":        this.userData.businessUnit,
             "caRecord":            coRecordParams
         };
-        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto );
-            .subscribe( data => {
+        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto ).subscribe( data => {
                 this.domain.setCaRecord( data.caRecord );
                 this.yesMarkAsReject();
             } );
@@ -1103,8 +1089,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 "businessUnit":        this.userData.businessUnit,
                 "caRecord":            coRecordParams
             };
-            this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto);
-                .subscribe(data => {
+            this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto).subscribe(data => {
 					this.domain.setCaRecord( data.caRecord );
                     super.unlockCa( this.caRecord.casn );
                     hideModal('#approvalCommentsModel');
@@ -1209,8 +1194,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"businessUnit": this.userData.businessUnit,
 			"caApprList": this.caApprovalsGridData
 		};
-		this.caApprovalsService.sortApprovals(sortApprovalsReqDto);
-			.subscribe(() => {
+		this.caApprovalsService.sortApprovals(sortApprovalsReqDto).subscribe(() => {
 				this.loadCAApprovalsGrid();
 			});
 	}
@@ -1269,8 +1253,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent();
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

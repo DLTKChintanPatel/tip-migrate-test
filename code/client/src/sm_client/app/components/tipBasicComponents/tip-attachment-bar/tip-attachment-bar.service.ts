@@ -393,8 +393,7 @@ export class TipAttachmentBarService {
       if (allowUpdate) {
 
         if (newFileNamesCount > 0) { // we need to do Proprietary check for the new files
-          this.doProprietaryCheck(settings, vari);
-            .then(proprietary => {
+          this.doProprietaryCheck(settings, vari).then(proprietary => {
               this.updateAttachmentDTOForEachFile(fileList, proprietary);
               this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment);
             })

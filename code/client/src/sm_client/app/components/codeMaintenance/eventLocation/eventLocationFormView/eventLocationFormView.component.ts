@@ -74,8 +74,7 @@ export class EventLocationFormView extends BaseComponentController implements On
             "businessUnit": this.userData.businessUnit,
         };
 
-        this.eventLocationFormViewService.saveEventLocation(params);
-            .subscribe(data => {
+        this.eventLocationFormViewService.saveEventLocation(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);

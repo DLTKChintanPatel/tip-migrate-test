@@ -150,8 +150,7 @@ export class ComplaintHandlingModuleComponent {
         let params = {
             "chPwadmin": requestcomplaintHandling
         };
-        this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params);
-            .subscribe(data => {
+        this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#complaintHandlingModule");
                 }

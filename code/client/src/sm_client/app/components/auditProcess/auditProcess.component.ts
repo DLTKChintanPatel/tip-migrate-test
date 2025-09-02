@@ -187,8 +187,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "loadOptions":  this.domain.gridStateInfo.loadOptions
         };
 
-        this.auditProcessService.deleteAudit(params);
-            .subscribe(data => {
+        this.auditProcessService.deleteAudit(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -295,8 +294,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "rStatus":      query.rStatus
         };
 
-        this.auditProcessService.reactivateAudit(params);
-            .subscribe(data => {
+        this.auditProcessService.reactivateAudit(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: {'data': data.message} });
@@ -332,8 +330,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "loginID":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        this.auditProcessService.getAuditSchedulingTypeSelect(params);
-            .subscribe(data => {
+        this.auditProcessService.getAuditSchedulingTypeSelect(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.amTypeListGridData = data;
                 showModal('#AmTypeSelect');
@@ -615,8 +612,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "clearReview":  Boolean(input)
         };
 
-        this.auditProcessService.reverseAudit(params);
-            .subscribe(data => {
+        this.auditProcessService.reverseAudit(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -729,8 +725,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "memoTextEdited": this.amTypeDomain.memoTextEdited
         };
 
-        return this.auditProcessService.updateSaveAmTypeRecord(params);
-            .subscribe(data => {
+        return this.auditProcessService.updateSaveAmTypeRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

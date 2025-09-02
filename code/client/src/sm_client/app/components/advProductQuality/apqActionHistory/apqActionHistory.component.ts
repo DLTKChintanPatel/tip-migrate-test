@@ -190,8 +190,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent();
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

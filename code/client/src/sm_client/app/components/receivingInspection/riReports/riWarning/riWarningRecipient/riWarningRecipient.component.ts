@@ -310,8 +310,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.riWarningRecipientService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.riWarningRecipientService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

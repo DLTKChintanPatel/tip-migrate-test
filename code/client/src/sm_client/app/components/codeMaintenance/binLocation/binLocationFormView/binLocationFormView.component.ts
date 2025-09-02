@@ -119,8 +119,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
             "isReactivating": false
         };
 
-        this.binLocationFormViewService.saveUpdateBinLocation( params );
-            .subscribe( data => {
+        this.binLocationFormViewService.saveUpdateBinLocation( params ).subscribe( data => {
                 // $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];

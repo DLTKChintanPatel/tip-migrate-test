@@ -103,8 +103,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -306,8 +305,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                     $('#tcmWorkOrderParentInput').focus();
                 } else {
                     let warningMessage = data.message;
-                    that.tipSharedService.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(response => {
+                    that.tipSharedService.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                             if (response == that.enums.MESSAGE_DIALOG_BOX.OK) {
                                 if (warningMessage === "PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER") {
                                     $("#tcmWorkOrderParentInput").focus();
@@ -342,8 +340,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                 this.cancelAllChanges();
             } else {
                 let warningMessage = data.message;
-                that.tipSharedService.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(response => {
+                that.tipSharedService.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response === that.enums.MESSAGE_DIALOG_BOX.OK) {
                             that.domain.currentBuffer = [];
                             this.domain.currentSelectedRecord = {};
@@ -381,8 +378,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     }
 
     openWorkOrderFindForm(target: string) {
-        this.workOrderFindForm.loadComponent();
-        .then(component => {
+        this.workOrderFindForm.loadComponent().then(component => {
             component.showFindForm(false, false, target);
         });
     }

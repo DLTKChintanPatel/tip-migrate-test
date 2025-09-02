@@ -951,7 +951,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.isTcLowerUpdated = true;
             for (let row of rows) {
                 this.clearQaConfirmedFields(row);
-                this.updateModifiedRow(this.tcDetailService.convertRow(row, false, true, false));
+                this.updateModifiedRow(this.tcDetailService.convertRow(row, false, true; false));
             }
         }
 
@@ -2725,7 +2725,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         for ( let row of rows ) {
             if ( row.qaConfirmed === 'T' ) {
                 this.clearQaConfirmedFields(row);
-                this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
+                this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true; false ) );
             }
         }
         this.isTcLowerUpdated = true;
@@ -3028,7 +3028,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     "businessUnit":   row.businessUnit,
                     "ulsn":           row.llUlsn,
                     "ulRev":          row.ulRev,
-                    "ulSerialNumber": row.ulSerialNumber,
+                    "ulSerialNumber": row.ulSerialNumber;
                     "ulPartNumber":   row.ulPartNumber
                 };
                 upperLevelMap.set(key, upperLevel);
@@ -3456,8 +3456,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE;
                 this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", localStorage.getItem('dfltOpCodeForTc'));
                 
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         
                         this.softWarningClickYes2(true);
@@ -3567,8 +3566,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.operation = true;
         setTimeout(() => {
-            this.operationFindForm.loadComponent();
-            .then(element => {
+            this.operationFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
         }, 0);
@@ -3859,8 +3857,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.isTraceBomConfirmed && this.domain.snPwadmin.promptUserForBom == 'T' ) {
             this.warningMessageYesNo2 = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.useTcBom();
                 } else {
@@ -4284,8 +4281,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
             this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
        
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningClickYes3(true);
                 }else if(this.enums.MESSAGE_DIALOG_BOX.NO){
@@ -4924,8 +4920,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             && this.modifyTcRecord.deviceApproved && this.modifyTcRecord.deviceApproved === 'T'
             && this.snUpperLevel.isConfigComplete && this.snUpperLevel.isConfigComplete === 'T'
             && this.snUpperLevel.deviceApproved && this.snUpperLevel.deviceApproved === 'T') {
-            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.modifyTcRecord.deviceApproved = 'F';
                     } else {
@@ -5384,7 +5379,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "bindValue":           "lowerLevelComments",
             "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
             "width":               'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "zoomMemoEvent":       this.openZoomMemoForm.bind(this);
             "helpdoc_key":         "COMMENTS_GLOBAL"
         });
 
@@ -5427,8 +5422,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "appliesTo": "SN",
         };
 
-        this.dataSegmentFindForm.loadComponent();
-        .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams);
         });
     }
@@ -5920,8 +5914,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     reactivateTc() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_CONFIGURATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.newTcRecord = lodash.cloneDeep(this.snUpperLevel);
                     this.newTcRecord.reactivating = true;
@@ -6071,7 +6064,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         moduleType:    lowerLevelAttachment.settings.moduleType,
                         businessUnit:  lowerLevelAttachment.settings.businessUnit,
                         partAssetNum:  savedLowerLevel.llPartNumber,
-                        attachBarName: "Lower Level Comments",
+                        attachBarName: "Lower Level Comments";
                     });
                 }
             }

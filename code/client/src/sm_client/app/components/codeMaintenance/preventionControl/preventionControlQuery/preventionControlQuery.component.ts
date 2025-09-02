@@ -45,8 +45,7 @@ export class PreventionControlQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.preventionControlQueryService.getPreventionControlList(params);
-            .subscribe(data => {
+        this.preventionControlQueryService.getPreventionControlList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -440,8 +440,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     loadAllTimeZoneList() {
         if (this.domain.allTimeZoneList && this.domain.allTimeZoneList.length === 0) {
-            this.businessUnitSetupService.getAllTimeZoneList();
-                .subscribe(data => {
+            this.businessUnitSetupService.getAllTimeZoneList().subscribe(data => {
                     if (data.message) {
                         console.log("error");
                         return;

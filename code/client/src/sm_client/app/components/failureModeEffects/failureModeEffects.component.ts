@@ -574,8 +574,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     openSubscriptionPromp() {
-        this.fmeSubscriptionComponent.loadComponent();
-            .then(element => {
+        this.fmeSubscriptionComponent.loadComponent().then(element => {
                 element.openFmeSubscriptionPrompt(
                     this.domain.getFmeRecord(),
                     this.domain.fmePwadmin,
@@ -737,8 +736,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                         showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T',
                     }
 
-                    this.reassignFindForm.loadComponent();
-                        .then(element => {
+                    this.reassignFindForm.loadComponent().then(element => {
                             element.openReassignModal(false, supplierRestObj);
                         })
                 }
@@ -832,8 +830,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("FME", this.domain.fmeData.fmeRecord.fmesn, this.domain.fmeData.fmeRecord.businessUnit);
             })
     }

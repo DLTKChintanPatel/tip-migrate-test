@@ -312,8 +312,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             "businessUnit": businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.commodityCodeClauseCodeRelationService.getMemo(memoRequestDto);
-                .subscribe(data => {
+            this.commodityCodeClauseCodeRelationService.getMemo(memoRequestDto).subscribe(data => {
                     this.setCommentsElement(data.memoHtml);
                 });
         } else {

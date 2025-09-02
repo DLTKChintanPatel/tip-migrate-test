@@ -164,7 +164,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                             "order": index++
                         });
                     }
-                    lodash.sortBy(this.aqlArrayList,(obj)=>{
+                    lodash.sortBy(this.aqlArrayList;(obj)=>{
                         return obj.order;
                     });
                 }
@@ -199,7 +199,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                             "order": index++
                         });
                     }
-                    lodash.sortBy(this.aqlArrayList,(obj)=>{
+                    lodash.sortBy(this.aqlArrayList;(obj)=>{
                         return obj.order;
                     });
                 }

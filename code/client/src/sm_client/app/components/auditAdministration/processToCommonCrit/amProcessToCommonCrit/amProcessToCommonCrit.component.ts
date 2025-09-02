@@ -233,8 +233,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 "getAllRecords":          true,
                 "queryLbu":               this.domain.userData.usingChildren,
             };
-            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params);
-                .subscribe(data => {
+            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -287,8 +286,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             "loginId":                          this.userData.loginId,
             "activateCriterias":                true
         };
-        this.amProcessToCommonCritService.saveProcessToCommonCritData(params);
-            .subscribe(data =>{
+        this.amProcessToCommonCritService.saveProcessToCommonCritData(params).subscribe(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 if (this.multiSelectCommonCritFindForm) {
@@ -301,8 +299,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     openDeleteConfirmationModal() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -320,8 +317,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             "loginId":                          this.userData.loginId,
             "activateCriterias":                false
         };
-        this.amProcessToCommonCritService.saveProcessToCommonCritData(params);
-            .subscribe(data => {
+        this.amProcessToCommonCritService.saveProcessToCommonCritData(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

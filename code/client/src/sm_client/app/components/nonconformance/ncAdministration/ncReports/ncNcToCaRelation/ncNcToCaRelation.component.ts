@@ -141,8 +141,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent();
-        .then( component => {
+        this.locationFindFormComponent.loadComponent().then( component => {
             component.showFindForm(findFormParams);
         })
     }
@@ -152,8 +151,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.loadComponent();
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -165,8 +163,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openProcessCodeFindForm () {
-        this.processFindFormComponent.loadComponent();
-        .then(component => {
+        this.processFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

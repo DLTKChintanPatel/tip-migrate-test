@@ -370,8 +370,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             return;
         }
         if (this.checkAuthenticationMulti()) {
-            this.angularDataService.getCurrentDBTime();
-                .subscribe(data => this.insertNewClockedInRecordInGrid(data.currentDate));
+            this.angularDataService.getCurrentDBTime().subscribe(data => this.insertNewClockedInRecordInGrid(data.currentDate));
         }
     }
 
@@ -414,7 +413,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             }
             this.confirmButtonDisabled = !(this.sfeClockGridData.length > 0);
         } else {
-            let newRecord = this.getNewClockRec(currentDateTime, 
+            let newRecord = this.getNewClockRec(currentDateTime; 
                 this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData : null, 
                 this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null);
             if (this.isForExternalDataSend) {
@@ -493,8 +492,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     checkAuthenticationMulti() {
         if (!this.loginAuthenticated) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang, "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(() => $("#pwInput").trigger('focus'));
+            this.messageDialogBoxService.show(getVariMessage(this.lang, "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => $("#pwInput").trigger('focus'));
             return false;
         }
         return true;
@@ -809,8 +807,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             clockInDataList = [];
         }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
-        return Promise.all(promises);
-            .then(responses => {
+        return Promise.all(promises).then(responses => {
                 const clockedOnOperationStatus = responses.map(r => r.clockedOnOperationStatus).reduce((previous, current) => current == null ? previous : current,
                     null);
                 const message = responses.map(r => r.message).reduce((previous, current) => current == null ? previous : current,
@@ -1529,8 +1526,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 if (this.userData.businessUnitObj?.activateTimeCharging == "T") {
                     this.clockMulti(true, false);
                 } else {
-                    this.messageDialogBoxService.show(this.lang[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                    this.messageDialogBoxService.show(this.lang[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.clockMulti(true, false);
                             } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -1569,8 +1565,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                 this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
                             } else {
                                 let warningMessage = getVariMessage(this.lang, "CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                                    .then(response => {
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
                                         } else {

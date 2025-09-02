@@ -79,8 +79,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.createSurveyApprovalClass( params );
-            .subscribe( data => {
+        this.surveyApprovalFormViewService.createSurveyApprovalClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -103,8 +102,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params );
-            .subscribe( data => {
+        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatesurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

@@ -2112,8 +2112,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit);
             })
 

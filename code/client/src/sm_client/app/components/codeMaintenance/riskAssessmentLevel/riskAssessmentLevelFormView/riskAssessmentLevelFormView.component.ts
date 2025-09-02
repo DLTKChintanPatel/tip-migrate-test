@@ -121,8 +121,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         params.isDeleted = false;
         params.reactivating = false;
         return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params);
-            .toPromise();
-            .then( data => {
+            .toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

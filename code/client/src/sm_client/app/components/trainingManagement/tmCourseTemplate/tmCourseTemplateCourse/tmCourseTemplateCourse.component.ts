@@ -114,8 +114,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
             if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
                 this.tmCourseTemplateCourseService
-                    .getMemoText( memoTextReqDto );
-                    .subscribe( data => {
+                    .getMemoText( memoTextReqDto ).subscribe( data => {
                         if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                             this.memoText = data.memoHtml;
                         } else {

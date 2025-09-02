@@ -243,8 +243,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         let res = this.validate();
         if (res.success) {
             if(!isNullOrEmpty(this.domain.chNumber)) {
-                this.validateChNumber();
-                    .then(pass => {
+                this.validateChNumber().then(pass => {
                         if (pass) {
                             this.showChNumberRead = false;
                             this.updateMRUs();
@@ -263,7 +262,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
 
     validate() {
         let result = {
-            success: true,
+            success: true;
             messages: []
         };
         if (!this.chType || this.chType.length < 1) {

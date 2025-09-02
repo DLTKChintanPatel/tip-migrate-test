@@ -26,7 +26,7 @@ export default class MessageDialogBoxService {
                 modalMessage = this.vari[0][modalMessage];
             }
             const currentInitialState = {
-                message: modalMessage,
+                message: modalMessage;
                 modalMode: modalMode,
                 modalHeader: modalHeader,
                 isHtmlMessage: isHtmlMessage,
@@ -56,8 +56,7 @@ export default class MessageDialogBoxService {
                 onModalReady(this.bsModalRef);
             }
             this.bsModalRef.onHidden
-            .pipe(first());
-            .subscribe(() => {
+            .pipe(first()).subscribe(() => {
                 resolve("");
                 setTimeout(() => {
                     if ($('.modal').hasClass('in')) {

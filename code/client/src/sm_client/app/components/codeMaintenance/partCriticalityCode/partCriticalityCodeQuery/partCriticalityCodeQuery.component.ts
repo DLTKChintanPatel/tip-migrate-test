@@ -74,8 +74,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
             businessUnit:        this.userData.businessUnit,
             queryLbu:            this.domain.query.usingChildren
         };
-        this.partCriticalityCodeQueryService.listPartCriticalities( params );
-            .subscribe(data => {
+        this.partCriticalityCodeQueryService.listPartCriticalities( params ).subscribe(data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

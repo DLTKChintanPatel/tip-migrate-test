@@ -80,8 +80,7 @@ export class CountryCodeFormView extends BaseComponentController {
             },
         };
 
-        this.countryCodeFormViewService.saveOrUpdateCountryCode(params);
-            .subscribe(data => {
+        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).subscribe(data => {
                 if (data.message) {
                     let message = data.message;
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

@@ -143,8 +143,7 @@ export class ChangeManagementModuleComponent {
             "cmPwadmin": this.processRequestForSave(lodash.cloneDeep(this.changeManagement)),
             "businessUnit": this.userData.businessUnit
         };
-        this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params);
-            .subscribe(data => {
+        this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params).subscribe(data => {
                 if (data) {
                     hideModal('#changeManagementModule');
                 }

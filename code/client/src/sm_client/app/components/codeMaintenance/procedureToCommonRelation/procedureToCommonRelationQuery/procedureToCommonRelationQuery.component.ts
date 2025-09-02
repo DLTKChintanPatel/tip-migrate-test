@@ -61,8 +61,7 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
             "businessUnit": this.userData.businessUnit,
             "commRefNum":  this.domain.userData.commRefNum,
         };
-        this.procedureToCommonRelationQueryService.listProcedureCode(params);
-            .subscribe(data => {
+        this.procedureToCommonRelationQueryService.listProcedureCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

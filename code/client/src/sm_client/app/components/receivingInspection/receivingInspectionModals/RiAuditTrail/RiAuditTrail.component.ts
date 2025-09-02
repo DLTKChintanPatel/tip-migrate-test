@@ -101,7 +101,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                     item.dateModified = item.dateModified ? dateToFrmtDateDetailedWithoutAmPm(item.dateModified) : null;
                 }
                 let params1 = {
-                    "receiverNum":  this.modalParams.receiverNum,
+                    "receiverNum":  this.modalParams.receiverNum;
                     "businessUnit": this.modalParams.businessUnit
                 };
                 this.riAuditTrailService.getRiTransactHistList(params1).subscribe(data1 => {
@@ -223,8 +223,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
             "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
         };
 
-        this.riAuditTrailService.getMemoText( params );
-        .subscribe( data => {
+        this.riAuditTrailService.getMemoText( params ).subscribe( data => {
             this.editReversalCommentMemoText = data.text;
         } );
     }

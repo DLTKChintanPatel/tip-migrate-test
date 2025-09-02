@@ -81,8 +81,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
             "businessUnit":     this.userData.businessUnit,
             "queryLbu":         this.domain.userData.usingChildren
         };
-        this.commodityCodeQueryService.listCommodityCodes( params );
-            .subscribe( data => {
+        this.commodityCodeQueryService.listCommodityCodes( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listCommodityCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

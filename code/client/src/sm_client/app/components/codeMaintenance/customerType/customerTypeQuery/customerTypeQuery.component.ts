@@ -73,8 +73,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
             businessUnit:     this.userData.businessUnit,
             queryLbu:         this.domain.userData.usingChildren
         };
-        this.customerTypeQueryService.getCustomerTypeList(params);
-            .subscribe(data => {
+        this.customerTypeQueryService.getCustomerTypeList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('customerTypeList: ', data);
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

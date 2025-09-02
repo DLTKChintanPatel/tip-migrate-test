@@ -317,8 +317,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         };
         params.aqlSample.rStatus = 'I';
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params);
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -376,8 +375,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params);
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                     let index = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSampleSizeRecord);

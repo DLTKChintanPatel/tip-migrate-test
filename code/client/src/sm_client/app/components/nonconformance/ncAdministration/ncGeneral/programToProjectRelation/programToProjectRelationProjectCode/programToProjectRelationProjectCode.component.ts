@@ -143,8 +143,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             "programCode":  this.domain.currentSelectedRecord.programCode,
             "queryLbu":     this.domain.usingChildren
         };
-        this.programToProjectRelationProjectCodeService.getProgramProjectData(params);
-            .subscribe(data => {
+        this.programToProjectRelationProjectCodeService.getProgramProjectData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('programProjectData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -179,8 +178,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     }
 
     deleteProjectCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-        .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

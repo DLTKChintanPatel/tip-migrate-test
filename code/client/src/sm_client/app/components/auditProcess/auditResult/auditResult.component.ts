@@ -968,8 +968,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     saveCriteriaRowData(rowDataToSave: UpdateCriteriaRequestDTO, hideLoadPanel: boolean, key: CriteriaDetailsResponseDTOModified) {
-        return firstValueFrom(this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel));
-            .then(data => {
+        return firstValueFrom(this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#warningMessAm');
@@ -1307,8 +1306,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.domain.isAuditReadOnly = false;
-            this.auditResultService.getCriteria(request);
-                .subscribe(data => {
+            this.auditResultService.getCriteria(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received getCriteria: ', data);
 
                     if (data.message && data.messageType == 'ERROR') {
@@ -1379,8 +1377,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": auditRecord.businessUnit
         };
         if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(auditorRemarksMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoText(auditorRemarksMemoReqDto).subscribe(data => {
                     this.uiDataSource.auditorsRemarks = data.text;
                     this.auditorsRemarksText = data.text;
                 });
@@ -1422,16 +1419,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
-            this.auditResultService.getMemoText(instMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
                     this.uiDataSource.instructionText = data.text;
                     rowData.instructionText = data.text;
                 });
         } else if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'I') {
             instMemoReqDto.moduleType = "AM";
             instMemoReqDto.rStatus = "A";
-            this.auditResultService.getMemoHistText(instMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoHistText(instMemoReqDto).subscribe(data => {
                     this.uiDataSource.instructionText = data.text;
                     rowData.instructionText = data.text;
                 });
@@ -1444,8 +1439,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": rowData.amResult.businessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(resultMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoText(resultMemoReqDto).subscribe(data => {
                     this.uiDataSource.resultText = data.text;
                     rowData.resultText = data.text;
                     this.resultText = data.text;
@@ -1471,7 +1465,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                 }
                 if (offendingRecords.length > 0) {
-                    this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join(', '));
+                    this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join('; '));
                     showModal('#warningMessAm');
                     return;
                 }
@@ -1485,7 +1479,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
                 if (offendingRecords.length > 0) {
                     if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa == 'M') {
-                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join(', '));
+                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join('; '));
                         this.clickNo = () => {};
                         this.clickYes = () => {
                             this.continueComplete();
@@ -1557,7 +1551,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
             if (offendingRecords.length > 0) {
                 if (this.auditCriteriaAndDetails.amType.reqPassFail == 'M') {
-                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE').replace('%1%', offendingRecords.join(', '));
+                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE').replace('%1%', offendingRecords.join('; '));
                     this.clickNo = () => {};
                     this.clickYes = () => {
                         this.continueComplete1();
@@ -1906,8 +1900,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "lockRecord":    !this.isRecordViewOnly
         };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
-            this.auditResultService.getCriteria(request);
-                .subscribe(data => {
+            this.auditResultService.getCriteria(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -1933,8 +1926,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "mtsn":         inspMtsn,
             "businessUnit": businessUnit
         };
-        this.auditResultService.getMemoText(auditorRemarksMemoReqDto);
-            .subscribe(data => {
+        this.auditResultService.getMemoText(auditorRemarksMemoReqDto).subscribe(data => {
                 this.storeAuditRemarksIndexedb(this.params, data.text);
             });
     }
@@ -1954,8 +1946,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(resultMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoText(resultMemoReqDto).subscribe(data => {
                     CriteriaMemo.resultText = data.text;
                     resultText = data.text;
                     this.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
@@ -1974,8 +1965,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(instMemoReqDto);
-                .subscribe(data => {
+            this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
                     CriteriaMemo.instructionText = data.text;
                     instructionText = data.text;
                     this.storeMemoTextIndexeddb(CriteriaMemo, criteria, i, resultText, instructionText);
@@ -2297,8 +2287,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.auditResultService.getCaTypesToGenerateCa(request);
-                .subscribe(data => {
+            this.auditResultService.getCaTypesToGenerateCa(request).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -2467,8 +2456,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     "attachmentGrp": customDataToAttachSettings.attachmentGrp
                 }
             };
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ));
-                .then( data => {
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )).then( data => {
                     this.attachmentGrp = data;
                 });
         }
@@ -2606,7 +2594,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
                 let attachment = {
-                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0,
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0;
                     businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
                     moduleType:     "AM"
                 };
@@ -3029,8 +3017,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.selRowData.amResult.origBusinessUnit
             };
             if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
-                this.auditResultService.getMemoText(instMemoReqDto);
-                    .subscribe(data => {
+                this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
                         this.insertCriteriaObj.blankInstructions = data.text;
                     });
             }

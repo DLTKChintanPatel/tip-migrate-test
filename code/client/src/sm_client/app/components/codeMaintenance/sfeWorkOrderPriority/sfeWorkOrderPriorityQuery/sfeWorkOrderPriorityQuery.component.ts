@@ -63,8 +63,7 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
             "rstatus":      this.domain.userData.active ? "A" : "I"
         };
         console.log(params);
-        this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params);
-            .subscribe(data => {
+        this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

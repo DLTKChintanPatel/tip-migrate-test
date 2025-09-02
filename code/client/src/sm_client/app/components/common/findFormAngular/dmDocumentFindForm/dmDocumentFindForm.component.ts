@@ -382,8 +382,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openDepartmentFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.departmentFindForm.loadComponent();
-            .then(element => {
+        this.departmentFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -391,8 +390,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAssignedToFindForm() : void {
         this.loginIdFind = "assignedTo";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -400,8 +398,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openOwnerFindForm() : void {
         this.loginIdFind = "owner";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -409,64 +406,56 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAuthorFindForm() : void {
         this.loginIdFind = "author";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent();
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
 
     openContractFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.contractFindForm.loadComponent();
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openProjectFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.projectFindForm.loadComponent();
-            .then(element => {
+        this.projectFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openCustomerFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.customerFindForm.loadComponent();
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openPartNumberFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.partNumberFindForm.loadComponent();
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openFactoryFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.factoryFindForm.loadComponent();
-            .then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
 
     openLocationFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.locationFindForm.loadComponent();
-            .then(element => {
+        this.locationFindForm.loadComponent().then(element => {
                 element.showFindForm({ moduleType: this.moduleType });
             })
     }
 
     openProgramFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.programFindForm.loadComponent();
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }

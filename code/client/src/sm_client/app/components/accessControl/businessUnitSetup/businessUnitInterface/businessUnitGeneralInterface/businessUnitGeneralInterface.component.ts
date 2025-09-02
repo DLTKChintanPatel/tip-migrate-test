@@ -665,8 +665,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         return firstValueFrom(this.businessUnitGeneralInterfaceService
-            .getAgentsInfo(params));
-            .then(data => {
+            .getAgentsInfo(params)).then(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -725,8 +724,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "serviceType":  "DELTEK"
         };
         return this.businessUnitGeneralInterfaceService
-            .updateHostOrganizationForAgents(params);
-            .subscribe(data => {
+            .updateHostOrganizationForAgents(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -808,8 +806,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     fetchSoapMethodXml(): Promise<void> {
         return firstValueFrom(this.businessUnitGeneralInterfaceService
-            .fetchSoapMethodXml());
-            .then(data => {
+            .fetchSoapMethodXml()).then(data => {
                 if (data.message && data.messageType == "ERROR") {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

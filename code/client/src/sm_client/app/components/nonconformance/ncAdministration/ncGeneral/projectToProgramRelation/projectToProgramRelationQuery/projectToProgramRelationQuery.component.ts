@@ -74,8 +74,7 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
             "projectDesc":  this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.projectToProgramRelationQueryService.getNCProjectList(params);
-            .subscribe(data => {
+        this.projectToProgramRelationQueryService.getNCProjectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProjectList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

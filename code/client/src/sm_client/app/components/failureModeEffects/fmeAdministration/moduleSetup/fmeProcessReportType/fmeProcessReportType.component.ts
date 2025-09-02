@@ -111,8 +111,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
             "isNew":                  this.domain.newRecord
         };
 
-        this.fmeProcessReportTypeService.updateSaveFmeProcessReportRecord( params );
-            .subscribe( data => {
+        this.fmeProcessReportTypeService.updateSaveFmeProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -148,8 +147,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -162,8 +160,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params );
-            .subscribe( data => {
+        this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

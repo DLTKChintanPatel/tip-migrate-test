@@ -64,8 +64,7 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
             "defLongDesc":  this.domain.userData.defLongDesc ? this.domain.userData.defLongDesc : "",
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.defectToFactoryRelationQueryService.getDefectList(params);
-            .subscribe(data => {
+        this.defectToFactoryRelationQueryService.getDefectList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('DefectList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

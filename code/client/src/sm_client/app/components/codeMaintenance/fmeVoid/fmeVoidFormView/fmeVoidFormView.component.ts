@@ -267,8 +267,7 @@ export class FmeVoidFormView extends BaseComponentController {
 
     confirmVoid() {
         let warningMessage = this.vari[0].FME_VOID_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
                     showModal('#voidCommentModal');
@@ -292,16 +291,14 @@ export class FmeVoidFormView extends BaseComponentController {
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.query.voidComment = "";
             })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
             });

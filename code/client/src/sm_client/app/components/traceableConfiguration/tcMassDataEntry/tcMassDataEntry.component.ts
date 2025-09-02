@@ -670,7 +670,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     }
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.massEntryLowerLevelList,
+                    "store":    this.domain.massEntryLowerLevelList;
                     "paginate": false
                 });
                 //if (this.snUpperLevel.isConfigComplete == 'T') {
@@ -693,8 +693,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
         };
 
-        this.tcMassDataEntryService.getTcManageIndentureList( params );
-            .subscribe( data => {
+        this.tcMassDataEntryService.getTcManageIndentureList( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     
@@ -913,7 +912,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "loginId":                this.userData.loginId,
             "businessUnit":           businessUnit,
             "ulsn":                   ulsn,
-            "ulRev":                  ulRev,
+            "ulRev":                  ulRev;
             "lowerConfigurationList": []
         };
         upperLevels.push(upperLevel);

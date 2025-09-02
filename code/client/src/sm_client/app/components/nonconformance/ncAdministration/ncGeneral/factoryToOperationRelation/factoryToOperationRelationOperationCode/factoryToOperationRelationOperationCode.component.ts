@@ -115,7 +115,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit:       this.userData.businessUnit,
+            origBusinessUnit:       this.userData.businessUnit;
             businessUnit:           this.userData.businessUnit,
             gfactoryOperationRelPk: 0,
         };
@@ -218,7 +218,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 }
                 if (!exists) {
                     var FactoryOperationRel = {
-                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0,
+                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0;
                         factoryCode:            this.domain.currentSelectedRecord.factoryCode,
                         operationCode:          data[i].operationCode,
                         whoModified:            this.userData.loginId,
@@ -333,8 +333,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             factoryCode:  this.domain.currentSelectedRecord.factoryCode,
             queryLbu:     this.domain.userData.usingChildren,
         };
-        this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params);
-            .subscribe(data => {
+        this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('factoryOperationData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

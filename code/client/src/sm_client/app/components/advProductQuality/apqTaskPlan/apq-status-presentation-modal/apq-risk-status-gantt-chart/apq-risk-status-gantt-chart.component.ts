@@ -98,8 +98,7 @@ export class ApqRiskStatusGanttChartComponent {
     getCurrentDbDate() {
         let dbDatePromise = Promise.resolve(this.currentDbDate);
         if (!this.currentDbDate) {
-            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime());
-                .then(data => {
+            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime()).then(data => {
                     if (data.currentDate) {
                         this.currentDbDate = new Date(data.currentDate);
                     }
@@ -286,7 +285,7 @@ export class ApqRiskStatusGanttChartComponent {
 
     getGanttConfig() {
         let ganttChartConfig = TipGanttComponent.getGanttDefaultConfig(
-            () => this.ganttComponent,
+            () => this.ganttComponent;
             this.tipSharedService.angularDataService,
             {
                 "showProgressLine":    true,

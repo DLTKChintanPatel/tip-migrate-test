@@ -344,8 +344,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": ( this.poLineReq == 'T' && this.siPoLineLock ) ? "F" : this.poLineReq
         };
-        this.getSIRecordData(requestData);
-            .then(data => {
+        this.getSIRecordData(requestData).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
@@ -776,8 +775,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 case "M":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.siPartTraceBySerialNumber = "T";
                         }
@@ -802,8 +800,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 case "M":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.isLotControlled = "T";
                         }

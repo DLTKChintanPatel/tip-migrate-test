@@ -1277,7 +1277,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Task Instructions",
+                    attachBarName:  "Task Instructions";
                     seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }

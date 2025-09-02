@@ -142,7 +142,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
 
     getGridConfig(): TipGridConfig<CmTypeRptTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeRptTypeRel;
             CmTypeDomain, CmTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

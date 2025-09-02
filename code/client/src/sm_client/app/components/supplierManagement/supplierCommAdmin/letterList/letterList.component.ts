@@ -132,8 +132,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
             "businessUnit": this.userData.businessUnit,
             "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
         };
-        this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params);
-            .subscribe(data => {
+        this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -157,8 +156,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
                 "goalsMtsn": rowData.goalsMtsn,
                 "closeMtsn": rowData.closeMtsn
             };
-            this.supplierCommAdminListService.getLetterSetupDetails(params, true);
-                .subscribe(data => {
+            this.supplierCommAdminListService.getLetterSetupDetails(params, true).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }

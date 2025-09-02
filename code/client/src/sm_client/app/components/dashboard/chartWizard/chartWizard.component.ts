@@ -214,8 +214,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     loadQueries(): void {
         this
             .chartWizardService
-            .getQueries();
-            .subscribe(data => {
+            .getQueries().subscribe(data => {
                 this.queries = data;
                 this.dataSetQueries = lodash.cloneDeep(this.queries).sort((a, b) => {
                     if(a.description < b.description) return -1;

@@ -121,7 +121,7 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
         if (popUpVal === 83) {
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly: true,
+                    screenIsViewOnly: true;
                     isPreview:  true,
                     isRequired: (isRequired === 'T') ? true : false,
                 }

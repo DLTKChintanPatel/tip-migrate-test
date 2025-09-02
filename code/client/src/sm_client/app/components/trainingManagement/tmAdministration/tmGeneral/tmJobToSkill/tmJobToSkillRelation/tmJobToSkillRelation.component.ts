@@ -290,8 +290,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load();
-                        .then(function (items) {
+                    this.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmJobToSkillRelationGridResults = items;
                             if (!this.firstLoad) {

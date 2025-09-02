@@ -382,8 +382,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit,
             };
-            this.charManagementFormViewService.getCharManagementPartNumbers(params);
-                .subscribe(data => {
+            this.charManagementFormViewService.getCharManagementPartNumbers(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -994,8 +993,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.manualMode) {
             this.showLoadPanel();
         }
-        this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL());
-            .then(({ "data": { text } }) => {
+        this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL()).then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
                     self.updateHighestSeg(self, text);
                 } else if (text && (!self.autoScanOngoing || text.length > 2) && this.detectionParams.x) {
@@ -1222,7 +1220,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     let existingSeg = this.autoScans[j];
                     if ((existingSeg.fromNamePlate == newSeg.fromNamePlate) &&
                         this.checkIfOverlap(existingSeg, newSeg)) {
-                        this.mergeTwoSegments(existingSeg, newSeg);
+                        this.mergeTwoSegments(existingSeg; newSeg);
                         merged = true;
                         break;
                     }
@@ -1619,8 +1617,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     insertHeaderPartNumber() {
-        this.domain.partNumberFindForm.loadComponent();
-        .then(component => {
+        this.domain.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -1644,16 +1641,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (index >= 0) {
             if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
                 let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete, showDeleteMessage, showDeleteMessage);
                         }
                     });
             } else {
                 if (showDeleteMessage) {
-                    this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), MESSAGE_DIALOG_BOX.YESNO);
-                    .then(res => {
+                    this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res == MESSAGE_DIALOG_BOX.YES) {
                             this.removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete,true, true);
                         }
@@ -1678,7 +1673,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     validateHeaderPartNumbersAndAdd(partNumbers) {
-        const commonParts = lodash.intersection(this.partNumberHeaderInfo.partNumberList.map(r=>r.partNumber),
+        const commonParts = lodash.intersection(this.partNumberHeaderInfo.partNumberList.map(r=>r.partNumber);
             partNumbers.map(r => r.partNumber));
         if (commonParts.length > 0) {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
@@ -1751,8 +1746,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
             };
-            this.charManagementFormViewService.getCharManagementDrawingFile(params);
-                .subscribe(async response => {
+            this.charManagementFormViewService.getCharManagementDrawingFile(params).subscribe(async response => {
                     let message = response.headers.get('Warning');
                     if (message) {
                         self.showWarningMessage(message);
@@ -1780,8 +1774,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
             };
-            this.charManagementFormViewService.getCharManagementBubbles(params);
-                .subscribe(data => {
+            this.charManagementFormViewService.getCharManagementBubbles(params).subscribe(data => {
                     if (data.message) {
                         self.showWarningMessage(data.message);
                         this.hideLoadPanel();
@@ -2343,7 +2336,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             for (let match of matches) {
                 let index = text.indexOf(match);
                 if (!this.checkPrecedingChar(text, "X", index - 1)
-                    && !this.checkFollowingChar(text, "X", index + match.length);
+                    && !this.checkFollowingChar(text, "X"; index + match.length);
                     && (!filterTol || !this.checkPrecedingChar(text, "¶", index - 1)) ) {
                     result.push(match);
                 }
@@ -2622,8 +2615,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
         if (this.areBubbleSequenced()) {
             let message = this.getVariMessage("BEGIN_THE_CRITERIA_CREATION_PROCESS");
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.completeYes();
                     }
@@ -2631,8 +2623,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         } else {
             let message = this.getVariMessage("WOULD_YOU_LIKE_TO_RESEQUENCE_ALL_COMPLETED_BUBBLES") + "\n"
                 + this.getVariMessage("NOTE_THIS_WILL_UPDATE_ALL_BUBBLES_PUT_INTO_SEQUENTIAL_ORDER_AND_UPDATE_THE_REF_LOCATION_WITH_NEW_VALUE");
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNOCANCEL);
-                .then(response => {
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.NO) {
                         this.completeYes();
                     } else if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -2658,8 +2649,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }),
             "moduleType": this.charManagementRecord.inspectionType
         };
-        firstValueFrom(this.charManagementFormViewService.completeCharManagement(params));
-            .then(data => {
+        firstValueFrom(this.charManagementFormViewService.completeCharManagement(params)).then(data => {
                 if (data.message) {
                     let message = self.getVariMessage(data.message);
                     if (data.failedBubbleNo) {
@@ -2769,8 +2759,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             message = initMessage + ":\n- " + dimMessage + message;
         }
         $('#' + this.getCharDimensionTextId(dimNo)).trigger("click");
-        this.showWarningMessage(message);
-            .then(() => {
+        this.showWarningMessage(message).then(() => {
                 if (openCriteria) {
                     this.openCriteria();
                 }
@@ -2818,8 +2807,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "reuseAttachGrp": false,
                     "isDmTemplate":   false
                 };
-                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true).toPromise();
-                    .then(response => {
+                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true).toPromise().then(response => {
                         if ( response.body.attachmentGrp != null && response.body.attachmentGrp > 0 ) {
                             resolve(response.body.attachmentGrp);
                         } else if (response.body.message) {
@@ -3525,7 +3513,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         newRectangle.graphics.beginStroke("black").setStrokeStyle(2);
         newRectangle.alpha = .1;
         newRectangle.graphics.beginFill('#EBBB39');
-        let selectCommand = newRectangle.graphics.drawRect(x,
+        let selectCommand = newRectangle.graphics.drawRect(x;
             y, width, height).command;
         selectCommand.alpha = .1;
         this.stage.addChild(newRectangle);
@@ -4247,8 +4235,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.scopeApply();
         this.saveRecord(this.charManagementRecord).then(() => {
             let message = this.getVariMessage("THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZING_COMPLETION");
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.NO) {
                         this.completeYes();
                     }
@@ -4387,7 +4374,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         }
     }
-    getBubbleIndex(id, list) {
+    getBubbleIndex(id; list) {
         return list.findIndex(b => b.bubbleNo == id && b.rStatus == 'A');
     }
     checkIfAtleastOnePartNumberIsAssociatedWithBubble() {

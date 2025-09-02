@@ -717,8 +717,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": this.chTypeObject.dfltApprGrpWcl
             };
-            this.chClosureService.getApprovalData( params );
-                .subscribe( data => {
+            this.chClosureService.getApprovalData( params ).subscribe( data => {
                     if ( data.message ) {
                         if (self.vari[0][data.message]) {
                             self.warningMessage = self.vari[0][data.message];
@@ -803,8 +802,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
         };
-        this.chClosureService.processToNextChStatus( params );
-            .subscribe( data => {
+        this.chClosureService.processToNextChStatus( params ).subscribe( data => {
                 if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
                     this.warningMessage = this.vari[0][data.message];
@@ -828,8 +826,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             "supplierNumber": data.chRecord.chSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
-                        this.chClosureService.getChRecord( reqParams );
-                            .subscribe( chData => {
+                        this.chClosureService.getChRecord( reqParams ).subscribe( chData => {
                                 if ( chData.message ) {
                                     if (this.vari[0][chData.message]) {
                                         this.warningMessage = this.vari[0][chData.message];
@@ -975,8 +972,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                 return Promise.resolve([]);
             } else {
-                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ));
-                    .then( data => {
+                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto )).then( data => {
                         this.chLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
@@ -1355,7 +1351,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString(),
+                        seqSuppNum:    savedLine.chsn?.toString();
                         attachBarName: "Closure Comments"
                     });
                 }

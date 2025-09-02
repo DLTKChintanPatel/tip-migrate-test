@@ -134,7 +134,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     getGridConfig() {
         var self = this;
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeRptTypeRel;
             ApqTypeDomain, ApqTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

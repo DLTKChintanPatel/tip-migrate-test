@@ -241,8 +241,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body));
-                    .subscribe(data => {
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)).subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);

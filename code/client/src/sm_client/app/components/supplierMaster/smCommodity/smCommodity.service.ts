@@ -84,7 +84,7 @@ export class SmCommodityService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
-                "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
+                "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO; SrCommodityStatusResponseDTO>) => {
                     $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 },
                 "lookup": {

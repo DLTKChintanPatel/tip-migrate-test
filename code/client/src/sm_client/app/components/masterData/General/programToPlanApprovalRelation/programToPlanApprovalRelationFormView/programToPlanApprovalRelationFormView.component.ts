@@ -88,8 +88,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.fetchProgramToPlanApprovalRelDataFromDb(this.domain.currentSelectedRecord);
-            .then(() => {
+            this.fetchProgramToPlanApprovalRelDataFromDb(this.domain.currentSelectedRecord).then(() => {
                 this.refreshProgramToPlanApprovalRelationGrid();
             });
         });
@@ -197,8 +196,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -297,8 +295,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_LOGIN_ID);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.focusGridLoginIdField();
                     });
                 break;
@@ -321,8 +318,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     if (data.message == "ENTER_VALID_LOGIN_ID") {
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                            .then(() => {
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.focusGridLoginIdField();
                             });
                     } else {
@@ -348,8 +344,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params));
-                .then(data => {
+            return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;

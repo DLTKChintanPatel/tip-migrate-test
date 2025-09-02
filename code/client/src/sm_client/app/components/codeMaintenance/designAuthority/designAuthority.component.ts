@@ -82,8 +82,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
     triggerDelete() {
         let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -99,8 +98,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
         };
         params.designRecord.RStatus = "I";
 
-        this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise();
-            .then( data => {
+        this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -116,8 +114,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DesignAuthorityUpdateRequestDTO = {
                         "isNew":         false,
@@ -127,8 +124,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
                     };
                     params.designRecord.RStatus = "A";
 
-                    this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise();
-                        .then( data => {
+                    this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise().then( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU

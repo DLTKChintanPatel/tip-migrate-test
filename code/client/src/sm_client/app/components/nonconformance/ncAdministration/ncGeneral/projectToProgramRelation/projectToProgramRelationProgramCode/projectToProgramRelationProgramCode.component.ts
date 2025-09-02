@@ -101,8 +101,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         let params: ProgramCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.projectToProgramRelationProgramCodeService.getProgramCodeList(params);
-        .subscribe(data => {
+        this.projectToProgramRelationProgramCodeService.getProgramCodeList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -242,8 +241,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     deleteProgramCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

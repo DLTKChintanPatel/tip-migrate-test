@@ -734,8 +734,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 this.setIpInspectMessage( message );
             }
-            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(()=> {
+            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                     this.warningClickOk();
                 });
         } else {
@@ -777,8 +776,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.setIpInspectMessage( errorMsg );
-                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(()=> {
+                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                         this.warningClickOk();
                     });
             } else {
@@ -969,8 +967,7 @@ export class IpInspectCommonController extends BaseComponentController {
             return this.getIPInspectDTO(params).then(data => {
                 if ( data.message ) {
                     this.setIpInspectMessage( this.getVariMessage( data.message ) );
-                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(()=> {
+                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                             this.warningClickOk();
                         });
                 } else {
@@ -1294,7 +1291,7 @@ export class IpInspectCommonController extends BaseComponentController {
             if ( this.domain.locus == 'SFE' ) {
                 if (qtySum > this.domain.stepQty) {
 
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'); this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             } else {
@@ -2988,7 +2985,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openLocationFind () {
         let params = {
-            moduleType: 'IP',
+            moduleType: 'IP';
             contract: this.newRec.contract? this.newRec.contract: null
         };
 
@@ -3471,8 +3468,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.traceBySerialGridData = [];
                         if (ipType.woValidate == "V" || ipType.woValidate == "N") {
                             this.setIpInspectMessage( this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                .then(()=> {
+                            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                                     this.warningClickOk();
                                 });
                         }
@@ -3644,12 +3640,10 @@ export class IpInspectCommonController extends BaseComponentController {
             "supplierNumber": null,
             "securityGroups": this.userData.securityGroups
         };
-        this.ipInspectService.getNcRecord( reqParams );
-            .subscribe( data => {
+        this.ipInspectService.getNcRecord( reqParams ).subscribe( data => {
                 if ( data.message ) {
                     this.setIpInspectMessage( data.message );
-                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(()=> {
+                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                         this.warningClickOk();
                     });
                 } else {
@@ -3908,8 +3902,7 @@ export class IpInspectCommonController extends BaseComponentController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.ipInspectService.copyAttachments( copyAttachmentsDTO ));
-                .then( data => {
+            responsePromise = firstValueFrom(this.ipInspectService.copyAttachments( copyAttachmentsDTO )).then( data => {
                     this.attachmentGrp = data;
                 } );
         }

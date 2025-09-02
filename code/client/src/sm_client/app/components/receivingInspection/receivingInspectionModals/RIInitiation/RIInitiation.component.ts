@@ -1032,8 +1032,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
-        this.riInitiationService.getSupplierSubtiersList(associatedSubtiersRequestDTO);
-            .subscribe(data => {
+        this.riInitiationService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1208,8 +1207,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
                     let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", missingParams);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve();
                         } else {

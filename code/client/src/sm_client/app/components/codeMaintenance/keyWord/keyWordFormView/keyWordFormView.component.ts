@@ -75,8 +75,7 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
             "businessUnit": this.userData.businessUnit,
             "isNew":        this.domain.newRecord,
         }
-        this.keyWordFormViewService.saveKeywodFormView(params);
-            .subscribe(data => {
+        this.keyWordFormViewService.saveKeywodFormView(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].KEYWORD);

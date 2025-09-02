@@ -122,8 +122,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
 			let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
 			this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
-				.pipe(map(response => response.body));
-				.subscribe(result => {
+				.pipe(map(response => response.body)).subscribe(result => {
 					let tempLData = null;
 					let availablelanguages = result.langList;
 					let selectedLanguage = null;
@@ -141,8 +140,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 					this.locale = selectedLanguage;
 					tempLData = { "workorder": [], "language": selectedLanguage };
 					this.angularDataService.getLanguage(langObj);
-						.pipe(map(response => response.body));
-						.subscribe(resultLang => {
+						.pipe(map(response => response.body)).subscribe(resultLang => {
 							this.language = resultLang;
 							this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
 							if (this.angularDataService.getUser()) {
@@ -210,8 +208,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 };
                 console.log("before validate approved group");
                 this.angularDataService.validateApprovedGrp(params);
-					.pipe(map(response => response.body));
-                    .subscribe(data => {
+					.pipe(map(response => response.body)).subscribe(data => {
                         if ( data.isValid === false) {
                             this.warningMessage = this.vari[0].APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
 							showModal('#reAuthAttempt');
@@ -570,8 +567,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 					"comments": this.overrideComments,
 					"module": "G"
 				};
-				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body));
-					.subscribe(data => {
+				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body)).subscribe(data => {
 						if (data.message) {
 							this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
 							showModal("#generalWarnOk");
@@ -598,8 +594,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "comments":              this.overrideComments,
                     "module":                this.skillOverrideModuleType
                 };
-				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body));
-					.subscribe(data => {
+				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         showModal("#generalWarnOk");
@@ -719,8 +714,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.angularDataService.createOrUpdateNcApproval(params).pipe(map(response => response.body));
-            .subscribe( data => {
+        this.angularDataService.createOrUpdateNcApproval(params).pipe(map(response => response.body)).subscribe( data => {
                 let message = data.message;
                 if (message ) {
                     if ( message.indexOf( "exception" ) >= 0 ) {
@@ -753,8 +747,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 "ncsn":         localStorage.getItem('moduleSn'),
                 "businessUnit": localStorage.getItem('businessUnit');
             };
-            this.angularDataService.getNCApprovals( param ).pipe(map(response => response.body));
-                .subscribe( data => {
+            this.angularDataService.getNCApprovals( param ).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -795,8 +788,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "businessUnit": localStorage.getItem('businessUnit'),
             "loginId":      localStorage.getItem('loginId');
         };
-        this.angularDataService.getNextStatusAssignTo( params ).pipe(map(response => response.body));
-		.subscribe( data => {
+        this.angularDataService.getNextStatusAssignTo( params ).pipe(map(response => response.body)).subscribe( data => {
             if ( data.message ) {
                 this.warningMessage = data.message;
 				showModal('#warningMessNcAppr');
@@ -811,8 +803,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "businessUnit":  this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
-                        this.angularDataService.getApprovalData( params ).pipe(map(response => response.body));
-                            .subscribe( result => {
+                        this.angularDataService.getApprovalData( params ).pipe(map(response => response.body)).subscribe( result => {
                                 if ( result.message ) {
                                     this.warningMessage = this.vari[0][result.message];
                                     showModal('#warningMessNcAppr');
@@ -877,8 +868,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.angularDataService.saveOrUpdateDmAppr(params).pipe(map(response => response.body));
-		.subscribe(data => {
+        this.angularDataService.saveOrUpdateDmAppr(params).pipe(map(response => response.body)).subscribe(data => {
             if ( data.message ) {
                 if (this.vari[0][data.message]) {
                     this.warningMessage = this.vari[0][data.message];
@@ -910,8 +900,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 'businessUnit': localStorage.getItem('businessUnit'),
                 'dmStatus':     'WA'
             };
-            this.angularDataService.documentProcessToNextStatus(params).pipe(map(response => response.body));
-                .subscribe( data => {
+            this.angularDataService.documentProcessToNextStatus(params).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -947,8 +936,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.angularDataService.createOrUpdateCaApproval( params ).pipe(map(response => response.body));
-            .subscribe( data => {
+        this.angularDataService.createOrUpdateCaApproval( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     if (this.vari[0][data.message]) {
@@ -983,8 +971,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 "casn":         localStorage.getItem('moduleSn'),
                 "businessUnit": localStorage.getItem('businessUnit'),
             };
-            this.angularDataService.getCAApprovals( param ).pipe(map(response => response.body));
-                .subscribe( data => {
+            this.angularDataService.getCAApprovals( param ).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -1033,8 +1020,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "isInternalUser":             true,
             "reassignTo":                 reassignTo,
         };
-		this.angularDataService.processCa(params).pipe(map(response => response.body));
-			.subscribe(data => {
+		this.angularDataService.processCa(params).pipe(map(response => response.body)).subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
 					if (this.vari[0][data.message]) {
@@ -1063,8 +1049,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.angularDataService.createOrUpdateChApproval( params ).pipe(map(response => response.body));
-            .subscribe( data => {
+        this.angularDataService.createOrUpdateChApproval( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -1119,8 +1104,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "businessUnit": localStorage.getItem('businessUnit'),
             "loginId":      localStorage.getItem('loginId');
         };
-		this.angularDataService.getNextStatusAssignTo(params).pipe(map(response => response.body));
-			.subscribe(data => {
+		this.angularDataService.getNextStatusAssignTo(params).pipe(map(response => response.body)).subscribe(data => {
 				if (data.message) {
 					this.warningMessage = data.message;
 					showModal('#warningMessChAppr');
@@ -1135,8 +1119,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 								"businessUnit": localStorage.getItem('businessUnit'),
 								"approvalGroup": this.nextStatusAssignee
 							};
-							this.angularDataService.getApprovalData(params).pipe(map(response => response.body));
-								.subscribe(result => {
+							this.angularDataService.getApprovalData(params).pipe(map(response => response.body)).subscribe(result => {
 									if (result.message) {
 										if (this.vari[0][result.message]) {
 											this.warningMessage = this.vari[0][result.message];

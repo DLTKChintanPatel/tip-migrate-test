@@ -133,7 +133,7 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
                 gridColumns.splice(locationCodeColumnIndex, 1);
             }
         }
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeApprGroupRelDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ApqTypeApprGroupRelDTO;
             ApqTypeDomain, ApqTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

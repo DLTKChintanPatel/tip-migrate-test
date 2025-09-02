@@ -137,8 +137,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woNotesService.getWorkOrderNotes(request);
-                .subscribe(data => {
+            this.woNotesService.getWorkOrderNotes(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -165,8 +164,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
             };
 
-            this.woNotesService.updateWorkOrderNotes(request);
-                .subscribe(data => {
+            this.woNotesService.updateWorkOrderNotes(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

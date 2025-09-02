@@ -1102,7 +1102,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "rightTitle":          this.getVariMessage("ASSIGNED"),
                 "rightItems":          this.assigned,
                 "minLeft":             0,
-                "minRight":            this.domain.currentUpperSelectedRecord.orderQty,
+                "minRight":            this.domain.currentUpperSelectedRecord.orderQty;
                 "scrapStatusBySerial": scrapStatusBySerial
             };
             this.twoPaneFormComponent.openTwoPaneForm(params);
@@ -1148,16 +1148,14 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   partNumber
             };
-            this.materialAllocationService.getItemMaster( params );
-                .subscribe( result => {
+            this.materialAllocationService.getItemMaster( params ).subscribe( result => {
                     this.lowerItemMaster = result.itemMaster;
                 });
         }
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent();
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

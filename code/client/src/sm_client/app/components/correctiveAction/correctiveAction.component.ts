@@ -221,8 +221,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 "businessUnit": this.userData.businessUnit
             };
             return new Promise((resolve, reject) => {
-                this.correctiveActionService.getCaPwAdmin(params);
-                    .subscribe(data => {
+                this.correctiveActionService.getCaPwAdmin(params).subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
                             this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -568,8 +567,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     createCorrectiveAction (): void {
         //Clear domain data
         this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeGrid, this.caTypeListGridHelper);
-        this.correctiveActionService.getCaTypeList();
-            .subscribe( data => {
+        this.correctiveActionService.getCaTypeList().subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -603,8 +601,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
                     }
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
-                    this.reassignFindForm.loadComponent();
-                    .then(element => {
+                    this.reassignFindForm.loadComponent().then(element => {
                         element.openReassignModal(false, supplierRestObj);
                     })
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -639,8 +636,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("CA", this.domain.getCaRecord()?.casn, this.domain.getCaRecord()?.businessUnit);
             })
     }
@@ -1517,8 +1513,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain?.caData?.caResults?.caSupplier, this.domain?.caData?.caResults?.siteCode, this.domain.supplierRestrictionObj?.supplierRestricted, true, true);
-            this.loginFindForm.loadComponent();
-                .then( component => {
+            this.loginFindForm.loadComponent().then( component => {
                     component.showFindForm(supplierRestObj, false);
                 })
         }
@@ -1570,8 +1565,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             "businessUnit": this.userData.businessUnit
         };
 
-        this.correctiveActionService.getVendorContactInfoForMassEmail(params);
-            .subscribe( data => {
+        this.correctiveActionService.getVendorContactInfoForMassEmail(params).subscribe( data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1600,8 +1594,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         "letter": null
     };
     
-    this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body));
-    .subscribe(data => {
+    this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body)).subscribe(data => {
         // TODO: Fix hlog usage - $log.info('Received: ', data);
         let message = data?.message;
         if (message && data?.messageType === 'ERROR') {

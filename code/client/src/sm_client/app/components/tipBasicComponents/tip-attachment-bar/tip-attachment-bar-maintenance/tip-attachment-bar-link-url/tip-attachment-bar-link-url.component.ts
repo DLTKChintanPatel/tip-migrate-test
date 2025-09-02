@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 const FILE_URL_PREFIX = "file:///"
 
 @Component({
-  selector: 'tip-attachment-bar-link-url',
+  selector: 'tip-attachment-bar-link-url';
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
   standalone: true,
@@ -70,8 +70,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       animated: false
     });
     this.modalRef.onHidden
-      .pipe(first());
-      .subscribe(() => {
+      .pipe(first()).subscribe(() => {
         if (this.restoreTabIndex) {
           this.restoreTabIndex();
         }
@@ -106,16 +105,14 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       "attachment": "",
       "proprietary": "F"
     };
-    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari);
-      .then((proprietary: string) => {
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari).then((proprietary: string) => {
         params.proprietary = proprietary;
         this.linkUrl(params);
       });
   }
 
   linkUrl(params: AttachmentUpdateRequestDTO): void {
-    const promise = this.tipAttachmentBarService.linkUrl(params);
-      .then(response => {
+    const promise = this.tipAttachmentBarService.linkUrl(params).then(response => {
         params.atSn = response.atSn;
         params.atRev = response.atRev;
         params.attachmentGrp = response.attachmentGrp;

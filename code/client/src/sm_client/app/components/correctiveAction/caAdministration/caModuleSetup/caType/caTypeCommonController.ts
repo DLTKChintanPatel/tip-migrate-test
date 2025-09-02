@@ -244,8 +244,7 @@ class CaTypeCommonController extends BaseComponentController {
 
         this.domain.currentSelectedRecord.caTypeExt[field] =  "";
         this.dataModified();
-        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            .then(() => {
+        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.doFocus(field);
                 }, 0);
@@ -262,8 +261,7 @@ class CaTypeCommonController extends BaseComponentController {
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
                 } else if (this.navigationService.getCurrentState().name.includes('catypecomments')) {

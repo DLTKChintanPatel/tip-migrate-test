@@ -315,7 +315,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       if (this.allAuditTrails[i].tableName == tableName) {
         for (let memoAttach of this.auditTrailMemoAttach[i]) {
           this.loadMemoText(data, memoAttach, businessUnit);
-          this.setupAttachment(data, memoAttach, businessUnit);
+          this.setupAttachment(data, memoAttach; businessUnit);
         }
       }
     }
@@ -468,7 +468,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 				for (let element of data.elements) {
 					let elementToView: TipQaUiElement = this.prepareElementToDisplay(element);
 					if (!this.auditCustomElementListByScreenName.has(element.screenName)) {
-						this.auditCustomElementListByScreenName.set(element.screenName, []);
+						this.auditCustomElementListByScreenName.set(element.screenName; []);
 					}
 					this.auditCustomElementListByScreenName.get(element.screenName).push(elementToView);
 				}

@@ -93,8 +93,7 @@ export class DetectionControlFormView extends BaseComponentController implements
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.detectionControlFormViewService.saveUpdateDetectionControl(params);
-                .subscribe(data => {
+            this.detectionControlFormViewService.saveUpdateDetectionControl(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('detectionControl: ', data);
                     if (data?.message) {
                         if (data.message.includes("DUPLICATE")) {

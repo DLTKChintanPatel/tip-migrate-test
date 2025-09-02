@@ -807,8 +807,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openWorkOrderFindForm() {
-        this.workOrderFindForm.loadComponent();
-            .then(element => {
+        this.workOrderFindForm.loadComponent().then(element => {
                 element.showFindForm(false, false, 'parent');
             })
     }
@@ -1097,8 +1096,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 "businessUnit": this.userData.businessUnit,
                 "rstatus":       "A",
             };
-            this.tipSharedService.angularDataService.listStockRoomLocation(params);
-                .subscribe(data => {
+            this.tipSharedService.angularDataService.listStockRoomLocation(params).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService
                             .messageDialogBoxService
@@ -1118,8 +1116,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
             };
-            this.tcmTransactionInService.getAssetToStockRoomLocationRelList(params);
-                .subscribe(data => {
+            this.tcmTransactionInService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message, null);
                     } else {

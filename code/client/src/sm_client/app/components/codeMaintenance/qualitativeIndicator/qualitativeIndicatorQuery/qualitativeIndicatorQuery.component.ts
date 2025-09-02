@@ -48,8 +48,7 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.qualitativeIndicatorQueryService.getQICCodesList(params);
-            .subscribe(data => {
+        this.qualitativeIndicatorQueryService.getQICCodesList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

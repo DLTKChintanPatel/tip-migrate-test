@@ -1235,8 +1235,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     viewInfoDrilldown() {
-        this.domain.infoDrillDown.loadComponent();
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
@@ -1560,16 +1559,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit);
             });
     }
 
     openPartFind () {
         this.findFormLoaded.partNumberFindForm = true;
-        this.partNumberFindForm.loadComponent();
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1592,8 +1589,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             params.project = this.domain.inspectDetails.ipRec.project;
         }
         this.findFormLoaded.programFindForm = true;
-        this.programCodeFindForm.loadComponent();
-            .then(element => {
+        this.programCodeFindForm.loadComponent().then(element => {
                 element.showFindForm(params,false);
             });
 
@@ -1609,8 +1605,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openCommodityFind () {
         this.findFormLoaded.commodityFindForm = true;
-        this.commodityCodeFindForm.loadComponent();
-            .then(element => {
+        this.commodityCodeFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1625,8 +1620,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openPartGroupFind () {
         this.findFormLoaded.partGroupFindForm = true;
 
-        this.partGroupFindForm.loadComponent();
-            .then(element => {
+        this.partGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1639,8 +1633,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWorkOrderFind () {
-        this.workOrderFindForm.loadComponent();
-            .then(element => {
+        this.workOrderFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1654,8 +1647,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openContractFind () {
         this.findFormLoaded.contractFindForm = true;
-        this.contractFindForm.loadComponent();
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1672,8 +1664,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             let params: any = {};
             params.programCode = this.domain.inspectDetails.ipRec.programCode;
-        this.projectFindForm.loadComponent();
-            .then(element => {
+        this.projectFindForm.loadComponent().then(element => {
                 element.showFindForm(params,false);
             });
 
@@ -1719,8 +1710,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openWorkCenterFind () {
         this.findFormLoaded.workCenterFindForm = true;
 
-        this.workCenterFindForm.loadComponent();
-            .then(element => {
+        this.workCenterFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -1751,8 +1741,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openFactoryCodeFindForm () {
         let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
-        this.factoryFindForm.loadComponent();
-            .then(element => {
+        this.factoryFindForm.loadComponent().then(element => {
                 element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
     }
@@ -1774,8 +1763,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWarehouseFindForm () {
-        this.warehouseFindForm.loadComponent();
-            .then(element => {
+        this.warehouseFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }

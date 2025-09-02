@@ -165,8 +165,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto);
-                    .subscribe(data => {
+                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.domain.selectedListRow.commentsText = this.snComments;

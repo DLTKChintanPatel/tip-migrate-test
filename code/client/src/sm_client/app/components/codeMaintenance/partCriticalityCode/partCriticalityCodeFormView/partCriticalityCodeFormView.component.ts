@@ -122,8 +122,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
             isReactivating: false
         };
 
-        this.partCriticalityCodeFormViewService.saveOrUpdatePartCriticality( params );
-            .subscribe(data => {
+        this.partCriticalityCodeFormViewService.saveOrUpdatePartCriticality( params ).subscribe(data => {
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

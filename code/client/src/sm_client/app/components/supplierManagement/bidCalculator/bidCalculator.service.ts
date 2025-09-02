@@ -21,8 +21,7 @@ export class BidCalculatorService {
 
     getSupplierData(params: BidCalculatorRequestDTO) {
         return firstValueFrom(this.angularDataService.getSupplierData(params);)
-            .pipe(map(result => result.body)));
-            .then(data => {
+            .pipe(map(result => result.body))).then(data => {
                 lodash.forEach(data.siteRating, (value: BidCalculatorRating)=>{
                     if (value.rating) {
                         value['costFactor'] = Math.round(10000 / value.rating) / 100;

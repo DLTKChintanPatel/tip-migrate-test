@@ -66,8 +66,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         };
 
         return this.menuItemAccessService
-            .getMenuGtAccessList(params);
-            .subscribe(data => {
+            .getMenuGtAccessList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

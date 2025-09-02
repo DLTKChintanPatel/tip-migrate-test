@@ -132,8 +132,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                 };
             }
 
-            this.tipSharedService.angularDataService.getProcessMonthlyResultsData(params).pipe(map(response => response.body));
-                .subscribe(data => {
+            this.tipSharedService.angularDataService.getProcessMonthlyResultsData(params).pipe(map(response => response.body)).subscribe(data => {
                     let message = data.message;
                     this.domain.currentResultType = this.domain.resultType;
 
@@ -550,8 +549,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
             "supplier":     supplier,
             "businessUnit": this.userData.businessUnit
         };
-        this.tipSharedService.angularDataService.getSupplierName(parms).pipe(map(response => response.body));
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.getSupplierName(parms).pipe(map(response => response.body)).subscribe(data => {
                 if (data.message == 'Invalid Supplier') {
                     this.domain.supplierDescription = data.message;
                 } else {

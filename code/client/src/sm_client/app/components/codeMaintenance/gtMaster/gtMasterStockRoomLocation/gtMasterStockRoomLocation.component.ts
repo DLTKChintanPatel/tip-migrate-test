@@ -190,8 +190,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                 "stockRoom":    this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params);
-                .subscribe(data => {
+            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -435,8 +434,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             "deleting":                     this.isDeleting,
             "assetToStockRoomLocationList": relationRecords
         };
-        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params);
-            .subscribe(data => {
+        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

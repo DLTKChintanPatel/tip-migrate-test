@@ -75,8 +75,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
             "isNew":            this.domain.newRecord,
             "businessUnit":     this.userData.businessUnit,
         };
-        this.manufacturerSiteFormViewService.saveManufacturerSite(params);
-            .subscribe(data => {
+        this.manufacturerSiteFormViewService.saveManufacturerSite(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);

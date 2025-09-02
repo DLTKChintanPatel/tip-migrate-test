@@ -70,8 +70,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
             "isReactivating":        false
         };
 
-        this.productSubgroupService.saveUpdateProductSubgroup( params );
-            .subscribe( data => {
+        this.productSubgroupService.saveUpdateProductSubgroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -120,8 +119,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -137,8 +135,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
         };
         params.productSubgroupRecord.rstatus = "I";
 
-        this.productSubgroupService.saveUpdateProductSubgroup( params );
-            .subscribe( data => {
+        this.productSubgroupService.saveUpdateProductSubgroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -153,8 +150,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
     reactivateSegment() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : ProductSubgroupUpdateRequestDTO = {
                         "isNew":                 false,
@@ -164,8 +160,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
                     };
                     params.productSubgroupRecord.rstatus = "A";
 
-                    this.productSubgroupService.saveUpdateProductSubgroup( params );
-                        .subscribe( data => {
+                    this.productSubgroupService.saveUpdateProductSubgroup( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";

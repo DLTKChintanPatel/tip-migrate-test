@@ -78,8 +78,7 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
             "businessUnit":         this.userData.businessUnit
         };
 
-        this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params );
-            .subscribe( data => {
+        this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);

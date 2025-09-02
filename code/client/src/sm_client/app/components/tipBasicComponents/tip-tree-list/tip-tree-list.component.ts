@@ -52,8 +52,7 @@ export class TipTreeListComponent implements OnInit {
     })
       .then(() => {
         workbook.xlsx
-          .writeBuffer();
-          .then((buffer) => {
+          .writeBuffer().then((buffer) => {
             saveAs(new Blob([buffer], { type: 'application/octet-stream' }), filename + '.xlsx');
           })
           .catch(() => {});
@@ -201,7 +200,7 @@ function getBoundingRect(headerContent) {
   }
 
 function scrollTo(component, diff) {
-      let scrollable = component.getScrollable(),
+      let scrollable = component.getScrollable();
       scrollLeft = scrollable.scrollLeft(),
       scrollWidth = scrollable.scrollWidth(),
       separator = component

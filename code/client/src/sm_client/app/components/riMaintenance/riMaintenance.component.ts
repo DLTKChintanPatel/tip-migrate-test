@@ -251,8 +251,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.riMaintenanceService.getSIConfig(params);
-            .subscribe(result => {
+        this.riMaintenanceService.getSIConfig(params).subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
                         "data": result.message
@@ -269,8 +268,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params));
-            .then(data => {
+        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -423,8 +421,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
             if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    .then(() => {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.documentReversalCommentsContainer.instance.focus();
                     });
                 return;

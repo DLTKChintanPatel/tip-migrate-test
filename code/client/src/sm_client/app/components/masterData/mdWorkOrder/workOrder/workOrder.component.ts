@@ -818,8 +818,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
-            this.workOrderService.getWoOpStepRel(params);
-                .subscribe(data => {
+            this.workOrderService.getWoOpStepRel(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -839,8 +838,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
 
-        this.workOrderService.woCloseValidation(params);
-            .subscribe(data => {
+        this.workOrderService.woCloseValidation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('operationList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;

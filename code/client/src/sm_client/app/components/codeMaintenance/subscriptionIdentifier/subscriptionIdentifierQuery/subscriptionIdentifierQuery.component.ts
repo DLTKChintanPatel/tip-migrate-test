@@ -61,7 +61,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            subscriptionIdent: this.domain.userData.subscriptionIdent,
+            subscriptionIdent: this.domain.userData.subscriptionIdent;
             subscriptionDesc: this.domain.userData.subscriptionDesc,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,

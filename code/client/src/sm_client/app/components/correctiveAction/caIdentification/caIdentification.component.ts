@@ -510,8 +510,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 			};
 
-			this.correctiveActionService.getCaTypeList();
-				.subscribe(data => {
+			this.correctiveActionService.getCaTypeList().subscribe(data => {
 					// TODO: Fix hlog usage - $log.info('Received: ', data);
 					if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -522,8 +521,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				});
 		} else {
 			let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
-			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-				.then(response => {
+			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.openCaTypeChangeModal(true);
 					}
@@ -3003,8 +3001,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						} else {
 							if (this.caType.poNumberValidate === 'L') {
 								this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-									.then(response => {
+								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 										if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 											this.poValidationSuccess(data);
 										} else {
@@ -3870,8 +3867,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	closeAssociatedPNModal() {
 		if (this.addingAssociatedPN) {
-			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("UNSAVED_QUERIES"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
-				.then(response => {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("UNSAVED_QUERIES"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.openCaTypeChangeModal(true);
 						hideModal('#associatedPartNumbersModal');
@@ -4272,8 +4268,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         "indexDate":    data.currentDate,
                         "offset":       caType.defaultContainDays
                     };
-                    this.tipSharedService.angularDataService.getNextDateInRange( params ).pipe(map(response => response.body));
-                        .subscribe( data => {
+                    this.tipSharedService.angularDataService.getNextDateInRange( params ).pipe(map(response => response.body)).subscribe( data => {
                             this.updateContainementDate(data.nextDateInRange, caLineDList);
                             defer.resolve();
                         } );
@@ -4865,8 +4860,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			showModal('#associatedNcLetterSelect' );
         } else {
             let warningMessage = this.vari[0].MORE_THAN_ONE_NC_LETTER_EXIST_CHOOSE;
-			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                .then(response => {
+			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     this.openAssociatedNcLetterSelectModal(true);
                 });
         }
@@ -5170,8 +5164,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "businessUnit": this.userData.businessUnit
             };
             return new Promise((resolve, reject) => {
-                this.correctiveActionService.getCaPwAdmin(params);
-                    .subscribe(data => {
+                this.correctiveActionService.getCaPwAdmin(params).subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
                             this.router.navigate(['error'], { queryParams: { "data": data.message } });

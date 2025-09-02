@@ -136,8 +136,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                 this.domain.amTypeGridResults = (this.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load();
-                        .then((items) => {
+                    this.domain.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.amTypeGridResults = items;
                             let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);

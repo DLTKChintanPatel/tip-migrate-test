@@ -100,8 +100,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     getNcTypeList ( refresh? ) {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("app.nctypesetup") || refresh) {
-            this.ncTypeSetupNcTypeListService.getNcTypeList();
-                .subscribe( data => {
+            this.ncTypeSetupNcTypeListService.getNcTypeList().subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -208,8 +207,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 "ncType":       this.domain.ncType.typeCode,
                 "businessUnit": this.domain.ncType.businessUnit
             };
-            return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params));
-                .then(data =>{
+            return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params)).then(data =>{
                     if (data.message) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(this.enums.MESSAGE_DIALOG_BOX.OK, warningMessage);

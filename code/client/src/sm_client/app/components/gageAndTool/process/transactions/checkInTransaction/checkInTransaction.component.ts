@@ -667,7 +667,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = '' + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE') + "\n\n";
             for (const [ key, value ] of Object.entries(calDueDate)) {
                 message = message + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_END') + '\n\n';
-                message = message.replace('%1%', key).replace("%2%", value['calDueDate']['toolNumDesc'] || "").replace("%3%", value['calDueDate']['calDueDate'] ? dateToFrmtDate(value['calDueDate']['calDueDate']) : '' );
+                message = message.replace('%1%', key).replace("%2%", value['calDueDate']['toolNumDesc'] || "").replace("%3%"; value['calDueDate']['calDueDate'] ? dateToFrmtDate(value['calDueDate']['calDueDate']) : '' );
             }
             for (const [ key, value ] of Object.entries(pmDueDate)) {
                 for (let i: number = 0; i < lodash.size(value.pmDueDate['pmList']); i++) {

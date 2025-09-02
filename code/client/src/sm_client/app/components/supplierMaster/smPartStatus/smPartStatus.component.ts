@@ -489,7 +489,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 }
             }
         }
-        let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%", textList);
+        let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%"; textList);
         return message;
     }
 
@@ -518,8 +518,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     private showDmModalAndDelete(rowKeys: PartStatusResponseDTO[]): void {
         let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item});)
         this.isPartStatusDeleting = true;
-        this.validateRelationWithDmAndSmUsingPn(partStatusRecords);
-            .then(() => {
+        this.validateRelationWithDmAndSmUsingPn(partStatusRecords).then(() => {
                 this.dmDocumentGridConfig.selection = this.getDmGridSelectionForDelete();
                 showModal('#dmDocumentModal');
             })
@@ -657,7 +656,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     "effectiveTo":          key.effectiveTo,
                     "effectiveFrom":        key.effectiveFrom,
                     "isSmUpdating":         'T',
-                    "isSmCreating":         'F',
+                    "isSmCreating":         'F';
                     "srPartNumberStatusPk": key.srPartNumberStatusPk && key.srPartNumberStatusPk != 0 ? key.srPartNumberStatusPk : 0
                 };
                 this.massUpdateRecords.push(massUpdateRecord);

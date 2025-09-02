@@ -80,8 +80,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			let params: GtTypeRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};
-			this.gtTypeListService.getGTTypeList(params);
-                .subscribe( data => {
+			this.gtTypeListService.getGTTypeList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });

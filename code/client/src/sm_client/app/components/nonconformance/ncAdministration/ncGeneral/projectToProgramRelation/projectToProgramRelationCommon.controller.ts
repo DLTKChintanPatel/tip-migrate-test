@@ -46,8 +46,7 @@ export class ProjectToProgramRelationCommonController extends BaseComponentContr
                 "project":      projectData.project,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params));
-                .then(data => {
+            return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params)).then(data => {
                     // TODO: Fix hlog usage - $log.info('ProjectProgramData: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

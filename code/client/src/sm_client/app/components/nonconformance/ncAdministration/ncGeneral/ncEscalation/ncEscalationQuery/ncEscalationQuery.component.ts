@@ -71,8 +71,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             let request = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request);
-                .subscribe(data => {
+            this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -101,8 +100,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             "selectedNcStatus":    this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
         };
-        this.ncEscalationQueryService.getNcListForEsca(params);
-            .subscribe( data => {
+        this.ncEscalationQueryService.getNcListForEsca(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

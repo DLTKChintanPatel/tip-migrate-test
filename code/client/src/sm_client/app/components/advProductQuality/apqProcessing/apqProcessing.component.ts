@@ -520,8 +520,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             } else {
                 this.updateDmWhereUsedList();
 				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-                this.saveCustomElementsData(apqData);
-                    .then(() => {
+                this.saveCustomElementsData(apqData).then(() => {
                     this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                     this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                     this.initializeApqProcessingFields();
@@ -550,8 +549,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     openPersonApprovalGroupModal() {
         this.reassignFindForm
-            .loadComponent();
-            .then((element) => {
+            .loadComponent().then((element) => {
                 element.showPersonApprovalFindForm(false);
             });
     }
@@ -616,8 +614,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
     
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => super.addDataSegment(element));
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     removeFieldsFromAdminDrawerView() {
@@ -660,8 +657,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             "apqsn":        this.apqRecord.apqsn,
             "businessUnit": this.apqRecord.businessUnit
         };
-        return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params));
-            .then(data => {
+        return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params)).then(data => {
                 this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
             });
     }
@@ -670,8 +666,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         if (this.apqRecord.riskCompleted == 'F') {
             this.apqRecord.dateRiskCompleted = null;
         } else {
-            this.angularDataService.getCurrentDBTime();
-                .subscribe(data => {
+            this.angularDataService.getCurrentDBTime().subscribe(data => {
                     if (data.currentDate) {
                         this.apqRecord.dateRiskCompleted = frmtDateToDate(data.currentDate);
                     }
@@ -717,8 +712,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,

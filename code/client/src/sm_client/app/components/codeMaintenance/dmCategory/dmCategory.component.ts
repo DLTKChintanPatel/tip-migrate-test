@@ -50,8 +50,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -69,8 +68,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
             "rStatus":        this.domain.currentSelectedRecord.rstatus,
             "businessUnit":   this.userData.businessUnit
         };
-        this.dmCategoryService.deleteOrReactivateDmCategory(params);
-            .subscribe(data => {
+        this.dmCategoryService.deleteOrReactivateDmCategory(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);

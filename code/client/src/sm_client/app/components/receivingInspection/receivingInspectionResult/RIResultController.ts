@@ -575,7 +575,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     }
                 }
                 if(hasFailedCriteriaWithOutNc){
-                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("A_LINKED_NC_IS_REQUIRED_FOR_THIS_INSPECTION_AS_ONE_OR_MORE_CRITERIA_HAVE_A_FAIL_QTY"); this.enums.MESSAGE_DIALOG_BOX.OK);
                     return ;
                 }else{
                     this.performInspectionComplete(ignoreRequiredToolValidation);
@@ -681,8 +681,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
                 warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                    .then(response => {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.inspectionComplete(true);
                         }
@@ -764,7 +763,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 if (!spcCritSnMap.has(result.spcCritSn)) {
                                     promises.push(this.initializeSpcSession(result));
-                                    spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                    spcCritSnMap.set(result.spcCritSn; [ result.measure ]);
                                 } else {
                                     spcCritSnMap.get(result.spcCritSn).push(result.measure);
                                 }
@@ -1460,7 +1459,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
 
             if (this.failedCriteriaListGridData.length === 0) {
-                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA; this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             for (let criterion of this.failedCriteriaListGridData) {
@@ -1601,7 +1600,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             for (let row in mrbSerials) {
                 ncQty += mrbSerials[row].qtySn;
             }
-            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, ncQty);
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty; ncQty);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
@@ -1691,7 +1690,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
+                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0;
                     businessUnit:   criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
                     moduleType:     "RI"
                 };
@@ -1699,7 +1698,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
             if(this.domain.riSetup.critRmrkToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0;
                     businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
                     moduleType:     "RI"
                 }
@@ -1803,7 +1802,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "currentModule":     'RI',           //Module in which you are currently in
             "letterFieldName":   'letter',    //Filled name of letter eg: ncLetter, chLetter
             "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":       evaluations[0],     //allowLetterSelect is false than set the current line as default line
+            "defaultLine":       evaluations[0];     //allowLetterSelect is false than set the current line as default line
             "serialList":        mrbSerials && mrbSerials.length > 0 ? mrbSerials.map(assign => {
                 let assignNew = lodash.cloneDeep(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
             }) : null,
@@ -2016,8 +2015,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
             warningMessage += "\n";
             failedSerials.forEach(serial => warningMessage += "\n" + serial);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
                     }

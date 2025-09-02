@@ -301,8 +301,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent();
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "forEventType":              this.uiconfigdomain.currentSelectedRecord.eventType,
                     "forEventBusinessUnit":      this.uiconfigdomain.currentSelectedRecord.businessUnit,
@@ -846,7 +845,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 "elementId":     elementIdList,
                 "moduleSn":      this.record.snLogEventPk,
                 "screenName":    this.name,
-                "snTransHistSn": 0,
+                "snTransHistSn": 0;
                 "businessUnit":  this.record.businessUnit
             };
             /** Clear the custom data element values before loading them from DB and setting them. */

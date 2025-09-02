@@ -118,7 +118,7 @@ export class TipHelpModalService {
         this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
 
         const currentInitialState = {
-            modalName : this.name,
+            modalName : this.name;
             fileHelpPage: this.fileHelpPage,
             nameForFocus : this.id,
             userData: this.userData,
@@ -134,8 +134,7 @@ export class TipHelpModalService {
         });
 
         this.modalRef.onHidden
-          .pipe(first());
-          .subscribe(() => {
+          .pipe(first()).subscribe(() => {
             this.modalVisible = false;
             this.resetFocus();
             if (this.restoreTabIndex) {

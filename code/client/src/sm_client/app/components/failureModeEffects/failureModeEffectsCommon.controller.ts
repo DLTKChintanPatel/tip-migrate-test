@@ -917,7 +917,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             let params: FmeCustomDataGetRequestDTO = {
                 "elementIdList": elementIdList,
                 "fmesn":         fmeRecord.fmesn,
-                "screenName":    this.name,
+                "screenName":    this.name;
                 "businessUnit":  fmeRecord.businessUnit
             };
             return firstValueFrom(this.failureModeEffectsService.getSavedCustomElementDataForFme( params )).then( data => {

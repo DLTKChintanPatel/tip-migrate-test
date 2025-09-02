@@ -800,8 +800,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return  firstValueFrom(this.ipCommonCriteriaDetailService.getMemoText( memoTextReqDto ));
-                .then( data => {
+            return  firstValueFrom(this.ipCommonCriteriaDetailService.getMemoText( memoTextReqDto )).then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
@@ -1286,8 +1285,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "drilldownType":  type
             };
             
-            this.infoDrillDown.loadComponent();
-            .then(element => {
+            this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
         }
@@ -1535,8 +1533,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         lodash.forEach(rowKeys, (row, key) => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);

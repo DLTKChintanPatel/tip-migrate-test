@@ -123,8 +123,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "memoEdited":    this.memoTextEdited
             };
             params.gSerialAssign.whoModified = this.userData.loginId;
-            this.tcManageIndentureConfigService.updateGSerialAssign(params);
-                .subscribe(data => {
+            this.tcManageIndentureConfigService.updateGSerialAssign(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {

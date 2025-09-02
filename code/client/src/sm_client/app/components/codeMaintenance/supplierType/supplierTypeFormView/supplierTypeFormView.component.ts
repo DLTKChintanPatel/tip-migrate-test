@@ -79,8 +79,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
             "businessUnit":         this.record.businessUnit
         };
 
-        this.supplierTypeFormViewService.createSupplierType( params );
-            .subscribe( data => {
+        this.supplierTypeFormViewService.createSupplierType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -103,8 +102,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
             "businessUnit":         this.record.businessUnit
         };
 
-        this.supplierTypeFormViewService.updateSupplierType( params );
-            .subscribe( data => {
+        this.supplierTypeFormViewService.updateSupplierType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);

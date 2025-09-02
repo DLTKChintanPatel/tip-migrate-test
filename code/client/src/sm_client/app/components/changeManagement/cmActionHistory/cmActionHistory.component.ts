@@ -186,8 +186,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType): void {
-        this.infoDrillDown.loadComponent();
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

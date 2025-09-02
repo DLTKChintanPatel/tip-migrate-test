@@ -82,7 +82,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            manufacturer:         this.domain.userData.manufacturer,
+            manufacturer:         this.domain.userData.manufacturer;
             manufacturerDesc:     this.domain.userData.manufacturerDesc,
             city:                 this.domain.userData.city,
             state:                this.domain.userData.state,
@@ -94,8 +94,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
             businessUnit:         this.userData.businessUnit,
             queryLbu:             this.domain.userData.usingChildren
         }
-        this.manufacturerQueryService.getManufacturerList(params);
-            .subscribe(data => {
+        this.manufacturerQueryService.getManufacturerList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('manufacturerList: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

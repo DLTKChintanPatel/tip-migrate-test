@@ -107,8 +107,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
     params.updateKind = "Delete";
     params.moduleType = this.settings.moduleType;
     this.closeMaintenanceMenu();
-    this.attachmentService.updateAttachment(params);
-      .subscribe(response => {
+    this.attachmentService.updateAttachment(params).subscribe(response => {
         params.attachmentGrp = response.body.attachmentGrp;
         this.selectedAttachment = null;
         this.deleteAttachment.emit(this.attachmentService.convertUploadRequestToExtendedAttachment(params));

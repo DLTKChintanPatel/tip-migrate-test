@@ -107,8 +107,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
             alternateGtLocationContact:   this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null,
             queryLbu:                     this.domain.userData.usingChildren,
         };
-        this.stockRoomLocationQueryService.listStockRoomLocation(params);
-            .subscribe(data => {
+        this.stockRoomLocationQueryService.listStockRoomLocation(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('listStockRoomLocation: ', data);
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

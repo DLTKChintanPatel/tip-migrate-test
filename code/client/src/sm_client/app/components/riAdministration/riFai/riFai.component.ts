@@ -329,8 +329,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent();
-            .then(element => {
+        this.auditTrailComponent.loadComponent().then(element => {
                 element.showAuditTrail('RI_FAI', this.domain.selectedRow.riFirstArticleId, this.domain.selectedRow.businessUnit);
             })
     }
@@ -338,8 +337,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDown
-                .loadComponent();
-                .then(element => {
+                .loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
                         "drilldownValue2": fieldData2,
@@ -352,8 +350,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     showYesNoWarningMessage(message: string, onYesClick: Function, onNoClick?: Function): void {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     onYesClick();
                 } else{

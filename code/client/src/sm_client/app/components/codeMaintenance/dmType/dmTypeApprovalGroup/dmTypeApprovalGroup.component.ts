@@ -154,7 +154,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
 
     getGridConfig(): TipGridConfig<DmTypeToAprovals> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToAprovals,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToAprovals;
             DmTypeDomain, DmTypeApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

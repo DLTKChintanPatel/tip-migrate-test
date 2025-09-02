@@ -425,8 +425,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "siteCode":     ""
             };
 
-            this.getCaData( params );
-                .then( data => {
+            this.getCaData( params ).then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
                         this.domain.setCaData( data );
                         newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
@@ -458,7 +457,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "elementId": elementIdList,
                 "casn": this.domain.getCaRecord()?.casn,
                 "screenName": this.name,
-                "caLetter": caLetter,
+                "caLetter": caLetter;
                 "businessUnit": this.domain.getCaRecord()?.businessUnit
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
@@ -1439,8 +1438,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent();
-        .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
             let findFormParams = {
                 "appliesTo": "CA"
             };
@@ -1503,8 +1501,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent();
-            .then(element => {
+        this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
     }
@@ -1713,7 +1710,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly : isScreenViewOnly,
+                    screenIsViewOnly : isScreenViewOnly;
                     moduleSn : caRecord.casn,
                     letter : letter,
                     record : caRecord,
@@ -1730,7 +1727,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return new Promise((resolve) => {
             this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
                 let params = {
-                    popupId:            popupId,
+                    popupId:            popupId;
                     screenIsViewOnly:   isScreenViewOnly,
                     isPreview:          false,
                     moduleSn:           caRecord.casn,

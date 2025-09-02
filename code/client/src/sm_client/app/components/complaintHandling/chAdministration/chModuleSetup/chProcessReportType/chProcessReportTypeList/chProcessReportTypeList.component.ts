@@ -82,8 +82,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
                 "businessUnit": this.userData.businessUnit,
                 "queryLbu":     this.showChildBUCheckBox();
             };
-            this.chProcessReportTypeListService.getChProcessReportList(params);
-                .subscribe(data => {
+            this.chProcessReportTypeListService.getChProcessReportList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

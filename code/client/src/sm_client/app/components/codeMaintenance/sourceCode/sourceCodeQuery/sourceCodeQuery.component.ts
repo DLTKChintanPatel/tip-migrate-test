@@ -47,8 +47,7 @@ export class SourceCodeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.sourceCodeQueryService.getSourceCodeList(params);
-            .subscribe(data => {
+        this.sourceCodeQueryService.getSourceCodeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

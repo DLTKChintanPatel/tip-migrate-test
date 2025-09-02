@@ -2872,8 +2872,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                             return Promise.resolve(false);
                         })
                 }
@@ -3553,7 +3552,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         for (let savedRow of this.domain.ipInspectInspectionGridData) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType;
                 businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
                 partAssetNum:   this.domain.ipSelectRow.partNumber,
                 critTaskSerial: savedRow.critCode,

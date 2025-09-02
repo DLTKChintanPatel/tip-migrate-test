@@ -117,8 +117,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.getDayOfWeekData(params);
-            .subscribe(data => {
+        this.dayOfWeekService.getDayOfWeekData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
@@ -185,8 +184,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 "gAgeHours":    this.objectData.currentSelectedData,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dayOfWeekService.saveDayData(params);
-                .subscribe(data => {
+            this.dayOfWeekService.saveDayData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                     if (data?.message) {
                         this.warningMessage = data.message;
@@ -208,8 +206,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             "dow":          this.objectData.currentSelectedData.dow,
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.deleteDayData(params);
-            .subscribe(data => {
+        this.dayOfWeekService.deleteDayData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
@@ -293,7 +290,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekDay(dow) {
         let data = {
-            day: null,
+            day: null;
             dow: null,
         };
         switch (dow) {

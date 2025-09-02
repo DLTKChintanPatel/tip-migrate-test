@@ -70,8 +70,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "rStatus":       "A",
             };
-            this.tipSharedService.angularDataService.listStockRoomLocation(params);
-                .subscribe(data => {
+            this.tipSharedService.angularDataService.listStockRoomLocation(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#warningMess');
@@ -89,8 +88,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             "lotCode":    lotCode,
             "partNumber": partNumber
         };
-        return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params));
-            .then(data => {
+        return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params)).then(data => {
                 let container = this.calculateNextContainerVal(data.maxContainerValue);
                 return container;
             })
@@ -147,8 +145,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     updateQRImage(record: TCMInventoryRecordDTOExtenedType) {
         let QRString = this.buildQRStringFromRecord(record);
-        QRCode.toDataURL(QRString, this.qrOpts);
-            .then(url => {
+        QRCode.toDataURL(QRString, this.qrOpts).then(url => {
                 this.qrImage.src = url;
             })
             .catch(error => {

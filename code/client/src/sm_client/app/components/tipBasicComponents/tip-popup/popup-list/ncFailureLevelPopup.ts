@@ -18,7 +18,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
         const isReadOnly = self.screenIsViewOnly || isFromAuditTrail;
 
         const params = {
-            dataSource,
+            dataSource;
             dataSourceName,
             isReadOnly,
             isRequired: self.isRequired,

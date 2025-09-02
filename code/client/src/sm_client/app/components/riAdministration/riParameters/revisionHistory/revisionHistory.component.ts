@@ -123,8 +123,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
                 this.domain.currentRevisionHistoryGridResults = (this.domain.mapSource.store() as any )._array;
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load();
-                        .then(function (items) {
+                    this.domain.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRevisionHistoryGridResults = items;
                             if (!this.domain.firstRILoad) {

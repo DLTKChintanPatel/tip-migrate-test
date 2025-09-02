@@ -124,8 +124,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
             "updateOptions":  false
         };
 
-        this.optionsService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -67,8 +67,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
 
         this.selectedRow = null;
 
-        this.riSelectSIService.getSiRecordsByPOWithRemainingQty(params);
-            .subscribe(data => {
+        this.riSelectSIService.getSiRecordsByPOWithRemainingQty(params).subscribe(data => {
                 if (data.message || !data.siRecordList || data.siRecordList.length === 0) {
                     //self.parentscope.riSelectSIClickCancel();
                     this.cancelfunction.emit();

@@ -127,8 +127,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
                 "partNumber":   this.domain.selectedListRow.partNumber
             };
 
-            this.woBOMService.getWoBOM(request);
-                .subscribe(data => {
+            this.woBOMService.getWoBOM(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

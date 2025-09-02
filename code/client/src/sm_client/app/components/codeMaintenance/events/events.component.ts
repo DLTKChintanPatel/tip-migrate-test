@@ -64,8 +64,7 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
     reactivateSelectedRecord() : void {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].EVENTS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -84,8 +83,7 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
         };
         params.event.RStatus = isReactivating ? "A" : "I";
 
-        this.eventsService.saveUpdateEvent( params );
-            .subscribe( data => {
+        this.eventsService.saveUpdateEvent( params ).subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

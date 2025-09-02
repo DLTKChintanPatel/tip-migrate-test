@@ -88,8 +88,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.optionsService.saveAgentsInfo(params);
-            .subscribe(data => {
+        this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

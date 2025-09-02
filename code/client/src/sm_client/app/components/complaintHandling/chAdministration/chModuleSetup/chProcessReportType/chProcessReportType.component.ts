@@ -112,8 +112,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
             "isNew":                  this.domain.newRecord
         };
 
-        this.chProcessReportTypeService.updateSaveChProcessReport( params );
-            .subscribe( data => {
+        this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -149,8 +148,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -164,8 +162,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
             "businessUnit":    this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.chProcessReportTypeService.updateSaveChProcessReport( params );
-            .subscribe( data => {
+        this.chProcessReportTypeService.updateSaveChProcessReport( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

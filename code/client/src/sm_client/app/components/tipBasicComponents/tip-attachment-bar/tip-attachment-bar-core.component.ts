@@ -197,7 +197,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
             promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), this.settings.useDmTemplate));
           } else {
             const extendedAttachment: ExtendedTipAttachment = {
-              filenameShort: "",
+              filenameShort: "";
               ...attachment
             }
             extendedAttachment.filenameShort = this.tipAttachmentBarService.generateFileNameShortForNonDm(extendedAttachment);
@@ -290,7 +290,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   downloadFileUsingComponent(attachment: ExtendedTipAttachment) {
     const fields = {
-      moduleType: this.settings.moduleType,
+      moduleType: this.settings.moduleType;
       atSn: attachment.atSn,
       atRev: attachment.atRev,
       businessUnit: attachment.businessUnit,

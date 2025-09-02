@@ -293,8 +293,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto);
-                    .subscribe(data => {
+                this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
                         this.reasonForHold = data.memoHtml;
                     });
             } else {
@@ -358,8 +357,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto);
-                    .subscribe(data => {
+                this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
                         this.reasonForHoldAudit = data.memoHtml;
                     });
             } else {

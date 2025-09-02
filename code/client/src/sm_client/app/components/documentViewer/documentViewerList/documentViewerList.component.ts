@@ -214,8 +214,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     }
 
     showDownloadWarning(): void {
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.modalContinue();
                     }
@@ -262,8 +261,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             "unAuthorizedDmViewer": objectIsEmpty(this.userData)
         };
 
-        this.documentViewerListService.getDMFamilyViewerList(params);
-            .subscribe(data => {
+        this.documentViewerListService.getDMFamilyViewerList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -123,8 +123,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     loadSubscriptionList() {
         this.dataSource
-            .getSubscriptionList(this.userData.businessUnit, this.parentInfo);
-            .then(data => {
+            .getSubscriptionList(this.userData.businessUnit, this.parentInfo).then(data => {
                 this.processSubscriptionGridData = data;
                 this.mapSource = new DataSource({
                     "store":    lodash.cloneDeep(this.processSubscriptionGridData),
@@ -389,8 +388,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
             "businessUnit":      this.userData.businessUnit,
             "includeChild":      false
         };
-        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params));
-            .then(result => result.body);
+        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params)).then(result => result.body);
             .then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -404,8 +402,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (!this.modified || this.dataSource.areSameRecord(this.currentGridResults[rowIndex], this.modifiedRow)) {
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = getRestrictSupplierParamInfoObj(this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-            this.loginFindForm.loadComponent();
-                .then( component => {
+            this.loginFindForm.loadComponent().then( component => {
                     component.showFindForm(supplierRestObj, false);
                 })
         }
@@ -598,8 +595,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (keys.length > 0) {
             const rowIndex = dataGrid.getRowIndexByKey(keys[0]);
             const row = this.currentGridResults[rowIndex];
-            this.dataSource.deleteSubscriptionRelation(row);
-                .then(() => {
+            this.dataSource.deleteSubscriptionRelation(row).then(() => {
                     let index = this.processSubscriptionGridData.findIndex(item => this.dataSource.areSameRecord(row, item));
                     if (index != -1) {
                         this.processSubscriptionGridData.splice(index, 1);

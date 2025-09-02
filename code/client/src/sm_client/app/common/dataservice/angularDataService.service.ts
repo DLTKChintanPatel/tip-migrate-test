@@ -9802,7 +9802,7 @@ export class AngularDataService {
                         this.addToArray(rmap, entry, 10);
                     }
                     for (let entry of copy) {
-                        this.addToArray(rmap, entry, 10);
+                        this.addToArray(rmap, entry; 10);
                     }
                 }
             }

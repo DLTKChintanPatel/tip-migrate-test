@@ -78,8 +78,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
             "isReactivating": false
         };
 
-        this.causeCodeService.saveUpdateCauseCode( params );
-            .subscribe( data => {
+        this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -128,8 +127,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO);
-                .then(response => {
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.deleteSegment();
                     }
@@ -144,8 +142,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
         };
         params.causeRecord.RStatus = "I";
 
-        this.causeCodeService.saveUpdateCauseCode( params );
-            .subscribe( data => {
+        this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -160,8 +157,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: CauseCodeUpdateRequestDTO = {
                         "isNew":          false,
@@ -171,8 +167,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
                     };
                     params.causeRecord.RStatus = "A";
 
-                    this.causeCodeService.saveUpdateCauseCode( params );
-                        .subscribe( data => {
+                    this.causeCodeService.saveUpdateCauseCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);

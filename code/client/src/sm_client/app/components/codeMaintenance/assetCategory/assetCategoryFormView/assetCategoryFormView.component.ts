@@ -65,8 +65,7 @@ export class AssetCategoryFormView extends BaseComponentController implements On
             "categoryDesc": this.record.categoryDesc || "",
             "status":       "A"
         };
-        this.assetCategoryFormViewService.saveUpdateAssetCategory(params);
-            .subscribe(data => {
+        this.assetCategoryFormViewService.saveUpdateAssetCategory(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

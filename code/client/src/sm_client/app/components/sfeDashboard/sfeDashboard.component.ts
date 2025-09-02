@@ -741,7 +741,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     showLoginFindFormModal() {
         let params = {
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap;
             supervisor         : this.userData.loginId
         };
         this.operatorAssignLoginIdFindForm.loadComponent().then((element) => {

@@ -119,8 +119,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.getCurrentSelectedRecord());
-            this.fetchNcTaskPlanTemplateLowerDataFromDb();
-                .then(() => {
+            this.fetchNcTaskPlanTemplateLowerDataFromDb().then(() => {
                     this.setGridDataSource();
                     this.refreshNcTaskPlanTemplateGrid();
                     this.setMemoAndAttachment();
@@ -378,8 +377,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -474,7 +472,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     assignTo:                   recordToSave.assignTo,
                     attachGrpTaskPlan:          recordToSave.attachGrpTaskPlan,
                     memoText:                   recordToSave.memoText,
-                    skillLevel:                 recordToSave.skillLevel,
+                    skillLevel:                 recordToSave.skillLevel;
                 };
                 params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
             } else {
@@ -502,11 +500,9 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             return;
         }
         TipAttachmentBarComponent
-            .saveAttachmentBars([this.ncTaskCodeAttachment]);
-            .then(() => {
+            .saveAttachmentBars([this.ncTaskCodeAttachment]).then(() => {
                 this.ncTaskPlanTemplateFormViewService
-                    .saveNcTaskPlanTaskCodeTemplate(params);
-                    .subscribe(data => {
+                    .saveNcTaskPlanTaskCodeTemplate(params).subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
@@ -534,8 +530,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
             };
-            return firstValueFrom(this.ncTaskPlanTemplateFormViewService.getNcTaskPlanTemplateNameData(params));
-                .then(data => {
+            return firstValueFrom(this.ncTaskPlanTemplateFormViewService.getNcTaskPlanTemplateNameData(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
@@ -562,8 +557,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.ncTaskCodeAttachment]);
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.ncTaskCodeAttachment]).then(() => {
                 this.selectedRelationIndex = this.ncTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
                 if (this.relationNewRecord) {
                     this.currentNcTaskPlanTemplateRelationGridData.splice(this.currentNcTaskPlanTemplateRelationGridData.length-1, 1);
@@ -670,8 +664,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.ncTaskCodeFindForm.loadComponent();
-                .then( component => {
+            this.ncTaskCodeFindForm.loadComponent().then( component => {
                     component.showFindForm(this.multiSelectFormViewFindForm);
                 });
         }
@@ -709,8 +702,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(formViewGridkey);
             }
-            this.reassigneeFindForm.loadComponent();
-                .then( component => {
+            this.reassigneeFindForm.loadComponent().then( component => {
                     component.openReassignModal(false);
                 });
         }
@@ -749,8 +741,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 "LastQueriedTemplateName": this.domain.userData.templateName,
                 "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
             };
-            this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params);
-                .subscribe(data => {
+            this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateNcTaskPlanTemplate: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -816,7 +807,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
                     businessUnit:   savedRow.businessUnit,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Corrective Action/Preventive Action Description",
+                    attachBarName:  "Corrective Action/Preventive Action Description";
                 });
             }
         };

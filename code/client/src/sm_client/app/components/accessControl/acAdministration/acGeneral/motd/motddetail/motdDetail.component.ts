@@ -248,8 +248,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     });
                 promises.push(promise);
             });
-        Promise.all(promises);
-            .then(() => this.changeRecordTo(this.domain.selectedRow));
+        Promise.all(promises).then(() => this.changeRecordTo(this.domain.selectedRow));
     }
 
     changeRecordTo(record: ExtendedGMotd) {
@@ -470,8 +469,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdPopUpLoaded = true;
         let popupList = [];
         popupList.push(this.record);
-        this.motdPopUpComponent.loadComponent();
-        .then( component => {
+        this.motdPopUpComponent.loadComponent().then( component => {
             component.popMotdPopUp(popupList);
         });
     }
@@ -485,8 +483,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.motdDetailService.getMemoText( motdTextParams );
-                .subscribe( data => {
+            this.motdDetailService.getMemoText( motdTextParams ).subscribe( data => {
                     this.record.motdCommentText = data.text;
                 } );
         }

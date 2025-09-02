@@ -696,8 +696,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData);
-            .subscribe(data => {
+        this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData).subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
@@ -1171,8 +1170,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
         if (validRtn.validationTypeOfFailure == "L") {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then(clickedButton => {
+                .show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                     if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                         if (failedField == "PART_NUMBER") {
                             this.skipPartValidation = true;
@@ -1186,8 +1184,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 });
         } else {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                .then(() => this.focusFailedField(failedField));
+                .show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => this.focusFailedField(failedField));
         }
     }
 
@@ -2306,8 +2303,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "workOrder":     this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.shopFloorExecutionService.getShopRecordToolsData(params);
-                .subscribe(data => {
+            this.shopFloorExecutionService.getShopRecordToolsData(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.showWarningMessageOk(this.warningMessage);

@@ -1008,7 +1008,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (key) {
                     let element = $('#' + key)[0];
                     if (element && element.getBoundingClientRect().top < (window.innerHeight + 2000)) {
-                        this.customDataLoadStatus.set(key, true);
+                        this.customDataLoadStatus.set(key; true);
                         // let phase = this.scope.$root.$$phase;
                         // if (phase != '$apply' && phase != '$digest') {
                         //     this.scope.$apply();
@@ -2578,8 +2578,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     openDeletePieceDataModal(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateCurrentSelectEdPieceLevelData();
                 }
@@ -2609,7 +2608,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
                 "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                 "elementId":          elementIdList,
-                "businessUnit":       this.userData.businessUnit,
+                "businessUnit":       this.userData.businessUnit;
                 "screenName":         "shopData"
             };
 
@@ -2744,8 +2743,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let str = this.getVariMessage(validation.message);
                 this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
                 if (validation.askToContinue) {
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
                                 this.doFocus();
@@ -2921,8 +2919,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.opGridResults = (this.domain.opMapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.opMapSource.load();
-                        .then((items) => {
+                    this.domain.opMapSource.load().then((items) => {
                             this.domain.opGridResults = items;
                             this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
                         });
@@ -3054,8 +3051,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     "elementRevision":       customElement.revision
                 };
 
-                this.shopFloorExecutionService.overrideDataSegment(params);
-                    .subscribe(data => {
+                this.shopFloorExecutionService.overrideDataSegment(params).subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.doFocus();
@@ -3856,8 +3852,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (failed) {
             this.domain.groupManagementInfoForSaveCustomData = groupManagementInfo;
             this.customeDataWarningMessage += this.vari[0].DO_YOU_WISH_TO_CONTINUE;
-            this.messageDialogBoxService.show(this.customeDataWarningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                .then( response => {
+            this.messageDialogBoxService.show(this.customeDataWarningMessage, MESSAGE_DIALOG_BOX.YESNO).then( response => {
                     if(response == MESSAGE_DIALOG_BOX.YES) {
                         this.saveCustomElementsDataFromShopDataModal(this.dataToSave, this.domain.groupManagementInfoForSaveCustomData, this.domain.shopDataOpenedFromGroupManagement);
                     }
@@ -4338,8 +4333,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + row.inventoryItemNumber + '\n' +
                                         'Part Number: ' + row.partNumber + '\n' +
                                         'Inventory Status: ' + row.inventoryStatus);
-                                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
-                                        .then(response => {
+                                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                                 materialRecord.push(row);
                                                 this.customeElementDataUpdated();
@@ -4427,8 +4421,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "businessUnit":              this.userData.businessUnit,
             "materialExpirSupOverrides": this.materialExpirSupOverrides
         };
-        return firstValueFrom(this.shopFloorExecutionService.saveMaterialAllocationListForDataSegment(params));
-            .then(data => {
+        return firstValueFrom(this.shopFloorExecutionService.saveMaterialAllocationListForDataSegment(params)).then(data => {
                 if (data.message) {
                                     } else {
                     this.deletedMaterialAllocation.set(element.id as number, []);
@@ -4528,8 +4521,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "partNumber":   partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.shopFloorExecutionService.getItemMaster(params));
-                .then(data => {
+            return firstValueFrom(this.shopFloorExecutionService.getItemMaster(params)).then(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#warningMessageTcDetail');
@@ -4708,8 +4700,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "stepOrderAttachmentGrp": operationStepObj.stepOrderAttachmentGrp,
                 "businessUnit":           this.userData.businessUnit
             };
-            this.shopFloorExecutionService.updateOperationNotes(request);
-                .subscribe(data => {
+            this.shopFloorExecutionService.updateOperationNotes(request).subscribe(data => {
                     if (data.message && data.messageType == 'ERROR') {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -4754,8 +4745,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.openingRecordTraceabilityModal = false;
                 }
                 if (this.tcMultipleWorkOrders && this.tcMultipleWorkOrders.length > 0) {
-                    this.loadOpenTraceableConfigurationsForWorkOrders(this.tcMultipleWorkOrders);
-                        .then(() => this.handleUpdatedTcLowerLevelList());
+                    this.loadOpenTraceableConfigurationsForWorkOrders(this.tcMultipleWorkOrders).then(() => this.handleUpdatedTcLowerLevelList());
                 } else {
                     this.handleUpdatedTcLowerLevelList();
                 }
@@ -5280,8 +5270,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             if (upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0
                 && !lowerLevelData.llcustTextLoaded) {
-                this.tcDetailService.getMemoText(upperLevelTextReqDto);
-                    .subscribe(data => {
+                this.tcDetailService.getMemoText(upperLevelTextReqDto).subscribe(data => {
                         this.lowerLevelComments = data.text;
                         lowerLevelData.llcustText = data.text;
                         lowerLevelData.llcustTextLoaded = true;
@@ -5561,8 +5550,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.shopFloorExecutionService.getSnPwAdmin(params));
-                .then(data => {
+            return firstValueFrom(this.shopFloorExecutionService.getSnPwAdmin(params)).then(data => {
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -6236,8 +6224,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     message = message.replace("%1%", customCalcElement.label);
-                    return this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-                        .then(res => res == MESSAGE_DIALOG_BOX.OK);
+                    return this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(res => res == MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
@@ -7241,8 +7228,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "businessUnit": this.currentLowerRecord.businessUnit,
             "partNumber":   this.currentLowerRecord.llPartNumber
         };
-        this.shopFloorExecutionService.getItemMaster(params);
-            .subscribe(result => {
+        this.shopFloorExecutionService.getItemMaster(params).subscribe(result => {
                 this.lowerItemMaster = result.itemMaster;
                 this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
                 this.processInventoryItem(inventoryList[0]);
@@ -9745,7 +9731,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
             this.getMinStepSn(groupManagementInfo).then(minStepSn => {
                 if (minStepSn) {
-                    this.getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo); // ModuleSn
+                    this.getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn; groupManagementInfo); // ModuleSn
                 }
             });
         });
@@ -10181,7 +10167,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == fieldValue);
 
-            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldValue,
+            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldValue;
                 this.domain.groupCreationStepsCandidateDetailInfo);
             if (!isNullOrEmpty(lessSerialValidationFailureMessage)) {
                 validationFailObj.message = lessSerialValidationFailureMessage;
@@ -10507,8 +10493,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else if (!objectIsEmpty(this.domain.openNcSerialNumbers)) {
                 if (this.domain.selectedOperationRecordForGroupCreation.warnOfOpenNc == 'T') {
                     let message = this.getVariMessage("WARN_MSG_WHEN_OPEN_NC").replace("%1%", this.domain.openNcSerialNumbers.toString());
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO);
-                        .then(response => {
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 return null;
                             } else {
@@ -10826,8 +10811,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "partNumber":   lodash.get(this.domain.selectedWorkOrderData, "partNumber", null);
             };
 
-            this.shopFloorExecutionService.getWoBOM(request);
-                .subscribe(data => {
+            this.shopFloorExecutionService.getWoBOM(request).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                         hideModal('#sfeWoBOMGrid');
@@ -10880,7 +10864,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         for (let step of this.multiSelectedStepsForOperations) {
             let hasSkill = await this.setCurrentOperation(step);
             if (!hasSkill) {
-                this.stepFailed(step, completedSteps > 0);
+                this.stepFailed(step; completedSteps > 0);
                 break;
             }
 
@@ -11489,7 +11473,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 item[key] = lData[key];
                             }
                         }
-                        this.lowerLevelIdToElementMap.set(Number(item.elementId), item);
+                        this.lowerLevelIdToElementMap.set(Number(item.elementId); item);
                     }
                 });
             }
@@ -12637,7 +12621,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType,
                     businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit,
                     partAssetNum:  savedLowerLevel.llPartNumber,
-                    attachBarName: "Lower Level Comments",
+                    attachBarName: "Lower Level Comments";
                 });
             }
         }

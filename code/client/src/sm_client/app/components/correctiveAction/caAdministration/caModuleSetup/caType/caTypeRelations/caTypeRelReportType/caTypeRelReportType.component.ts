@@ -145,7 +145,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRptTypeRel;
             CaTypeDomain, CaTypeRelReportTypeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -238,8 +238,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

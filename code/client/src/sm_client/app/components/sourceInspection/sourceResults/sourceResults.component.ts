@@ -1373,8 +1373,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 };
 
                 if (instructionParams.mtsn != null) {
-                    this.sourceResultsService.getInstructionMemo(instructionParams);
-                        .subscribe(data => {
+                    this.sourceResultsService.getInstructionMemo(instructionParams).subscribe(data => {
                             //$log.info(angular.toJson(data));
                             let htmlMemo;
                             if (!(data.text == null)) {
@@ -2712,8 +2711,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "businessUnit": selectedRowData.businessUnit
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-            this.sourceResultsService.getMemoText(standardTextMemoReqDto);
-                .subscribe(data => {
+            this.sourceResultsService.getMemoText(standardTextMemoReqDto).subscribe(data => {
                     this.standardTextModalValue = data.text;
                 });
         } else {
@@ -2730,8 +2728,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "businessUnit":        this.userData.businessUnit,
             "appliesToRiCriteria": "T",
         };
-        this.sourceResultsService.getSiStandardText(params);
-            .subscribe(data => {
+        this.sourceResultsService.getSiStandardText(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message];
@@ -2766,8 +2763,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
 
-            this.sourceResultsService.copyAttachments(copyAttachmentsDTO);
-                .subscribe(data => {
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO).subscribe(data => {
                     this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = data;
                     this.isAttachmentRevised = 'T';
                 });
@@ -2791,8 +2787,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.ncAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
 
-            this.sourceResultsService.copyAttachments(copyAttachmentsDTO);
-                .subscribe(data => {
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO).subscribe(data => {
                     this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = data;
                     this.isAttachmentRevised = 'T'; 
                     this.ncDiscrepancyAttachments(this.ncAttachSettings.attachmentGrp);
@@ -2918,7 +2913,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                    attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
                    moduleType:    this.resultsAttachment.settings.moduleType,
-                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+                   businessUnit:  this.resultsAttachment.settings.businessUnit;
                });
            }
        }

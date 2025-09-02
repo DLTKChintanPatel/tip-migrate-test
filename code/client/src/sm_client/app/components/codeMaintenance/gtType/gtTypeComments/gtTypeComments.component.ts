@@ -107,8 +107,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
                 "businessUnit": gtType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeCommentsService.getMemo( memoRequestDto );
-                    .subscribe( data => {
+                this.gtTypeCommentsService.getMemo( memoRequestDto ).subscribe( data => {
                         this.commentsForType = data.memoHtml;
                     } );
             } else {

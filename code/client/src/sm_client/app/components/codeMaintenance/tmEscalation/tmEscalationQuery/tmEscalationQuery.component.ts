@@ -66,14 +66,13 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         let params = {
-            skillLevel: this.domain.userData.skillLevel,
+            skillLevel: this.domain.userData.skillLevel;
             loginid: this.domain.userData.loginId,
             nextEscDateFrom: this.domain.userData.nextEscDateFrom,
             nextEscDateTo: this.domain.userData.nextEscDateTo,
             businessUnit: this.userData.businessUnit
         };
-        this.tmEscalationQueryService.getTmEscalationList(params);
-            .subscribe( data => {
+        this.tmEscalationQueryService.getTmEscalationList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('tmEscalationList: ', data);
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
