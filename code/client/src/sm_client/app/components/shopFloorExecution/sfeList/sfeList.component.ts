@@ -372,7 +372,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._[] : []);
+                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)_array : []);
 
                 if (filter || sortOptions) {
                     this.domain.current.mapSource.load()

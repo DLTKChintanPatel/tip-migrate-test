@@ -190,7 +190,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                         if (this.rskMapSource) {
                             this.rskMapSource.filter(this.filter ? this.filter : null);
                             this.rskMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                            this.domain.currentGridResults = this.rskMapSource.store() ? (this.rskMapSource.store() as any)._[].slice() : [];
+                            this.domain.currentGridResults = this.rskMapSource.store() ? (this.rskMapSource.store() as any)_array.slice() : [];
                             if (newFilter || newSortOptions) {
                                 this.rskMapSource.load()
                                     .then((items) => {

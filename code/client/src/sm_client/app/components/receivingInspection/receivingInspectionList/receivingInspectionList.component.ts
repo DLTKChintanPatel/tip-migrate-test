@@ -379,7 +379,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     "store":    self.domain.receivingInspectionListData,
                     "paginate": false
                 });
-                self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._[].slice();
+                self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)_array.slice();
                 self.filter = null;
                 self.sortOptions = null;
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
@@ -594,7 +594,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (self.domain.firstRILoad) {
                     self.domain.firstRILoad = false;
 
-                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._[].slice();
+                    self.domain.currentReceivingInspectionGridResults = self.mapSource.store()_array.slice();
 
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
                         self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};

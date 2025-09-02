@@ -287,7 +287,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)._[].slice();
+                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

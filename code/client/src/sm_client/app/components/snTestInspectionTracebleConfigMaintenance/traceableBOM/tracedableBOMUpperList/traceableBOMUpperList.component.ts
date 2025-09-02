@@ -135,7 +135,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._[] : [];
+                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)_array : [];
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()

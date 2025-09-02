@@ -319,7 +319,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             "store":    this.transactionGridData.slice(),
             "paginate": false
         });
-        this.visibleItems = this.domain.mapSource.store()._[].slice();
+        this.visibleItems = this.domain.mapSource.store()_array.slice();
         this.sortOptions = null;
         this.filter = null;
         this.gridListConfig = this.getListGridConfig();
@@ -407,7 +407,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     this.domain.mapSource.filter(this.filter ? this.filter : null);
                     this.domain.mapSource.sort(this.sortOptions ? this.sortOptions : null);
 
-                    this.visibleItems = this.domain.mapSource.store()._[].slice();
+                    this.visibleItems = this.domain.mapSource.store()_array.slice();
 
                     if (this.filter || this.sortOptions) {
                         this.domain.mapSource.load().done((items) => {

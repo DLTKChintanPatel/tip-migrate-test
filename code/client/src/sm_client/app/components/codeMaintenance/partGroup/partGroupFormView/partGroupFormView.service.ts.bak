@@ -1,0 +1,24 @@
+'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
+@Injectable({
+    providedIn: 'root',
+})
+  
+export class PartGroupFormViewService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
+    }
+
+    saveUpdatePartGroup( params: PartGroupUpdateRequestDTO ) {
+        return this.angularDataService.saveUpdatePartGroup(params).pipe(
+            map(response => response.body)
+        );
+    }
+}
+

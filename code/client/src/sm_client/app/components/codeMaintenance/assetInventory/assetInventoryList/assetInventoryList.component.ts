@@ -412,7 +412,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._[].slice();
+                self.domain.currentGridResults = self.domain.mapSource.store()_array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {

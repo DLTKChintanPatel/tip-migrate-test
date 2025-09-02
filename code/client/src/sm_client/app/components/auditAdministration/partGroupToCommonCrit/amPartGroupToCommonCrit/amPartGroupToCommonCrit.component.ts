@@ -196,7 +196,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.partGroupCritList = (this.mapSource.store() as any)._[].slice();
+            this.domain.partGroupCritList = (this.mapSource.store() as any)_array.slice();
             // dataGrid.filter(filter);
             let this_ = this;
             if (filter || sortOptions) {

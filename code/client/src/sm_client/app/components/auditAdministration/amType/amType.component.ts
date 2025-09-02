@@ -219,7 +219,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]);
                 }
             });
     }
@@ -378,4 +378,4 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}// Missing CommonModule export
+}

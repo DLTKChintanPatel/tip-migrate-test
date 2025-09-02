@@ -291,7 +291,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._[];
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)_array;
 
             if (filter || sortOptions) {
                 this.mapSource.load().then((items) => {

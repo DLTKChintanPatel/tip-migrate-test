@@ -259,7 +259,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, reload:url });
         } else {
             this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
