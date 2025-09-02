@@ -307,11 +307,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.domain.selectedListRow = currentGridResult[index];
                     }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     }
                 }
             });
