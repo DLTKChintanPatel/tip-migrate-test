@@ -243,7 +243,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "CURRENT_OPERATION_SWITCH_TOGGLED", () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
             }
         });
        
@@ -265,7 +265,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;

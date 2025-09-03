@@ -138,7 +138,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
@@ -189,7 +189,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
             return Promise.resolve();
         }
     }

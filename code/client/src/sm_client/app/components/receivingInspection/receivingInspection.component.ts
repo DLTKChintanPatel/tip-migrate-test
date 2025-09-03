@@ -836,7 +836,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')])); 
+                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]);
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -855,12 +855,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')], { queryParams: { 'reload': true } }).then(() => window.location.reload());
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')], { queryParams: { 'reload': true } }).then(() => window.location.reload());
             }
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')])).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')]).then(() => window.location.reload());
         }
     }
 

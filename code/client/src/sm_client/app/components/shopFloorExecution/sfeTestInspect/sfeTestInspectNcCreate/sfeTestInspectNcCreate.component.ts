@@ -358,7 +358,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
                         this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                         this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
-                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]);
                     })
                 }
             });

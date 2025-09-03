@@ -656,7 +656,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncdiscrepancy')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncdiscrepancy')]);
                             }
                         });
                 }

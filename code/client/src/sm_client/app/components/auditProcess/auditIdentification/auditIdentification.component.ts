@@ -2715,7 +2715,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]);
                 }
             }
         });

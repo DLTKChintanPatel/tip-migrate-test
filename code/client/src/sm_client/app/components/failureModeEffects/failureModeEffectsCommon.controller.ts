@@ -32,6 +32,7 @@ import { FmeCustomData } from 'src/sm_client/app/common/dataservice/domain/fmeCu
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { prepareSingularMessage } from '../../utils/tipUtils';
+import { Router } from '@angular/router';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -72,7 +73,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.router.navigate(['error'], { queryParams: { data: this.getVariMessage('NOT_AUTHORIZED' }) });
+            this.router.navigate(['error'], { queryParams: { data: this.getVariMessage('NOT_AUTHORIZED') } });
         }
     }
 

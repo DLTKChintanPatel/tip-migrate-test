@@ -195,7 +195,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -302,7 +302,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.router.navigate(['error'], { queryParams: {'data': data.message} });
                 } else {
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }

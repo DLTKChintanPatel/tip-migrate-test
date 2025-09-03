@@ -508,11 +508,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 case '^':
                 case '?':
                 case '|':
-                case '\':
+                case '\\':
                 case '(':
                 case ')':
                 case '/':
-                    t = '\' + slist[i];
+                    t = '\\' + slist[i];
                     break;
                 default:
                     t = slist[i];
