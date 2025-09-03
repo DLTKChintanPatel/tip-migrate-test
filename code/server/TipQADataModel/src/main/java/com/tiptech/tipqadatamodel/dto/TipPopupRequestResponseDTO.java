@@ -59,7 +59,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcGenericPop7> ncGenericPop7List;
     private List<AmMarineLocationPopup> amMarineLocationPopupList;
     private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
-    private List<NcGenericPop4> ncGenericPop4List;
+    private List<NcGenericPop1> ncGenericPop4List; /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -298,11 +298,11 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.ncDeviceHistoryPopupList = ncDeviceHistoryPopupList;
     }
 
-    public List<NcGenericPop4> getNcGenericPop4List() {
+    public List<NcGenericPop1> getNcGenericPop4List() {
         return ncGenericPop4List;
     }
 
-    public void setNcGenericPop4List(List<NcGenericPop4> ncGenericPop4List) {
+    public void setNcGenericPop4List(List<NcGenericPop1> ncGenericPop4List) {
         this.ncGenericPop4List = ncGenericPop4List;
     }
 }
