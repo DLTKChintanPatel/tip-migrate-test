@@ -190,7 +190,7 @@ export type TipGridConfigPreparationParams = {
 	"gridContainer"?: string, 
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
-	"performTaskAfterQueryFunc": () => void,
+	"performTaskAfterQueryFunc"?: () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
 	"isMultiSelect"?: boolean,
 }
@@ -210,6 +210,7 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRowIndex"?: number,
 	"selectedHeaderRowPageIndex"?: number,   
 	"rowKeyProperty"?: string,
+	"compositeKeyProperty"?: string | string[], // Support for composite keys (GT Process)
 	
 	"isGridRowDeletionPerformed"?: boolean,
 	"deletedRowMetaData"?: TipPaginatedGridRowMetaData

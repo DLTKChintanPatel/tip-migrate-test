@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 public class NcConclusionPopupReportDTO {
     private long ncsn;
     private String businessUnit;
@@ -11,7 +13,7 @@ public class NcConclusionPopupReportDTO {
     private String resultCode;
     private String conclusionCode;
     private String remedialActionCode;
-    private String commentsText;
+    private List<MemoTextForReportDTO> commentsContent;
 
     public long getNcsn() {
         return ncsn;
@@ -93,11 +95,11 @@ public class NcConclusionPopupReportDTO {
         this.remedialActionCode = remedialActionCode;
     }
 
-    public String getCommentsText() {
-        return commentsText;
+    public List<MemoTextForReportDTO> getCommentsContent() {
+        return commentsContent;
     }
 
-    public void setCommentsText(String commentsText) {
-        this.commentsText = commentsText;
+    public void setCommentsContent(List<MemoTextForReportDTO> commentsContent) {
+        this.commentsContent = commentsContent;
     }
 }

@@ -1023,6 +1023,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
     }
 
+    isRelatedCATypeAllowsToProcess () {
+        let isCATypeAlwToClose: boolean = false;
+        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.caStatus && this.domain.getCaRecord()?.caStatus == 'WCL') {
+            isCATypeAlwToClose = this.userData.allowDenyMap.CATypesClose.includes(this.domain.getCaRecord()?.caType);
+        }
+        return this.domain.relatedCaTypeAllowsEdit || isCATypeAlwToClose;
+    }
+
     // check the view-only user in caType screen
 	isViewOnlyUIConfig(): boolean {
 		return this.isFromCaUIConfig && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);

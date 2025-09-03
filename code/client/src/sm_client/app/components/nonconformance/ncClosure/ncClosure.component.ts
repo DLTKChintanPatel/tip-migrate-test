@@ -80,9 +80,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
-    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element);
-    }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
@@ -271,9 +268,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
+        this.activate();
         setTimeout(() => {
             this.dataLoading = false;
         }, 250);
@@ -1240,7 +1235,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (this.ncRecord && this.ncRecord.ncStatus) {
                         if (!this.domain.userHasEditAccess || !this.screenPerm ||
                                 !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser) {
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1535,6 +1530,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     insertNcSerialCls(moveData: NcSerialClosure[]): void {
+        // Temporarily update physical quantity with new items before validation
+        for (let i = 0; i < moveData.length; i++) {
+            this.ncLineItem.physicalQty += moveData[i].quantity;
+        }
+        
+        // Use existing validation method and show error message if validation fails
+        if (this.isPhysicalQtyGreaterThanNcQty()) {
+            let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            
+            // Revert the physical quantity changes since validation failed
+            for (let i = 0; i < moveData.length; i++) {
+                this.ncLineItem.physicalQty -= moveData[i].quantity;
+            }
+            return;
+        }
+
         let ncSerialClsList = [];
         for (var i = 0; i < moveData.length; i++) {
             let element: NcSerialCls = {

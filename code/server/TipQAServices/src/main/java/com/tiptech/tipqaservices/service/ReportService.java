@@ -809,7 +809,7 @@ public class ReportService {
                 break;
             case "customDataCalculation":
             case "number":
-                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
+                if (!isNull(cres) && !isNull(cres.getNumberValue()) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
                     dval = cres.getNumberValue().toString();
                     svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                             "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
@@ -1238,9 +1238,15 @@ public class ReportService {
             }
         }
 
+        
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
-            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
+            String memoText = memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml();
+            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoText));
+        } else {
+            if (!isNull(customData) && !isNull(customData.getTextValue())) {
+                textBoxAndAttachmentTypeDTO.setTextBoxValue(customData.getTextValue());
+            }
         }
 
         textBoxAndAttachmentTypeDTOList.add(textBoxAndAttachmentTypeDTO);
@@ -1731,6 +1737,15 @@ public class ReportService {
         }
     }
 
+    /**
+     * Retrieves memo text as plain HTML string with images removed for PDF reports.
+     * Filters content for PDF compatibility and strips image tags.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number
+     * @return filtered HTML string without images, or null if mtsn is 0
+     */
     public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
         if(mtsn == 0) {
             return null;
@@ -1741,10 +1756,30 @@ public class ReportService {
         return utilService.removeImageTagFromHtml(text);
     }
 
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return list of rich content DTOs, or null if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        if(isNull(mtsn) || mtsn.equals(0L)) {
+            return null;
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
     private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
         if (stepSn == null || stepSn <= 0) {
             return null;
         }
+
 
         List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
                 stepSn,
@@ -1755,6 +1790,21 @@ public class ReportService {
                 null
         );
 
-        return (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
+
+        if ((customDataList == null || customDataList.isEmpty()) && !"specificInstructions".equals(screenName)) {
+            customDataList = customElementDAO.getSnCustomElementsData(
+                    stepSn,
+                    0L,
+                    List.of(elementId),
+                    businessUnit,
+                    "specificInstructions",
+                    null
+            );
+        }
+
+
+        SnCustomData result = (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
+        
+        return result;
     }
 }

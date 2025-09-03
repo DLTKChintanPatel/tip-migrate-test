@@ -1824,6 +1824,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getFieldsForDrawingAsterisks() {
         return [
+            {requiredField: "location", validationField: "locationValidate"},
+            {requiredField: "factoryCode", validationField: "factoryValidate"},
             {requiredField: "programCode", validationField: "programValidate"},
             {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
             {requiredField: "customerNumber", validationField: "customerValidate"},
@@ -1950,6 +1952,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getValidationFieldWithCorrespondingAmRecordField() {
         return [
+            {requiredField: "location", amRecordBindField: "location"},
+            {requiredField: "factoryCode", amRecordBindField: "factoryCode"},
             {requiredField: "programCode", amRecordBindField: "programCode"},
             {requiredField: "fracasIdentifier", amRecordBindField: "fracasIdentifier"},
             {requiredField: "customerNumber", amRecordBindField: "customerNumber"},

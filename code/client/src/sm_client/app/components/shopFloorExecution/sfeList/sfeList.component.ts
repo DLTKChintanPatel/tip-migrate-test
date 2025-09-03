@@ -102,17 +102,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.isGridContentReadyExecuted = false;
         this.domain.gridStateInfo.listQueryInitiated  = false;
 
-        this.stateParams = this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        let queryParams: any = lodash.get(this.stateParams, "data.params", null);
-        // Previous grid data needs to be cleared when $stateParams has new query
-        if (!lodash.isEmpty(queryParams)) {
-            if (queryParams.isFromDashboard) {
-                this.domain.isFromDashboard = true;
-                this.domain.setQueryType("SFE_WO_ROUTE");
-            } else {
-                this.domain.clearInfoWo();
-            }
-        }
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.vari = this.angularDataService.returnLanguage();
 
         super.subMenuDisableAll();
@@ -124,11 +114,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'GROUP_MANAGEMENT_MODAL_CLOSED', () => {
             self.refreshData();
         });
-
-        if (this.tipSharedService.stateInfoService.getPreviousState() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution")
-            && !objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
-            this.domain.reloadExistingGridData = true;
-        }
 
         super.activate();
 
@@ -183,19 +168,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.setQueryType(origQueryType);
             });
         }
-        if (this.stateParams.data) {
-            let params = this.stateParams.data.params;
-            let queryType = this.domain.getQueryType();
-            this.domain.current.lastQuery = params;
-            if (queryType === 'SFE_WO') {
-                this.domain.infoWORoute.lastQuery = params;
-            }
-            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
-            this.qeQueryBegin(true, params);
-        } else {
-            this.refreshData();
-        }
-        this.conditionFormatComponent.setupConditionFormat()
+        this.conditionFormatComponent.setupConditionFormat();
     }
 
     initializeGridHelper(): void {
@@ -499,13 +472,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
-        this.domain.isFromDashboard = false;
         this.domain.current.showRouteOperations = data.value;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
         } else {
-            this.domain.isFromDashboard = false;
             this.domain.setQueryType("SFE_WO");
             this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
         }
@@ -1423,67 +1394,38 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         dataGrid.refresh();
     }
 
-    onQueryPopUpReady(val: TipBooleanType[]) {
-        let runDefault: TipBooleanType = 'F';
-        //TODO
-        if (this.domain.current.gridData.length > 0) {
-            this.domain.sfSessionVarsPromise.then(() => {
-                this.domain.clockStatePromise.then(() => {
-                    this.domain.setQueryType("SFE_WO");
-                    let queryParams: SfeDefaultQueryType = {
-                        queryType: "SFE_WO",
-                        doRun: runDefault
-                    }
-                    this.sfeQueryBuilderComponet.defaultSFEQueryPopup(queryParams);
-                });
-            });
-        } else {
-            this.domain.sfSessionVarsPromise.then(() => {
-                this.domain.clockStatePromise.then(() => {
-                    let clock = this.domain.sfeClockState;
-                    if (clock && clock.transactType === "O") {
-                        runDefault = 'T';
-                        // override queryType pref if default query or machine query
-                        if (val[0] == 'T') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                        if (val[2] == 'T' || val[1] == 'T') {
-                            this.domain.setQueryType("SFE_TI");
-                        }
-                        if (val[2] == 'F' && val[1] == 'F') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                    } else if (clock && clock.transactType === "I") {
-                        // Run query to get work order info and operation info and nav to instructions
-                        //TODO
-                        this.gotoClockedInTask();
-                    } else {
-                        runDefault = 'T';
-                        // override queryType pref if default query or machine query
-                        if (val[0] == 'T') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                        if (val[2] == 'T' || val[1] == 'T') {
-                            this.domain.setQueryType("SFE_TI");
-                        }
-                        if (val[2] == 'F' && val[1] == 'F') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                    }
-                    let queryParams: SfeDefaultQueryType = {
-                        queryType: this.domain.getQueryType(),
-                        doRun: runDefault
-                    }
-                    this.sfeQueryBuilderComponet.defaultSFEQueryPopup(queryParams);
-                });
-            });
-        }
-        if (this.domain.reloadExistingGridData) {
-            this.domain.reloadExistingGridData = false;
-            if (!lodash.isEmpty(this.domain.current.lastQuery)) {
+    onQueryPopUpReady(val: TipBooleanType[]): void {
+        Promise.all([this.domain.sfSessionVarsPromise, this.domain.clockStatePromise]).then(() => {
+            let runDefault: TipBooleanType = 'F';
+            if (this.stateParams.data) {
+                const params = this.stateParams.data.params;
+                this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
+                this.qeQueryBegin(true, params);
+                // override queryType pref for dashboard query
+                this.domain.setQueryType("SFE_WO_ROUTE");
+                // reload the gridConfig to check the "Show Route Operations" checkbox
+                this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
+            } else if (!objectIsEmpty(this.domain.current.lastQuery)) {
+                // Execute the last query
                 this.setupCustomStoreForQuery(this.domain.current.lastQuery);
+            } else if (this.domain.sfeClockState?.transactType === "I") {
+                // Run query to get work order info and operation info and nav to instructions
+                this.gotoClockedInTask();
+            } else {
+                runDefault = 'T';
+                // override queryType pref if default query
+                if (val[1] == 'T') {
+                    this.domain.setQueryType("SFE_TI");
+                } else {
+                    this.domain.setQueryType("SFE_WO");
+                }
             }
-        }
+            const queryParams: SfeDefaultQueryType = {
+                queryType: this.domain.getQueryType() == "SFE_TI" ? "SFE_TI" : "SFE_WO",
+                doRun: runDefault
+            }
+            this.sfeQueryBuilderComponet.defaultSFEQueryPopup(queryParams);
+        });
     }
 
     deselectDuplicateRows(e: SelectionChangedEvent<ShopFloorWorkOrderItem, ShopFloorWorkOrderItem>): void {

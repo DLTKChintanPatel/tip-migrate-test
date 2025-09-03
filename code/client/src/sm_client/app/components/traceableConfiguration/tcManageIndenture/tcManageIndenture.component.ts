@@ -35,6 +35,7 @@ import { IpRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/ip
 import { RiRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/riRecMinimalInfoObj.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { TraceableConfigurationReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 
 export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     segmentName?: string;
@@ -73,7 +74,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
-    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
+    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, 
+        tipSharedService: TipSharedService, public sfeDomain: ShopFloorExecutionDomain) {
         super('tcManageIndenture', domain, tipSharedService);
         this.tcManageIndentureTabUrlMap =  new Map();
         this.updateTcManageIndentureTabUrls();
@@ -107,7 +109,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.generateMap(this.tcIndenturedNodeList);
         this.getSnSetup();
 
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
+        this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
                 this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
             }

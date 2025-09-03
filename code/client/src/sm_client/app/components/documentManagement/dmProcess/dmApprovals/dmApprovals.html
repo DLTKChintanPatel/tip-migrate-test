@@ -95,7 +95,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='dmApprovalsButton6' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="clearChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
+                    <button id='dmApprovalsButton6' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="cancelChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
                     <button id='dmApprovalsButton7' type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" [disabled]="!changeAppr.userId || !changeAppr.password" (click)="validateAppr()"><div class="fixed-length">{{ vari[0].OK}}</div></button>
                 </div>
             </div>

@@ -90,8 +90,8 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     detectionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     detectionControlGridClickCancel() {
@@ -108,7 +108,7 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

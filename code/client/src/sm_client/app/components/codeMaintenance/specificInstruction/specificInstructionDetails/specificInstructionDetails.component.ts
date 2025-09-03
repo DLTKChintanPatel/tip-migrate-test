@@ -11,8 +11,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -552,11 +552,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
+        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+            this.showLoadPanel();
+        }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
+                    if(this.isInMfgPlanSpecificInstruction()) {
+                         this.hideLoadPanel();
+                    }
                     resolve(true);
-                } else {
+                } else {                
                     setTimeout(check, 100); // Adjust the interval as needed
                 }
             };
@@ -1108,8 +1114,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
-                    redundantElementIds.push(id);
+                if(shouldRemoveSpanElementIfRedundant(id, redundantElementIds, this.customDataCaptureView)) {
+                    saveHtml = removeSpanElementIfRedundant(saveHtml, id);
                     continue;
                 }
                 // remove all divs that is outside of the element span
@@ -1117,6 +1123,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(id);
                 saveHtml  = wrapped.html();
             }
         }
@@ -1273,6 +1280,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.operationUpdateFormComponent.showOperationUpdateFormWarningModal();
            // openOperationUpdateForm(this, formParams);
         }
+    }
+
+    showLoadPanel() : void {
+        this.tipSharedService.angularDataService.updateRequests(null);
+    }
+
+    hideLoadPanel() : void {
+        this.angularDataService.updateResponses(null);
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
@@ -1457,7 +1472,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     
 
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+             this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionDetailsWarningModal");
@@ -1465,6 +1481,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     warningModalClickOk () {
@@ -2180,6 +2197,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
+                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+                    this.hideLoadPanel();
                 }
                 break;
             case "unloadHandler":

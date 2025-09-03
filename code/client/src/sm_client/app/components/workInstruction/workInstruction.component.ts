@@ -171,25 +171,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             });
     }
 
-    allowApprovalTab() {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes('app.workinstruction.workinstructionquery')) {
-            return false;
-        }
-        if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-    }
-
     setHeader () {
         // this.domain.workInstructions.header = {};
         switch ( this.domain.workInstructions.queryType ) {

@@ -140,7 +140,7 @@ public class SupplierPerformanceReportService {
     @Autowired
     private UtilService utilService;
 
-    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws Exception {
+    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits, List<String> businessUnitsForNCs) throws Exception {
 
         //Prepare data for getting rating data from db
         int startYear = Integer.parseInt(req.getYear());
@@ -313,7 +313,7 @@ public class SupplierPerformanceReportService {
         JRBeanCollectionDataSource dataSource6 = new JRBeanCollectionDataSource(poDetailsData);
         List<Correct> caDetailsData = supplierPerformanceCaDAO.getSupplierCaRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDateCaDetails, toDate);
         JRBeanCollectionDataSource dataSource7 = new JRBeanCollectionDataSource(caDetailsData);
-        List<Nonconform> ncDetailsData = nonconformanceRatingDAO.getSupplierNcRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDateNcDetails, toDate, supplierInfo.getSrCategory());
+        List<Nonconform> ncDetailsData = nonconformanceRatingDAO.getSupplierNcRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnitsForNCs, businessUnits, bySiteCode, fromDateNcDetails, toDate, supplierInfo.getSrCategory());
         JRBeanCollectionDataSource dataSource8 = new JRBeanCollectionDataSource(ncDetailsData);
 
         Map parameters = new HashMap();
@@ -425,6 +425,7 @@ public class SupplierPerformanceReportService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitsForNCs = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
         SrVendorLetterQm letterSetupQm = new SrVendorLetterQm();
         if(SrVendorLetter != null) {
@@ -460,7 +461,7 @@ public class SupplierPerformanceReportService {
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
                 SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
-                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList);
+                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList, businessUnitsForNCs);
                 if(jasperPrint != null){
                     reportList.add(jasperPrint);
                     if("T".equals(request.getUseAllSiteCodes())){
@@ -498,7 +499,7 @@ public class SupplierPerformanceReportService {
             logger.info("Can not find any supplier based on your inputs.");
             response.setMessage("SUPPLIER_NOT_FOUND_TO_SEND_REPORT");
             JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, new SupplierSearchDTO(),
-                    new SupplierPerformanceReportDTO(), bySiteCode, businessUnitList);
+                    new SupplierPerformanceReportDTO(), bySiteCode, businessUnitList, businessUnitsForNCs);
             reportList.add(jasperPrint);
         }
             if(!doSend){

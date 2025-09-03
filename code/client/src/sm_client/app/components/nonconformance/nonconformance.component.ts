@@ -499,39 +499,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     async downloadReport(reportType: string): Promise<void> {
         if (this.validateRequestData(reportType)) {
             let fields = await this.prepParamsForReport(reportType);
-            this.confirmDownload().then( proceed => {
-                if (proceed) {
-                    this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
-                }
-            });
+            const listContainer = (fields.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields, listContainer: listContainer});
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
-        }
-    }
-
-    confirmDownload(): Promise<boolean> {
-
-        let ncsnList = [];
-        if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
-            ncsnList = selectedRows.map(item => item.ncsn);
-        } else if (this.processReport.reportOption == "allNcInCq") {
-            ncsnList = this.domain.ncResults.map(item => item.ncsn);
-        }
-
-        if (ncsnList.length > 10) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].MAX_10_REPORT_ARE_ALLOWDED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return Promise.resolve(false);
-        } else if (ncsnList.length >= 2) {
-            return this.tipSharedService.messageDialogBoxService.show(this.vari[0].GENERATE_REPORT_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    return true;
-                } else {
-                    return false;
-                }
-            });
-        } else {
-            return Promise.resolve(true);
         }
     }
 
@@ -556,17 +527,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isValid;
     }
 
-    emailReport() {
-        this.confirmDownload().then( async proceed => {
-            if (proceed) {
-                if (this.processReport.useEmail) {
-                    this.getVendorContactAndSend();
-                } else {
-                    let emailParams = await this.prepParamsForReport("Report");
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
-                }
-            }
-        });
+    async emailReport() {
+        if (this.processReport.useEmail) {
+            this.getVendorContactAndSend();
+        } else {
+            let emailParams = await this.prepParamsForReport("Report");
+            const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
+        }
     }
 
     populateLineNumReqParams (params: NcReportRequestDTO) {
@@ -613,6 +581,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.reportTypeList = [];
         this.processReport.reportType = '';
         this.processReport.onlySelectedLines = false;
+        this.processReport.selectedLetters = [];
         if (this.processReport.reportOption == "listOfAllNc") {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
@@ -738,7 +707,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
                     let emailParams = await this.prepParamsForReport("Report");
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
+                    const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer}, emailData);
                 }
             } );
     }
@@ -1113,12 +1083,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let ncType = this.domain.getNcType();
             let params: NcReverseRequestDTO = {
                 "ncsn":         this.domain.getNcData().ncsn,
-                "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                "businessUnit": selectedListRow?.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newNcStatus":  documentReversalNcStatus,
                 "comments":     comments,
                 "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true : false,
-                "locateCode":                 selectedListRow.ncLocation,
+                "locateCode":                 selectedListRow?.ncLocation,
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "ncWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
@@ -1181,7 +1151,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 }
                             }
                         });
-                        selectedListRow.ncStatus = documentReversalNcStatus;
+                        if (selectedListRow) {
+                            selectedListRow.ncStatus = documentReversalNcStatus;
+                        }
                         this.domain.headerInfo.ncStatus = documentReversalNcStatus;
 
                     }
@@ -1261,6 +1233,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return false;
         }
         return this.domain.getProcessEnabled();
+    }
+
+    isRelatedNCTypeAllowsToProcess () {
+        let isNCTypeAlwToClose: boolean = false;
+        if (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncStatus == 'WCL') {
+            isNCTypeAlwToClose = this.userData.allowDenyMap.NCTypesClose.includes(this.domain.getNcData().ncRecord.ncType);
+        }
+        return this.domain.relatedNcTypeAllowsEdit || isNCTypeAlwToClose;
     }
 
     isReassignEnabled(): boolean {
@@ -1979,6 +1959,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.isDoneButtonClicked = true
         if (this.domain.externalDomain) {
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
+            // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
+            // This ensures the ncFlagCount values are updated after NC operations
+            if (this.domain.isShopFloorNc && this.domain.externalDomain.dispatchEvent) {
+                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+            }
         }
         let ncRec = this.domain.getNcData();
         if (this.domain.fromPartSerialModal) {
@@ -2017,6 +2002,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC" && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": this.domain.isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
+
+            // Trigger grid refresh when returning to SFE from NC completion
+            if (this.domain.isShopFloorNc && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
+                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+            }
+
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousStateToReturn = null;
@@ -2462,30 +2453,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 return true;
             }
         });
-    }
-
-    createLinkedCaCallback(caRecord: any, selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.ncData.nclines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                if (this.domain.ncData.nclines[j].ncLetter == selectedLetters[i].ncLetter) {
-                    this.domain.ncData.nclines[j].canumber = caRecord.canumber;
-                }
-            }
-        }
-        let params_C: NclineListDTO = {
-            "ncLineList":   this.domain.ncData.nclines,
-            "ncsn":         this.domain.ncData.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
-        return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(params_C))
-            .then(data2 => {
-                if (data2.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
-                }
-            });
     }
 
     createCa(): void {

@@ -2223,6 +2223,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setBilateralTolerance(ipCriteria.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCriteria.getUnits2());
                     inspectionCriteriaDTO.setAccountability(ipCriteria.getAccountability());
+                    inspectionCriteriaDTO.setPercentQty(ipCriteria.getPercentQty());
                 }
 
             } else {  //Common Criteria.
@@ -2268,6 +2269,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
                     inspectionCriteriaDTO.setAccountability(ipCommCrit.getAccountability());
+                    inspectionCriteriaDTO.setPercentQty(ipCommCrit.getPercentQty());
                 }
             }
 
@@ -2553,7 +2555,7 @@ public class InspectionService {
         String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCriteria.getInspectionLevel());
         inspectionCriteriaDTO.setInspectionLevel(inspectLevel);
 
-        BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+        BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
         inspectionCriteriaDTO.setSampleSize(sampleSize);
 
         if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
@@ -2614,7 +2616,7 @@ public class InspectionService {
             String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCommCritIntfc.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
 
-            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
 
             if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
@@ -2674,7 +2676,7 @@ public class InspectionService {
             String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, inspectionCriteriaDTO.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
 
-            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
 
             if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
@@ -2972,12 +2974,26 @@ public class InspectionService {
             logger.debug( "IPRecord saved successfully :" + ipRecord );
 
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+            BigDecimal additionalNcSerialNumberCount = BigDecimal.ZERO; // Count of NC serial numbers not associated with I-type operation step
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
             BigDecimal ncrQtyToReduce = BigDecimal.ZERO;
             boolean donotExceedWoQty = false;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                    boolean isAdditionalNcSerial = (serialNumberSaveDTO.getIpTransactSn() == 0L);
+
+                    // Count only additional NC serials (not associated with I-type operation step)
+                    if (isAdditionalNcSerial) {
+                        BigDecimal serialQtyForAdditional = !isNull(serialNumberSaveDTO.getQuantity()) ? serialNumberSaveDTO.getQuantity() : BigDecimal.ONE;
+                        additionalNcSerialNumberCount = additionalNcSerialNumberCount.add(serialQtyForAdditional);
+                    }
+
+                    // Skip additional NC serials for acceptedQty calculation
+                    if (isAdditionalNcSerial) {
+                        continue;
+                    }
+
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
                     //    BigDecimal tempQtyDifference = (ipRecord.getQtyAccepted().subtract(saveInspectionRowRequestDTO.getQtyAccepted())).abs();
                     //    if(ipRecord.getQtyAccepted().compareTo(saveInspectionRowRequestDTO.getQtyAccepted()) == -1){
@@ -3099,7 +3115,9 @@ public class InspectionService {
                         ncrQtyToReduce,
                         donotExceedWoQty,
                         isFromInterface,
-                        scrapSerialCount); //In Proficy's case, we are sending accepted quantity alone
+                        scrapSerialCount, //In Proficy's case, we are sending accepted quantity alone
+                        additionalNcSerialNumberCount, // Additional NC serial number count
+                        req.getNcsn());
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;
@@ -4328,7 +4346,11 @@ public class InspectionService {
             //Can not have mixed inspections
             if (ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()) {
                 warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
-                warning.setReinspectionWarnData(overlap);
+                List<String> nonOverlapping = serialList.stream()
+                        .map(SerialDTO::getSerialNum)
+                        .filter(serial -> !overlap.contains(serial))
+                        .collect(Collectors.toList());
+                warning.setReinspectionWarnData(nonOverlapping);
             }
 
             //Can not inspect already inspected tracable elements

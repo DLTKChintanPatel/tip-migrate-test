@@ -1444,7 +1444,7 @@
 		</band>
 		<band height="81" splitType="Immediate">
 			<subreport>
-				<reportElement positionType="Float" x="2" y="2" width="554" height="38" uuid="57b49bf8-2b9f-4200-a2f8-933290a304bd">
+				<reportElement positionType="Float" x="2" y="2" width="554" height="38" isRemoveLineWhenBlank="true" uuid="57b49bf8-2b9f-4200-a2f8-933290a304bd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean(!$P{isTraceable})]]></printWhenExpression>
 				</reportElement>
@@ -1527,7 +1527,7 @@
 				<subreportExpression><![CDATA["RIReceivingLotResultsReport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="2" y="41" width="554" height="39" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
+				<reportElement positionType="Float" x="2" y="41" width="554" height="39" isRemoveLineWhenBlank="true" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1537,12 +1537,12 @@
 		</band>
 		<band height="63" splitType="Immediate">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="2" y="2" width="553" height="59" isPrintWhenDetailOverflows="true" uuid="0aa781d5-41ac-430b-b212-7c5bd44e365b">
+				<reportElement stretchType="RelativeToBandHeight" x="2" y="2" width="553" height="59" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0aa781d5-41ac-430b-b212-7c5bd44e365b">
 					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="2" y="20" width="552" height="39" uuid="e57ac3d2-f642-475c-9ed6-6a15904cf84d">
+				<reportElement positionType="Float" x="2" y="20" width="552" height="39" isRemoveLineWhenBlank="true" uuid="e57ac3d2-f642-475c-9ed6-6a15904cf84d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
@@ -1572,12 +1572,12 @@
 		</band>
 		<band height="57" splitType="Immediate">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="1" y="2" width="553" height="53" isPrintWhenDetailOverflows="true" uuid="1b4558a8-a63b-4fa7-9f10-569e2327d22c">
+				<reportElement stretchType="RelativeToBandHeight" x="1" y="2" width="553" height="53" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1b4558a8-a63b-4fa7-9f10-569e2327d22c">
 					<printWhenExpression><![CDATA[new Boolean($P{showMeasurementList})]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="2" y="20" width="550" height="35" uuid="5ef417d8-6d92-4521-848c-138dde702a6d">
+				<reportElement positionType="Float" x="2" y="20" width="550" height="35" isRemoveLineWhenBlank="true" uuid="5ef417d8-6d92-4521-848c-138dde702a6d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{showMeasurementList})]]></printWhenExpression>

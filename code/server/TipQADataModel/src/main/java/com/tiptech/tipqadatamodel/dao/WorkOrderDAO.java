@@ -1850,6 +1850,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(      getInClause("WORK_ORDER", workOrdersWithQuote));
             sb.append("     AND ROUTE_REV <= :routeRev \n");
         }
+        sb.append("AND G_WORK_ORDER_OPERATION_STEPS_1.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
 
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
@@ -4885,7 +4886,7 @@ public class WorkOrderDAO extends BaseDAO {
         return modifiedOpInfoList;
     }
     
-    public List<GWorkOrderOperationSteps> getWorkOrderOpStepList(String workOrder, List<String> businessUnitList, Long routeRev) {
+    public List<GWorkOrderOperationSteps> getWorkOrderOpStepList(String workOrder, List<String> businessUnitList, Long routeRev, boolean ignoreRStatus) {
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");
@@ -4943,7 +4944,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
         sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
-        sb.append(" AND R_STATUS = 'A' \n ");
+        if (!ignoreRStatus) {
+            sb.append(" AND R_STATUS = 'A' \n ");
+        }
         sb.append(" GROUP BY GROUP_ID) \n ");
         sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) \n ");
 

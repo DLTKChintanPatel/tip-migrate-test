@@ -104,7 +104,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     showSfeHeader: boolean;
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
-    isFromDashboard: boolean;
     moduleSetup: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
@@ -144,7 +143,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     revisionChangeWarningData: any;
     revisionChangeWarningInitializationInProgress: boolean;
     tcLowerLevelDataChanged: boolean;
-    reloadExistingGridData: boolean;
     eligibleForPerformingReverse: boolean;
     singleModalDialogInstance: any;
     nonSerializedWorkingQty: any;
@@ -526,7 +524,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
         this.woNotificationSet = new Map();
-        this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
         this.nonSerializedWorkingQty = null;

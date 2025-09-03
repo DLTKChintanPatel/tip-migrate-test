@@ -6,6 +6,8 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetInventoryRequestDTO } from '../../../../common/dataservice/dto/assetInventoryRequestDTO.model';
 import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { Observable } from 'rxjs';
+import { AssetInventoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -18,7 +20,7 @@ export class AssetInventoryQueryService {
       this.angularDataService = angularDataService;
     }
 
-    getAssetInventoryList(params: AssetInventoryRequestDTO) {
+    getAssetInventoryList(params: AssetInventoryRequestDTO): Observable<AssetInventoryResponseDTO> {
         return this.angularDataService.listAssetInventory(params).pipe(
           map(response => response.body)
         );

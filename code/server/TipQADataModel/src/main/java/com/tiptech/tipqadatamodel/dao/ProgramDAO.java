@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -212,9 +214,9 @@ public class ProgramDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(programDesc)){
             if(programDesc.contains("%") || programDesc.contains("_")){
-                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC LIKE :programDesc");
+                sql.append("        AND LOWER(G_PROGRAM_CODE.PROGRAM_DESC) LIKE LOWER(:programDesc)");
             }else{
-                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC = :programDesc");
+                sql.append("        AND LOWER(G_PROGRAM_CODE.PROGRAM_DESC) = LOWER(:programDesc)");
             }
         }
 
@@ -316,5 +318,33 @@ public class ProgramDAO extends BaseDAO {
             return null;
         }
         return response;
+    }
+    
+    /**
+     * Checks if a user has access to a specific program code across business unit hierarchy
+     * @param loginId User's login ID
+     * @param businessUnits List of business units to check (includes parent/child relationships)
+     * @param programCode The specific program code to check access for
+     * @return true if user has access to the specific program code
+     */
+    public boolean hasUserProgramCodeAccess(String loginId, List<String> businessUnits, String programCode) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        String hql = "SELECT 1 FROM GProgramCodeRel rel " +
+                    "WHERE rel.loginid = :loginId " +
+                    "AND rel.businessUnit IN (:businessUnits) " +
+                    "AND rel.programCode = :programCode";
+        
+        Query<Integer> query = session.createQuery(hql, Integer.class);
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnits", businessUnits);
+        query.setParameter("programCode", programCode);
+        query.setMaxResults(1);
+        
+        try {
+            return query.uniqueResult() != null;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

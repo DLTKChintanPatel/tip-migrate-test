@@ -211,7 +211,7 @@
                 <div class="modal-footer">
                     <button id='sourceCreateButton2' type="button" class="btn-sm" *ngIf="!internalUser" (click)="getInternalContact()">{{vari[0].ASSI_INT_CONT}}</button>
                     <button id='sourceCreateButton3' type="button" class="btn-sm btn-primary" (click)="siCreate()" [disabled]="invalidInput">{{vari[0].CREATE_SI}}</button>
-                    <button id='sourceCreateButton4' type="button" class="btn-sm" (mousedown)="cancelSI()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='sourceCreateButton4' type="button" class="btn-sm" (click)="cancelSI()">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
