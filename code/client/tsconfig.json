@@ -6,7 +6,7 @@
     "outDir": "./dist",
     "noImplicitAny": false,
     "declaration": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "sourceMap": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
@@ -21,9 +21,15 @@
     "noFallthroughCasesInSwitch": false,
     "module": "ESNext",
     "paths": {
-      "hlog": ["src/sm_client/scripts/hiram-logger.js"],
-      "jquery/globalize": ["src/sm_client/scripts/globalize.js"],
-      "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"]
+      "hlog": [
+        "src/sm_client/scripts/hiram-logger.js"
+      ],
+      "jquery/globalize": [
+        "src/sm_client/scripts/globalize.js"
+      ],
+      "angular-ui-bootstrap": [
+        "src/sm_client/scripts/ui-bootstrap-tpls.min.js"
+      ]
     },
     "baseUrl": "./",
     "typeRoots": [
@@ -32,8 +38,8 @@
     ],
     "types": [
       "wicg-file-system-access",
-	    "jquery"
-    ], 
+      "jquery"
+    ],
     "lib": [
       "ESNext",
       "ES2020",
